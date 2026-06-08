@@ -1,0 +1,12 @@
+---
+// Add an author byline to the right side of the header (top-right), on every
+// page including the splash landing. Hidden on mobile via CSS to keep the tight
+// mobile header clean — the sidebar/menu card covers mobile instead.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<a class="pb-byline" href="https://iaroslavmezin.com" target="_blank" rel="noopener">
+  <span class="pb-byline__by">by</span>&nbsp;Iaroslav&nbsp;Mezin <span class="pb-byline__arrow">↗</span>
+</a>
+
+<Default {...Astro.props}><slot /></Default>

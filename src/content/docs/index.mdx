@@ -1,0 +1,29 @@
+---
+title: AI Security Playbook
+description: A practitioner's field manual for securing AI systems — foundations, offense, defense, governance.
+template: splash
+tableOfContents: false
+editUrl: false
+lastUpdated: false
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<div class="pb-hero not-content">
+  <div class="pb-hero__eyebrow">Offensive security · for the agentic age</div>
+  <h1 class="pb-hero__title">The AI Security <span class="pb-accent">Playbook</span></h1>
+  <p class="pb-hero__tagline">A practitioner's field manual for securing models, agents, and the cloud they run on — from how a model works to how to run a defensible program.</p>
+  <div class="pb-hero__actions">
+    <a class="pb-btn pb-btn--primary" href="/foundations/orientation/">Start reading →</a>
+    <a class="pb-btn pb-btn--ghost" href="/offense/frontier/red-team-playbook/">Jump to red-teaming</a>
+  </div>
+</div>
+
+<div class="pb-section-label">The four parts</div>
+
+<CardGrid>
+  <LinkCard title="I · Foundations" href="/foundations/how-a-model-works/" description="How models, LLMs, agents and the cloud they run on actually work — the groundwork before the attacks make sense." />
+  <LinkCard title="II · Offense" href="/offense/models/adversarial-ml/" description="Attacks on models and agents, MCP & A2A, cloud and supply chain, the frontier — plus a hands-on red-team playbook." />
+  <LinkCard title="III · Defense" href="/defense/defense-and-tooling/" description="Agent identity (NHI), detection, incident response, forensics, and the tooling that holds it together." />
+  <LinkCard title="IV · Govern" href="/govern/frameworks-and-standards/" description="Frameworks and standards, maturity, the Singapore / EU cross-map, and the advisor's playbook." />
+</CardGrid>

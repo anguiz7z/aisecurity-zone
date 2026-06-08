@@ -1,0 +1,13 @@
+---
+// The landing hero already shows "The AI Security Playbook" prominently, so the
+// header site-title is a duplicate there. Hide it on the home page only; keep it
+// on doc pages where it's the brand + the link back home.
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+const isHome = Astro.url.pathname === '/';
+---
+
+{
+  !isHome && (
+    <Default {...Astro.props}><slot /></Default>
+  )
+}
