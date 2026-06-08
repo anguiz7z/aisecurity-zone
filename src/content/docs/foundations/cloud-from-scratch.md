@@ -7,13 +7,13 @@ description: "A working cloud course for the AI security tester - rent capabilit
 
 ### First, the intuition - what the cloud really is and why everyone uses it
 
-Forget the diagrams for a moment. The cloud is **renting computing instead of buying it**. Instead of an organization buying servers, racking them in a room, powering and cooling and patching them, it rents exactly what it needs from a provider's enormous data centres and pays by the hour or by usage. Need a hundred GPUs for a training run this afternoon and zero tomorrow? You rent them for the afternoon. That elasticity - plus not owning the hardware headache - is the whole reason the world moved.
+Forget the diagrams for a moment. The cloud is **renting computing instead of buying it**. Instead of an organization buying servers, racking them in a room, powering and cooling and patching them, it rents exactly what it needs from a provider's enormous data centers and pays by the hour or by usage. Need a hundred GPUs for a training run this afternoon and zero tomorrow? You rent them for the afternoon. That elasticity - plus not owning the hardware headache - is the whole reason the world moved.
 
 A useful analogy: owning servers is owning a car (you buy it, maintain it, it sits idle most of the day); the cloud is ride-hailing (you summon exactly the capacity you need, when you need it, and it's someone else's job to keep the fleet running). For a security tester, the consequence is profound: there is *no perimeter you can walk around* and no server room you can lock. Everything is reached through APIs and consoles over the internet, and the only thing standing between an attacker and a resource is its **configuration and its identity controls**. That's why, in the cloud, misconfiguration *is* the breach - there's no firewall-and-moat to fall back on. Hold that intuition; the rest of this course is just detail hung on it.
 
 ### 1 · What "the cloud" actually is
 
-Someone else owns the data centre, the servers, the power, and the network; you rent slices of it on demand and pay for what you use. You never see the hardware - you interact with everything through web consoles, command-line tools, and APIs. The three giants: **AWS** (the largest, broadest service catalogue), **Microsoft Azure** (deepest enterprise/Microsoft integration; hosts OpenAI models via the Azure OpenAI service, though OpenAI also offers its own direct API), and **Google Cloud / GCP** (strongest AI/ML and data analytics). You'll meet all three; the concepts below are identical across them, only the names differ.
+Someone else owns the data center, the servers, the power, and the network; you rent slices of it on demand and pay for what you use. You never see the hardware - you interact with everything through web consoles, command-line tools, and APIs. The three giants: **AWS** (the largest, broadest service catalog), **Microsoft Azure** (deepest enterprise/Microsoft integration; hosts OpenAI models via the Azure OpenAI service, though OpenAI also offers its own direct API), and **Google Cloud / GCP** (strongest AI/ML and data analytics). You'll meet all three; the concepts below are identical across them, only the names differ.
 
 ### 2 · The five things you rent
 
@@ -33,7 +33,7 @@ If you learn one thing, learn this. **Identity and Access Management** decides w
 
 ### 4 · The shared responsibility model
 
-The single most-asked cloud-security question, so know it cold: the provider secures the cloud *itself* (hardware, the data centre, the core infrastructure - "security **of** the cloud"); *you* secure what you put *in* it (your data, your access config, your code, your IAM - "security **in** the cloud"). The exact line shifts with the service model - with SaaS the provider owns more, with IaaS you own more - but your data and your identity config are *always* yours. Most cloud incidents are customer-side misconfigurations, not provider failures.
+The single most-asked cloud-security question, so know it cold: the provider secures the cloud *itself* (hardware, the data center, the core infrastructure - "security **of** the cloud"); *you* secure what you put *in* it (your data, your access config, your code, your IAM - "security **in** the cloud"). The exact line shifts with the service model - with SaaS the provider owns more, with IaaS you own more - but your data and your identity config are *always* yours. Most cloud incidents are customer-side misconfigurations, not provider failures.
 
 ### 5 · Where AI lives - the cloud AI stack in three layers
 
@@ -57,7 +57,7 @@ flowchart TB
     ML["ML platform · SageMaker / Azure ML / Vertex"]
   end
   subgraph PROV["PROVIDER secures - security OF the cloud"]
-    INFRA["Physical data centre · hardware · core network · hypervisor"]
+    INFRA["Physical data center · hardware · core network · hypervisor"]
   end
   APP --> FM --> INFRA
   DATA2 --> ML --> INFRA
@@ -74,7 +74,7 @@ flowchart TB
 
 Almost no large organization - and certainly no Singapore government agency - runs on one clean cloud. The real estates are **hybrid** and **multi-cloud**, and the seams between environments are where much of the risk lives.
 
-- **Hybrid cloud** - on-premises data centres connected to public cloud. Common when data residency, legacy systems, or sovereignty rules keep some workloads on-prem while new AI/analytics run in the cloud. The connection (VPN or dedicated link - AWS Direct Connect, Azure ExpressRoute, GCP Interconnect) is itself a trust boundary and an attack path.
+- **Hybrid cloud** - on-premises data centers connected to public cloud. Common when data residency, legacy systems, or sovereignty rules keep some workloads on-prem while new AI/analytics run in the cloud. The connection (VPN or dedicated link - AWS Direct Connect, Azure ExpressRoute, GCP Interconnect) is itself a trust boundary and an attack path.
 - **Multi-cloud** - using two or more providers at once (e.g. core systems on Azure via the Microsoft relationship, AI/data on GCP, something else on AWS). Driven by best-of-breed choices, resilience, and avoiding lock-in.
 - **Sovereign / government cloud** - providers run isolated regions for government data residency and compliance; in Singapore, agencies consume commercial cloud through GovTech's central arrangements under the Government on Commercial Cloud (GCC) model. Expect strict residency, segregation, and audit requirements.
 
@@ -97,5 +97,5 @@ Hybrid and multi-cloud multiply the surface in specific ways: **identity federat
 - **Landing zone** - a pre-configured, governed baseline account/subscription structure an org rolls out for consistent security across the estate.
 
 :::note[How this connects to the rest of the playbook]
-The cloud isn't a side topic - it's the substrate. [II.7](/offense/agents/a2a/) attacks the infrastructure layer, [II.12](/offense/cloud/supply-chain/) the supply chain on it, [II.13](/offense/cloud/data-layer/) the data layer (vector DBs, lakes) it holds, [III.2](/defense/agent-identity-and-access/) the IAM/identity that gates it, and [I.9](/foundations/threat-modeling/) puts the whole wiring at the centre of the threat model. When a client describes their AI system, your first move is to translate it into this map - which service layer, which data stores, which IAM roles, which network exposure - and the vulnerabilities suggest themselves.
+The cloud isn't a side topic - it's the substrate. [II.7](/offense/agents/a2a/) attacks the infrastructure layer, [II.12](/offense/cloud/supply-chain/) the supply chain on it, [II.13](/offense/cloud/data-layer/) the data layer (vector DBs, lakes) it holds, [III.2](/defense/agent-identity-and-access/) the IAM/identity that gates it, and [I.9](/foundations/threat-modeling/) puts the whole wiring at the center of the threat model. When a client describes their AI system, your first move is to translate it into this map - which service layer, which data stores, which IAM roles, which network exposure - and the vulnerabilities suggest themselves.
 :::

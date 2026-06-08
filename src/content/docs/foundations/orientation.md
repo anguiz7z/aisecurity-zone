@@ -8,20 +8,20 @@ Read it as a path. Each part builds on the one before: foundations frame the pro
 Hold one architecture in your head, because nearly every vulnerability here is a **trust-boundary error** - data from one zone treated as instructions in another. The agentic stack is three layers: the **model API** (the reasoning endpoint that can call functions), **MCP** (the agent's vertical reach into tools and data), and **A2A** (horizontal collaboration between agents).
 
 :::note[Reading tracks]
-For an AI-testing / accreditation track, the spine is: **[I.4](/foundations/where-ai-runs/)** (cloud) → **[I.9](/foundations/threat-modeling/)** (threat modeling) → **[II.16](/offense/frontier/frontier-safety-evals/)** (frameworks & thresholds) → **[II.17](/offense/frontier/red-team-playbook/)**-**15.5** (red-team & bypasses) → **[II.19](/offense/frontier/cbrn-eval/)**-**15.9** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[III.3](/defense/detection-ir-forensics/)** (detection/IR) → **[IV.3](/govern/singapore-eu-crossmap/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
+For an AI-testing / accreditation track, the spine is: **[I.4](/foundations/where-ai-runs/)** (cloud) → **[I.9](/foundations/threat-modeling/)** (threat modeling) → **[II.16](/offense/frontier/frontier-safety-evals/)** (frameworks & thresholds) → **[II.17](/offense/frontier/red-team-playbook/)**-**[II.18](/offense/frontier/jailbreaks/)** (red-team & bypasses) → **[II.19](/offense/frontier/cbrn-eval/)**-**[II.21](/offense/frontier/assurance-dimensions/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[III.3](/defense/detection-ir-forensics/)** (detection/IR) → **[IV.3](/govern/singapore-eu-crossmap/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
 :::
 
 ```mermaid
 flowchart TB
   U["Human or calling application"]
-  subgraph BRAIN["REASONING LAYER · <a class="xref" href="#apis">II.5</a>"]
+  subgraph BRAIN["REASONING LAYER · II.5"]
     API["AI Model API<br/>tool-use / function-calling loop"]
   end
-  subgraph VERT["TOOL & CONTEXT LAYER · MCP · <a class="xref" href="#mcp">II.6</a>"]
+  subgraph VERT["TOOL & CONTEXT LAYER · MCP · II.6"]
     MC["MCP Client"]
     MS["MCP Servers"]
   end
-  subgraph HORIZ["INTER-AGENT LAYER · A2A · <a class="xref" href="#a2a">II.7</a>"]
+  subgraph HORIZ["INTER-AGENT LAYER · A2A · II.7"]
     RA["Remote agents via Agent Cards"]
   end
   U --> API

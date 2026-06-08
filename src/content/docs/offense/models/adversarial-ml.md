@@ -62,7 +62,7 @@ class Payload:
 This is live, not theoretical. JFrog found a Hugging Face model carrying a silent reverse-shell backdoor in 2024; in February 2025 ReversingLabs disclosed **nullifAI**, where deliberately "broken" pickle files executed a reverse shell while *evading* Hugging Face's `picklescan`. One study tracked a roughly 5× year-over-year rise in malicious model uploads, on a hub where pickle repositories still see billions of downloads a month. Hugging Face scans uploads (ClamAV for malware, picklescan for pickle imports, TruffleHog for secrets) but *marks* rather than blocks unsafe models - the download-and-run decision is still yours.
 
 :::caution[Offensive note]
-A model file is a payload wrapped in a format people load without thinking. Scanners are denylist-based and provably bypassable - nullifAI is the proof - so treat them as defence-in-depth, not a guarantee. The real fix is format and provenance: weights-only formats remove the code path entirely.
+A model file is a payload wrapped in a format people load without thinking. Scanners are denylist-based and provably bypassable - nullifAI is the proof - so treat them as defense-in-depth, not a guarantee. The real fix is format and provenance: weights-only formats remove the code path entirely.
 :::
 
 ### Defenses for the model artifact
@@ -70,7 +70,7 @@ A model file is a payload wrapped in a format people load without thinking. Scan
 - **Prefer [safetensors](https://github.com/huggingface/safetensors)** - it encodes only tensor data, no executable opcodes, so the deserialization-RCE class is designed out.
 - **Use restricted loaders** - PyTorch's weights-only unpickler (`weights_only=True`) is the default from v2.6, refusing arbitrary callables on load.
 - **Scan every third-party model in CI** - [ModelScan](https://github.com/protectai/modelscan) (Protect AI), [Fickling](https://github.com/trailofbits/fickling) (Trail of Bits), and picklescan as a promotion gate before a model reaches a registry.
-- **Treat model files as untrusted executables** - sandbox loading of anything unverified, and require provenance/signing before use (§16).
+- **Treat model files as untrusted executables** - sandbox loading of anything unverified, and require provenance/signing before use ([II.12](/offense/cloud/supply-chain/)).
 
 ### Sources
 

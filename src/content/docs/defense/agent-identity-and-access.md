@@ -22,7 +22,7 @@ flowchart LR
   PROV["Provision: per-agent NHI<br/>not a shared / static key"] --> AUTH["Authenticate<br/>mTLS + OIDC / workload identity"]
   AUTH --> AUTHZ["Authorize: least-privilege,<br/>task-scoped + on-behalf-of user"]
   AUTHZ --> ACT["Act + audit every action"]
-  ACT --> DEPROV["Rotate &amp; de-provision<br/>kill orphaned identities"]
+  ACT --> DEPROV["Rotate & de-provision<br/>kill orphaned identities"]
   DEPROV -.->|"no standing super-credentials"| PROV
   classDef d fill:#0f1a18,stroke:#5bd1c5,color:#bdeee2;
   class PROV,AUTH,AUTHZ,ACT,DEPROV d;

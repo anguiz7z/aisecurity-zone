@@ -44,7 +44,7 @@ flowchart TB
 
 Additional measures worth copying: file edits restricted to the workspace (protects the host), a **web-search cache** instead of live fetches (reduces live-content injection), isolated managed containers in the cloud, and a **two-phase runtime** where setup runs with network and secrets, then the agent phase runs offline with secrets removed. Anthropic's Claude Code uses an analogous permission/allowlist model with explicit approval for sensitive actions. The recurring lesson: *treat web and tool results as untrusted even inside a coding agent, and gate network and out-of-workspace actions.*
 
-:::note[The capability angle - bridges to II.16]
+:::note[The capability angle - bridges to frontier safety evals]
 These same models are evaluated for *offensive* capability. OpenAI's **GPT-5.3-Codex** (Feb 2026) was the first launch treated as **High capability in Cybersecurity** under the Preparedness Framework, activating extra safeguards; GPT-5.1-Codex-Max (Nov 2025) was "very capable but not High." The tool defending your code and the tool an attacker points at it are the same class of system - which is exactly why [frontier capability evaluations](/offense/frontier/frontier-safety-evals/) (next stage) matter.
 :::
 

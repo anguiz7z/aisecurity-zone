@@ -17,12 +17,12 @@ The Cloud Security Alliance introduced **MAESTRO** (Multi-Agent Environment, Sec
 flowchart TB
   ATK["Attacker / untrusted content"] -->|"enters context (failure point 1)"| L3
   L7["L7 · Agent Ecosystem<br/>impersonation · collusion · sybil"]
-  L5["L5 · Evaluation &amp; Observability<br/>blind spots · metric tampering"]
+  L5["L5 · Evaluation & Observability<br/>blind spots · metric tampering"]
   L3["L3 · Agent Frameworks<br/>prompt injection · tool misuse"]
   L4["L4 · Deployment Infrastructure<br/>serving · container · SSRF"]
   L2["L2 · Data Operations<br/>poisoning · RAG · embedding inversion"]
   L1["L1 · Foundation Models<br/>adversarial · extraction · jailbreak"]
-  L6["L6 · Security &amp; Compliance, cross-cutting<br/>identity / NHI · access · regulatory"]
+  L6["L6 · Security & Compliance, cross-cutting<br/>identity / NHI · access · regulatory"]
   L7 --> L5 --> L3 --> L4 --> L2 --> L1
   L3 -->|"consequential action exits (failure point 2)"| OUT["External effect"]
   L4 -.->|"cross-layer compromise path"| L1
@@ -71,11 +71,11 @@ Applied offensively as recon in [II.17](/offense/frontier/red-team-playbook/) Ch
 
 ### Threat libraries & risk references
 
-A threat model is only as complete as the catalogue behind it, and no single taxonomy is sufficient - cross-reference several so coverage isn't bounded by one author's lens:
+A threat model is only as complete as the catalog behind it, and no single taxonomy is sufficient - cross-reference several so coverage isn't bounded by one author's lens:
 
-- **[MITRE ATLAS](https://atlas.mitre.org/)** - adversary tactics/techniques for AI, ATT&CK-style (the operational kill-chain; §29).
-- **OWASP Top 10 for LLM Apps** - the priority risk checklist for LLM systems (§7), with the Agentic and NHI lists extending it.
-- **[BIML Architectural Risk Analysis](https://berryvilleiml.com/results/)** - the Berryville Institute's design-level risk catalogues (the BIML-78 for generic ML, and an LLM ARA / "23 black-box risks", IEEE Computer, Apr 2024). Its premise is useful: many ML risks are *design-level* and don't require an adversary to be real.
+- **[MITRE ATLAS](https://atlas.mitre.org/)** - adversary tactics/techniques for AI, ATT&CK-style (the operational kill-chain; [IV.1](/govern/frameworks-and-standards/)).
+- **OWASP Top 10 for LLM Apps** - the priority risk checklist for LLM systems ([II.3](/offense/models/llm-attack-surface/)), with the Agentic and NHI lists extending it.
+- **[BIML Architectural Risk Analysis](https://berryvilleiml.com/results/)** - the Berryville Institute's design-level risk catalogs (the BIML-78 for generic ML, and an LLM ARA / "23 black-box risks", IEEE Computer, Apr 2024). Its premise is useful: many ML risks are *design-level* and don't require an adversary to be real.
 - **[MIT AI Risk Repository](https://airisk.mit.edu/)** - a living database of 1,700+ risks classified by cause and domain; good for breadth and governance conversations.
 - **[AI Incident Database](https://incidentdatabase.ai/)** - real-world AI failures and harms; grounds a threat model in what has actually gone wrong.
 - **[AVID](https://avidml.org/)** - the AI Vulnerability Database, cataloguing model/data/infrastructure/governance weaknesses with referenceable IDs.
