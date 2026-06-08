@@ -67,7 +67,7 @@ Primary sources first; verify versions against the live source. Inline markers t
 
 ### High-harm capability evaluation
 
-- `hu` [Measuring Harmful Capability Uplift (human-centered evals)](https://arxiv.org/abs/2603.26676) — MIT, arXiv:2603.26676, Jan 2026
+- `hu` [Measuring Harmful Capability Uplift (human-centered evals)](https://arxiv.org/abs/2603.26676) — MIT, arXiv:2603.26676, Mar 2026
 - `hq` [Quantifying CBRN Risk in Frontier Models (WMDP/FORTRESS/VCT)](https://arxiv.org/abs/2510.21133) — arXiv:2510.21133
 - `hf` [Nova Premier under the Frontier Model Safety Framework (audited CBRN evals)](https://arxiv.org/abs/2507.06260) — arXiv:2507.06260
 - `he` [Epoch AI - Do biorisk evals actually measure the risk?](https://epoch.ai/gradient-updates/do-the-biorisk-evaluations-of-ai-labs-actually-measure-the-risk-of-developing-bioweapons) — epoch.ai, 2025

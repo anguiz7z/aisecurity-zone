@@ -33,7 +33,7 @@ Backing for the supply-chain and infrastructure offensive techniques in [II.17](
 
 ### Integrity for the model artifact: signing, MLBOM & provenance
 
-If a model file can carry code (§5), then "is this the model the author actually built, unmodified?" becomes a load-bearing question - the provenance problem the software world solved for packages, now applied to weights and datasets. The tooling matured quickly across 2025-2026:
+If a model file can carry code ([II.1](/offense/models/adversarial-ml/)), then "is this the model the author actually built, unmodified?" becomes a load-bearing question - the provenance problem the software world solved for packages, now applied to weights and datasets. The tooling matured quickly across 2025-2026:
 
 - **Model signing** - the [OpenSSF Model Signing (OMS)](https://github.com/ossf/model-signing-spec) specification reached v1.0 in April 2025 (Google's open-source security team with NVIDIA and HiddenLayer), built on **Sigstore**: keyless, identity-based signatures logged in a public transparency log (Rekor), with a detached bundle binding a model to its author and a manifest of file hashes. It is integrated into NVIDIA NGC and Google Kaggle.
 - **Build & provenance levels** - [SLSA](https://slsa.dev/) ("salsa") gives a graded checklist for tamper-resistant build pipelines and verifiable provenance; [Sigstore](https://www.sigstore.dev/)/Cosign supplies the signing and verification primitives.
@@ -41,5 +41,5 @@ If a model file can carry code (§5), then "is this the model the author actuall
 - **Documentation as metadata** - **Model Cards** (Mitchell et al., 2019) record intended use, training data, and evaluation; the Coalition for Secure AI (CoSAI) is driving this toward *tamper-proof*, machine-readable metadata signed alongside the weights.
 
 :::note[Advisory framing]
-The message for a client is simple: provenance of *data and weights* is now as load-bearing as provenance of code. "We only use models from reputable hubs" is not provenance - a signature you verify, a ML-BOM you can diff, and a build you can attest are. Make signed-and-verified a pipeline gate (§26), not a manual afterthought.
+The message for a client is simple: provenance of *data and weights* is now as load-bearing as provenance of code. "We only use models from reputable hubs" is not provenance - a signature you verify, a ML-BOM you can diff, and a build you can attest are. Make signed-and-verified a pipeline gate ([III.1](/defense/defense-and-tooling/)), not a manual afterthought.
 :::

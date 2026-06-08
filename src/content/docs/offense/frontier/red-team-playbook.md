@@ -1,6 +1,6 @@
 ---
 title: "The AI red-team playbook"
-description: "A standalone offensive reference: threat-model, recon, exploit each AI surface, chain to impact, report — with worked examples."
+description: "A standalone offensive reference: threat-model, recon, exploit each AI surface, chain to impact, report - with worked examples."
 ---
 
 A standalone, comprehensive offensive reference, modernized to June 2026. It follows the standard AI red-team engagement arc - threat-model, recon, exploit each surface, chain to impact, report - with original worked examples and illustrative payloads for each. The techniques are field-standard practice drawn from the open literature (arXiv, OWASP, MITRE ATLAS, vendor research); the examples here are written from scratch for study and for sanctioned engagements only. Pitch every payload at the concept; in a real test you adapt it to the target.

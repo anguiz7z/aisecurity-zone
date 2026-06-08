@@ -17,5 +17,5 @@ A current snapshot of what's actually happened, to keep the playbook grounded in
 | **Agentic incident pattern** (2026) | Across the incidents listed above, tool-misuse & privilege-escalation are the most common classes; memory-poisoning & supply-chain are rarer but higher-severity and more persistent | [II.8](/offense/agents/agentic-threats/) Agentic threats |
 
 :::note[The pattern to take away]
-Two things recur: the AI is increasingly the *orchestrator* of the attack (GTG-1002), and the breach usually lands through **infrastructure** - an exposed endpoint, a credential, a poisoned dependency - not the model's cleverness. That's why [I.9](/foundations/threat-modeling/) puts the cloud wiring at the centre of the threat model and [III.2](/defense/agent-identity-and-access/)/[III.3](/defense/detection-ir-forensics/) weight identity and detection so heavily.
+Two things recur: the AI is increasingly the *orchestrator* of the attack (GTG-1002), and the breach usually lands through **infrastructure** - an exposed endpoint, a credential, a poisoned dependency - not the model's cleverness. That's why [I.9](/foundations/threat-modeling/) puts the cloud wiring at the center of the threat model and [III.2](/defense/agent-identity-and-access/)/[III.3](/defense/detection-ir-forensics/) weight identity and detection so heavily.
 :::

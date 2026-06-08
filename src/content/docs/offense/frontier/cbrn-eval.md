@@ -1,6 +1,6 @@
 ---
 title: "Evaluating CBRN & high-harm capability"
-description: "The methodology for measuring CBRN, cyber, and AI-R&D capability — uplift studies, proxies, and grading — without generating the hazard."
+description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
 ---
 
 As frontier models approach the CBRN, cyber, and AI-R&D thresholds in the safety frameworks ([II.16](/offense/frontier/frontier-safety-evals/)), measuring those capabilities became its own discipline - and Singapore (IMDA / AI Verify), the UK and US AI Safety Institutes, and the frontier labs are all building this capacity. This section is the *methodology*: what is tested, how capability is measured without generating the hazard, and how results are graded and reported. The portable skill is the method; the hazardous specifics themselves come from cleared subject-matter experts and controlled taxonomies and are deliberately kept out of any document (including this one) - which is exactly how real programs are run.

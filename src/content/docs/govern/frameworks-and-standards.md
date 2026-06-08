@@ -19,7 +19,7 @@ SAIF's six elements and four-area risk map (Data, Infrastructure, Model, Applica
 
 ### Using MITRE ATLAS as a kill-chain
 
-[MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) is the ATT&CK-style knowledge base for attacks on ML/AI - now on a monthly release cadence (v5.4.0, Feb 2026) it spans 16 tactics and 84+ techniques with 42+ real-world case studies, and agent-focused techniques have been added through 2026. Where OWASP's LLM Top 10 (§7) is a priority checklist and NIST AI RMF (above) is governance, ATLAS is the *operational* layer: it lets a red team structure an engagement and map every finding to a technique ID. It mirrors ATT&CK but drops Lateral Movement and Command-and-Control (less relevant to model attacks) and adds two AI-native tactics - **ML Model Access** and **ML Attack Staging**. The canonical chain:
+[MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) is the ATT&CK-style knowledge base for attacks on ML/AI - now on a monthly release cadence (v5.4.0, Feb 2026) it spans 16 tactics and 84+ techniques with 42+ real-world case studies, and agent-focused techniques have been added through 2026. Where OWASP's LLM Top 10 ([II.3](/offense/models/llm-attack-surface/)) is a priority checklist and NIST AI RMF (above) is governance, ATLAS is the *operational* layer: it lets a red team structure an engagement and map every finding to a technique ID. It mirrors ATT&CK but drops Lateral Movement and Command-and-Control (less relevant to model attacks) and adds two AI-native tactics - **ML Model Access** and **ML Attack Staging**. The canonical chain:
 
 | Tactic | AI-specific example |
 | --- | --- |
@@ -27,15 +27,15 @@ SAIF's six elements and four-area risk map (Data, Infrastructure, Model, Applica
 | Resource Development | Acquire a shadow/surrogate model; gather data to craft attacks |
 | Initial Access | Reach the model via API, app, or a poisoned supply-chain component |
 | ML Model Access | Obtain query, white-box, or physical-environment access to the model |
-| Execution | Trigger attacker code - e.g. a malicious model file on load (§5) |
-| Persistence | Backdoor via poisoned fine-tuning or RAG data (§6) |
-| Privilege Escalation | Abuse excessive agency / tool permissions to widen access (§13) |
+| Execution | Trigger attacker code - e.g. a malicious model file on load ([II.1](/offense/models/adversarial-ml/)) |
+| Persistence | Backdoor via poisoned fine-tuning or RAG data ([II.2](/offense/models/data-and-privacy-attacks/)) |
+| Privilege Escalation | Abuse excessive agency / tool permissions to widen access ([II.8](/offense/agents/agentic-threats/)) |
 | Defense Evasion | Craft inputs or "broken" artifacts that evade scanners and filters |
 | Credential Access | Extract secrets or keys from prompts, context, or memory |
-| Discovery | Probe model behaviour, system prompt, and connected tools |
+| Discovery | Probe model behavior, system prompt, and connected tools |
 | Collection | Aggregate sensitive outputs, training data, or context |
 | ML Attack Staging | Build adversarial examples / proxy models offline before firing |
-| Exfiltration | Extract model IP (extraction, §5) or stolen data via outputs |
+| Exfiltration | Extract model IP (extraction, [II.1](/offense/models/adversarial-ml/)) or stolen data via outputs |
 | Impact | Evade, degrade, deny, or erode trust in the model's decisions |
 
 :::note[For an engagement]
@@ -55,15 +55,15 @@ finding: "Agent acts on unverified tool output (no spotlighting)"
 # one gap mapped across the stack, so a single remediation closes many checklist items
 ```
 
-An assessor is rarely asked about one framework. The practical skill is mapping a single control across the standards a client cares about, so a finding lands in whichever language the room speaks. The four that matter most fit together cleanly: **NIST AI RMF** (Govern / Map / Measure / Manage) is the operating cadence, **ISO/IEC 42001** is the certifiable management system (its Annex A is the *control* catalogue), **ISO/IEC 23894** is the risk *process* that runs inside it, and **MITRE ATLAS** / **OWASP** supply the adversary techniques and risk classes. Industry framings like EC-Council's **ADG (Adopt · Defend · Govern)** sit on top, organizing the same primitives into pillars with their own crosswalk.
+An assessor is rarely asked about one framework. The practical skill is mapping a single control across the standards a client cares about, so a finding lands in whichever language the room speaks. The four that matter most fit together cleanly: **NIST AI RMF** (Govern / Map / Measure / Manage) is the operating cadence, **ISO/IEC 42001** is the certifiable management system (its Annex A is the *control* catalog), **ISO/IEC 23894** is the risk *process* that runs inside it, and **MITRE ATLAS** / **OWASP** supply the adversary techniques and risk classes. Industry framings like EC-Council's **ADG (Adopt · Defend · Govern)** sit on top, organizing the same primitives into pillars with their own crosswalk.
 
 | Example control | NIST AI RMF | ISO/IEC 42001 | ATLAS / OWASP |
 | --- | --- | --- | --- |
-| AI asset inventory / AIBOM (§16, §28) | Map | Annex A - lifecycle & resources | - |
-| Adversarial-input / injection testing (§22) | Measure | Annex A - verification & validation | ATLAS Evasion; OWASP LLM01 |
-| Tool/agent least privilege & egress (§10, §13) | Manage | Annex A - operational controls | OWASP LLM06 / Agentic; ATLAS Exfiltration |
-| Model provenance & signing (§5, §16) | Map / Manage | Annex A - third-party & data | ATLAS supply-chain techniques |
-| Governance body & accountability (§32) | Govern | Clauses 5-9 (the management system) | - |
+| AI asset inventory / AIBOM ([II.12](/offense/cloud/supply-chain/), [III.3](/defense/detection-ir-forensics/)) | Map | Annex A - lifecycle & resources | - |
+| Adversarial-input / injection testing ([II.17](/offense/frontier/red-team-playbook/)) | Measure | Annex A - verification & validation | ATLAS Evasion; OWASP LLM01 |
+| Tool/agent least privilege & egress ([III.1](/defense/defense-and-tooling/), [II.8](/offense/agents/agentic-threats/)) | Manage | Annex A - operational controls | OWASP LLM06 / Agentic; ATLAS Exfiltration |
+| Model provenance & signing ([II.1](/offense/models/adversarial-ml/), [II.12](/offense/cloud/supply-chain/)) | Map / Manage | Annex A - third-party & data | ATLAS supply-chain techniques |
+| Governance body & accountability ([IV.4](/govern/advisors-playbook/)) | Govern | Clauses 5-9 (the management system) | - |
 
 :::note[Why it pays off]
 The crosswalk lets you write a finding once and report it three ways: a "Measure gap" to the NIST-aligned engineering org, an "Annex A control not evidenced" to the ISO 42001 auditor, and "ATLAS Evasion untested" to the red team. One assessment, three audiences.

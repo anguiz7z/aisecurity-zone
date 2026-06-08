@@ -17,13 +17,13 @@ AISVS C6 - Agentic security:
 
 | Standard | What it is / answers | Use it to |
 | --- | --- | --- |
-| **AISVS** - AI Security Verification Standard | A catalogue of *testable* security requirements across the AI lifecycle (data → training → deployment → retirement), each at Level 1/2/3 of assurance. Modeled on ASVS; founded by Jim Manico. | Use as the verification checklist for a pen-test/audit, a CI/CD gate, and a procurement spec. The "what good looks like" layer. |
+| **AISVS** - AI Security Verification Standard | A catalog of *testable* security requirements across the AI lifecycle (data → training → deployment → retirement), each at Level 1/2/3 of assurance. Modeled on ASVS; founded by Jim Manico. | Use as the verification checklist for a pen-test/audit, a CI/CD gate, and a procurement spec. The "what good looks like" layer. |
 | **AIVSS** - AI Vulnerability Scoring System (v0.8) | A standardized way to *score* AI/agentic vulnerabilities - the CVSS-equivalent for AI, focused on agentic architectures. | Quantify and prioritize each finding's severity so the report ranks risk, not just lists it. |
 | **AIMA** - AI Maturity Assessment | A maturity-model lens for an org's overall AI assurance posture; aligns to NIST/ISO/EU AI Act. V1.1 targeted Spring 2026. | Tell leadership *where they sit* and what the next level requires - the board conversation. |
 | **GenAI Red Teaming Guide** | OWASP's canonical six-phase red-team methodology for GenAI. | The named methodology the [II.17](/offense/frontier/red-team-playbook/) playbook follows; cite it for credibility. |
 
 :::note[How they fit together]
-Think of it as a chain an assessor walks: **AISVS** sets the requirements you verify against → an engagement ([II.20](/offense/frontier/engagement-runbook/)) finds gaps → **AIVSS** scores each gap's severity → **AIMA** rolls the picture up into a maturity level for leadership. For MCP specifically, pair these with the **OWASP MCP Top 10** ([II.6](/offense/agents/mcp/)) - the protocol-level risk list. AISVS is explicitly *not* a governance or risk framework - it's the technical control catalogue that NIST AI RMF, ISO/IEC 42001, and the EU AI Act ([IV.1](/govern/frameworks-and-standards/), [IV.3](/govern/singapore-eu-crossmap/)) point *to*. Note these three (AISVS, AIVSS, AIMA) are fast-moving community projects at differing maturity, draft to early release, not settled standards - check each for current status before citing a version or date.
+Think of it as a chain an assessor walks: **AISVS** sets the requirements you verify against → an engagement ([II.20](/offense/frontier/engagement-runbook/)) finds gaps → **AIVSS** scores each gap's severity → **AIMA** rolls the picture up into a maturity level for leadership. For MCP specifically, pair these with the **OWASP MCP Top 10** ([II.6](/offense/agents/mcp/)) - the protocol-level risk list. AISVS is explicitly *not* a governance or risk framework - it's the technical control catalog that NIST AI RMF, ISO/IEC 42001, and the EU AI Act ([IV.1](/govern/frameworks-and-standards/), [IV.3](/govern/singapore-eu-crossmap/)) point *to*. Note these three (AISVS, AIVSS, AIMA) are fast-moving community projects at differing maturity, draft to early release, not settled standards - check each for current status before citing a version or date.
 :::
 
 ### Maturity, concretely
@@ -49,11 +49,11 @@ The ladder above (Unaware → Reactive → Defined → Managed) is the headline;
 | Dimension | L0 Unaware → L3 Managed (what "good" looks like) |
 | --- | --- |
 | Governance & policy | No owner / no policy → named accountable owner, acceptable-use & data-classification policy, lifecycle gates |
-| Risk management | Ad hoc → a repeatable AI risk assessment (§32), a risk register, a stated risk appetite |
-| Data | Unknown sources → vetted, classified, provenance-tracked training/RAG data (§6, §17) |
-| Model & development | Unscanned third-party models → signed provenance, model scanning in CI, MLBOM (§5, §16) |
-| Deployment & monitoring | No agent telemetry → guardrails + tool-call logging in the SIEM, ATLAS-mapped detections (§26, §28) |
-| Incident response | Treated as an IT outage → an AI-specific IR playbook, an agent-compromise tabletop (§28) |
+| Risk management | Ad hoc → a repeatable AI risk assessment ([IV.4](/govern/advisors-playbook/)), a risk register, a stated risk appetite |
+| Data | Unknown sources → vetted, classified, provenance-tracked training/RAG data ([II.2](/offense/models/data-and-privacy-attacks/), [II.13](/offense/cloud/data-layer/)) |
+| Model & development | Unscanned third-party models → signed provenance, model scanning in CI, MLBOM ([II.1](/offense/models/adversarial-ml/), [II.12](/offense/cloud/supply-chain/)) |
+| Deployment & monitoring | No agent telemetry → guardrails + tool-call logging in the SIEM, ATLAS-mapped detections ([III.1](/defense/defense-and-tooling/), [III.3](/defense/detection-ir-forensics/)) |
+| Incident response | Treated as an IT outage → an AI-specific IR playbook, an agent-compromise tabletop ([III.3](/defense/detection-ir-forensics/)) |
 | Third-party / vendor | No diligence → vendor AI due-diligence, contractual evidence, inherited-risk tracking |
 
-How to run it: gather evidence per dimension (artifacts, not assertions - a policy document, a populated risk register, a SIEM query that actually returns agent tool-calls), score conservatively (no evidence = the lower level), and produce a one-page profile plus a single prioritized move per dimension. That profile, the gaps scored with AIVSS (above), and the one next move per area is the board-ready output (§32).
+How to run it: gather evidence per dimension (artifacts, not assertions - a policy document, a populated risk register, a SIEM query that actually returns agent tool-calls), score conservatively (no evidence = the lower level), and produce a one-page profile plus a single prioritized move per dimension. That profile, the gaps scored with AIVSS (above), and the one next move per area is the board-ready output ([IV.4](/govern/advisors-playbook/)).

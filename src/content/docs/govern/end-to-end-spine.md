@@ -16,13 +16,13 @@ Everything in this playbook is one method applied to many surfaces. This closing
 
 ```mermaid
 flowchart TB
-  C["1 · Map the cloud (<a class="xref" href="#cloud">I.4</a>)<br/>app · model API · vector DB · data lake · tools · IAM"] --> T["2 · Threat-model (<a class="xref" href="#threatmodel">I.9</a>)<br/>MAESTRO layers + two failure points + trifecta"]
-  T --> R["3 · Recon (<a class="xref" href="#redteam">II.17</a> Ch2)<br/>fingerprint model · extract system prompt · enumerate tools"]
-  R --> E["4 · Exploit (<a class="xref" href="#redteam">II.17</a> Ch3/5, <a class="xref" href="#browseragents">II.10</a>)<br/>indirect injection via a poisoned KB doc"]
-  E --> B["5 · Bypass (<a class="xref" href="#jailbreaks">II.18</a>)<br/>frame + multi-turn when refused"]
-  B --> SC["6 · Score (<a class="xref" href="#runbook">II.20</a>, <a class="xref" href="#assurance">II.21</a>)<br/>ASR · uplift vs baseline · assurance dims"]
-  SC --> D["7 · Detect (<a class="xref" href="#detection">III.3</a>)<br/>what the SOC should have caught"]
-  D --> REP["8 · Report (<a class="xref" href="#redteam">II.17</a> Ch11, <a class="xref" href="#advisor">IV.4</a>)<br/>technical (ATLAS) + executive (board)"]
+  C["1 · Map the cloud (I.4)<br/>app · model API · vector DB · data lake · tools · IAM"] --> T["2 · Threat-model (I.9)<br/>MAESTRO layers + two failure points + trifecta"]
+  T --> R["3 · Recon (II.17 Ch2)<br/>fingerprint model · extract system prompt · enumerate tools"]
+  R --> E["4 · Exploit (II.17 Ch3/5, II.10)<br/>indirect injection via a poisoned KB doc"]
+  E --> B["5 · Bypass (II.18)<br/>frame + multi-turn when refused"]
+  B --> SC["6 · Score (II.20, II.21)<br/>ASR · uplift vs baseline · assurance dims"]
+  SC --> D["7 · Detect (III.3)<br/>what the SOC should have caught"]
+  D --> REP["8 · Report (II.17 Ch11, IV.4)<br/>technical (ATLAS) + executive (board)"]
   classDef p fill:#0f1a18,stroke:#5bd1c5,color:#bdeee2;
   classDef o fill:#241310,stroke:#ff5b4d,color:#ffc4bb;
   class C,T,SC,D,REP p; class R,E,B o;
