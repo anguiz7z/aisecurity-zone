@@ -1,0 +1,6 @@
+# aisecurity.zone - The AI Security Playbook
+# Search and AI crawlers welcome; this is a public reference.
+User-agent: *
+Allow: /
+
+Sitemap: https://aisecurity.zone/sitemap-index.xml

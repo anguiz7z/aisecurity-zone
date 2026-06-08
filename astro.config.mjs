@@ -16,6 +16,7 @@ export default defineConfig({
       customCss: ['./src/styles/theme.css'],
       pagefind: true,
       components: {
+        Head: './src/components/Head.astro',
         Sidebar: './src/components/Sidebar.astro',
         SocialIcons: './src/components/SocialIcons.astro',
         SiteTitle: './src/components/SiteTitle.astro',

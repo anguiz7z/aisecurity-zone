@@ -1,0 +1,69 @@
+---
+// Extends Starlight's <head>: social-share image (og/twitter), author +
+// theme-color meta, and JSON-LD structured data (WebSite + per-page TechArticle,
+// attributed to Iaroslav Mezin) so search engines understand the site, its
+// author, and each article - richer results + E-E-A-T signals.
+import Default from '@astrojs/starlight/components/Head.astro';
+
+const site = Astro.site?.href ?? 'https://aisecurity.zone/';
+const canonical = new URL(Astro.url.pathname, site).href;
+const isHome = Astro.url.pathname === '/';
+
+const data = Astro.props.entry?.data ?? {};
+const title = data.title ?? 'The AI Security Playbook';
+const description =
+  data.description ??
+  "A practitioner's field manual for securing AI systems - foundations, offense, defense, governance.";
+const ogImage = new URL('og.png', site).href;
+
+const person = {
+  '@type': 'Person',
+  '@id': 'https://iaroslavmezin.com/#person',
+  name: 'Iaroslav Mezin',
+  url: 'https://iaroslavmezin.com/',
+  jobTitle: 'Offensive Security & AI Security',
+  sameAs: [
+    'https://www.linkedin.com/in/iaroslavmezin/',
+    'https://github.com/anguiz7z',
+  ],
+};
+
+const website = {
+  '@type': 'WebSite',
+  '@id': site + '#website',
+  url: site,
+  name: 'The AI Security Playbook',
+  description:
+    "A practitioner's field manual for securing AI systems - foundations, offense, defense, governance.",
+  inLanguage: 'en',
+  author: { '@id': person['@id'] },
+  publisher: { '@id': person['@id'] },
+};
+
+const graph = [person, website];
+if (!isHome) {
+  graph.push({
+    '@type': 'TechArticle',
+    '@id': canonical + '#article',
+    url: canonical,
+    headline: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': site + '#website' },
+    mainEntityOfPage: canonical,
+    author: { '@id': person['@id'] },
+    publisher: { '@id': person['@id'] },
+  });
+}
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
+---
+
+<Default {...Astro.props}><slot /></Default>
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content={ogImage} />
+<meta name="author" content="Iaroslav Mezin" />
+<meta name="theme-color" content="#0b0c0f" />
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
