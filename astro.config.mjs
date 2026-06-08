@@ -7,9 +7,7 @@ import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 export default defineConfig({
   // Render mermaid code blocks adaptively on the client (remark plugin + head script).
   markdown: { remarkPlugins: [remarkMermaid] },
-  // `site` is re-enabled for production on aisecurity.zone (it also triggers the
-  // sitemap, which has an Astro-4-era bug — kept off for the local prototype).
-  // site: 'https://aisecurity.zone',
+  site: 'https://aisecurity.zone',
   integrations: [
     starlight({
       title: 'AI Security Playbook',
@@ -34,7 +32,14 @@ function mzNodes(){ return Array.from(document.querySelectorAll('pre.mermaid[dat
 async function mzRender(){
   const els = mzNodes();
   if(!els.length) return;
-  els.forEach(function(el){ if(el.dataset.src === undefined){ el.dataset.src = el.textContent; } el.textContent = el.dataset.src; el.removeAttribute('data-processed'); });
+  var mzLight = document.documentElement.dataset.theme === 'light';
+  els.forEach(function(el){
+    if(el.dataset.src === undefined){ el.dataset.src = el.textContent; }
+    var src = el.dataset.src;
+    if(mzLight){ src = src.split('\\n').filter(function(l){ return !/^\\s*(classDef|class)\\b/.test(l); }).join('\\n'); }
+    el.textContent = src;
+    el.removeAttribute('data-processed');
+  });
   mermaid.initialize({ startOnLoad:false, theme: mzTheme(), securityLevel:'loose', fontFamily:'JetBrains Mono, monospace' });
   try { await mermaid.run({ nodes: els }); } catch(e){ console.error('mermaid', e); }
 }
