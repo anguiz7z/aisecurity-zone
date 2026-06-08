@@ -1,0 +1,107 @@
+/* AI Security Playbook — Starlight theme mapped 1:1 to iaroslavmezin.com tokens
+   (assets/site.css). Warm near-black canvas, amber accent, Spectral serif
+   reading, JetBrains Mono metadata. */
+
+@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --sl-font: 'Spectral', Georgia, 'Times New Roman', serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+/* ---------- DARK (default) ---------- */
+:root,
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #2c2110;
+  --sl-color-accent: #e4a23f;
+  --sl-color-accent-high: #f0cf95;
+
+  --sl-color-white: #e6e2d8;   /* headings */
+  --sl-color-gray-1: #d6d2c8;  /* --ink (warm parchment reading) */
+  --sl-color-gray-2: #c4c0b6;  /* --ink-1 body */
+  --sl-color-gray-3: #948f86;  /* --ink-2 muted */
+  --sl-color-gray-4: #62606a;  /* --ink-3 faint */
+  --sl-color-gray-5: #161a20;  /* --bg-3 */
+  --sl-color-gray-6: #111419;  /* --bg-2 */
+  --sl-color-black: #0b0c0f;   /* --bg */
+
+  --sl-color-bg: #0b0c0f;
+  --sl-color-bg-nav: #0e1014;
+  --sl-color-bg-sidebar: #0e1014;
+  --sl-color-bg-inline-code: #161a20;
+  --sl-color-hairline: rgba(255, 255, 255, 0.10);
+  --sl-color-hairline-light: rgba(255, 255, 255, 0.07);
+  --sl-color-text: #d6d2c8;
+  --sl-color-text-accent: #e4a23f;
+}
+
+/* ---------- LIGHT ---------- */
+:root[data-theme='light'] {
+  --sl-color-accent-low: #f0e6d2;
+  --sl-color-accent: #b9781a;
+  --sl-color-accent-high: #6b4410;
+
+  --sl-color-white: #1c1b16;   /* headings (darkest) */
+  --sl-color-gray-1: #24241f;  /* --ink */
+  --sl-color-gray-2: #34332c;  /* --ink-1 */
+  --sl-color-gray-3: #6a675e;  /* --ink-2 */
+  --sl-color-gray-4: #97948b;  /* --ink-3 */
+  --sl-color-gray-5: #d8d3c7;
+  --sl-color-gray-6: #f6f3ec;  /* --bg-1 */
+  --sl-color-gray-7: #fbf9f3;  /* --bg-2 */
+  --sl-color-black: #f2efe7;   /* --bg */
+
+  --sl-color-bg: #f2efe7;
+  --sl-color-bg-nav: #f6f3ec;
+  --sl-color-bg-sidebar: #f6f3ec;
+  --sl-color-bg-inline-code: #eae5da;
+  --sl-color-hairline: rgba(20, 18, 12, 0.12);
+  --sl-color-hairline-light: rgba(20, 18, 12, 0.08);
+  --sl-color-text: #34332c;
+  --sl-color-text-accent: #b9781a;
+}
+
+/* terminal accents — mono site title + sidebar labels, like the site's metadata */
+.site-title { font-family: var(--sl-font-mono); letter-spacing: -0.02em; font-weight: 600; }
+.sidebar-content { font-size: 0.95rem; }
+
+/* Mermaid diagrams — rendered client-side, adaptive light/dark */
+pre.mermaid[data-mermaid] { background: none !important; border: 0; padding: 0; margin: 1.75rem auto; text-align: center; overflow-x: auto; }
+pre.mermaid[data-mermaid] svg { max-width: 100%; height: auto; }
+
+/* ---- Landing page (splash) ---- */
+.pb-hero { text-align: center; max-width: 62rem; margin: 0 auto; padding: 0.5rem 0; }
+.pb-hero__eyebrow { font-family: var(--sl-font-mono); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+.pb-hero__title { font-family: var(--sl-font); font-weight: 600; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.022em; margin: 0.5rem 0 0; color: var(--sl-color-white); }
+.pb-accent { color: var(--sl-color-text-accent); }
+.pb-hero__tagline { font-size: clamp(1.05rem, 2.3vw, 1.35rem); color: var(--sl-color-gray-2); max-width: 44rem; margin: 1rem auto 0; line-height: 1.55; }
+.pb-boot { display: inline-block; text-align: left; font-family: var(--sl-font-mono); font-size: 0.8rem; line-height: 1.85; background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-hairline); border-radius: 12px; padding: 0.9rem 1.4rem; margin: 1.9rem auto 0; color: var(--sl-color-gray-2); box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
+.pb-boot > div { white-space: pre; }
+.pb-prompt { color: var(--sl-color-accent-high); }
+.pb-dim { color: var(--sl-color-gray-4); }
+.pb-ok { color: #5bd1c5; }
+:root[data-theme='light'] .pb-ok { color: #0e8f86; }
+.pb-hero__actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.9rem; }
+.pb-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--sl-font-mono); font-size: 0.9rem; padding: 0.62rem 1.25rem; border-radius: 999px; text-decoration: none; border: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-white); transition: all 0.2s var(--ease, ease); }
+.pb-btn--primary { background: var(--sl-color-text-accent); color: var(--sl-color-black); border-color: var(--sl-color-text-accent); font-weight: 600; }
+.pb-btn--primary:hover { filter: brightness(1.1); }
+.pb-btn--ghost:hover { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
+.pb-section-label { font-family: var(--sl-font-mono); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sl-color-gray-3); margin: 3.5rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--sl-color-hairline-light); }
+.pb-foot { font-family: var(--sl-font-mono); font-size: 0.82rem; color: var(--sl-color-gray-3); text-align: center; margin-top: 3.5rem; }
+.pb-foot a { color: var(--sl-color-text-accent); }
+
+/* Author card pinned to the top of the sidebar */
+.pb-author { display: block; margin: 0 0 1.25rem; padding: 0.7rem 0.85rem; border: 1px solid var(--sl-color-hairline-light); border-radius: 8px; background: var(--sl-color-gray-6); text-decoration: none; transition: border-color 0.2s; }
+.pb-author:hover { border-color: var(--sl-color-text-accent); }
+.pb-author__by { display: block; font-family: var(--sl-font-mono); font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+.pb-author__name { display: block; font-weight: 600; color: var(--sl-color-white); margin-top: 0.2rem; }
+.pb-author__arrow { color: var(--sl-color-text-accent); }
+/* sidebar card is the mobile-menu credit only; desktop uses the header byline */
+@media (min-width: 50rem) { .pb-author { display: none; } }
+
+/* Author byline in the header (top-right) — desktop only */
+.pb-byline { display: inline-flex; align-items: center; gap: 0.25rem; margin-right: 0.5rem; font-family: var(--sl-font-mono); font-size: 0.8rem; color: var(--sl-color-gray-2); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
+.pb-byline:hover { color: var(--sl-color-text-accent); }
+.pb-byline__by { color: var(--sl-color-gray-3); }
+.pb-byline__arrow { color: var(--sl-color-text-accent); }
+@media (max-width: 50rem) { .pb-byline { display: none; } }

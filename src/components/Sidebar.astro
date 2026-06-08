@@ -1,0 +1,13 @@
+---
+// Override Starlight's Sidebar to pin an author card to the top — so the
+// playbook always credits the author and links back to the main site,
+// on the side, on every page (desktop + mobile menu).
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<a class="pb-author" href="https://iaroslavmezin.com" target="_blank" rel="noopener">
+  <span class="pb-author__by">A field manual by</span>
+  <span class="pb-author__name">Iaroslav Mezin <span class="pb-author__arrow">↗</span></span>
+</a>
+
+<Default {...Astro.props}><slot /></Default>

@@ -1,0 +1,13 @@
+---
+// On the splash landing, Starlight renders the frontmatter `title` as a page
+// heading above the custom hero — a duplicate of the hero title. Hide it on the
+// home page only; keep it on doc pages (where it's the page's actual heading).
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+const isHome = Astro.url.pathname === '/';
+---
+
+{
+  !isHome && (
+    <Default {...Astro.props}><slot /></Default>
+  )
+}
