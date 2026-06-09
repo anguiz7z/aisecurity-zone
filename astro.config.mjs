@@ -52,6 +52,7 @@ new MutationObserver(function(muts){ for (const m of muts){ if(m.attributeName==
       ],
       sidebar: [
         { label: 'Start here', link: '/' },
+        { label: 'Orientation & how to use this', link: '/foundations/orientation/' },
         {
           label: 'I · Foundations',
           items: [
@@ -60,7 +61,6 @@ new MutationObserver(function(muts){ for (const m of muts){ if(m.attributeName==
             { label: 'How models are shaped & deployed', link: '/foundations/how-models-are-shaped-and-deployed/' },
             { label: 'Where AI runs - the cloud', link: '/foundations/where-ai-runs/' },
             { label: 'Cloud, from scratch', link: '/foundations/cloud-from-scratch/' },
-            { label: 'Orientation & how to use this', link: '/foundations/orientation/' },
             { label: 'Security vs safety & the threat landscape', link: '/foundations/security-vs-safety/' },
             { label: 'The AI attack surface & secure lifecycle', link: '/foundations/attack-surface-and-lifecycle/' },
             { label: 'Threat modeling for AI systems', link: '/foundations/threat-modeling/' },
