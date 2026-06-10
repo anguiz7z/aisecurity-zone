@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 // Future home of the AI Security Playbook → aisecurity.zone
@@ -9,6 +10,8 @@ export default defineConfig({
   markdown: { remarkPlugins: [remarkMermaid] },
   site: 'https://aisecurity.zone',
   integrations: [
+    // Generates sitemap-index.xml + sitemap-0.xml at build (robots.txt points here).
+    sitemap(),
     starlight({
       title: 'AI Security Playbook',
       description:
