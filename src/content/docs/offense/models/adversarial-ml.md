@@ -3,7 +3,17 @@ title: "Adversarial machine learning"
 description: "Five families of adversarial ML, model-file deserialization RCE, and the defenses for the model artifact."
 ---
 
-A decade of work that still governs any classifier in an estate (fraud, malware, vision, biometrics) and underlies the embedding, multimodal, and infra attacks later. Five families, each with a worked example.
+**Adversarial machine learning is the decade of attack research that still governs any classifier in an estate - fraud, malware, vision, biometrics - and underlies the embedding, multimodal, and infrastructure attacks that follow.** Five families, each with a worked example.
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is that a hidden ("black-box") model is safe - adversarial examples transfer across models, and extraction turns your black-box into the attacker's white-box.
+- The core mechanism for evasion is a single idea: move the input along the gradient of the model's loss; stronger attacks just iterate it.
+- A trained model file is executable code, not inert data - the one control that removes the class is a weights-only format (safetensors) plus provenance, not a scanner.
+:::
 
 | Family | Target / asset | Canonical example |
 | --- | --- | --- |
@@ -40,12 +50,12 @@ That single idea - move along the gradient of the loss - underlies the whole fam
 **▸ For the organization**
 
 - Inventory every model making a security or eligibility decision; pen-test it as a tamperable control.
-- If you fine-tune or run RAG, treat the data pipeline as attacker-reachable: validate sources, sign datasets, test for backdoors before promotion.
+- If you fine-tune or run RAG (retrieval-augmented generation), treat the data pipeline as attacker-reachable: validate sources, sign datasets, test for backdoors before promotion.
 - Rate-limit and monitor prediction APIs against extraction.
 
 ### Model files are executable: serialization & deserialization attacks
 
-A trained model ships as a file, and the common formats are not inert data - they run code when loaded. Python's **pickle** (used by PyTorch's `torch.load`, scikit-learn, and joblib), plus TensorFlow/Keras *Lambda* layers, TorchScript, and HDF5, all permit executable callbacks during deserialization. Loading an attacker's model file is therefore arbitrary code execution on the machine that loads it - a supply-chain RCE that needs no exploit, just `model.load()`. The pickle RCE primitive has been known since 2011; what changed is that model-sharing hubs turned it into a distribution channel.
+A trained model ships as a file, and the common formats are not inert data - they run code when loaded. Python's **pickle** (used by PyTorch's `torch.load`, scikit-learn, and joblib), plus TensorFlow/Keras *Lambda* layers, TorchScript, and HDF5, all permit executable callbacks during deserialization. Loading an attacker's model file is therefore arbitrary code execution on the machine that loads it - a supply-chain RCE (remote code execution) that needs no exploit, just `model.load()`. The pickle RCE primitive has been known since 2011; what changed is that model-sharing hubs turned it into a distribution channel.
 
 ```python title="Worked example - the pickle RCE primitive (illustrative)"
 # pickle calls __reduce__ on load to reconstruct an object; an attacker

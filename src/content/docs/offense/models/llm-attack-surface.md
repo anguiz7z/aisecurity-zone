@@ -3,7 +3,17 @@ title: "The LLM attack surface"
 description: "The OWASP Top 10 for LLM Applications, prompt injection, jailbreaks and backdoors, the lethal trifecta, and unbounded consumption."
 ---
 
-LLMs inherit adversarial ML and add their own, codified in the OWASP Top 10 for LLM Applications (2025). Prompt injection is LLM01 because there is no known complete defense.
+**LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2025) - where prompt injection sits at LLM01 because there is no known complete defense.**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is that alignment is a security boundary - it is not; universal jailbreaks and backdoors (Sleeper Agents) survive standard safety training.
+- The core mechanism behind agent data theft is the *lethal trifecta*: private data, untrusted content, and external communication present together. Remove any one leg and the path closes.
+- Indirect prompt injection - instructions hidden in content the model ingests - is the security-critical case, not the user typing "ignore your instructions."
+:::
 
 | ID | Risk | In practice |
 | --- | --- | --- |
@@ -14,7 +24,7 @@ LLMs inherit adversarial ML and add their own, codified in the OWASP Top 10 for 
 | `LLM05` | Improper Output Handling | Treating output as trusted - to shell, SQL, browser unsanitized |
 | `LLM06` | Excessive Agency | Too much functionality, permission, or autonomy |
 | `LLM07` | System Prompt Leakage | New 2025 - extraction of hidden instructions & embedded secrets |
-| `LLM08` | Vector & Embedding Weaknesses | New 2025 - RAG attacks: poisoned indices, inversion, cross-tenant leakage |
+| `LLM08` | Vector & Embedding Weaknesses | New 2025 - RAG (retrieval-augmented generation) attacks: poisoned indices, inversion, cross-tenant leakage |
 | `LLM09` | Misinformation | Confident hallucination, incl. slopsquatting of hallucinated packages |
 | `LLM10` | Unbounded Consumption | Cost/DoS via uncapped compute |
 
@@ -66,4 +76,10 @@ An agent is exploitable for data theft when it has all three of **private data**
 
 ### Unbounded consumption - model DoS & "denial of wallet"
 
-The one OWASP LLM Top-10 class that isn't about manipulating outputs is about exhausting the system (LLM10:2025, Unbounded Consumption - formerly "Model DoS"). Inference is expensive and metered, so the attacker exploits a cost asymmetry: a cheap request can force expensive work. Three shapes worth knowing - **resource exhaustion** (prompts that force huge outputs, deep recursion, or long reasoning chains to degrade or stall the service), **denial of wallet** (high-volume or expensive querying whose goal is to run up the victim's metered bill rather than take the service down - a cost attack, not an availability one), and **extraction-by-exhaustion** (sustained querying to distil or replicate the model, [II.1](/offense/models/adversarial-ml/)). Defenses are conventional and effective: input-size and max-output caps, token quotas, per-user rate limiting and throttling, request-complexity limits, and - critically - **cost monitoring with alerts and hard budget ceilings**, since denial-of-wallet is invisible to availability monitoring.
+The one OWASP LLM Top-10 class that isn't about manipulating outputs is about exhausting the system (LLM10:2025, Unbounded Consumption - formerly "Model DoS", denial of service). Inference is expensive and metered, so the attacker exploits a cost asymmetry: a cheap request can force expensive work. Three shapes worth knowing:
+
+- **Resource exhaustion** - prompts that force huge outputs, deep recursion, or long reasoning chains to degrade or stall the service.
+- **Denial of wallet** - high-volume or expensive querying whose goal is to run up the victim's metered bill rather than take the service down - a cost attack, not an availability one.
+- **Extraction-by-exhaustion** - sustained querying to distil or replicate the model ([II.1](/offense/models/adversarial-ml/)).
+
+Defenses are conventional and effective: input-size and max-output caps, token quotas, per-user rate limiting and throttling, request-complexity limits, and - critically - **cost monitoring with alerts and hard budget ceilings**, since denial-of-wallet is invisible to availability monitoring.

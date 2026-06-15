@@ -3,7 +3,19 @@ title: "Cloud security & red-teaming - AWS, Azure, GCP"
 description: "Testing the cloud substrate under every AI system: IAM privilege escalation, metadata credential theft, exposed storage, and lateral movement."
 ---
 
-Every AI system you'll assess in Singapore - government and enterprise alike - runs on AWS, Azure, or GCP. The cloud is the substrate under all of it, so a cloud weakness is an AI weakness. [I.5](/foundations/cloud-from-scratch/) taught you what the cloud *is*; this is how you *test* it. The defining idea, and the one to internalize: a cloud pentest doesn't ask "what can a user of the app do" - it asks **"what can an attacker who has compromised one credential, instance, or service reach from there?"** That's a different scope from a web-app test, and it's where the findings that matter live: IAM privilege escalation, metadata credential theft, exposed storage, and lateral movement across services.
+**Every AI system runs on AWS, Azure, or GCP, so a cloud weakness is an AI weakness - and a cloud pentest asks not "what can a user of the app do" but "what can an attacker who has compromised one credential, instance, or service reach from there?"**
+
+Every AI system you'll assess in Singapore - government and enterprise alike - runs on one of the three providers. The cloud is the substrate under all of it. [I.5](/foundations/cloud-from-scratch/) taught you what the cloud *is*; this is how you *test* it. That assumed-breach question is a different scope from a web-app test, and it's where the findings that matter live: IAM (identity and access management) privilege escalation, metadata credential theft, exposed storage, and lateral movement across services.
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is treating a cloud test like a web-app test - the real scope is reachability from one compromised credential, not what an app user can do.
+- The core mechanism worth internalizing is the foothold-to-impact chain: foothold, enumerate, escalate privilege, move laterally, prove impact - identical across providers, only the service names differ.
+- The single highest-impact control is least-privilege IAM with no escalation chains; close behind, lock down the metadata service (IMDSv2 / blocked egress) so an SSRF (server-side request forgery) can't become instant credential theft.
+:::
 
 ```mermaid
 flowchart LR
@@ -82,7 +94,7 @@ Demonstrate the consequence without causing harm: reach (don't exfiltrate) the "
 - **Over-permissive IAM** - `*:*` policies, admin where read-only suffices, escalation chains. The most common and highest-impact finding.
 - **Public / exposed storage** - world-readable S3 buckets / blobs / GCS, often holding data, backups, or the RAG corpus and vectors ([II.13](/offense/cloud/data-layer/)).
 - **Metadata service exposure** - reachable via SSRF, no IMDSv2 - instant credential theft.
-- **Credential hygiene** - long-lived access keys, no MFA on privileged accounts, unused/orphaned service accounts (the NHI sprawl of [III.2](/defense/agent-identity-and-access/)).
+- **Credential hygiene** - long-lived access keys, no MFA on privileged accounts, unused/orphaned service accounts (the NHI - non-human identity - sprawl of [III.2](/defense/agent-identity-and-access/)).
 - **Network exposure** - security groups open to `0.0.0.0/0` on admin ports, databases/queues reachable without auth, sensitive workloads in public subnets.
 - **Cross-account/subscription trust** - role assumptions enabling lateral movement.
 - **Exposed AI infra** - unauthenticated model-serving endpoints, vector DBs, MLOps consoles ([II.7](/offense/agents/a2a/), [II.13](/offense/cloud/data-layer/)).

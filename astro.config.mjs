@@ -137,8 +137,10 @@ new MutationObserver(function(muts){ for (const m of muts){ if(m.attributeName==
         {
           label: 'Reference',
           items: [
+            { label: 'Cheat sheet', link: '/reference/cheat-sheet/' },
             { label: 'Glossary', link: '/reference/glossary/' },
             { label: 'Reference library', link: '/reference/reference-library/' },
+            { label: "What's new", link: '/reference/changelog/' },
             { label: 'About this document', link: '/reference/about/' },
           ],
         },

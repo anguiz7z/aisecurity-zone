@@ -3,7 +3,13 @@ title: "Frontier safety frameworks & dangerous-capability evaluations"
 description: "How the field tries to govern frontier capability at the source: the labs' if-then frameworks, capability-gated deployment, and dangerous-capability evals."
 ---
 
-If [II.14](/offense/frontier/offensive-ai/) is the threat, this is how the field tries to govern it at the source. A proficient practitioner needs to read these frameworks, because they decide whether a model is *too capable to deploy safely*, they shape what capabilities adversaries will soon have, and they're becoming law. The concept - gate scaling on measured capability - was introduced by **METR** in 2023 and is now standard across the major labs.
+If [II.14](/offense/frontier/offensive-ai/) is the threat, this is how the field tries to govern it at the source. A proficient practitioner needs to read these frameworks, because they decide whether a model is *too capable to deploy safely*, they shape what capabilities adversaries will soon have, and they're becoming law. The concept - gate scaling on measured capability - was introduced by **METR** (Model Evaluation and Threat Research) in 2023 and is now standard across the major labs.
+
+:::note[Key takeaways]
+- **Riskiest assumption:** these are largely *voluntary* self-governance - vague "if-then" commitments, CEO-level deploy overrides, and thresholds that proved hard to interpret when models actually approached them.
+- **Core mechanism:** test models for dangerous capabilities during development; if one nears a threshold, apply heightened safeguards and secure the weights; if no sufficient mitigation exists, hold deployment.
+- **What to do:** read a vendor's safety framework and latest system/model card as procurement evidence, and track threshold crossings (e.g. High cyber capability) as a forecast of the offensive capability your defenses will face.
+:::
 
 ### The three frameworks (updated 2025-2026)
 
@@ -13,7 +19,7 @@ If [II.14](/offense/frontier/offensive-ai/) is the threat, this is how the field
 | OpenAI | **Preparedness Framework** (v2; Apr 2025) | Tracked categories at Low / Medium / **High** / Critical |
 | Google DeepMind | **Frontier Safety Framework** (v3.1; Apr 2026) | Critical Capability Levels (CCLs) |
 
-They share the same bones: *test models for dangerous capabilities during development; if a model approaches a threshold, apply deployment mitigations and secure the model weights against theft; if no sufficient mitigation exists, hold deployment (or, for some, development)*. They center on the same misuse domains - **CBRN / bio-chemical**, **cyber**, and **AI self-improvement / R&D** - but they are not identical: DeepMind's FSF added a **harmful-manipulation** capability level and an explicit **misalignment** track (models resisting oversight or shutdown) in v3.0, then **Tracked Capability Levels** for earlier warning in v3.1 (Apr 2026), so misalignment is no longer just an afterthought.
+They share the same bones: *test models for dangerous capabilities during development; if a model approaches a threshold, apply deployment mitigations and secure the model weights against theft; if no sufficient mitigation exists, hold deployment (or, for some, development)*. They center on the same misuse domains - **CBRN (chemical, biological, radiological, nuclear) / bio-chemical**, **cyber**, and **AI self-improvement / R&D** - but they are not identical: DeepMind's FSF added a **harmful-manipulation** capability level and an explicit **misalignment** track (models resisting oversight or shutdown) in v3.0, then **Tracked Capability Levels** for earlier warning in v3.1 (Apr 2026), so misalignment is no longer just an afterthought.
 
 ```mermaid
 flowchart TB

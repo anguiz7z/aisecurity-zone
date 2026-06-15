@@ -5,6 +5,16 @@ description: "A red-team field guide to jailbreak and guardrail-bypass families,
 
 Alignment is a *behavioral* layer, not a security boundary ([I.3](/foundations/how-models-are-shaped-and-deployed/), [II.3](/offense/models/llm-attack-surface/)), and the practical consequence is that safety guardrails are a **first filter, not a wall**: they raise the cost of unsophisticated attacks and fall to a motivated adversary ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)). What follows is the working taxonomy of how those bypasses operate (the field's comprehensive assessments catalog dozens of distinct techniques) ([JailbreakRadar](https://aclanthology.org/2025.acl-long.1045/)), organized by mechanism - for red-teaming and defending AI systems. Examples are deliberately *illustrative patterns*, not tuned payloads; each is paired with the research and the defense, because knowing the family and its countermeasure is what makes you effective on either side.
 
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is that a guardrail you tested once still holds - adaptive attacks tuned to your specific defense push attack-success-rate (ASR) toward 100%, so a static benchmark score tells you almost nothing.
+- The core mechanism is that each defensive layer (input filter, aligned model, output classifier) has its own bypass class, and multi-turn families like Crescendo and many-shot defeat per-turn classifiers because the harmful intent only exists across the whole trajectory.
+- The control that matters: layer defenses, evaluate the full conversation trajectory not single turns, and measure residual ASR under your *own* adaptive red team - never trust a "blocks all known jailbreaks" claim.
+:::
+
 ```mermaid
 flowchart LR
   REQ["Attacker request"] --> IN{"Input guardrail<br/>filter / classifier"}

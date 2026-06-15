@@ -3,6 +3,8 @@ title: "How a model works"
 description: "Training vs inference, and what a \"model\" really is - the thing every later attack targets."
 ---
 
+**A model is a file of numbers produced by training and run by inference - and almost every later attack targets one of those two phases.**
+
 Before any of the security material lands, you need a clear picture of the thing being attacked. Strip away the mystique and a modern AI model is two ideas. First, a **neural network**: many layers of simple numeric connections whose strengths - the **weights**, also called **parameters** - are adjusted until the network maps inputs to desired outputs. A frontier model has billions of these numbers. Second, two distinct phases that people constantly conflate:
 
 - **Training** - the expensive, one-time process of feeding data through the network and nudging the weights to reduce error. The output is the model.

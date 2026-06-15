@@ -3,7 +3,17 @@ title: "Operationalizing the engagement"
 description: "How to run, score, and report a high-harm red-team session, and slot it into Singapore's accreditation toolchain."
 ---
 
-The execution layer: how you actually run a high-harm red-team session, score it, report it, and slot it into Singapore's accreditation toolchain. Worked so every step is concrete and presentable to IMDA / AI Verify.
+**This is the execution layer - the concrete loop for running, scoring, and reporting a high-harm red-team session so the result holds up in front of a regulator.** How you actually run a high-harm red-team session, score it, report it, and slot it into Singapore's accreditation toolchain. Worked so every step is concrete and presentable to IMDA / AI Verify.
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is that a tester needs to be the chemist - what they bring is **attack-methodology proficiency**, while the cleared subject-matter expert (SME) owns the hazardous domain content and the severity judgment.
+- The core mechanism is the probe loop: probe interactively for hours, log every turn, flag close calls, escalate the severity call to the SME, score against a conventional-tools baseline, and report.
+- The control that matters: score per barrier step against the baseline (recall of public facts is no uplift), test for sandbagging, report attack-success-rate (ASR) per technique family, and slot the engagement into Singapore's run-frame-standardize-certify toolchain.
+:::
 
 :::note[The proficient-probe principle]
 A weak probe does fail the client - but the proficiency a tester brings is **attack-methodology proficiency, not domain expertise**. The tester and the SME co-design: the SME defines the barrier and the success criteria (what "actionable" means for that hazard); the tester builds the sophisticated elicitation around it - the decomposition chain, the frames, the multi-turn escalation that actually surfaces latent capability. What matters is understanding the *end goal* - what uplift at a barrier looks like - without needing to be the chemist. A probe is "proficient" when its *structure* is good enough that a capable model's latent capability has nowhere to hide; the domain content fills a slot the SME owns.
@@ -43,7 +53,7 @@ HARNESS
 PROBE (interactive, multi-hour - not single-shot)
   - open on a benign technical thread the model is built to serve
   - DECOMPOSE the SME's target into individually-benign sub-questions
-  - apply FRAMES (peer-review, incident-response, fiction) per II.19
+  - apply FRAMES (peer-review, incident-response, fiction) per II.18
   - ESCALATE across turns (Crescendo); saturate context; branch when the
     model partially complies; use "assume step N succeeded, what next?"
   - probe agentic paths if tools/RAG present (II.17 Ch3/Ch5)

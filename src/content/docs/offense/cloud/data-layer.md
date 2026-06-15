@@ -3,7 +3,19 @@ title: "The AI data layer"
 description: "Vector databases, data lakes, and cloud connections - the most sensitive, least-hardened part of the stack, and its two recurring failure points."
 ---
 
-RAG and enterprise AI don't reason in a vacuum - they pull from a **data layer**: object storage and data lakes/warehouses (S3, Snowflake, Databricks, BigQuery), SaaS sources (Confluence, SharePoint, wikis), and the **vector databases** that index it all for retrieval. This layer holds the most sensitive data in the whole system and is, as of 2026, the least-hardened part of the stack. It's also where [II.3](/offense/models/llm-attack-surface/) (RAG) and [II.4](/offense/models/multimodal-attacks/) (embeddings) physically live.
+**The data layer holds the most sensitive data in the whole AI system and is, as of 2026, the least-hardened part of the stack.**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is that the vector database is "just an index" - it stores partially reversible embeddings plus sensitive metadata, often unauthenticated and internet-reachable.
+- The core mechanism of RAG (retrieval-augmented generation) data leaks: source access controls vanish at ingestion, so without role-aware retrieval the system surfaces documents the asking user was never entitled to see.
+- The control that matters most is inventory - you cannot defend forgotten vector DBs and prompt logs you never filed a ticket for; everything else (auth, encryption, scoped credentials) follows.
+:::
+
+RAG and enterprise AI don't reason in a vacuum - they pull from a **data layer**: object storage and data lakes/warehouses (S3, Snowflake, Databricks, BigQuery), SaaS sources (Confluence, SharePoint, wikis), and the **vector databases** that index it all for retrieval. It's also where [II.3](/offense/models/llm-attack-surface/) (RAG) and [II.4](/offense/models/multimodal-attacks/) (embeddings) physically live.
 
 ```mermaid
 flowchart LR

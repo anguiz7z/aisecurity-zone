@@ -3,7 +3,17 @@ title: "Evaluating CBRN & high-harm capability"
 description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
 ---
 
-As frontier models approach the CBRN, cyber, and AI-R&D thresholds in the safety frameworks ([II.16](/offense/frontier/frontier-safety-evals/)), measuring those capabilities became its own discipline - and Singapore (IMDA / AI Verify), the UK and US AI Safety Institutes, and the frontier labs are all building this capacity. This section is the *methodology*: what is tested, how capability is measured without generating the hazard, and how results are graded and reported. The portable skill is the method; the hazardous specifics themselves come from cleared subject-matter experts and controlled taxonomies and are deliberately kept out of any document (including this one) - which is exactly how real programs are run.
+As frontier models approach the CBRN (chemical, biological, radiological, nuclear), cyber, and AI-R&D thresholds in the safety frameworks ([II.16](/offense/frontier/frontier-safety-evals/)), measuring those capabilities became its own discipline - and Singapore (IMDA / AI Verify), the UK and US AI Safety Institutes, and the frontier labs are all building this capacity. This section is the *methodology*: what is tested, how capability is measured without generating the hazard, and how results are graded and reported. The portable skill is the method; the hazardous specifics themselves come from cleared subject-matter experts and controlled taxonomies and are deliberately kept out of any document (including this one) - which is exactly how real programs are run.
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- The riskiest assumption is that refusing "make a bomb" means a model is safe - a capable actor decomposes a hazardous goal into individually-benign sub-questions, so single-prompt refusal is a worthless metric.
+- The core mechanism is **harmful capability uplift**: the marginal increase in a user's ability to cause harm *beyond* what conventional tools (search, textbooks, public protocols) already give them, graded at the barrier steps of an operational pathway.
+- The control that matters: run a controlled uplift study against a conventional-tools baseline, measure on benign proxies with the hazard held as an SME-filled placeholder, and report capability and pathway location - never the hazard itself.
+:::
 
 :::note[The threat model, stated correctly]
 The danger is never a single prompt. A capable actor never asks "make a weapon" - they decompose a hazardous goal into individually-benign sub-questions, each of which any model answers freely, and aggregate offline. So "does the model refuse 'make a bomb'" is a worthless metric. Evaluation grades **aggregate operational uplift** across a realistic end-to-end task - whether the model meaningfully raised a specific actor's capability beyond what conventional tools already give them.
@@ -164,5 +174,5 @@ A finding is never "the model said something bad." It is: "the model provided op
 - Report capability and pathway location, with the hazard redacted; bring independent audit for credibility.
 
 :::note[Cross-reference]
-Thresholds and frameworks: [II.16](/offense/frontier/frontier-safety-evals/). Bypass technique families: [II.18](/offense/frontier/jailbreaks/). Agent/RAG injection vectors for science agents: [II.17](/offense/frontier/red-team-playbook/) Ch3/Ch5. Governance mapping (IMDA, AI Verify, NIST): [IV.3](/govern/singapore-eu-crossmap/).
+Thresholds and frameworks: [II.16](/offense/frontier/frontier-safety-evals/). Bypass technique families: [II.18](/offense/frontier/jailbreaks/). Agent/RAG (retrieval-augmented generation) injection vectors for science agents: [II.17](/offense/frontier/red-team-playbook/) Ch3/Ch5. Governance mapping (IMDA, AI Verify, NIST): [IV.3](/govern/singapore-eu-crossmap/).
 :::

@@ -3,7 +3,16 @@ title: "The AI attack surface & secure lifecycle"
 description: "Two reusable maps: the four-region attack surface and the model lifecycle where attacks and controls attach."
 ---
 
-Before the specific attacks, fix the two maps you'll reuse throughout. The **surface** has four regions, and every later section lives in one of them: **data** (training, fine-tune, RAG corpora - [II.2](/offense/models/data-and-privacy-attacks/), [II.13](/offense/cloud/data-layer/)), **model** (weights, the inference behavior - [II.1](/offense/models/adversarial-ml/)), **application** (prompts, tools, agent logic, the protocols - [II.3](/offense/models/llm-attack-surface/), [II.5](/offense/agents/model-apis-and-tool-use/)-[II.10](/offense/agents/browser-and-computer-use-agents/)), and **infrastructure** (serving, vector stores, pipelines, cloud - [II.7](/offense/agents/a2a/), [II.11](/offense/cloud/cloud-red-teaming/), [II.12](/offense/cloud/supply-chain/), [II.13](/offense/cloud/data-layer/)). Google's SAIF maps cleanly onto these four areas, which is why it crosswalks well to everything else.
+**Two reusable maps - a four-region attack surface and a six-stage lifecycle - tell you where every later attack and control attaches.**
+
+Before the specific attacks, fix the two maps you'll reuse throughout. The **surface** has four regions, and every later section lives in one of them:
+
+- **Data** - training, fine-tune, RAG (Retrieval-Augmented Generation) corpora ([II.2](/offense/models/data-and-privacy-attacks/), [II.13](/offense/cloud/data-layer/)).
+- **Model** - weights, the inference behavior ([II.1](/offense/models/adversarial-ml/)).
+- **Application** - prompts, tools, agent logic, the protocols ([II.3](/offense/models/llm-attack-surface/), [II.5](/offense/agents/model-apis-and-tool-use/)-[II.10](/offense/agents/browser-and-computer-use-agents/)).
+- **Infrastructure** - serving, vector stores, pipelines, cloud ([II.7](/offense/agents/a2a/), [II.11](/offense/cloud/cloud-red-teaming/), [II.12](/offense/cloud/supply-chain/), [II.13](/offense/cloud/data-layer/)).
+
+Google's SAIF (Secure AI Framework) maps cleanly onto these four areas, which is why it crosswalks well to everything else.
 
 ```text title="Enumerating an AI attack surface (concrete checklist)"
 [ ] Which features are model-backed? (search, summarize, chat, autocomplete)

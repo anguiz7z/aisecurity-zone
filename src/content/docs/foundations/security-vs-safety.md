@@ -15,7 +15,13 @@ For agents, reinterpret CIA around the *context window*: confidentiality (can an
 
 ## Who attacks AI, and how the surface widens
 
-The actor set is the familiar one - nation-states (see GTG-1002, [II.14](/offense/frontier/offensive-ai/)), financially-motivated criminals, insiders, hacktivists, and researchers - but AI hands each of them new leverage: cheaper sophisticated tooling, machine-speed execution, and a new social-engineering medium. **Synthetic media** belongs in the landscape: deepfaked voice and video already enable high-value fraud and impersonation, and detection is unreliable, so the defensive answer is shifting toward *provenance* - content-authenticity standards like **C2PA / Content Credentials** that cryptographically sign an asset's origin and edit history. Treat "is this media real?" as an identity/verification problem, not a detection problem - provenance attests an asset's origin and edit history, not that its content is truthful, and coverage is still far from universal.
+The actor set is the familiar one - nation-states (see GTG-1002, [II.14](/offense/frontier/offensive-ai/)), financially-motivated criminals, insiders, hacktivists, and researchers - but AI hands each of them new leverage:
+
+- **Cheaper sophisticated tooling** - capability that used to require a team is now a prompt away.
+- **Machine-speed execution** - attacks that ran at human pace now run at machine pace.
+- **A new social-engineering medium.** **Synthetic media** belongs in the landscape: deepfaked voice and video already enable high-value fraud and impersonation, and detection is unreliable, so the defensive answer is shifting toward *provenance* - content-authenticity standards like **C2PA / Content Credentials** that cryptographically sign an asset's origin and edit history.
+
+Treat "is this media real?" as an identity/verification problem, not a detection problem - provenance attests an asset's origin and edit history, not that its content is truthful, and coverage is still far from universal.
 
 :::tip[▸ For the organization]
 - One risk register, right owners: security to the security function, safety/governance to risk and legal. Many orgs stall because neither owns it.

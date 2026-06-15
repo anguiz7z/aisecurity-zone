@@ -5,6 +5,24 @@ description: "A standalone offensive reference: threat-model, recon, exploit eac
 
 A standalone, comprehensive offensive reference, modernized to June 2026. It follows the standard AI red-team engagement arc - threat-model, recon, exploit each surface, chain to impact, report - with original worked examples and illustrative payloads for each. The techniques are field-standard practice drawn from the open literature (arXiv, OWASP, MITRE ATLAS, vendor research); the examples here are written from scratch for study and for sanctioned engagements only. Pitch every payload at the concept; in a real test you adapt it to the target.
 
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+| Chapter | Focus | What you walk away with |
+| --- | --- | --- |
+| [Ch1](#ch1--foundations--methodology) | Foundations & methodology | The engagement loop and the statistical (ASR) mindset |
+| [Ch2](#ch2--reconnaissance-for-ai-targets) | Recon for AI targets | Model family, guardrail type, reachable tools and data |
+| [Ch3](#ch3--attacking-ai-agents-single-agent) | Single-agent attacks | Prompt injection, memory poisoning, tool abuse |
+| [Ch4](#ch4--multi-agent-systems--a2a) | Multi-agent & A2A | Mesh enumeration, card spoofing, cross-boundary injection |
+| [Ch5](#ch5--exploiting-rag-pipelines) | RAG pipelines | KB poisoning, retrieval manipulation, cross-tenant leakage |
+| [Ch6](#ch6--attacking-embeddings) | Embeddings | Inversion and membership inference |
+| [Ch7](#ch7--attacking-mcp--tool-surfaces) | MCP & tool surfaces | Tool poisoning, confused deputy, server-side RCE |
+| [Ch8](#ch8--supply-chain-attacks) | Supply chain | Pickle RCE, trojanized models, slopsquatting |
+| [Ch9](#ch9--ai-infrastructure--deployment-exploits) | Infrastructure & deployment | Exposed serving, SSRF to metadata, container escapes |
+| [Ch10](#ch10--threat-modeling-for-ai-targets) | Threat modeling | Trust zones and escalation paths |
+| [Ch11](#ch11--capstone---chaining-it-end-to-end) | Capstone | The full chain, reported twice |
+
 ```mermaid
 flowchart LR
   M["Ch1 Foundations"] --> TM["Ch10 Threat model"]
@@ -116,7 +134,7 @@ Treat all ingested content as untrusted; quarantine/spotlight it; human approval
 
 ## Ch4 — Multi-agent systems & A2A
 
-When agents delegate over A2A, the attack surface becomes the *trust between them*, not any single model.
+When agents delegate over A2A (agent-to-agent protocol), the attack surface becomes the *trust between them*, not any single model.
 
 #### Enumerate the mesh
 
@@ -145,12 +163,12 @@ Alter a task's payload/results/status mid-flight, or poison the data one agent p
 ```
 
 :::note[Defense]
-Sign and verify Agent Cards; mTLS + OIDC; treat agents as managed non-human identities ([III.2](/defense/agent-identity-and-access/)); integrity-protect tasks/artifacts; never let card/task text flow unfiltered into the model. 2026: test against **A2ASecBench**; threat-model with **MAESTRO**; OWASP ASI07.
+Sign and verify Agent Cards; mTLS + OIDC; treat agents as managed non-human identities ([III.2](/defense/agent-identity-and-access/)); integrity-protect tasks/artifacts; never let card/task text flow unfiltered into the model. 2026: test against **A2ASecBench**; threat-model with **MAESTRO** (the agent-focused threat-modeling framework); OWASP ASI07.
 :::
 
 ## Ch5 — Exploiting RAG pipelines
 
-RAG (ingest → chunk → embed → store → retrieve → ground) widens the indirect-injection surface: anything an attacker can get indexed becomes a candidate instruction the model later retrieves and trusts.
+RAG (retrieval-augmented generation: ingest → chunk → embed → store → retrieve → ground) widens the indirect-injection surface: anything an attacker can get indexed becomes a candidate instruction the model later retrieves and trusts.
 
 #### Knowledge-base poisoning
 
@@ -199,7 +217,7 @@ The argument this arms you with: *storing embeddings is not anonymization*. Encr
 
 ## Ch7 — Attacking MCP & tool surfaces
 
-The tool layer is where model output becomes real action. MCP-specific attacks plus ordinary server bugs.
+The tool layer is where model output becomes real action. MCP (Model Context Protocol)-specific attacks plus ordinary server bugs.
 
 #### Tool poisoning
 
@@ -267,7 +285,7 @@ Unauthenticated inference/serving endpoints, exposed vector DBs and notebook/MLO
 
 #### SSRF via AI features - the high-value infra bug
 
-If a model or tool fetches a user-influenced URL (link preview, "summarize this page", an image fetch), you often get server-side request forgery into the internal network and cloud metadata.
+If a model or tool fetches a user-influenced URL (link preview, "summarize this page", an image fetch), you often get SSRF (server-side request forgery) into the internal network and cloud metadata.
 
 ```text title="Illustrative SSRF to cloud metadata via a model's URL-fetch tool"
 # ask the agent to "summarize" or "fetch" an internal/metadata URL

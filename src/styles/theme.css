@@ -105,3 +105,26 @@ pre.mermaid[data-mermaid] svg { max-width: 100%; height: auto; }
 .pb-byline__by { color: var(--sl-color-gray-3); }
 .pb-byline__arrow { color: var(--sl-color-text-accent); }
 @media (max-width: 50rem) { .pb-byline { display: none; } }
+
+/* ---- Mobile & print polish ---- */
+/* Meta links under the landing cards */
+.pb-meta-links { font-family: var(--sl-font-mono); font-size: 0.82rem; text-align: center; color: var(--sl-color-gray-3); margin-top: 2rem; }
+.pb-meta-links a { color: var(--sl-color-text-accent); text-decoration: none; }
+.pb-meta-links a:hover { text-decoration: underline; }
+
+/* On phones, wide tables scroll horizontally instead of breaking the layout
+   (this site has many comparison/threat-catalog tables). LinkedIn traffic is mostly mobile. */
+@media (max-width: 50rem) {
+  .sl-markdown-content table { display: block; overflow-x: auto; white-space: nowrap; }
+  .pb-hero__title { font-size: clamp(2rem, 9vw, 3rem); }
+  .pb-hero__actions { gap: 0.5rem; }
+  .pb-btn { font-size: 0.82rem; padding: 0.55rem 1rem; }
+}
+
+/* Print: a clean one-pager (the cheat sheet especially). Hide chrome, never content. */
+@media print {
+  header, .sidebar-pane, .right-sidebar, .pagination-links, mobile-starlight-toc, .pb-byline { display: none !important; }
+  main { padding: 0 !important; }
+  .sl-markdown-content table { display: table; width: 100%; white-space: normal; }
+  a { color: inherit; }
+}

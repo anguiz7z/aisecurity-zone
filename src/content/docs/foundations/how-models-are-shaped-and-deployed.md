@@ -3,6 +3,8 @@ title: "How models are shaped & deployed"
 description: "Training stages, fine-tuning, RAG, and agents."
 ---
 
+**A raw model becomes a product through stages - training, fine-tuning, retrieval, tools - and each stage is where a different attack attaches.**
+
 A base model isn't shipped raw, and it isn't the same thing as a chatbot or an agent. Knowing the stages tells you exactly where each attack attaches.
 
 ## The training stages

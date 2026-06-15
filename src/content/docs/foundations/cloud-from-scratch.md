@@ -3,7 +3,15 @@ title: "Cloud, from scratch"
 description: "A working cloud course for the AI security tester - rent capability, gated by identity."
 ---
 
+**In the cloud you rent capability instead of owning machines, and every action is an API call gated by an identity - which is exactly why cloud security and AI security are one conversation.**
+
 [I.4](/foundations/where-ai-runs/) gave you the one-paragraph map; this is the actual course, written for someone who isn't a cloud person but has to discuss it confidently. Read it once and you can hold your own in any AI-system assessment conversation. The throughline: in the cloud you rent capability instead of owning machines, and *everything is an API call gated by an identity* - which is exactly why cloud and AI security are the same conversation.
+
+:::note[Key takeaways]
+- **There is no perimeter to defend** - everything is reached over the internet through APIs and consoles, so misconfiguration *is* the breach.
+- **IAM (Identity and Access Management) is the spine.** Almost every cloud and AI-agent breach is an over-permissive role, a leaked key, or a workload with more access than its task needs.
+- **The shared responsibility line shifts by service model, but your data and your identity config are *always* yours** - and that's where the incidents are.
+:::
 
 ### First, the intuition - what the cloud really is and why everyone uses it
 
@@ -90,7 +98,7 @@ Hybrid and multi-cloud multiply the surface in specific ways: **identity federat
 - **Managed service** - the provider runs it; you configure and consume it.
 - **Infrastructure as Code (IaC)** - Terraform/CloudFormation defining infra as files (so misconfig is reviewable and repeatable).
 - **Secrets manager** - the right place for keys/tokens (never in prompts, code, or agent memory - [III.2](/defense/agent-identity-and-access/)).
-- **Egress** - outbound traffic; restricting it is how you stop SSRF and exfil ([II.7](/offense/agents/a2a/), [II.17](/offense/frontier/red-team-playbook/) Ch9).
+- **Egress** - outbound traffic; restricting it is how you stop SSRF (Server-Side Request Forgery) and exfil ([II.7](/offense/agents/a2a/), [II.17](/offense/frontier/red-team-playbook/) Ch9).
 - **Zero trust** - never trust by network location; verify every request's identity (Google BeyondCorp is the canonical example).
 - **Hybrid / multi-cloud** - on-prem + cloud, or several providers at once; the seams between them are prime attack surface.
 - **Identity federation** - one identity provider trusted across environments (SSO/SAML/OIDC); a single high-value target.
