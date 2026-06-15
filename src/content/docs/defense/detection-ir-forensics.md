@@ -5,9 +5,15 @@ description: "What to capture, what to detect, how AI incident response differs,
 
 This is where most defenders actually work, and it's the part the offense-heavy literature covers least. The field's blunt lesson: Anthropic caught the GTG-1002 campaign ([II.14](/offense/frontier/offensive-ai/)) through **usage monitoring** - visibility was the control that worked. If you can't see the agent's reasoning and tool layer, you can't detect or investigate an attack on it.
 
+:::note[Key takeaways]
+- The riskiest assumption is that your existing logs already cover AI - most orgs log the surrounding app but not the agent's prompts, tool calls, and identity, so the attack is invisible.
+- The core mechanism is agent-layer telemetry (OpenTelemetry GenAI) into the existing SIEM, with ATLAS-mapped detections for injection, anomalous tool chains, and machine-speed behavior.
+- AI incident response differs in two places: containment is revoking an identity, not isolating a host, and eradication means cleaning the poisoned store or re-validating weights - a restart alone leaves the attack in place.
+:::
+
 ### What to capture - AI telemetry
 
-Most orgs log the surrounding application but not the agent. Capture: prompts and completions (with PII handling), every **tool call and its arguments**, retrieved/RAG context and its sources, the **identity used per action** ([III.2](/defense/agent-identity-and-access/)), model and version, and token usage. The emerging standard is the **OpenTelemetry GenAI semantic conventions** - adopt them so AI telemetry lands in your existing SIEM rather than a silo.
+Most orgs log the surrounding application but not the agent. Capture: prompts and completions (with PII handling), every **tool call and its arguments**, retrieved/RAG (retrieval-augmented generation) context and its sources, the **identity used per action** ([III.2](/defense/agent-identity-and-access/)), model and version, and token usage. The emerging standard is the **OpenTelemetry GenAI semantic conventions** - adopt them so AI telemetry lands in your existing SIEM rather than a silo.
 
 ```mermaid
 flowchart LR
@@ -70,9 +76,19 @@ The same agentic capability is being turned to defense - LLM-assisted triage, lo
 
 ### Discovering shadow AI across the organization
 
-Everything above assumes you know which AI is in your estate. Usually you don't: roughly 98% of organizations report unsanctioned AI use, Netskope put the average enterprise at **223 AI-related data-policy violations a month** in 2026 (much of it through personal accounts that bypass enterprise controls), IBM's 2025 Cost of a Data Breach attributes a measurable cost premium to breaches involving shadow AI, and adversaries are already exploiting GenAI tools at 90+ organizations. You cannot threat-model, secure, or detect an attack on an AI system you don't know exists, so **discovery is the control that precedes all the others** - and it is exactly what moves a client off "Level 0 Unaware" on the maturity ladder ([IV.2](/govern/standards-verification-maturity/)).
+Everything above assumes you know which AI is in your estate. Usually you don't: as reported, roughly 98% of organizations report unsanctioned AI use, Netskope put the average enterprise at **223 AI-related data-policy violations a month** in 2026 (much of it through personal accounts that bypass enterprise controls), IBM's 2025 Cost of a Data Breach attributes a measurable cost premium to breaches involving shadow AI, and adversaries are reported to be already exploiting GenAI tools at 90+ organizations. You cannot threat-model, secure, or detect an attack on an AI system you don't know exists, so **discovery is the control that precedes all the others** - and it is exactly what moves a client off "Level 0 Unaware" on the maturity ladder ([IV.2](/govern/standards-verification-maturity/)).
 
-**Where it hides.** Standalone chatbots used through a browser or personal account; AI features *embedded* in SaaS you already own; browser extensions; copilots; OAuth-connected AI agents with persistent data access; internal MCP servers ([II.6](/offense/agents/mcp/)); local model installs on endpoints; and unsanctioned cloud model endpoints, GPU spend, and MLOps tooling. Traditional CASB and DLP catch only part of this - Gartner calls embedded and prompt-level AI a "GenAI blind spot" - so discovery has to come from several angles at once.
+**Where it hides:**
+
+- Standalone chatbots used through a browser or personal account.
+- AI features *embedded* in SaaS you already own.
+- Browser extensions and copilots.
+- OAuth-connected AI agents with persistent data access.
+- Internal MCP servers ([II.6](/offense/agents/mcp/)).
+- Local model installs on endpoints.
+- Unsanctioned cloud model endpoints, GPU spend, and MLOps tooling.
+
+Traditional CASB and DLP catch only part of this - Gartner calls embedded and prompt-level AI a "GenAI blind spot" - so discovery has to come from several angles at once.
 
 #### How to find it
 

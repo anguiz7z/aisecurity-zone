@@ -3,7 +3,15 @@ title: "Threat modeling for AI systems"
 description: "Why STRIDE breaks on AI, what MAESTRO adds, the AI-specific lenses, and a practical modern workflow."
 ---
 
+**Traditional threat modeling assumes static systems and fixed attacker goals; AI breaks both, which is why agentic methods like MAESTRO exist.**
+
 Threat modeling is the discipline you run *before* attacking or defending - and it's where traditional security most visibly breaks on AI. You cannot bolt AI threats onto a data-flow diagram and call it done, and your instinct about that is correct.
+
+:::note[Key takeaways]
+- **The riskiest assumption is the static trust boundary.** Because instructions and data share one channel, the boundary runs *through* the model, not around it - so STRIDE-style data-flow diagrams mislead.
+- **The core mechanism is two-failure-point thinking:** map where untrusted content *enters* the context and where a consequential action *exits*, then hunt the cross-layer path between them.
+- **The one triage that matters is the lethal trifecta** - private data + untrusted content + external comms together means exploitable.
+:::
 
 ### Why STRIDE - and "STRIDE-AI" - fall short
 
@@ -34,7 +42,19 @@ flowchart TB
 
 *The seven layers, with the AI-specific lens overlaid: where untrusted content enters (failure point 1) and where a consequential action exits (failure point 2). Cross-layer is where real compromises live - infrastructure → data → model, then surfaced through the agent.*
 
-The layers and their characteristic threats: **L1 Foundation Models** (adversarial examples, extraction, jailbreaks - [II.1](/offense/models/adversarial-ml/), [II.18](/offense/frontier/jailbreaks/)); **L2 Data Operations** (poisoning, backdoors, RAG and vector-store exposure, embedding inversion - [II.2](/offense/models/data-and-privacy-attacks/), [II.4](/offense/models/multimodal-attacks/), [II.13](/offense/cloud/data-layer/)); **L3 Agent Frameworks** (prompt injection, tool misuse, logic manipulation - [II.3](/offense/models/llm-attack-surface/), [II.8](/offense/agents/agentic-threats/)); **L4 Deployment Infrastructure** (serving exposure, container escape, SSRF, pipelines - [II.7](/offense/agents/a2a/), [II.12](/offense/cloud/supply-chain/)); **L5 Evaluation & Observability** (monitoring blind spots, metric tampering - [III.3](/defense/detection-ir-forensics/)); **L6 Security & Compliance**, the cross-cutting layer (identity/NHI, access control, regulatory - [III.2](/defense/agent-identity-and-access/), [IV.3](/govern/singapore-eu-crossmap/)); and **L7 Agent Ecosystem** (impersonation, collusion, sybil, rogue agents over A2A - [II.7](/offense/agents/a2a/), [II.8](/offense/agents/agentic-threats/)). MAESTRO extends rather than discards STRIDE - it adds the AI-specific threat classes, the multi-agent context, and a lifecycle (continuous) emphasis that the static methods lack.
+The seven layers and their characteristic threats:
+
+| Layer | Characteristic threats | Cross-refs |
+| --- | --- | --- |
+| **L1 Foundation Models** | adversarial examples, extraction, jailbreaks | [II.1](/offense/models/adversarial-ml/), [II.18](/offense/frontier/jailbreaks/) |
+| **L2 Data Operations** | poisoning, backdoors, RAG and vector-store exposure, embedding inversion | [II.2](/offense/models/data-and-privacy-attacks/), [II.4](/offense/models/multimodal-attacks/), [II.13](/offense/cloud/data-layer/) |
+| **L3 Agent Frameworks** | prompt injection, tool misuse, logic manipulation | [II.3](/offense/models/llm-attack-surface/), [II.8](/offense/agents/agentic-threats/) |
+| **L4 Deployment Infrastructure** | serving exposure, container escape, SSRF, pipelines | [II.7](/offense/agents/a2a/), [II.12](/offense/cloud/supply-chain/) |
+| **L5 Evaluation & Observability** | monitoring blind spots, metric tampering | [III.3](/defense/detection-ir-forensics/) |
+| **L6 Security & Compliance** (cross-cutting) | identity / NHI (non-human identity), access control, regulatory | [III.2](/defense/agent-identity-and-access/), [IV.3](/govern/singapore-eu-crossmap/) |
+| **L7 Agent Ecosystem** | impersonation, collusion, sybil, rogue agents over A2A (agent-to-agent) | [II.7](/offense/agents/a2a/), [II.8](/offense/agents/agentic-threats/) |
+
+MAESTRO extends rather than discards STRIDE - it adds the AI-specific threat classes, the multi-agent context, and a lifecycle (continuous) emphasis that the static methods lack.
 
 ### The AI-specific lenses any method must add
 

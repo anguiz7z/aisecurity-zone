@@ -3,7 +3,22 @@ title: "AI supply chain & infrastructure"
 description: "Data, weights, code, and infrastructure pulled from public hubs on implicit trust - and the provenance tooling (signing, ML-BOM, SLSA) that closes the gap."
 ---
 
-The AI supply chain is broader than software's: **data** (pre-train, fine-tune, RAG corpora - see [II.2](/offense/models/data-and-privacy-attacks/)), **weights** (base models, adapters, quantizations), **code** (frameworks, MLOps, connectors), and **infrastructure** (serving, vector stores, GPUs). Most is pulled from public hubs with implicit trust.
+**The AI supply chain is broader than software's - data, weights, code, and infrastructure, most of it pulled from public hubs on implicit trust - so the load-bearing question becomes "is this the artifact the author actually built, unmodified?"**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+The four links in that chain:
+
+| Link | What it covers |
+| --- | --- |
+| **Data** | Pre-train, fine-tune, RAG (retrieval-augmented generation) corpora - see [II.2](/offense/models/data-and-privacy-attacks/) |
+| **Weights** | Base models, adapters, quantizations |
+| **Code** | Frameworks, MLOps, connectors |
+| **Infrastructure** | Serving, vector stores, GPUs |
+
+Most of it is pulled from public hubs with implicit trust.
 
 ### Model files are code
 
@@ -37,7 +52,7 @@ If a model file can carry code ([II.1](/offense/models/adversarial-ml/)), then "
 
 - **Model signing** - the [OpenSSF Model Signing (OMS)](https://github.com/ossf/model-signing-spec) specification reached v1.0 in April 2025 (Google's open-source security team with NVIDIA and HiddenLayer), built on **Sigstore**: keyless, identity-based signatures logged in a public transparency log (Rekor), with a detached bundle binding a model to its author and a manifest of file hashes. It is integrated into NVIDIA NGC and Google Kaggle.
 - **Build & provenance levels** - [SLSA](https://slsa.dev/) ("salsa") gives a graded checklist for tamper-resistant build pipelines and verifiable provenance; [Sigstore](https://www.sigstore.dev/)/Cosign supplies the signing and verification primitives.
-- **Bill of materials** - a **ML-BOM** enumerates the model, its datasets, and dependencies; [CycloneDX](https://cyclonedx.org/capabilities/mlbom/) (OWASP; v1.7, Oct 2025) has carried ML-BOM since v1.5, and OWASP's SCVS guides component verification.
+- **Bill of materials** - a **ML-BOM** (machine-learning bill of materials) enumerates the model, its datasets, and dependencies; [CycloneDX](https://cyclonedx.org/capabilities/mlbom/) (OWASP; v1.7, Oct 2025) has carried ML-BOM since v1.5, and OWASP's SCVS guides component verification.
 - **Documentation as metadata** - **Model Cards** (Mitchell et al., 2019) record intended use, training data, and evaluation; the Coalition for Secure AI (CoSAI) is driving this toward *tamper-proof*, machine-readable metadata signed alongside the weights.
 
 :::note[Advisory framing]

@@ -3,6 +3,8 @@ title: "Where AI runs - the cloud"
 description: "A plain-language map of the cloud AI systems live in, and why the connections - not the model - are the surface."
 ---
 
+**Almost every AI system lives in the cloud, and it's the connections between it and cloud services - not the model itself - that carry most of the real risk.**
+
 Almost every AI system you'll test lives in the cloud, and the connections between AI and cloud services are where a large share of real risk sits ([II.7](/offense/agents/a2a/), [II.12](/offense/cloud/supply-chain/), [II.13](/offense/cloud/data-layer/)). Here's the plain-language map of what's what.
 
 ### The three service models

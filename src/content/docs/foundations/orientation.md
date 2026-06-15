@@ -3,7 +3,7 @@ title: "Orientation & how to use this playbook"
 description: "Read it as a path: one architecture, three protocol layers, and the trust-boundary error behind every vulnerability."
 ---
 
-Read it as a path. Each part builds on the one before: foundations frame the problem, attacks-on-models give you the primitives, the agentic stack shows how those primitives compose into real systems, the frontier stage is where capability becomes the threat, and the final stage turns all of it into defense and advice. Threat cards expand, self-checks expand, comparisons are tabbed. Use the index as a lookup once you've been through once.
+Read it as a path. Each part builds on the one before: foundations frame the problem, attacks-on-models give you the primitives, the agentic stack shows how those primitives compose into real systems, the frontier stage is where capability becomes the threat, and the final stage turns all of it into defense and advice. Use the glossary and reference library as lookups once you've been through once.
 
 Hold one architecture in your head, because nearly every vulnerability here is a **trust-boundary error** - data from one zone treated as instructions in another. The agentic stack is three layers: the **model API** (the reasoning endpoint that can call functions), **MCP** (the agent's vertical reach into tools and data), and **A2A** (horizontal collaboration between agents).
 
@@ -44,27 +44,15 @@ LLMs process instructions and data in the **same channel**, with no enforced sep
 
 ## At a glance - the three protocol layers
 
-### AI Model API - reasoning endpoint
-
-- MECHANISM **tool_use / function-calling loop**
-- SHAPE **HTTPS / JSON, often streamed**
-- PRIMARY RISK **prompt injection, key leakage, cost/DoS, excessive agency**
-- GOVERNED BY **OWASP Top 10 for LLM Apps (2025)**
-
-### MCP - vertical reach into tools
-
-- ROLES **host (app) · client (connector) · server (exposes tools; a role, not a host)**
-- ORIGIN **Anthropic Nov 2024 · Linux Foundation**
-- SHAPE **JSON-RPC 2.0 over stdio / Streamable HTTP**
-- AUTH **OAuth 2.1 Resource Server (spec 2025-11-25)**
-- PRIMARY RISK **tool poisoning, rug pulls, confused deputy, RCE**
-
-### A2A - horizontal collaboration
-
-- ORIGIN **Google Apr 2025 · Linux Foundation**
-- DISCOVERY **Agent Cards (/.well-known/agent-card.json)**
-- STANCE **opaque execution - share context, not internals**
-- PRIMARY RISK **card spoofing, impersonation, task tampering, cross-vendor trust**
+| Field | AI Model API | MCP | A2A |
+| --- | --- | --- | --- |
+| **Role** | Reasoning endpoint that can call functions | The agent's vertical reach into tools & data | Horizontal collaboration between agents |
+| **Origin** | - | Anthropic, Nov 2024 · Linux Foundation | Google, Apr 2025 · Linux Foundation |
+| **Shape** | HTTPS / JSON, often streamed (tool-use loop) | JSON-RPC 2.0 over stdio / Streamable HTTP | Agent Cards at `/.well-known/agent-card.json` |
+| **Auth** | API key | OAuth 2.1 Resource Server (spec 2025-11-25) | Cross-vendor, card-based trust |
+| **Roles / stance** | Model proposes; your code executes | host · client · server (roles, not machines) | Opaque execution - share context, not internals |
+| **Primary risk** | Prompt injection, key leakage, cost/DoS, excessive agency | Tool poisoning, rug pulls, confused deputy, RCE | Card spoofing, impersonation, task tampering, cross-vendor trust |
+| **Governed by** | OWASP Top 10 for LLM Apps (2025) | OWASP MCP Top 10 | - |
 
 :::note[Roles, not machines]
 In MCP, **host** (the app you use), **client** (the connector it opens per server) and **server** (the program exposing tools) are protocol roles. A server says nothing about infrastructure: it can be a local process on your own machine over stdio, or a remote service over HTTP. A2A is symmetric the same way - any agent can act as both a client and a remote agent.
@@ -72,7 +60,7 @@ In MCP, **host** (the app you use), **client** (the connector it opens per serve
 
 ## What the stack actually looks like
 
-The tabs above are the summary. Here is the concrete shape of each layer, so the attacks later read as tampering with something you can already picture. Everything in this subsection is normal, benign mechanics - the offensive treatment lives in Part II ([II.5](/offense/agents/model-apis-and-tool-use/) through [II.7](/offense/agents/a2a/), [II.13](/offense/cloud/data-layer/)).
+The table above is the summary. Here is the concrete shape of each layer, so the attacks later read as tampering with something you can already picture. Everything in this subsection is normal, benign mechanics - the offensive treatment lives in Part II ([II.5](/offense/agents/model-apis-and-tool-use/) through [II.7](/offense/agents/a2a/), [II.13](/offense/cloud/data-layer/)).
 
 ### 1. The model API and function calling
 

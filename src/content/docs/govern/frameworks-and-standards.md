@@ -3,11 +3,19 @@ title: "Frameworks & standards"
 description: "Threat taxonomies, control frameworks, governance systems, and certifiable standards - and how to cross-walk one control across all of them."
 ---
 
-Not interchangeable - some are threat taxonomies, some control frameworks, some governance systems, some certifiable standards. Use the right type for the conversation.
+**The AI-security frameworks are not interchangeable, and using the wrong type for the conversation is the fastest way to lose a room - this page sorts them by type and shows how to cross-walk one control across all of them.**
+
+:::note[Key takeaways]
+- The riskiest assumption is that these frameworks are substitutes - they are not: some are threat taxonomies, some control frameworks, some governance systems, some certifiable standards.
+- The core mechanism is matching the type to the audience: threat-model with ATLAS + OWASP, control with SAIF/CoSAI or IBM, govern with NIST AI RMF or ISO/IEC 42001.
+- The one move that pays off: crosswalk a finding once so it can be reported three ways - a "Measure gap" to engineering, an "Annex A control not evidenced" to the ISO auditor, an "ATLAS Evasion untested" to the red team.
+:::
+
+Some are threat taxonomies, some control frameworks, some governance systems, some certifiable standards. Use the right type for the conversation.
 
 | Framework | Type | Use for |
 | --- | --- | --- |
-| **NIST AI RMF** (+ GenAI Profile) | Governance | Govern-Map-Measure-Manage; board language |
+| **NIST AI RMF** (Risk Management Framework, + GenAI Profile) | Governance | Govern-Map-Measure-Manage; board language |
 | **NIST AI 100-2** | Threat taxonomy | Standard attack names |
 | **MITRE ATLAS** | Knowledge base | Tactics/techniques; red-team & threat-intel mapping |
 | **OWASP LLM / Agentic / ML Top 10** | Risk lists | App-level prioritization; dev checklists |
@@ -55,11 +63,18 @@ finding: "Agent acts on unverified tool output (no spotlighting)"
 # one gap mapped across the stack, so a single remediation closes many checklist items
 ```
 
-An assessor is rarely asked about one framework. The practical skill is mapping a single control across the standards a client cares about, so a finding lands in whichever language the room speaks. The four that matter most fit together cleanly: **NIST AI RMF** (Govern / Map / Measure / Manage) is the operating cadence, **ISO/IEC 42001** is the certifiable management system (its Annex A is the *control* catalog), **ISO/IEC 23894** is the risk *process* that runs inside it, and **MITRE ATLAS** / **OWASP** supply the adversary techniques and risk classes. Industry framings like EC-Council's **ADG (Adopt · Defend · Govern)** sit on top, organizing the same primitives into pillars with their own crosswalk.
+An assessor is rarely asked about one framework. The practical skill is mapping a single control across the standards a client cares about, so a finding lands in whichever language the room speaks. The four that matter most fit together cleanly:
+
+- **NIST AI RMF** (Govern / Map / Measure / Manage) is the operating cadence.
+- **ISO/IEC 42001** is the certifiable management system (its Annex A is the *control* catalog).
+- **ISO/IEC 23894** is the risk *process* that runs inside it.
+- **MITRE ATLAS** / **OWASP** supply the adversary techniques and risk classes.
+
+Industry framings like EC-Council's **ADG (Adopt · Defend · Govern)** sit on top, organizing the same primitives into pillars with their own crosswalk.
 
 | Example control | NIST AI RMF | ISO/IEC 42001 | ATLAS / OWASP |
 | --- | --- | --- | --- |
-| AI asset inventory / AIBOM ([II.12](/offense/cloud/supply-chain/), [III.3](/defense/detection-ir-forensics/)) | Map | Annex A - lifecycle & resources | - |
+| AI asset inventory / AIBOM (AI bill of materials) ([II.12](/offense/cloud/supply-chain/), [III.3](/defense/detection-ir-forensics/)) | Map | Annex A - lifecycle & resources | - |
 | Adversarial-input / injection testing ([II.17](/offense/frontier/red-team-playbook/)) | Measure | Annex A - verification & validation | ATLAS Evasion; OWASP LLM01 |
 | Tool/agent least privilege & egress ([III.1](/defense/defense-and-tooling/), [II.8](/offense/agents/agentic-threats/)) | Manage | Annex A - operational controls | OWASP LLM06 / Agentic; ATLAS Exfiltration |
 | Model provenance & signing ([II.1](/offense/models/adversarial-ml/), [II.12](/offense/cloud/supply-chain/)) | Map / Manage | Annex A - third-party & data | ATLAS supply-chain techniques |

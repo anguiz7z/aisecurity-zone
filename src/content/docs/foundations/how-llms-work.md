@@ -14,7 +14,7 @@ A large language model is a network trained to do one deceptively small thing: *
 ```
 
 - **Tokens & tokenization.** Text is chopped into subword units called tokens (roughly ¾ of a word each). The model only ever reads and writes tokens, not characters or "words" as you think of them.
-- **Embeddings & vector space.** Each token is turned into an **embedding** - a long list of numbers, a *vector*. Vectors that sit close together mean similar things. This is the basis of search-by-meaning, of RAG, and of the [embedding attacks](/offense/models/multimodal-attacks/).
+- **Embeddings & vector space.** Each token is turned into an **embedding** - a long list of numbers, a *vector*. Vectors that sit close together mean similar things. This is the basis of search-by-meaning, of RAG (Retrieval-Augmented Generation), and of the [embedding attacks](/offense/models/multimodal-attacks/).
 - **The transformer & attention.** Today's LLMs use the **transformer**, whose key trick is **attention**: for every token, the model weighs how much every other token in view matters. Crucially, attention makes no distinction between tokens from a trusted system prompt and tokens from a web page it just read - they're all in one stream.
 - **The context window.** The fixed-size span of tokens the model can "see" at once - its entire working memory for this request. The system prompt, your message, the conversation, and any retrieved or tool-returned content all live *together* inside it.
 - **Generation & temperature.** The model emits one token, appends it, and predicts again. A **temperature** setting controls how random the choice is. Because output is sampled, behavior is inherently variable - which is why, later, defenses are measured as success *rates*, not pass/fail.

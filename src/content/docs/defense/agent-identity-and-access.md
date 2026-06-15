@@ -31,8 +31,8 @@ flowchart LR
 *The control that matters most is on-behalf-of: when an agent acts for a user it should borrow the user's scoped authority, not wield its own standing super-credentials - so an injection can't reach everything the agent could ever touch.*
 
 - **One identity per agent.** Never a shared human's credentials or a static, broadly-scoped API key. Isolate agent identities from user identities.
-- **Authenticate strongly.** mTLS + OIDC / workload identity; for A2A, signed and verified Agent Cards ([II.7](/offense/agents/a2a/)).
-- **Authorize least-privilege, task-scoped.** The agent's permissions *are* its blast radius (ASI03); deny dangerous tool combinations ([II.6](/offense/agents/mcp/) capability chaining).
+- **Authenticate strongly.** mTLS + OIDC / workload identity; for A2A (agent-to-agent), signed and verified Agent Cards ([II.7](/offense/agents/a2a/)).
+- **Authorize least-privilege, task-scoped.** The agent's permissions *are* its blast radius (ASI03, from the OWASP Agentic Security Initiative); deny dangerous tool combinations ([II.6](/offense/agents/mcp/) - MCP, the Model Context Protocol - capability chaining).
 - **On-behalf-of, not super-creds.** When acting for a user, use the user's delegated, scoped authority - the single most effective limit on injection impact.
 - **Short-lived, JIT credentials.** No long-lived static keys; audience-bound tokens (RFC 8707); secrets in a manager, never in prompts or memory (secrets + memory poisoning = ASI06).
 - **Non-transitive delegation.** Authority must not accumulate across A2A hops ([II.7](/offense/agents/a2a/)); re-scope at each boundary.

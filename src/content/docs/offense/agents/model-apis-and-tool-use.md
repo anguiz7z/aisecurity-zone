@@ -3,6 +3,12 @@ title: "Model APIs & the tool-use loop"
 description: "Model APIs as stateless endpoints, the tool-use loop that turns a chatbot into an agent, and the classic API hygiene that still applies."
 ---
 
+**Tool use is the line where a chatbot becomes an agent - the moment model output starts triggering real actions, and the moment untrusted content can ride that loop into your systems.**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
 An AI model API is a stateless HTTPS endpoint: you POST messages, the model returns a completion. The security-relevant evolution is **tool use** (function calling): you declare tools (name, description, JSON-schema args) and the model emits a structured call your code executes, feeding the result back. This loop turns a chatbot into an agent - the moment output becomes action.
 
 ```mermaid

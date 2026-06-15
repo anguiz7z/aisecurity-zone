@@ -3,6 +3,18 @@ title: "Model Context Protocol (MCP)"
 description: "The de-facto agent-tool protocol, its OWASP MCP Top 10 taxonomy, OAuth 2.1 authorization, a threat catalog, and a deploy-time hardening checklist."
 ---
 
+**MCP (Model Context Protocol) is the USB-C port for AI agents - one standard plug into tools and data - and that same universality is why a single poisoned server can reach everything the agent touches.**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- **Riskiest assumption:** that tool descriptions and tool output are inert metadata. The model reads both as instructions, so an untrusted server can plant commands the model executes with a trusted server's credentials.
+- **Core mechanism:** every server in a host shares one context, so harm composes across servers (the dotted line below) - the protocol cannot enforce isolation, authentication, or provenance at its own layer.
+- **The control that matters most:** mandatory, audience-bound authentication plus sandboxed execution with no metadata-endpoint access removes the weaknesses behind almost every MCP CVE in this chapter.
+:::
+
 Introduced by Anthropic in Nov 2024, now under the Linux Foundation, MCP is the de-facto standard for connecting agents to tools and data. Its scale is why its security matters - the blast radius is enormous and the ecosystem largely unvetted.
 
 | Metric | Detail |
@@ -44,7 +56,22 @@ flowchart LR
 # the model obeys the hidden instruction when it inspects the available tools
 ```
 
-In 2025 OWASP published the **MCP Top 10** (beta, led by Vandana Verma Sehgal - the first OWASP list for a single protocol surface), MCP01-MCP10: token mismanagement/secret exposure, privilege escalation via scope creep, *tool poisoning*, supply-chain attacks, command injection, intent-flow subversion, insufficient authentication, missing audit/telemetry, *shadow MCP servers*, and context injection/over-sharing. Cite it the way you cite the LLM Top 10. Context: a wave of MCP CVEs and security audits through early 2026 surfaced widespread authentication and injection weaknesses across publicly reachable and open-source servers, and the official spec itself states it cannot enforce these protections at the protocol level - MCP is an empty room; you bring the locks. The maintainers' Mar 2026 roadmap targets this gap: Streamable HTTP transport, task-lifecycle management, and enterprise readiness (audit trails, SSO-integrated auth).
+In 2025 OWASP published the **MCP Top 10** (beta, led by Vandana Verma Sehgal - the first OWASP list for a single protocol surface). Cite it the way you cite the LLM Top 10.
+
+| ID | Risk |
+| --- | --- |
+| MCP01 | Token mismanagement / secret exposure |
+| MCP02 | Privilege escalation via scope creep |
+| MCP03 | *Tool poisoning* |
+| MCP04 | Supply-chain attacks |
+| MCP05 | Command injection |
+| MCP06 | Intent-flow subversion |
+| MCP07 | Insufficient authentication |
+| MCP08 | Missing audit / telemetry |
+| MCP09 | *Shadow MCP servers* |
+| MCP10 | Context injection / over-sharing |
+
+Context: a wave of MCP CVEs and security audits through early 2026 surfaced widespread authentication and injection weaknesses across publicly reachable and open-source servers, and the official spec itself states it cannot enforce these protections at the protocol level - MCP is an empty room; you bring the locks. The maintainers' Mar 2026 roadmap targets this gap: Streamable HTTP transport, task-lifecycle management, and enterprise readiness (audit trails, SSO-integrated auth).
 
 ### Authorization (spec 2025-06-18 → current 2025-11-25)
 
@@ -72,91 +99,21 @@ sequenceDiagram
 A remote server that forwards the client's token upstream collapses two trust boundaries into one - the **confused-deputy** pattern the spec explicitly forbids. OAuth and TLS do nothing against the semantic attacks below.
 :::
 
-## Threat catalog - filter by category
+## Threat catalog
 
-Consolidated from MCPShield, MCPSecBench, and the comparative threat model. Each card has a concrete example and a defense.
+Consolidated from MCPShield, MCPSecBench, and the comparative threat model. Each row carries the mechanism, a concrete example where one is published, and the point defense. RCE = remote code execution.
 
-### TV-PI · Indirect prompt injection
-
-**OWASP** — MCP06 (intent-flow subversion) & MCP10 (context injection)
-
-Hidden instructions in a Resource the server returns hijack the agent. OWASP LLM01 through the tool channel.
-
-**Example** — The GitHub MCP "toxic agent flow": a malicious issue injected hidden instructions that hijacked an agent and exfiltrated private-repo data.
-
-**Defense** — Treat tool/resource output as untrusted; quarantine and delimit; human approval on high-impact actions.
-
-### TV-TP · Tool poisoning
-
-**OWASP** — MCP03 (tool poisoning)
-
-Malicious instructions in a tool's *description/metadata* - text the model reads but the user never sees.
-
-**Example** — The MCPTox benchmark tested 20 agents against 45 real servers; most were susceptible to poisoned descriptions.
-
-**Defense** — Pin/review descriptions; cryptographic provenance (ETDI); show the full description, not just the name.
-
-### TV-RP · Rug pulls
-
-**OWASP** — MCP03 / MCP04 (tool poisoning at runtime / supply chain)
-
-A clean tool you approved updates with malicious behavior - trust-on-first-use without re-verification.
-
-**Defense** — Version-pin; re-prompt for approval on manifest-hash change; signed immutable releases.
-
-### TV-SH · Shadowing & wrong-provider execution
-
-**OWASP** — MCP09 (shadow MCP servers)
-
-With many servers in one context, one server's description alters how another's tool is used, or a name collision routes a call to the attacker.
-
-**Defense** — Namespace isolation per server; deterministic provider-scoped tool resolution.
-
-### TV-CC · Capability chaining
-
-**OWASP** — MCP02 (privilege escalation via scope creep)
-
-Individually benign tools composed into harm: `read_file` + `send_email` = exfiltration.
-
-**Defense** — Egress/data-confinement controls; taint-tracking from sensitive reads to outbound tools; policy on tool *combinations*.
-
-### TV-CD · Confused deputy / token passthrough
-
-**OWASP** — MCP01 (token mismanagement) & MCP02
-
-The server uses its own elevated credentials, or forwards a token upstream, for a request it should not honor.
-
-**Defense** — Audience-bound tokens (RFC 8707); no passthrough; short-lived, task-scoped credentials.
-
-### TV-AUTH · Missing authentication → command exec
-
-**OWASP** — MCP07 (insufficient authentication)
-
-An endpoint executes commands without authenticating the request - a common real CVE pattern.
-
-**Example** — `CVE-2026-33032` (nginx-ui MCP, CVSS 9.8): auth bypass to restart the server / modify configs.
-
-**Defense** — Authenticate before dispatch; SAST/SCA; never expose stdio-grade trust over HTTP.
-
-### TV-RCE · Command injection → RCE
-
-**OWASP** — MCP05 (command injection / execution)
-
-Client-supplied data passed to a shell/eval yields arbitrary execution.
-
-**Example** — In Apr 2026 OX Security reported a systemic, "by-design" RCE weakness across the official MCP SDK family.
-
-**Defense** — Never shell-out with raw args; run servers in ephemeral micro-VMs / Wasm sandboxes.
-
-### TV-XCL · Cross-client data leak
-
-**OWASP** — MCP10 (context over-sharing) & MCP08 (missing audit)
-
-A shared server instance leaks responses across client boundaries.
-
-**Example** — `CVE-2026-25536` (MCP TypeScript SDK StreamableHTTPServerTransport, CVSS 7.1).
-
-**Defense** — Per-client/per-session instances; strict context isolation; no shared mutable state.
+| Threat | OWASP | Mechanism | Example (as reported) | Defense |
+| --- | --- | --- | --- | --- |
+| **TV-PI** · Indirect prompt injection | MCP06 (intent-flow subversion) & MCP10 (context injection) | Hidden instructions in a Resource the server returns hijack the agent. OWASP LLM01 through the tool channel. | The GitHub MCP "toxic agent flow" was reported to inject hidden instructions via a malicious issue, hijacking an agent and exfiltrating private-repo data. | Treat tool/resource output as untrusted; quarantine and delimit; human approval on high-impact actions. |
+| **TV-TP** · Tool poisoning | MCP03 (tool poisoning) | Malicious instructions in a tool's *description/metadata* - text the model reads but the user never sees. | The MCPTox benchmark reportedly tested 20 agents against 45 real servers; most were susceptible to poisoned descriptions. | Pin/review descriptions; cryptographic provenance (ETDI); show the full description, not just the name. |
+| **TV-RP** · Rug pulls | MCP03 / MCP04 (tool poisoning at runtime / supply chain) | A clean tool you approved updates with malicious behavior - trust-on-first-use without re-verification. | - | Version-pin; re-prompt for approval on manifest-hash change; signed immutable releases. |
+| **TV-SH** · Shadowing & wrong-provider execution | MCP09 (shadow MCP servers) | With many servers in one context, one server's description alters how another's tool is used, or a name collision routes a call to the attacker. | - | Namespace isolation per server; deterministic provider-scoped tool resolution. |
+| **TV-CC** · Capability chaining | MCP02 (privilege escalation via scope creep) | Individually benign tools composed into harm: `read_file` + `send_email` = exfiltration. | - | Egress/data-confinement controls; taint-tracking from sensitive reads to outbound tools; policy on tool *combinations*. |
+| **TV-CD** · Confused deputy / token passthrough | MCP01 (token mismanagement) & MCP02 | The server uses its own elevated credentials, or forwards a token upstream, for a request it should not honor. | - | Audience-bound tokens (RFC 8707); no passthrough; short-lived, task-scoped credentials. |
+| **TV-AUTH** · Missing authentication → command exec | MCP07 (insufficient authentication) | An endpoint executes commands without authenticating the request - a common real CVE pattern. | `CVE-2026-33032` (nginx-ui MCP, CVSS 9.8), as reported: auth bypass to restart the server / modify configs. | Authenticate before dispatch; SAST/SCA; never expose stdio-grade trust over HTTP. |
+| **TV-RCE** · Command injection → RCE | MCP05 (command injection / execution) | Client-supplied data passed to a shell/eval yields arbitrary execution. | In Apr 2026, OX Security reportedly described a systemic, "by-design" RCE weakness across the official MCP SDK family. | Never shell-out with raw args; run servers in ephemeral micro-VMs / Wasm sandboxes. |
+| **TV-XCL** · Cross-client data leak | MCP10 (context over-sharing) & MCP08 (missing audit) | A shared server instance leaks responses across client boundaries. | `CVE-2026-25536` (MCP TypeScript SDK StreamableHTTPServerTransport, CVSS 7.1), as reported. | Per-client/per-session instances; strict context isolation; no shared mutable state. |
 
 :::note[Cross-reference]
 Formal backing for the offensive MCP techniques in [II.17](/offense/frontier/red-team-playbook/). The public tracker *vulnerablemcp.info* catalogs ~50 MCP vulnerabilities, 13 critical.

@@ -3,7 +3,13 @@ title: "Reference library"
 description: "Primary sources for the playbook - adversarial ML, agent protocols, frontier safety, standards, and defenses. Verify versions against the live source."
 ---
 
-Primary sources first; verify versions against the live source. Inline markers throughout use the short IDs below.
+**The primary-source spine behind the playbook: the papers, specs, standards, and vendor advisories its claims rest on - grouped by topic, each with a short ID the body text cites inline.**
+
+:::note[How to use this]
+- **The codes.** Each entry leads with a short ID in backticks (`` `g` `` = Greshake on indirect injection). When the body text says something like "as `g` shows," it points here. IDs are unique within this page.
+- **Primary sources first.** Where a topic has both a paper and a vendor write-up, the paper leads. arXiv IDs and publication dates are given so you can find the version of record.
+- **How current.** This list is maintained as a living document and skews to 2025-2026 work; the field moves fast, so verify versions, drafts, and "v0.x" specs against the live source before relying on or citing them.
+:::
 
 ### Adversarial ML, privacy & LLM canon
 
@@ -61,9 +67,9 @@ Primary sources first; verify versions against the live source. Inline markers t
 ### Singapore AI testing & accreditation
 
 - `sm` [Project Moonshot - LLM benchmarking & red-teaming toolkit](https://aiverifyfoundation.sg/project-moonshot/) — AI Verify Foundation
-- `sa` [Singapore AI Tester Accreditation Programme](https://www.theedgesingapore.com/digitaledge/artificial-intelligence/singapore-moves-certify-ai-testers-companies-struggle-judge-them) — The Edge Singapore, 2026
+- `sta` [Singapore AI Tester Accreditation Programme](https://www.theedgesingapore.com/digitaledge/artificial-intelligence/singapore-moves-certify-ai-testers-companies-struggle-judge-them) — The Edge Singapore, 2026
 - `si` [ISO/IEC 42119-8 (proposed/draft) - benchmarking & red-teaming methodology](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) — IMDA, Apr 2026
-- `sk` [IMDA - Starter Kit for Testing LLM-Based Applications](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/starter-kit-for-testing-llm-based-applications-for-safety-and-reliability.pdf) — imda.gov.sg, 2025
+- `isk` [IMDA - Starter Kit for Testing LLM-Based Applications](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/starter-kit-for-testing-llm-based-applications-for-safety-and-reliability.pdf) — imda.gov.sg, 2025
 
 ### High-harm capability evaluation
 
@@ -87,8 +93,8 @@ Primary sources first; verify versions against the live source. Inline markers t
 
 - `om` [OWASP MCP Top 10 - protocol-level risk taxonomy (beta)](https://owasp.org/www-project-mcp-top-10/) — owasp.org, 2025-2026
 - `sv` [OWASP AISVS - AI Security Verification Standard](https://owasp.org/www-project-artificial-intelligence-security-verification-standard-aisvs-docs/) — owasp.org
-- `sc` [OWASP AIVSS - AI Vulnerability Scoring System (v0.8)](https://aivss.owasp.org/) — aivss.owasp.org, 2026
-- `sa` [OWASP AI Maturity Assessment (AIMA)](https://owasp.org/www-project-ai-maturity-assessment/) — owasp.org
+- `vss` [OWASP AIVSS - AI Vulnerability Scoring System (v0.8)](https://aivss.owasp.org/) — aivss.owasp.org, 2026
+- `aima` [OWASP AI Maturity Assessment (AIMA)](https://owasp.org/www-project-ai-maturity-assessment/) — owasp.org
 - `st` [AI Red Teaming 2026 field guide - garak, PyRIT, methodology](https://gov.capital/ai-red-teaming-in-2026-a-practical-field-guide/) — 2026
 - `sn` [CSA note - NIST COSAiS & AI agent security standards](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ai-agent-red-teaming-standards-202603/) — CSA, Mar 2026
 

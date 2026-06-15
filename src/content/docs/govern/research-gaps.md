@@ -3,11 +3,11 @@ title: "Research gaps"
 description: "Verified-thin areas as of June 2026 - each a potential article or research artifact for an offensive-security lens."
 ---
 
-Verified-thin areas as of June 2026, each a potential article or research artifact. Caveat: this field closes gaps in weeks; re-run a novelty scan before committing.
+**Where the literature is thin enough to be worth attacking: open problems a practitioner could turn into a paper, a benchmark, or a reproducible artifact - not yet claimed by published work as of June 2026.** Caveat: this field closes gaps in weeks; re-run a novelty scan before committing.
 
 ### Gap 01 - OT/ICS × agent protocols
 
-The capability is deployed (commercial MCP-to-OPC-UA/Modbus bridges) but a focused security analysis mapping MCP/A2A attacks to the Purdue model and IEC 62443 physical-consequence escalation does not exist. Your OT offensive background is the differentiator. **Thesis:** Threat-model + reproducible OT testbed measuring whether injection/tool-poisoning can drive unsafe physical actions.
+The capability is deployed (commercial MCP - Model Context Protocol - to-OPC-UA/Modbus bridges) but a focused security analysis mapping MCP/A2A (Agent-to-Agent) attacks to the Purdue model and IEC 62443 physical-consequence escalation does not exist. Your OT offensive background is the differentiator. **Thesis:** Threat-model + reproducible OT testbed measuring whether injection/tool-poisoning can drive unsafe physical actions.
 
 ### Gap 02 - Cross-protocol confusion benchmark
 

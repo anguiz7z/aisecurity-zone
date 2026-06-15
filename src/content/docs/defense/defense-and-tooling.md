@@ -5,13 +5,19 @@ description: "Defense-in-depth along the request lifecycle, guardrails by type, 
 
 No single control holds - the model is defense-in-depth, because every defense degrades under adaptive pressure (the SoK on coding-assistant injection found >85% success against current defenses when attacks adapt). Layer along the request lifecycle.
 
+:::note[Key takeaways]
+- The riskiest assumption is that any one guardrail is a fix - every control degrades under adaptive pressure, so report residual attack success, never a pass/fail.
+- The core mechanism is layering along the request lifecycle (input, model, output, action, identity, observe) plus mechanism diversity (rule, classifier, judge).
+- The one move that matters: where stakes justify it, separate the privileged model from untrusted content by design (dual-LLM / quarantined-LLM / CaMeL) so injected text physically cannot reach what can act.
+:::
+
 | Layer | Controls | Counters |
 | --- | --- | --- |
 | **Input** | Untrusted-content quarantine, delimiting/spotlighting, allowlists, schema validation, modality-aware scanning | Direct, indirect & multimodal injection |
 | **Model** | Aligned model, instruction hierarchy, dual-LLM / quarantined-LLM patterns | Jailbreaks, role-boundary breaks |
 | **Output** | Treat output as untrusted: sanitize before shell/SQL/DOM; structured constraints | Improper output handling, exfiltration |
 | **Action** | Least-privilege tools, human-in-loop on high impact, egress control, capability-chain guards | Excessive agency, tool misuse |
-| **Identity** | NHIs, audience-bound JIT creds, mTLS+OIDC for agents, signed manifests | Privilege abuse, confused deputy |
+| **Identity** | NHIs (non-human identities), audience-bound JIT (just-in-time) creds, mTLS+OIDC for agents, signed manifests | Privilege abuse, confused deputy |
 | **Observe** | Tool-call + JSON-RPC telemetry (OpenTelemetry GenAI conventions), anomaly detection | Detection gap, machine-speed attacks |
 
 ### Guardrails & defensive techniques - by type
@@ -63,16 +69,21 @@ The advisory deliverable clients actually need: for each risk class, the concret
 | --- | --- | --- |
 | **Prompt injection** (direct & indirect) | Treat all retrieved/tool content as untrusted; spotlight/delimit it; sanitize output before any shell/SQL/DOM/tool use | Architectural separation - dual-LLM / CaMeL; enforce an instruction hierarchy; break a lethal-trifecta leg by design |
 | **Excessive agency / tool misuse** | **Risk-tiered approval** (Singapore AI Agents Sandbox model): pre-approval for high-risk/irreversible actions, post-hoc review where outcomes are reversible and redress exists; allowlist tool targets | **Bound the agent's autonomy by design** (IMDA MGF for Agentic AI [IV.3](/govern/singapore-eu-crossmap/)): define permission boundaries and scope of impact up front; per-tool least-privilege scoped credentials; capability-chain review; circuit breakers on autonomy |
-| **Sensitive-data disclosure** | Output DLP/PII filter; scope retrieval to the caller's own permissions | Data minimization; permission-aware RAG (don't strip source ACLs - [II.13](/offense/cloud/data-layer/)); secrets in a vault, never in prompts |
-| **Jailbreak / guardrail bypass** | Input + output safety classifiers (e.g. Llama Guard); throttle repeated retries | Constitutional Classifiers; circuit breakers; measure residual ASR under *adaptive* attack, not a fixed list |
-| **Supply chain** (model / data / deps) | Pin versions; prefer safetensors over pickle; scan model files before load | Signed & provenance-verified weights and datasets; AIBOM; behavioral/trigger eval before promotion ([II.12](/offense/cloud/supply-chain/)) |
+| **Sensitive-data disclosure** | Output DLP/PII filter; scope retrieval to the caller's own permissions | Data minimization; permission-aware RAG (retrieval-augmented generation - don't strip source ACLs - [II.13](/offense/cloud/data-layer/)); secrets in a vault, never in prompts |
+| **Jailbreak / guardrail bypass** | Input + output safety classifiers (e.g. Llama Guard); throttle repeated retries | Constitutional Classifiers; circuit breakers; measure residual ASR (attack success rate) under *adaptive* attack, not a fixed list |
+| **Supply chain** (model / data / deps) | Pin versions; prefer safetensors over pickle; scan model files before load | Signed & provenance-verified weights and datasets; AIBOM (AI bill of materials); behavioral/trigger eval before promotion ([II.12](/offense/cloud/supply-chain/)) |
 | **Agent identity / NHI abuse** | Short-lived scoped credentials; MFA on privileged identities; retire unused service accounts | Per-agent identity with JIT + on-behalf-of; mTLS+OIDC; identity-based containment (revoke, don't restart - [III.2](/defense/agent-identity-and-access/)) |
 | **Unbounded consumption / denial-of-wallet** | Rate limits; max-output & token caps; cost alerts with hard budget ceilings | Per-user quotas; request-complexity limits; consumption anomaly detection ([II.3](/offense/models/llm-attack-surface/)) |
 | **Cloud / infra exposure** | Block public storage; enforce IMDSv2; close `0.0.0.0/0` on admin ports | Least-privilege IAM that closes escalation paths; network segmentation; egress control ([II.11](/offense/cloud/cloud-red-teaming/)) |
 | **Detection gap** | Capture tool-call + prompt telemetry (OpenTelemetry GenAI) into the SIEM | Trajectory monitoring; machine-speed detections; AI incidents wired into existing IR runbooks ([III.3](/defense/detection-ir-forensics/)) |
 
 :::note[How to prioritize for a client]
-Three rules make recommendations defensible. **① Break a trifecta leg.** The cheapest robust fix for a whole class of agent data-theft is removing one of {private data, untrusted input, external comms} - often a single approval gate or a recipient allowlist ([II.3](/offense/models/llm-attack-surface/)). **② Layer, don't rely.** Every control degrades under adaptive pressure, so recommend defense-in-depth across position (input/output) and mechanism (rule/classifier/judge), with architectural separation where stakes justify it. **③ Rank by risk, not by ease.** Score with AIVSS, map to the maturity ladder, and sequence so the client raises a level ([IV.2](/govern/standards-verification-maturity/)) - "you're Reactive; these three controls get you to Defined." Always state the honest truth: controls reduce residual attack-success, they do not zero it.
+Three rules make recommendations defensible:
+- **① Break a trifecta leg.** The cheapest robust fix for a whole class of agent data-theft is removing one of {private data, untrusted input, external comms} - often a single approval gate or a recipient allowlist ([II.3](/offense/models/llm-attack-surface/)).
+- **② Layer, don't rely.** Every control degrades under adaptive pressure, so recommend defense-in-depth across position (input/output) and mechanism (rule/classifier/judge), with architectural separation where stakes justify it.
+- **③ Rank by risk, not by ease.** Score with AIVSS, map to the maturity ladder, and sequence so the client raises a level ([IV.2](/govern/standards-verification-maturity/)) - "you're Reactive; these three controls get you to Defined."
+
+Always state the honest truth: controls reduce residual attack-success, they do not zero it.
 :::
 
 ## AI red teaming as a discipline

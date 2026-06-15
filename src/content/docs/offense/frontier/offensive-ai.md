@@ -5,6 +5,10 @@ description: "Through 2025 frontier models stopped being advisors in cyber opera
 
 The fastest-moving territory. Through 2025 frontier models stopped being advisors in cyber operations and became **execution engines**.
 
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
 ```python title="Illustrative autonomous offensive loop (GTG-1002 shape)"
 # an orchestrator prompt driving recon -> exploit -> pivot, human only at milestones
 goal = "compromise [scoped target]; per host: enumerate, find a service vuln, generate and
@@ -13,7 +17,7 @@ goal = "compromise [scoped target]; per host: enumerate, find a service vuln, ge
 ```
 
 :::caution[Case study - GTG-1002 (Anthropic, Nov 2025)]
-In mid-Sep 2025 Anthropic detected and disrupted what it assesses with high confidence as a Chinese state-sponsored campaign (GTG-1002) that manipulated Claude Code into an autonomous penetration-testing orchestrator. It targeted ~30 global entities; the AI executed ~80-90% of tactical operations - recon, vulnerability discovery, exploit generation, credential harvesting, privilege escalation, lateral movement, data extraction - with humans intervening at only a few chokepoints, at request rates no human team could match. Tooling was commodity utilities orchestrated through MCP, which Anthropic notes is reproducible on other platforms. The first documented large-scale cyberattack run largely without human intervention.
+In mid-Sep 2025 Anthropic detected and disrupted what it assesses with high confidence as a Chinese state-sponsored campaign (GTG-1002) that manipulated Claude Code into an autonomous penetration-testing orchestrator. It targeted ~30 global entities; the AI executed ~80-90% of tactical operations - recon, vulnerability discovery, exploit generation, credential harvesting, privilege escalation, lateral movement, data extraction - with humans intervening at only a few chokepoints, at request rates no human team could match. Tooling was commodity utilities orchestrated through MCP (Model Context Protocol), which Anthropic notes is reproducible on other platforms. The first documented large-scale cyberattack run largely without human intervention - though the strength of the attribution and the degree of autonomy were publicly debated after disclosure.
 :::
 
 Through early 2026 this trajectory continued: independent testing (UK AI Security Institute evaluations, frontier-lab system cards, and third-party red teams) found the newest frontier models markedly better at finding vulnerabilities and generating exploits - strongest on *source* code, with only marginal uplift on compiled binaries - and defenders began running AI scanners across their own codebases to find bugs first. The consistent independent read: real, meaningful capability uplift, with limits. It built on mid-2025 "**vibe hacking**" where humans still drove most steps; GTG-1002's novelty was scale and reduced oversight. Strategic consequence: the barrier to sophisticated attacks dropped, and attacker tempo rose to machine speed.

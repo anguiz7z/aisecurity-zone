@@ -3,7 +3,7 @@ title: "Data & privacy attacks"
 description: "Extraction and memorization, web-scale data poisoning, and the upstream defenses for the training corpus."
 ---
 
-Models memorize, and the training corpus is reachable two ways: pull secrets *out* (extraction), or push poison *in* (data poisoning). Both are practical at the scale modern LLMs are trained on, which is why this is foundational rather than exotic.
+**Models memorize, so the training corpus is reachable two ways: pull secrets *out* (extraction) or push poison *in* (data poisoning) - and both are cheap and practical at the scale modern LLMs are trained on.** That is why this is foundational rather than exotic.
 
 ### Extraction & memorization
 
@@ -11,10 +11,15 @@ Carlini et al. recovered verbatim memorized sequences - including PII - from pro
 
 ### Web-scale data poisoning
 
-The uncomfortable result: poisoning the public web that models train on is cheap and practical. Carlini et al. introduced two attacks - **split-view poisoning** (the annotator's view of a dataset differs from what later downloaders fetch, because internet content is mutable) and **frontrunning** (edit a source like Wikipedia at the moment it's snapshotted) - and demonstrated poisoning 0.01% of LAION-400M/COYO-700M for about **$60**; the frontrunning attack works because snapshots are scheduled predictably, so a malicious edit timed just before one persists in the training data even if moderators later revert it. Follow-ups showed pre-training poisoning *persists through* later SFT/DPO alignment and that effect scales predictably with poison fraction.
+The uncomfortable result: poisoning the public web that models train on is cheap and practical. Carlini et al. introduced two attacks and demonstrated poisoning 0.01% of LAION-400M/COYO-700M for about **$60**:
+
+- **Split-view poisoning** - the annotator's view of a dataset differs from what later downloaders fetch, because internet content is mutable.
+- **Frontrunning** - edit a source like Wikipedia at the moment it's snapshotted. It works because snapshots are scheduled predictably, so a malicious edit timed just before one persists in the training data even if moderators later revert it.
+
+Follow-ups showed pre-training poisoning *persists through* later SFT/DPO alignment and that the effect scales predictably with poison fraction.
 
 :::caution[Why it matters operationally]
-This connects to backdoors and Sleeper Agents ([II.3](/offense/models/llm-attack-surface/)): an attacker doesn't need access to your pipeline if they can poison the public data your base model or your RAG corpus ingests. Provenance of *data* becomes as load-bearing as provenance of code.
+This connects to backdoors and Sleeper Agents ([II.3](/offense/models/llm-attack-surface/)): an attacker doesn't need access to your pipeline if they can poison the public data your base model or your RAG (retrieval-augmented generation) corpus ingests. Provenance of *data* becomes as load-bearing as provenance of code.
 :::
 
 ```python title="Worked example - membership inference, the core signal (illustrative)"

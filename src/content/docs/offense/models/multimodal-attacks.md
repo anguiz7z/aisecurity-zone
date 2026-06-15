@@ -3,7 +3,11 @@ title: "Multimodal attacks"
 description: "Image-based prompt injection, adversarial perturbations through the vision stack, and why text-only defenses lag."
 ---
 
-Vision-, audio-, and video-capable models break a core assumption of LLM defenses: that malicious instructions arrive as *text*. Input sanitizers scan strings, injection classifiers analyze natural language - but a multimodal model encodes an image into visual embeddings merged with text tokens, so a malicious instruction in an image enters the same instruction-following pathway **before any text filter sees it**.
+**Vision-, audio-, and video-capable models break a core assumption of LLM defenses: that malicious instructions arrive as *text*.** Input sanitizers scan strings, injection classifiers analyze natural language - but a multimodal model encodes an image into visual embeddings merged with text tokens, so a malicious instruction in an image enters the same instruction-following pathway **before any text filter sees it**.
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
 
 ### Image-based prompt injection (IPI)
 

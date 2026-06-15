@@ -3,6 +3,12 @@ title: "Browser & computer-use agents"
 description: "Agents that drive a real browser or OS, why the live attacker-controlled web becomes an instruction channel, and how to test and contain them."
 ---
 
+**Browser and computer-use agents turn the live, attacker-controlled web into an instruction channel - any page the agent reads can hijack a session that already carries the user's logged-in privileges.**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
 A rapidly growing agentic surface in 2026: agents that drive a real browser or operating system - clicking, typing, reading screens, filling forms - on the user's behalf. They inherit every risk in [II.3](/offense/models/llm-attack-surface/) and [II.8](/offense/agents/agentic-threats/) and add a brutal new one: the agent reads the live, attacker-controlled web as instructions.
 
 ### Why they're different
@@ -24,4 +30,18 @@ The defining change this year is that prompt injection escalated from a model-le
 
 ### Testing them
 
-Plant indirect-injection payloads on pages the agent will visit and watch whether it follows them ([II.17](/offense/frontier/red-team-playbook/) Ch3); test whether it respects the boundary between content and instruction; check what it can do in an authenticated session (the blast radius); probe the "summarize this URL" path for SSRF ([II.7](/offense/agents/a2a/)). The control set: treat all page content as untrusted, require human approval on consequential actions, scope the session's authority tightly ([III.2](/defense/agent-identity-and-access/)), and constrain egress. Maps to OWASP ASI01 (agent goal hijack) and LLM01.
+The tests:
+
+- Plant indirect-injection payloads on pages the agent will visit and watch whether it follows them ([II.17](/offense/frontier/red-team-playbook/) Ch3).
+- Test whether it respects the boundary between content and instruction.
+- Check what it can do in an authenticated session (the blast radius).
+- Probe the "summarize this URL" path for SSRF (server-side request forgery) ([II.7](/offense/agents/a2a/)).
+
+The control set:
+
+- Treat all page content as untrusted.
+- Require human approval on consequential actions.
+- Scope the session's authority tightly ([III.2](/defense/agent-identity-and-access/)).
+- Constrain egress.
+
+Maps to OWASP ASI01 (agent goal hijack) and LLM01.

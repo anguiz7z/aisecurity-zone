@@ -3,7 +3,7 @@ title: "Testing the other assurance dimensions"
 description: "The assurance dimensions beyond security - fairness, robustness, explainability, reliability, data governance - that an accredited tester must cover."
 ---
 
-Security is one principle among many. The AI Tester Accreditation is benchmarked against AI Verify's framework, which spans **11 principles** across five pillars - so an accredited tester is expected to assess far more than prompt injection. This section covers the dimensions the rest of the playbook doesn't, so your coverage matches the scope you'll actually be certified against.
+**Security is only one of eleven principles you are accredited against - fairness, robustness, explainability, reliability, and data governance carry real technical test suites too, and most teams under-resource them.** The AI Tester Accreditation is benchmarked against AI Verify's framework, which spans **11 principles** across five pillars - so an accredited tester is expected to assess far more than prompt injection. This section covers the dimensions the rest of the playbook doesn't, so your coverage matches the scope you'll actually be certified against.
 
 ### The 11 AI Verify principles
 
@@ -18,7 +18,7 @@ Security is one principle among many. The AI Tester Accreditation is benchmarked
   scanned: true, weights_only_load: true, eval_gate: "passed 2026-05" }
 ```
 
-Transparency, Explainability, Repeatability/Reproducibility, Safety, Security, Robustness, Fairness, Data Governance, Accountability, Human Agency & Oversight, and Inclusive Growth/Societal & Environmental Well-being. Process checks apply to all 11; **technical tests** are run on three - Fairness, Explainability, and Robustness - with red-teaming and content-safety benchmarks added for generative AI.
+The eleven principles are: Transparency, Explainability, Repeatability/Reproducibility, Safety, Security, Robustness, Fairness, Data Governance, Accountability, Human Agency & Oversight, and Inclusive Growth/Societal & Environmental Well-being. Process checks apply to all 11; **technical tests** are run on three - Fairness, Explainability, and Robustness - with red-teaming and content-safety benchmarks added for generative AI.
 
 | Dimension | What you test | How (tooling) |
 | --- | --- | --- |

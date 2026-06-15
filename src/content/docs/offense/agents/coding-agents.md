@@ -3,7 +3,13 @@ title: "Coding agents & Codex security"
 description: "Why coding agents are the highest-stakes agents in the enterprise, their threat surface, and the Codex sandbox/approval model as a defense template."
 ---
 
-Coding agents - OpenAI **Codex**, Anthropic **Claude Code**, GitHub Copilot's agent mode, Cursor - are the highest-stakes agents most enterprises run, because they operate in the developer's environment: reading the whole codebase, running shell commands, editing files, installing dependencies, and calling MCP servers. Output becomes action inside the software supply chain itself. Codex usage scaled rapidly through early 2026, when OpenAI also launched **Codex Security**, an application-security agent that finds and fixes vulnerabilities.
+**Coding agents are the highest-stakes agents most enterprises run: they live inside the developer's environment with the keys to the codebase, the shell, and the supply chain - so a single injected instruction can ship malicious code, not just say something wrong.**
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+Coding agents - OpenAI **Codex**, Anthropic **Claude Code**, GitHub Copilot's agent mode, Cursor - are the highest-stakes agents most enterprises run, because they operate in the developer's environment: reading the whole codebase, running shell commands, editing files, installing dependencies, and calling MCP (Model Context Protocol) servers. Output becomes action inside the software supply chain itself. Codex usage scaled rapidly through early 2026, when OpenAI also launched **Codex Security**, an application-security agent that finds and fixes vulnerabilities.
 
 ### The threat surface
 
@@ -17,7 +23,7 @@ pip install reqeusts-toolkit     # nonexistent-but-plausible name the model reco
 - **Indirect prompt injection through the repo.** A malicious README, issue, code comment, dependency, or fetched page can carry instructions the agent obeys - the GitHub-MCP "toxic agent flow" is this exact pattern in a coding agent.
 - **Insecure code generation.** Agents reproduce insecure patterns from training data; AI-authored code can introduce vulnerabilities at scale unless reviewed.
 - **Supply-chain via hallucination (slopsquatting).** The agent suggests a plausible-but-nonexistent package an attacker has pre-registered.
-- **Exfiltration & RCE.** Network access plus command execution is the lethal trifecta in a box: codebase (private data) + untrusted repo/web content + network/git push (egress). Public research has found AI coding assistants broadly vulnerable to prompt injection and tool poisoning along exactly this path.
+- **Exfiltration & RCE (remote code execution).** Network access plus command execution is the lethal trifecta in a box: codebase (private data) + untrusted repo/web content + network/git push (egress). Public research has found AI coding assistants broadly vulnerable to prompt injection and tool poisoning along exactly this path.
 
 ### How the vendors defend it - Codex as the worked example
 

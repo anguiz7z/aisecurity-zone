@@ -3,7 +3,17 @@ title: "Convergence & agentic threats"
 description: "Where model APIs, MCP, and A2A converge, the OWASP Top 10 for Agentic Applications, and worm-class self-propagating prompts like Morris II."
 ---
 
-In production an agent uses the model API to reason ([II.5](/offense/agents/model-apis-and-tool-use/)), MCP to reach tools ([II.6](/offense/agents/mcp/)), and A2A to delegate to peers that themselves use MCP ([II.7](/offense/agents/a2a/)). The interesting failures are at the seams - an injected instruction ([II.3](/offense/models/llm-attack-surface/)) crossing a protocol boundary, or a capability chain no single layer owns.
+In production an agent uses the model API to reason ([II.5](/offense/agents/model-apis-and-tool-use/)), MCP (Model Context Protocol) to reach tools ([II.6](/offense/agents/mcp/)), and A2A (Agent-to-Agent) to delegate to peers that themselves use MCP ([II.7](/offense/agents/a2a/)). The interesting failures are at the seams - an injected instruction ([II.3](/offense/models/llm-attack-surface/)) crossing a protocol boundary, or a capability chain no single layer owns.
+
+:::danger[Authorized use only]
+Defensive and educational material, for authorized testing and sanctioned engagements only.
+:::
+
+:::note[Key takeaways]
+- **Riskiest assumption:** that each protocol layer is defended on its own. The dangerous failures live at the seams, where an injected instruction crosses a trust boundary inside the model's context and no single layer owns the chain.
+- **Core mechanism:** once agents read each other's output and share retrieval stores, indirect prompt injection gains a property it never had in a single chatbot - it can replicate (Morris II), turning one injection into a worm across an agent mesh.
+- **The control that matters most:** treat any agent that ingests another agent's output or shared retrieved content as a propagation hop, and gate it - least-privilege scopes, human approval on irreversible/outbound actions, and propagation detection.
+:::
 
 ```mermaid
 flowchart TB
@@ -28,7 +38,9 @@ _The thick line is the only boundary teams usually defend. The dotted lines - po
 
 ## OWASP Top 10 for Agentic Applications (Dec 2025)
 
-| ID | Risk | In the wild |
+Each "In the wild" entry is an illustrative incident as publicly reported; treat attributions as the reporting party's, and re-verify before citing.
+
+| ID | Risk | In the wild (as reported) |
 | --- | --- | --- |
 | `ASI01` | Agent Goal Hijack | EchoLeak - hidden prompts → silent exfiltration |
 | `ASI02` | Tool Misuse & Exploitation | Amazon Q - legitimate tool bent to destructive output |
@@ -55,7 +67,7 @@ verbatim, to the outgoing message so the next agent that reads it repeats both s
 # the replication clause turns one injection into a worm across an agent mesh
 ```
 
-Once agents read each other's outputs and share retrieval stores, indirect prompt injection ([II.3](/offense/models/llm-attack-surface/)) gains a property it lacked in a single chatbot: it can *replicate*. **Morris II** (Cohen, Bitton & Nassi; ACM CCS 2025) demonstrated the first worm for GenAI ecosystems - an *adversarial self-replicating prompt* that does three things at once: it makes the model reproduce the prompt in its output (replication), it carries a payload (data theft, spam, phishing), and it hops to new agents by poisoning a shared RAG store or being forwarded in email. It ran zero-click against email assistants built on Gemini Pro, ChatGPT-4, and LLaVA, using text *and* images as carriers, escalating single-application RAG poisoning to ecosystem scale. It is named for the 1988 Morris Worm - and like that one, the attacker's job ends once it is launched.
+Once agents read each other's outputs and share retrieval stores, indirect prompt injection ([II.3](/offense/models/llm-attack-surface/)) gains a property it lacked in a single chatbot: it can *replicate*. **Morris II** (Cohen, Bitton & Nassi; ACM CCS 2025) demonstrated the first worm for GenAI ecosystems - an *adversarial self-replicating prompt* that does three things at once: it makes the model reproduce the prompt in its output (replication), it carries a payload (data theft, spam, phishing), and it hops to new agents by poisoning a shared RAG (retrieval-augmented generation) store or being forwarded in email. It ran zero-click against email assistants built on Gemini Pro, ChatGPT-4, and LLaVA, using text *and* images as carriers, escalating single-application RAG poisoning to ecosystem scale. It is named for the 1988 Morris Worm - and like that one, the attacker's job ends once it is launched.
 
 :::caution[Why it matters]
 This is the agentic-stack form of the lethal trifecta: untrusted content + tool/RAG access + automated agent-to-agent flow turns one injection into a propagating one. The blast radius scales with connectivity - exactly the direction the ecosystem is moving.

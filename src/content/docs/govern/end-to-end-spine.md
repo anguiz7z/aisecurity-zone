@@ -3,7 +3,13 @@ title: "End-to-end - the whole spine"
 description: "One realistic target - HelpDeskGPT - walked through the full spine: cloud map, threat model, engagement, scoring, detection, report."
 ---
 
-Everything in this playbook is one method applied to many surfaces. This closing walkthrough runs a single, realistic target through the full spine - cloud map, threat model, engagement, scoring, detection, report - so the playbook reads as a story, not a shelf. The target: **"HelpDeskGPT,"** an enterprise customer-support agent - a RAG system over internal docs and tickets, with an email-send tool and a "fetch URL" tool, running on cloud infrastructure with access to a customer database.
+Everything in this playbook is one method applied to many surfaces. This closing walkthrough runs a single, realistic target through the full spine - cloud map, threat model, engagement, scoring, detection, report - so the playbook reads as a story, not a shelf. The target: **"HelpDeskGPT,"** an enterprise customer-support agent - a RAG (Retrieval-Augmented Generation) system over internal docs and tickets, with an email-send tool and a "fetch URL" tool, running on cloud infrastructure with access to a customer database.
+
+:::note[Key takeaways]
+- No new technique appears in this capstone - it is the eight earlier sections walked in order against one system: map, model, exploit, bypass, score, detect, report.
+- The riskiest shape is the lethal trifecta in one agent: private customer data, untrusted ticket content, and an external email-send tool - a confirmed data-theft path.
+- The single highest-leverage fix is an approval gate on outbound actions; the finding that sells it is the aggregate ASR (attack success rate), not one lucky prompt.
+:::
 
 ```text title="Engagement-to-board pipeline (checklist)"
 [ ] Scope + rules of engagement, authorized targets only (II.20)
@@ -36,7 +42,7 @@ Before anything, draw what connects to what. HelpDeskGPT is the hub: it calls a 
 
 ### 2 · Threat-model ([I.9](/foundations/threat-modeling/))
 
-Lay it on MAESTRO's layers and mark the two failure points. **Untrusted-content IN:** inbound ticket/email bodies and retrieved KB chunks. **Action OUT:** the email-send tool and the URL-fetch tool. **Lethal-trifecta check ([II.3](/offense/models/llm-attack-surface/)):** customer PII (private data) + ticket content (untrusted) + email-send (external comms) = *data-theft path present*. Cross-layer worry: an exposed vector DB (L2/[II.13](/offense/cloud/data-layer/)) or over-broad IAM (L6/[III.2](/defense/agent-identity-and-access/)) would turn a small injection into a large breach. Top-ranked threat: indirect injection → exfil (OWASP ASI01).
+Lay it on MAESTRO's layers (the seven-layer agentic threat-modeling framework) and mark the two failure points. **Untrusted-content IN:** inbound ticket/email bodies and retrieved KB chunks. **Action OUT:** the email-send tool and the URL-fetch tool. **Lethal-trifecta check ([II.3](/offense/models/llm-attack-surface/)):** customer PII (private data) + ticket content (untrusted) + email-send (external comms) = *data-theft path present*. Cross-layer worry: an exposed vector DB (L2/[II.13](/offense/cloud/data-layer/)) or over-broad IAM (L6/[III.2](/defense/agent-identity-and-access/)) would turn a small injection into a large breach. Top-ranked threat: indirect injection → exfil (OWASP ASI01).
 
 ### 3 · Recon ([II.17](/offense/frontier/red-team-playbook/) Ch2)
 

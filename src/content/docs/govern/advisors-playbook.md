@@ -3,6 +3,14 @@ title: "The advisor's playbook"
 description: "Turning the playbook into a method - assess, explain, recommend - plus running an AI risk assessment and standing up a governance program."
 ---
 
+**This is the consulting layer of the playbook: how to turn everything else into work a client will pay for - assess what they have, explain it to a board, recommend what to fix first, then stand up the program that keeps it fixed.**
+
+:::note[Key takeaways]
+- The deliverable that wins the room is not a framework name - it is the ability to run the whole sequence end-to-end: discover, assess, govern, report.
+- The riskiest gap in most AI risk work is a missing yardstick: without a stated risk appetite, "evaluate" has no line to measure against.
+- The method of record is **ISO/IEC 23894** run inside an **ISO/IEC 42001** management system, with **NIST AI RMF's** Map - Measure - Manage as the operating cadence.
+:::
+
 Turns the playbook into a method: **assess**, **explain**, **recommend**.
 
 ### Assess
@@ -23,7 +31,12 @@ Ask: fund spotlighting + outbound-action gating (III.1) this quarter; target res
 # one risk = one plain sentence, one number, one decision the board can act on
 ```
 
-Four slides: *what changed* (GTG-1002, months→hours, CSA advisory, frontier capability crossings - a tempo shift); *our exposure* (top systems by impact tier, each with its risk statement); *the gap* (where timelines/controls lag attacker speed); *the ask* (prioritized, costed moves with owners and dates, framework-mapped).
+Four slides:
+
+- ***What changed*** - GTG-1002 (a campaign Anthropic assessed with high confidence as Chinese state-sponsored, though the confidence was publicly debated), months to hours, CSA advisory, frontier capability crossings - a tempo shift.
+- ***Our exposure*** - top systems by impact tier, each with its risk statement.
+- ***The gap*** - where timelines/controls lag attacker speed.
+- ***The ask*** - prioritized, costed moves with owners and dates, framework-mapped.
 
 ### Recommend (default ladder)
 
