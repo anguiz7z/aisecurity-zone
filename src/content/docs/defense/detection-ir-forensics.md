@@ -5,10 +5,10 @@ description: "What to capture, what to detect, how AI incident response differs,
 
 This is where most defenders actually work, and it's the part the offense-heavy literature covers least. The field's blunt lesson: Anthropic caught the GTG-1002 campaign ([II.14](/offense/frontier/offensive-ai/)) through **usage monitoring** - visibility was the control that worked. If you can't see the agent's reasoning and tool layer, you can't detect or investigate an attack on it.
 
-:::note[Key takeaways]
-- The riskiest assumption is that your existing logs already cover AI - most orgs log the surrounding app but not the agent's prompts, tool calls, and identity, so the attack is invisible.
-- The core mechanism is agent-layer telemetry (OpenTelemetry GenAI) into the existing SIEM, with ATLAS-mapped detections for injection, anomalous tool chains, and machine-speed behavior.
-- AI incident response differs in two places: containment is revoking an identity, not isolating a host, and eradication means cleaning the poisoned store or re-validating weights - a restart alone leaves the attack in place.
+:::note[The takeaway]
+- Assume your existing logs cover AI and you lose the attack entirely - most orgs log the surrounding app but not the agent's prompts, tool calls, and identity, so it stays invisible.
+- Agent-layer telemetry (OpenTelemetry GenAI) feeding the existing SIEM is the foundation, paired with ATLAS-mapped detections for injection, anomalous tool chains, and machine-speed behavior.
+- Two things set AI incident response apart: you contain by revoking an identity rather than isolating a host, and you eradicate by cleaning the poisoned store or re-validating weights, since a restart alone leaves the attack in place.
 :::
 
 ### What to capture - AI telemetry

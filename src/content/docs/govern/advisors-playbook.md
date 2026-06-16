@@ -5,10 +5,10 @@ description: "Turning the playbook into a method - assess, explain, recommend - 
 
 **This is the consulting layer of the playbook: how to turn everything else into work a client will pay for - assess what they have, explain it to a board, recommend what to fix first, then stand up the program that keeps it fixed.**
 
-:::note[Key takeaways]
-- The deliverable that wins the room is not a framework name - it is the ability to run the whole sequence end-to-end: discover, assess, govern, report.
-- The riskiest gap in most AI risk work is a missing yardstick: without a stated risk appetite, "evaluate" has no line to measure against.
-- The method of record is **ISO/IEC 23894** run inside an **ISO/IEC 42001** management system, with **NIST AI RMF's** Map - Measure - Manage as the operating cadence.
+:::note[If you read nothing else]
+- Sell the sequence, not the framework name: discover, assess, govern, report, run end-to-end, is what wins the room.
+- Pin down a stated risk appetite first - skip it and "evaluate" has no line to measure against, the gap that quietly sinks most AI risk work.
+- For the method itself, reach for **ISO/IEC 23894** run inside an **ISO/IEC 42001** management system, with **NIST AI RMF's** Map - Measure - Manage as the operating cadence.
 :::
 
 Turns the playbook into a method: **assess**, **explain**, **recommend**.

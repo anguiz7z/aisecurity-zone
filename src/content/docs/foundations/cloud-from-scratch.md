@@ -7,10 +7,10 @@ description: "A working cloud course for the AI security tester - rent capabilit
 
 [I.4](/foundations/where-ai-runs/) gave you the one-paragraph map; this is the actual course, written for someone who isn't a cloud person but has to discuss it confidently. Read it once and you can hold your own in any AI-system assessment conversation. The throughline: in the cloud you rent capability instead of owning machines, and *everything is an API call gated by an identity* - which is exactly why cloud and AI security are the same conversation.
 
-:::note[Key takeaways]
+:::note[At a glance]
 - **There is no perimeter to defend** - everything is reached over the internet through APIs and consoles, so misconfiguration *is* the breach.
-- **IAM (Identity and Access Management) is the spine.** Almost every cloud and AI-agent breach is an over-permissive role, a leaked key, or a workload with more access than its task needs.
-- **The shared responsibility line shifts by service model, but your data and your identity config are *always* yours** - and that's where the incidents are.
+- Almost every cloud and AI-agent breach traces back to **IAM (Identity and Access Management)**: an over-permissive role, a leaked key, or a workload with more access than its task needs. It is the spine.
+- The shared responsibility line shifts by service model, yet **your data and your identity config stay *yours* at every layer** - and that is where the incidents are.
 :::
 
 ### First, the intuition - what the cloud really is and why everyone uses it

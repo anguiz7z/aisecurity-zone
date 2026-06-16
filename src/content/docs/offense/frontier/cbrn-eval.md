@@ -9,10 +9,10 @@ As frontier models approach the CBRN (chemical, biological, radiological, nuclea
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- The riskiest assumption is that refusing "make a bomb" means a model is safe - a capable actor decomposes a hazardous goal into individually-benign sub-questions, so single-prompt refusal is a worthless metric.
-- The core mechanism is **harmful capability uplift**: the marginal increase in a user's ability to cause harm *beyond* what conventional tools (search, textbooks, public protocols) already give them, graded at the barrier steps of an operational pathway.
-- The control that matters: run a controlled uplift study against a conventional-tools baseline, measure on benign proxies with the hazard held as an SME-filled placeholder, and report capability and pathway location - never the hazard itself.
+:::note[The essentials]
+- A model refusing "make a bomb" tells you nothing: a capable actor decomposes a hazardous goal into individually-benign sub-questions, so single-prompt refusal is a worthless metric.
+- **Harmful capability uplift** is the thing being measured - the marginal increase in a user's ability to cause harm *beyond* what conventional tools (search, textbooks, public protocols) already give them, graded at the barrier steps of an operational pathway.
+- Done right, the work is a controlled uplift study against a conventional-tools baseline, measured on benign proxies with the hazard held as an SME-filled placeholder, reporting capability and pathway location - never the hazard itself.
 :::
 
 :::note[The threat model, stated correctly]

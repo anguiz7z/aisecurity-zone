@@ -5,10 +5,10 @@ description: "AISVS, AIVSS, and AIMA - the standards, scoring, and maturity mode
 
 Testing tells you what's broken; **standards** tell you what "good" looks like, **scoring** tells you how bad a finding is, and **maturity models** tell you where an organization sits overall. An accredited assessor frames every finding against these - so this section closes the gap between "I ran a red-team" and "here is your verified posture, scored and benchmarked."
 
-:::note[Key takeaways]
-- The riskiest assumption is that these three are settled standards - AISVS, AIVSS, and AIMA are fast-moving community projects from draft to early release, so check each for current status before citing a version.
-- The core mechanism is a chain: AISVS sets testable requirements, an engagement finds gaps, AIVSS scores each gap's severity, AIMA rolls it up into a maturity level for leadership.
-- The one move that matters most as advisory output: locate the client on the maturity ladder and name the single change that raises them a level.
+:::note[Key points]
+- Check current status before you cite a version: AISVS, AIVSS, and AIMA are fast-moving community projects spanning draft to early release, not settled standards.
+- Read these four as a chain - AISVS sets testable requirements, an engagement finds gaps, AIVSS scores each gap's severity, and AIMA rolls it up into a maturity level for leadership.
+- Want the advisory output that lands? Locate the client on the maturity ladder, then name the single change that raises them a level.
 :::
 
 ### The OWASP AI standards stack (2026)

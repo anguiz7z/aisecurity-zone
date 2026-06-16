@@ -5,10 +5,10 @@ description: "Singapore's secure-by-design, risk-based regime and the EU AI Act 
 
 Singapore runs a secure-by-design, risk-based, largely voluntary regime, deliberately interoperable with international norms and a reference for the forthcoming ASEAN framework. The operational machinery for testing against it lives in Project Moonshot and the engagement runbook ([II.20](/offense/frontier/engagement-runbook/)), the assurance dimensions ([II.21](/offense/frontier/assurance-dimensions/)), and the verification/maturity standards ([IV.2](/govern/standards-verification-maturity/)).
 
-:::note[Key takeaways]
-- The riskiest assumption is that "voluntary" means optional - Singapore's guidance is voluntary, but organizations remain legally accountable for their agents' actions, and EU AI Act high-risk duties are binding.
-- The core mechanism is build-once, map-outward: CSA owns security, IMDA/PDPC own governance, MAS owns financial-sector expectations, and all reference ATLAS, OWASP, NIST, and ISO.
-- The one move that matters for an agentic deployment: assess against the IMDA MGF for Agentic AI's four dimensions, and for EU-facing systems build to the stricter EU high-risk bar where it applies.
+:::note[Net of it]
+- "Voluntary" does not mean optional: Singapore's guidance is voluntary, yet organizations stay legally accountable for their agents' actions, and EU AI Act high-risk duties are binding.
+- Build once and map outward is how the regime fits together - CSA owns security, IMDA/PDPC own governance, MAS owns financial-sector expectations, and all of them reference ATLAS, OWASP, NIST, and ISO.
+- For an agentic deployment, the move that matters is assessing against the IMDA MGF for Agentic AI's four dimensions, then building EU-facing systems to the stricter EU high-risk bar where it applies.
 :::
 
 ```mermaid

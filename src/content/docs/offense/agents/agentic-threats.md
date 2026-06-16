@@ -9,10 +9,10 @@ In production an agent uses the model API to reason ([II.5](/offense/agents/mode
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- **Riskiest assumption:** that each protocol layer is defended on its own. The dangerous failures live at the seams, where an injected instruction crosses a trust boundary inside the model's context and no single layer owns the chain.
-- **Core mechanism:** once agents read each other's output and share retrieval stores, indirect prompt injection gains a property it never had in a single chatbot - it can replicate (Morris II), turning one injection into a worm across an agent mesh.
-- **The control that matters most:** treat any agent that ingests another agent's output or shared retrieved content as a propagation hop, and gate it - least-privilege scopes, human approval on irreversible/outbound actions, and propagation detection.
+:::note[The gist]
+- Defending each protocol layer on its own misses the point: the dangerous failures live at the seams, where an injected instruction crosses a trust boundary inside the model's context and no single layer owns the chain.
+- **Replication is the new property here.** Once agents read each other's output and share retrieval stores, indirect prompt injection can copy itself (Morris II), turning one injection into a worm across an agent mesh - something it could never do in a single chatbot.
+- Any agent that ingests another agent's output or shared retrieved content is effectively a propagation hop, so gate it: least-privilege scopes, human approval on irreversible/outbound actions, and propagation detection.
 :::
 
 ```mermaid

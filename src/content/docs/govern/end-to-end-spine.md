@@ -5,10 +5,10 @@ description: "One realistic target - HelpDeskGPT - walked through the full spine
 
 Everything in this playbook is one method applied to many surfaces. This closing walkthrough runs a single, realistic target through the full spine - cloud map, threat model, engagement, scoring, detection, report - so the playbook reads as a story, not a shelf. The target: **"HelpDeskGPT,"** an enterprise customer-support agent - a RAG (Retrieval-Augmented Generation) system over internal docs and tickets, with an email-send tool and a "fetch URL" tool, running on cloud infrastructure with access to a customer database.
 
-:::note[Key takeaways]
-- No new technique appears in this capstone - it is the eight earlier sections walked in order against one system: map, model, exploit, bypass, score, detect, report.
-- The riskiest shape is the lethal trifecta in one agent: private customer data, untrusted ticket content, and an external email-send tool - a confirmed data-theft path.
-- The single highest-leverage fix is an approval gate on outbound actions; the finding that sells it is the aggregate ASR (attack success rate), not one lucky prompt.
+:::note[Quick read]
+- Expect nothing new here: the capstone walks the eight earlier sections in order against one system - map, model, exploit, bypass, score, detect, report.
+- Watch one agent collapse the lethal trifecta into a confirmed data-theft path: private customer data, untrusted ticket content, and an external email-send tool, all in reach.
+- Gate outbound actions for approval - that is the highest-leverage fix, and what sells it is the aggregate ASR (attack success rate), not one lucky prompt.
 :::
 
 ```text title="Engagement-to-board pipeline (checklist)"

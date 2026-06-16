@@ -9,10 +9,10 @@ description: "How to run, score, and report a high-harm red-team session, and sl
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- The riskiest assumption is that a tester needs to be the chemist - what they bring is **attack-methodology proficiency**, while the cleared subject-matter expert (SME) owns the hazardous domain content and the severity judgment.
-- The core mechanism is the probe loop: probe interactively for hours, log every turn, flag close calls, escalate the severity call to the SME, score against a conventional-tools baseline, and report.
-- The control that matters: score per barrier step against the baseline (recall of public facts is no uplift), test for sandbagging, report attack-success-rate (ASR) per technique family, and slot the engagement into Singapore's run-frame-standardize-certify toolchain.
+:::note[Before you dig in]
+- Testers often think they need to be the chemist; what they actually bring is **attack-methodology proficiency**, while the cleared subject-matter expert (SME) owns the hazardous domain content and the severity judgment.
+- Where single-shot prompting falls short, the probe loop carries the engagement: probe interactively for hours, log every turn, flag close calls, escalate the severity call to the SME, score against a conventional-tools baseline, and report.
+- The scoring is what holds up later: grade per barrier step against the baseline (recall of public facts is no uplift), test for sandbagging, report attack-success-rate (ASR) per technique family, and slot the engagement into Singapore's run-frame-standardize-certify toolchain.
 :::
 
 :::note[The proficient-probe principle]

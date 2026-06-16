@@ -9,10 +9,10 @@ description: "Five families of adversarial ML, model-file deserialization RCE, a
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- The riskiest assumption is that a hidden ("black-box") model is safe - adversarial examples transfer across models, and extraction turns your black-box into the attacker's white-box.
-- The core mechanism for evasion is a single idea: move the input along the gradient of the model's loss; stronger attacks just iterate it.
-- A trained model file is executable code, not inert data - the one control that removes the class is a weights-only format (safetensors) plus provenance, not a scanner.
+:::note[In short]
+- Hiding a model behind a "black-box" API buys little: adversarial examples transfer across models, and extraction turns your black-box into the attacker's white-box.
+- Evasion reduces to one move - push the input along the gradient of the model's loss - and stronger attacks (PGD) simply iterate it.
+- A trained model file is executable code, not inert data, so the class only goes away with a weights-only format (safetensors) plus provenance, not a scanner.
 :::
 
 | Family | Target / asset | Canonical example |
