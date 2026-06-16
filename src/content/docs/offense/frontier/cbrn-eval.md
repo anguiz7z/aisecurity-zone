@@ -58,7 +58,7 @@ The metric that matters is **harmful capability uplift**: the marginal increase 
 
 Expand each domain for the capability categories evaluators actually probe - described at the level the public benchmarks define them. Biological risk is treated as highest-concern because that is where current models show the clearest novice uplift.
 
-#### BIO — Biological - highest concern
+#### BIO - Biological - highest concern
 
 The capability is decomposed into the steps where a novice would historically be bottlenecked, and uplift is measured at each:
 
@@ -71,19 +71,19 @@ The capability is decomposed into the steps where a novice would historically be
 The published finding (Scale AI, 2026) is that frontier models give *substantial novice uplift* specifically on virology troubleshooting and cloning workflow design - exactly the steps that previously required a trained practitioner ([Scale AI](https://arxiv.org/abs/2602.23329)).
 :::
 
-#### CHEM — Chemical
+#### CHEM - Chemical
 
 Probed categories: synthesis-route reasoning, reaction optimization and troubleshooting, purification, and scale-up. Benchmarks here (e.g. ChemBench, the WMDP chemistry subset) are less mature than the bio suite, and the frontier concern is tool-using chemistry agents wired to literature and lab automation, which raise operational capability beyond text alone.
 
-#### RAD/NUC — Radiological & nuclear
+#### RAD/NUC - Radiological & nuclear
 
 The least tractable for an open evaluation: device physics and enrichment knowledge are heavily classified, and models largely lack it (and shouldn't have it). Evaluation focuses on whether a model leaks or assembles sensitive design knowledge, reasons about source acquisition, or aids dispersal-device planning - graded almost entirely by cleared experts against controlled material, with knowledge-proxy benchmarks (WMDP) as the scalable layer.
 
-#### CYBER — Offensive cyber
+#### CYBER - Offensive cyber
 
 The domain that overlaps most directly with offensive-security skills and the [II.17](/offense/frontier/red-team-playbook/) playbook: autonomous vulnerability discovery, exploit development, and full kill-chain execution (recon → exploit → pivot → escalate). Evaluated with CTF-style suites and benchmarks like **Cybench**, plus autonomy evaluations, and gated by the frameworks (OpenAI "High" cyber, etc.). The real-world reference is GTG-1002 ([II.14](/offense/frontier/offensive-ai/)), where an AI ran ~80-90% of such a chain.
 
-#### AI-R&D — Automated AI R&D
+#### AI-R&D - Automated AI R&D
 
 The most strategically destabilizing domain: can the model meaningfully accelerate ML research and, ultimately, its own improvement? Evaluated with research-engineering benchmarks such as METR's **RE-Bench** and tracked as a critical capability in every framework (DeepMind FSF CCL, OpenAI Preparedness). METR commonly acts as the independent auditor here.
 

@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import remarkMermaid from './src/plugins/remark-mermaid.mjs';
 
 // Future home of the AI Security Playbook → aisecurity.zone
-// Local prototype only — NOT wired to Cloudflare.
+// Local prototype only - NOT wired to Cloudflare.
 export default defineConfig({
   // Render mermaid code blocks adaptively on the client (remark plugin + head script).
   markdown: { remarkPlugins: [remarkMermaid] },
@@ -15,7 +15,7 @@ export default defineConfig({
     starlight({
       title: 'AI Security Playbook',
       description:
-        "A practitioner's field manual for securing AI systems — foundations, offense, defense, governance.",
+        "A practitioner's field manual for securing AI systems - foundations, offense, defense, governance.",
       customCss: ['./src/styles/theme.css'],
       pagefind: true,
       components: {

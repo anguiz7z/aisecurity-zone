@@ -1,5 +1,5 @@
 // Turn ```mermaid fenced code blocks into <pre class="mermaid"> so a small
-// client-side script can render them with adaptive light/dark — matching the
+// client-side script can render them with adaptive light/dark - matching the
 // behaviour of the original single-page playbook. Build-time, no dependencies.
 export default function remarkMermaid() {
   return (tree) => {
