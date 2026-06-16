@@ -5,10 +5,10 @@ description: "How the field tries to govern frontier capability at the source: t
 
 If [II.14](/offense/frontier/offensive-ai/) is the threat, this is how the field tries to govern it at the source. A proficient practitioner needs to read these frameworks, because they decide whether a model is *too capable to deploy safely*, they shape what capabilities adversaries will soon have, and they're becoming law. The concept - gate scaling on measured capability - was introduced by **METR** (Model Evaluation and Threat Research) in 2023 and is now standard across the major labs.
 
-:::note[Key takeaways]
-- **Riskiest assumption:** these are largely *voluntary* self-governance - vague "if-then" commitments, CEO-level deploy overrides, and thresholds that proved hard to interpret when models actually approached them.
-- **Core mechanism:** test models for dangerous capabilities during development; if one nears a threshold, apply heightened safeguards and secure the weights; if no sufficient mitigation exists, hold deployment.
-- **What to do:** read a vendor's safety framework and latest system/model card as procurement evidence, and track threshold crossings (e.g. High cyber capability) as a forecast of the offensive capability your defenses will face.
+:::note[Worth knowing]
+- People read these as binding regulation; in practice they are largely *voluntary* self-governance - vague "if-then" commitments, CEO-level deploy overrides, and thresholds that proved hard to interpret when models actually approached them.
+- Underneath the differences, every framework runs the same loop: test models for dangerous capabilities during development; if one nears a threshold, apply heightened safeguards and secure the weights; if no sufficient mitigation exists, hold deployment.
+- Treat a vendor's safety framework and latest system/model card as procurement evidence, and watch threshold crossings (e.g. High cyber capability) as a forecast of the offensive capability your defenses will face.
 :::
 
 ### The three frameworks (updated 2025-2026)

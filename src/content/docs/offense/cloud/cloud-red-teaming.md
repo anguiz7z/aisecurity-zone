@@ -11,10 +11,10 @@ Every AI system you'll assess in Singapore - government and enterprise alike - r
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- The riskiest assumption is treating a cloud test like a web-app test - the real scope is reachability from one compromised credential, not what an app user can do.
-- The core mechanism worth internalizing is the foothold-to-impact chain: foothold, enumerate, escalate privilege, move laterally, prove impact - identical across providers, only the service names differ.
-- The single highest-impact control is least-privilege IAM with no escalation chains; close behind, lock down the metadata service (IMDSv2 / blocked egress) so an SSRF (server-side request forgery) can't become instant credential theft.
+:::note[Context first]
+- The common mistake is scoping a cloud test like a web-app test; the real question is reachability from one compromised credential, not what an app user can do.
+- Internalize the foothold-to-impact chain and the rest follows: foothold, enumerate, escalate privilege, move laterally, prove impact - identical across providers, only the service names differ.
+- If you fix one thing, make it least-privilege IAM with no escalation chains; close behind, lock down the metadata service (IMDSv2 / blocked egress) so an SSRF (server-side request forgery) can't become instant credential theft.
 :::
 
 ```mermaid

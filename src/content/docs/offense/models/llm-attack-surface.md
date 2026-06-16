@@ -9,10 +9,10 @@ description: "The OWASP Top 10 for LLM Applications, prompt injection, jailbreak
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- The riskiest assumption is that alignment is a security boundary - it is not; universal jailbreaks and backdoors (Sleeper Agents) survive standard safety training.
-- The core mechanism behind agent data theft is the *lethal trifecta*: private data, untrusted content, and external communication present together. Remove any one leg and the path closes.
-- Indirect prompt injection - instructions hidden in content the model ingests - is the security-critical case, not the user typing "ignore your instructions."
+:::note[What matters here]
+- Alignment is a behavioral layer, not a security boundary: universal jailbreaks and backdoors (Sleeper Agents) survive standard safety training.
+- Agent data theft needs the *lethal trifecta* present together - private data, untrusted content, and external communication; pull any one leg and the path closes.
+- Instructions hidden in content the model ingests (indirect prompt injection) are the security-critical case, far more than a user typing "ignore your instructions."
 :::
 
 | ID | Risk | In practice |

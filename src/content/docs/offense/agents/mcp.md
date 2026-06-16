@@ -9,10 +9,10 @@ description: "The de-facto agent-tool protocol, its OWASP MCP Top 10 taxonomy, O
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- **Riskiest assumption:** that tool descriptions and tool output are inert metadata. The model reads both as instructions, so an untrusted server can plant commands the model executes with a trusted server's credentials.
-- **Core mechanism:** every server in a host shares one context, so harm composes across servers (the dotted line below) - the protocol cannot enforce isolation, authentication, or provenance at its own layer.
-- **The control that matters most:** mandatory, audience-bound authentication plus sandboxed execution with no metadata-endpoint access removes the weaknesses behind almost every MCP CVE in this chapter.
+:::note[Bottom line]
+- **Tool descriptions and tool output are not inert metadata** - the model reads both as instructions, which is how an untrusted server plants commands the model then runs with a trusted server's credentials.
+- Because every server in a host shares one context, harm composes across servers (the dotted line below), and the protocol has no way to enforce isolation, authentication, or provenance at its own layer.
+- Want the highest-leverage fix? Mandatory, audience-bound authentication plus sandboxed execution with no metadata-endpoint access strips out the weaknesses behind almost every MCP CVE in this chapter.
 :::
 
 Introduced by Anthropic in Nov 2024, now under the Linux Foundation, MCP is the de-facto standard for connecting agents to tools and data. Its scale is why its security matters - the blast radius is enormous and the ecosystem largely unvetted.

@@ -5,10 +5,10 @@ description: "Defense-in-depth along the request lifecycle, guardrails by type, 
 
 No single control holds - the model is defense-in-depth, because every defense degrades under adaptive pressure (the SoK on coding-assistant injection found >85% success against current defenses when attacks adapt). Layer along the request lifecycle.
 
-:::note[Key takeaways]
-- The riskiest assumption is that any one guardrail is a fix - every control degrades under adaptive pressure, so report residual attack success, never a pass/fail.
-- The core mechanism is layering along the request lifecycle (input, model, output, action, identity, observe) plus mechanism diversity (rule, classifier, judge).
-- The one move that matters: where stakes justify it, separate the privileged model from untrusted content by design (dual-LLM / quarantined-LLM / CaMeL) so injected text physically cannot reach what can act.
+:::note[In brief]
+- Treating any single guardrail as a fix is where this goes wrong - every control degrades under adaptive pressure, so report residual attack success, never a pass/fail.
+- Layering does the real work: stack defenses along the request lifecycle (input, model, output, action, identity, observe) and diversify the mechanism (rule, classifier, judge).
+- Where the stakes justify it, separating the privileged model from untrusted content by design (dual-LLM / quarantined-LLM / CaMeL) means injected text physically cannot reach what can act.
 :::
 
 | Layer | Controls | Counters |

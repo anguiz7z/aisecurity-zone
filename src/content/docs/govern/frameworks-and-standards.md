@@ -5,10 +5,10 @@ description: "Threat taxonomies, control frameworks, governance systems, and cer
 
 **The AI-security frameworks are not interchangeable, and using the wrong type for the conversation is the fastest way to lose a room - this page sorts them by type and shows how to cross-walk one control across all of them.**
 
-:::note[Key takeaways]
-- The riskiest assumption is that these frameworks are substitutes - they are not: some are threat taxonomies, some control frameworks, some governance systems, some certifiable standards.
-- The core mechanism is matching the type to the audience: threat-model with ATLAS + OWASP, control with SAIF/CoSAI or IBM, govern with NIST AI RMF or ISO/IEC 42001.
-- The one move that pays off: crosswalk a finding once so it can be reported three ways - a "Measure gap" to engineering, an "Annex A control not evidenced" to the ISO auditor, an "ATLAS Evasion untested" to the red team.
+:::note[The core idea]
+- These frameworks are not substitutes for one another: some are threat taxonomies, some control frameworks, some governance systems, some certifiable standards.
+- Match the type to the audience and the rest follows - threat-model with ATLAS + OWASP, control with SAIF/CoSAI or IBM, govern with NIST AI RMF or ISO/IEC 42001.
+- One crosswalk pays off three times over: map a finding once and you can report it as a "Measure gap" to engineering, an "Annex A control not evidenced" to the ISO auditor, and an "ATLAS Evasion untested" to the red team.
 :::
 
 Some are threat taxonomies, some control frameworks, some governance systems, some certifiable standards. Use the right type for the conversation.

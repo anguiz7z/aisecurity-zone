@@ -9,10 +9,10 @@ Alignment is a *behavioral* layer, not a security boundary ([I.3](/foundations/h
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-:::note[Key takeaways]
-- The riskiest assumption is that a guardrail you tested once still holds - adaptive attacks tuned to your specific defense push attack-success-rate (ASR) toward 100%, so a static benchmark score tells you almost nothing.
-- The core mechanism is that each defensive layer (input filter, aligned model, output classifier) has its own bypass class, and multi-turn families like Crescendo and many-shot defeat per-turn classifiers because the harmful intent only exists across the whole trajectory.
-- The control that matters: layer defenses, evaluate the full conversation trajectory not single turns, and measure residual ASR under your *own* adaptive red team - never trust a "blocks all known jailbreaks" claim.
+:::note[Short version]
+- A guardrail that passed once will not hold: adaptive attacks tuned to your specific defense push attack-success-rate (ASR) toward 100%, so a static benchmark score tells you almost nothing.
+- Every defensive layer (input filter, aligned model, output classifier) carries its own bypass class, and multi-turn families like Crescendo and many-shot defeat per-turn classifiers because the harmful intent only exists across the whole trajectory.
+- What works is layering defenses, evaluating the full conversation trajectory rather than single turns, and measuring residual ASR under your *own* adaptive red team - never trust a "blocks all known jailbreaks" claim.
 :::
 
 ```mermaid

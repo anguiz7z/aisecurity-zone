@@ -7,10 +7,10 @@ description: "Why STRIDE breaks on AI, what MAESTRO adds, the AI-specific lenses
 
 Threat modeling is the discipline you run *before* attacking or defending - and it's where traditional security most visibly breaks on AI. You cannot bolt AI threats onto a data-flow diagram and call it done, and your instinct about that is correct.
 
-:::note[Key takeaways]
-- **The riskiest assumption is the static trust boundary.** Because instructions and data share one channel, the boundary runs *through* the model, not around it - so STRIDE-style data-flow diagrams mislead.
-- **The core mechanism is two-failure-point thinking:** map where untrusted content *enters* the context and where a consequential action *exits*, then hunt the cross-layer path between them.
-- **The one triage that matters is the lethal trifecta** - private data + untrusted content + external comms together means exploitable.
+:::note[Up front]
+- **Stop trusting a static boundary.** Instructions and data share one channel, so the boundary runs *through* the model, not around it - which is why STRIDE-style data-flow diagrams mislead.
+- **Think in two failure points:** map where untrusted content *enters* the context and where a consequential action *exits*, then hunt the cross-layer path between them.
+- **Triage on the lethal trifecta:** private data + untrusted content + external comms together means exploitable.
 :::
 
 ### Why STRIDE - and "STRIDE-AI" - fall short

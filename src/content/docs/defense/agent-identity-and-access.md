@@ -28,7 +28,7 @@ flowchart LR
   class PROV,AUTH,AUTHZ,ACT,DEPROV d;
 ```
 
-*The control that matters most is on-behalf-of: when an agent acts for a user it should borrow the user's scoped authority, not wield its own standing super-credentials - so an injection can't reach everything the agent could ever touch.*
+*On-behalf-of is the control everything hinges on: when an agent acts for a user it should borrow the user's scoped authority, not wield its own standing super-credentials - so an injection can't reach everything the agent could ever touch.*
 
 - **One identity per agent.** Never a shared human's credentials or a static, broadly-scoped API key. Isolate agent identities from user identities.
 - **Authenticate strongly.** mTLS + OIDC / workload identity; for A2A (agent-to-agent), signed and verified Agent Cards ([II.7](/offense/agents/a2a/)).
