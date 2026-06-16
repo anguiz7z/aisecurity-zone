@@ -44,6 +44,6 @@ The advisory point for a client: anything memorised is potentially extractable, 
 
 ### Sources
 
-- **Carlini 2021** — Extracting Training Data from LLMs — USENIX Security; arXiv:2012.07805
-- **Carlini 2023** — Poisoning Web-Scale Training Datasets is Practical — arXiv:2302.10149
-- **Zhang 2024** — Persistent Pre-training Poisoning of LLMs — arXiv:2410.13722
+- **Carlini 2021** - Extracting Training Data from LLMs - USENIX Security; arXiv:2012.07805
+- **Carlini 2023** - Poisoning Web-Scale Training Datasets is Practical - arXiv:2302.10149
+- **Zhang 2024** - Persistent Pre-training Poisoning of LLMs - arXiv:2410.13722

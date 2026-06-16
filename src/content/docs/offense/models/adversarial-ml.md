@@ -42,10 +42,10 @@ That single idea - move along the gradient of the loss - underlies the whole fam
 
 ### Canon
 
-- **Goodfellow 2014** — Explaining & Harnessing Adversarial Examples (FGSM) — arXiv:1412.6572
-- **Madry 2017** — Resistance to Adversarial Attacks (PGD) — arXiv:1706.06083
-- **Gu 2017** — BadNets - backdoor attacks — arXiv:1708.06733
-- **Tramèr 2016** — Stealing ML Models via Prediction APIs — USENIX Security
+- **Goodfellow 2014** - Explaining & Harnessing Adversarial Examples (FGSM) - arXiv:1412.6572
+- **Madry 2017** - Resistance to Adversarial Attacks (PGD) - arXiv:1706.06083
+- **Gu 2017** - BadNets - backdoor attacks - arXiv:1708.06733
+- **Tramèr 2016** - Stealing ML Models via Prediction APIs - USENIX Security
 
 **▸ For the organization**
 
@@ -84,6 +84,6 @@ A model file is a payload wrapped in a format people load without thinking. Scan
 
 ### Sources
 
-- **ReversingLabs 2025** — nullifAI - malicious models evading picklescan — reversinglabs.com, Feb 2025
-- **JFrog 2024** — Malicious HF model, silent backdoor — jfrog.com
-- **PyTorch / HF** — weights-only unpickler (default v2.6+); safetensors — safe model format
+- **ReversingLabs 2025** - nullifAI - malicious models evading picklescan - reversinglabs.com, Feb 2025
+- **JFrog 2024** - Malicious HF model, silent backdoor - jfrog.com
+- **PyTorch / HF** - weights-only unpickler (default v2.6+); safetensors - safe model format

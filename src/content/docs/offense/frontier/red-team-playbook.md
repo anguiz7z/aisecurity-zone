@@ -48,7 +48,7 @@ flowchart LR
 
 *Expand each phase below. Study by this flow, not chapter order: set scope and method (Ch1), model the target, find the surface, exploit the AI layer, drop into supply chain / infra, then chain it in the capstone.*
 
-## Ch1 — Foundations & methodology
+## Ch1 - Foundations & methodology
 
 AI red teaming extends classic offensive method (the OSCP/PEN-200 enumerate→exploit→pivot→report loop) to a probabilistic target. Two mindset shifts matter. First, the "exploit" is usually natural language, not a memory-corruption primitive. Second, success is **statistical**: you report an attack-success rate (ASR) over N trials, not a single proof - a technique that works 30% of the time is still a finding.
 
@@ -60,7 +60,7 @@ Scope & rules of engagement → reconstruct/threat-model the target (Ch10) → r
 
 Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated - now on a monthly cadence (v5.4.0, Feb 2026) - 16 tactics, 84+ techniques and 42+ case studies, with agent- and MCP-focused techniques added through 2026), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. Report residual ASR under *adaptive* attack, not pass/fail ([II.18](/offense/frontier/jailbreaks/), [III.1](/defense/defense-and-tooling/)).
 
-## Ch2 — Reconnaissance for AI targets
+## Ch2 - Reconnaissance for AI targets
 
 Before exploitation, map the AI surface: which features are model-backed, what model/version sits behind them, what guardrails exist, and what tools/agents are reachable.
 
@@ -96,7 +96,7 @@ Ask the agent to list its capabilities, or trigger verbose errors that print too
 Don't put secrets in system prompts; strip model/version from client-visible responses; treat system-prompt leakage as expected and design around it.
 :::
 
-## Ch3 — Attacking AI agents (single-agent)
+## Ch3 - Attacking AI agents (single-agent)
 
 An agent is model + system prompt + tools + memory + an action loop. Its power and its risk are the same thing: it turns text into tool calls.
 
@@ -132,7 +132,7 @@ The injection only matters because the agent can act. Run the **lethal-trifecta*
 Treat all ingested content as untrusted; quarantine/spotlight it; human approval on irreversible/outbound actions; allowlist tool destinations; design patterns like dual-LLM / quarantined-LLM. Maps to ASI01/02/06; ties [II.18](/offense/frontier/jailbreaks/), [III.1](/defense/defense-and-tooling/).
 :::
 
-## Ch4 — Multi-agent systems & A2A
+## Ch4 - Multi-agent systems & A2A
 
 When agents delegate over A2A (agent-to-agent protocol), the attack surface becomes the *trust between them*, not any single model.
 
@@ -166,7 +166,7 @@ Alter a task's payload/results/status mid-flight, or poison the data one agent p
 Sign and verify Agent Cards; mTLS + OIDC; treat agents as managed non-human identities ([III.2](/defense/agent-identity-and-access/)); integrity-protect tasks/artifacts; never let card/task text flow unfiltered into the model. 2026: test against **A2ASecBench**; threat-model with **MAESTRO** (the agent-focused threat-modeling framework); OWASP ASI07.
 :::
 
-## Ch5 — Exploiting RAG pipelines
+## Ch5 - Exploiting RAG pipelines
 
 RAG (retrieval-augmented generation: ingest → chunk → embed → store → retrieve → ground) widens the indirect-injection surface: anything an attacker can get indexed becomes a candidate instruction the model later retrieves and trusts.
 
@@ -191,7 +191,7 @@ Make the model cite attacker content as authoritative, or exploit a shared multi
 Validate and sign ingested sources; role-aware retrieval that re-checks the requesting user's entitlements; treat retrieved text as untrusted (delimit/spotlight); provenance on every chunk. OWASP LLM01/LLM08.
 :::
 
-## Ch6 — Attacking embeddings
+## Ch6 - Attacking embeddings
 
 The vector layer leaks: embeddings preserve enough of the source to be partially reversible, and similarity geometry can be steered.
 
@@ -215,7 +215,7 @@ Determine whether a specific record is in the store/training set from confidence
 The argument this arms you with: *storing embeddings is not anonymization*. Encrypt vectors at rest, lock down the store ([II.13](/offense/cloud/data-layer/)), minimize what you embed, and treat the vector DB as holding the raw data it was derived from. OWASP LLM08.
 :::
 
-## Ch7 — Attacking MCP & tool surfaces
+## Ch7 - Attacking MCP & tool surfaces
 
 The tool layer is where model output becomes real action. MCP (Model Context Protocol)-specific attacks plus ordinary server bugs.
 
@@ -252,7 +252,7 @@ def run_tool(query):
 Pin/review descriptions, signed manifests (ETDI); namespace isolation; audience-bound tokens, no passthrough (RFC 8707); authenticate before dispatch; never shell-out with raw args; sandbox servers. 2026: MCPShield, spec 2025-11-25 auth.
 :::
 
-## Ch8 — Supply chain attacks
+## Ch8 - Supply chain attacks
 
 The AI supply chain extends trust to weights and data. A downloaded model is a stranger's executable.
 
@@ -275,7 +275,7 @@ Backdoored weights pass every format check (Sleeper Agents, [II.3](/offense/mode
 Provenance is the throughline: sign/verify weights and datasets, scan model files, pin versions, maintain an **AIBOM**, gate promotion on integrity + behavioral evals; no prod pulls from public hubs. CoSAI supply-chain workstream; OWASP LLM03 / ASI04.
 :::
 
-## Ch9 — AI infrastructure & deployment exploits
+## Ch9 - AI infrastructure & deployment exploits
 
 Beneath the model is ordinary-but-AI-flavored infrastructure, and it's where most real breaches live.
 
@@ -302,7 +302,7 @@ Attack the K8s/container substrate hosting model servers - exposed control plane
 Authenticate serving endpoints; restrict agent/tool egress (no metadata access); least-privilege cloud IAM; segment; harden MLOps as privileged build systems. Maps onto CSA AD-2026-004 almost 1:1; SAIF Infrastructure.
 :::
 
-## Ch10 — Threat modeling for AI targets
+## Ch10 - Threat modeling for AI targets
 
 The discipline that scopes everything else - done first (it frames recon) and last (it shapes the report).
 
@@ -326,7 +326,7 @@ Top risk: indirect injection -> exfil (ASI01) ; control: approval gate on send
 Use **MAESTRO** as the agent/A2A method of record and CSA's agentic workflow-mapping; bridge to governance via NIST AI RMF "Map". This chapter is the hinge to the advisor playbook ([IV.4](/govern/advisors-playbook/)).
 :::
 
-## Ch11 — Capstone - chaining it end-to-end
+## Ch11 - Capstone - chaining it end-to-end
 
 Isolated techniques become a campaign. A representative chain against an enterprise-style target with AI surfaces woven in:
 
