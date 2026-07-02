@@ -5,7 +5,7 @@ description: "A living reference for securing modern AI systems - models, cloud,
 
 **One reference for securing the whole modern AI stack - models, cloud, retrieval, agents, the protocols that connect them, and the governance forming around them - organized around a single idea: the decisive boundary is the path from untrusted content in to privileged action out.**
 
-This is a working reference for securing modern AI systems - models, the cloud they run in, retrieval, agents, the protocols that connect them (MCP - Model Context Protocol, and A2A - Agent-to-Agent), coding agents, and the frontier-safety and governance regimes forming around them. It is compiled and maintained by **Iaroslav Mezin** as a living document, revised continuously as the field moves. It is written for a technically literate reader: security practitioners, red-teamers, AI and platform engineers, and advanced students. It assumes comfort with security fundamentals and a working mental model of how machine-learning systems behave.
+It is compiled and maintained by **Iaroslav Mezin** as a living document, revised continuously as the field moves, and written for a technically literate reader: security practitioners, red-teamers, AI and platform engineers, and advanced students. It assumes comfort with security fundamentals and a working mental model of how machine-learning systems behave.
 
 One idea organizes everything that follows. For modern AI systems the decisive security boundary is rarely the model's raw output - it is the path from **untrusted content in** to **privileged action out**. Read the whole document through five recurring boundaries:
 
@@ -18,7 +18,7 @@ One idea organizes everything that follows. For modern AI systems the decisive s
 Retrieval, browser agents, coding agents, MCP, and identity all turn out to be variations on the same theme once those five are held in view.
 
 :::note[How to use this]
-The sections run foundations → advanced, but each stands alone - jump via the contents below. The incident board ([II.15](/offense/frontier/incident-board/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them.
+The sections run foundations → advanced, but each stands alone - jump via the contents below. Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/). The incident board ([II.15](/offense/frontier/incident-board/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them.
 :::
 
 :::caution[Security, legal & privacy notice]

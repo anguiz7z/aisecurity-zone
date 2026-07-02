@@ -22,8 +22,14 @@ flowchart LR
   class D,TR,M t; class P,INF,O i;
 ```
 
-*Training (amber) is rare and costly; inference (teal) is constant. The security relevance is immediate: attacks that poison *data* attach at training, while injection and extraction attack *inference* - the same two-coordinate idea as the lifecycle map in [I.8](/foundations/attack-surface-and-lifecycle/).*
+*Training (amber) is rare and costly; inference (teal) is constant. The security relevance is immediate: attacks that poison *data* attach at training, while injection and extraction attack *inference* - the same two-coordinate idea as the lifecycle map in [I.7](/foundations/attack-surface-and-lifecycle/).*
+
+Concretely: *training-phase* attacks include web-scale data poisoning and Sleeper-Agent backdoors ([II.2](/offense/models/data-and-privacy-attacks/)); *inference-phase* attacks include prompt injection, jailbreaks, and training-data extraction ([II.1](/offense/models/llm-attack-surface/)). Everything in Part II hangs off which of these two phases it touches.
 
 :::note[The mental hook: a model is a file]
 The trained model is literally a file of numbers you load and run. That single fact powers a whole threat class - if you can tamper with the file, or with the data that produced it, you change behavior without touching a line of application code. Hold this when you reach supply-chain attacks ([II.12](/offense/cloud/supply-chain/)) and Sleeper Agents ([II.3](/offense/models/llm-attack-surface/)).
+:::
+
+:::caution[What the file actually is]
+Weights ship as `.safetensors` (a zero-code tensor container - safe to load), as legacy PyTorch `.bin` / `.pt` / `.ckpt` pickles, or as GGUF for `llama.cpp`. The legacy pickle formats execute arbitrary Python on load via `__reduce__` - so an attacker who swaps the file achieves code execution the instant you call `torch.load()`, no model behavior needed. That is the concrete basis of the model-file supply-chain threat in [II.12](/offense/cloud/supply-chain/); tools like `fickling` and `modelscan` scan for it, covered there.
 :::

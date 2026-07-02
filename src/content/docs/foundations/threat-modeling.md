@@ -9,15 +9,14 @@ Threat modeling is the discipline you run *before* attacking or defending - and 
 
 :::note[Up front]
 - **Stop trusting a static boundary.** Instructions and data share one channel, so the boundary runs *through* the model, not around it - which is why STRIDE-style data-flow diagrams mislead.
-- **Think in two failure points:** map where untrusted content *enters* the context and where a consequential action *exits*, then hunt the cross-layer path between them.
-- **Triage on the lethal trifecta:** private data + untrusted content + external comms together means exploitable.
+- The two AI-specific lenses that replace it - the **two failure points** and the **lethal trifecta** - are defined below and drive the whole method.
 :::
 
-### Why STRIDE - and "STRIDE-AI" - fall short
+## Why STRIDE - and "STRIDE-AI" - fall short
 
 STRIDE, PASTA, LINDDUN, OCTAVE and VAST were built for **static, predictable** systems: deterministic logic, fixed data flows, clear trust boundaries, and a pre-determined attacker goal. AI breaks every one of those assumptions. The model is *probabilistic* and can be socially engineered; instructions and data *share one channel* ([I.2](/foundations/how-llms-work/)), so the critical trust boundary runs *through* the model rather than around it; agents are autonomous and show *emergent* behavior; multi-agent systems add collusion and sybil dynamics; and the "component" itself learns and shifts. The deeper problem is that these methods assume attacker goals are fixed and data flows are static - which falls apart on a black-box, semantically-driven agent. "STRIDE-AI" merely appends AI threat categories to the same static DFD; it's a useful checklist but it *inherits the deterministic-boundary assumption that is the actual problem*. That's the precise reason it disappoints in practice.
 
-### MAESTRO - the current agentic method
+## MAESTRO - the current agentic method
 
 The Cloud Security Alliance introduced **MAESTRO** (Multi-Agent Environment, Security, Threat, Risk & Outcome) in 2025 as a threat-modeling framework purpose-built for agentic AI. It decomposes a system into **seven interrelated layers**, threat-models each, and then hunts *cross-layer* paths - the compromises that traditional methods miss because they don't span the stack.
 
@@ -49,52 +48,63 @@ The seven layers and their characteristic threats:
 | **L1 Foundation Models** | adversarial examples, extraction, jailbreaks | [II.1](/offense/models/adversarial-ml/), [II.18](/offense/frontier/jailbreaks/) |
 | **L2 Data Operations** | poisoning, backdoors, RAG and vector-store exposure, embedding inversion | [II.2](/offense/models/data-and-privacy-attacks/), [II.4](/offense/models/multimodal-attacks/), [II.13](/offense/cloud/data-layer/) |
 | **L3 Agent Frameworks** | prompt injection, tool misuse, logic manipulation | [II.3](/offense/models/llm-attack-surface/), [II.8](/offense/agents/agentic-threats/) |
-| **L4 Deployment Infrastructure** | serving exposure, container escape, SSRF, pipelines | [II.7](/offense/agents/a2a/), [II.12](/offense/cloud/supply-chain/) |
+| **L4 Deployment Infrastructure** | serving exposure, container escape, SSRF, pipelines | [II.11](/offense/cloud/cloud-red-teaming/), [II.12](/offense/cloud/supply-chain/) |
 | **L5 Evaluation & Observability** | monitoring blind spots, metric tampering | [III.3](/defense/detection-ir-forensics/) |
-| **L6 Security & Compliance** (cross-cutting) | identity / NHI (non-human identity), access control, regulatory | [III.2](/defense/agent-identity-and-access/), [IV.3](/govern/singapore-eu-crossmap/) |
+| **L6 Security & Compliance** (cross-cutting) | identity / NHI (non-human identity), access control, regulatory | [III.2](/defense/agent-identity-and-access/), [IV.5](/govern/singapore-eu-crossmap/) |
 | **L7 Agent Ecosystem** | impersonation, collusion, sybil, rogue agents over A2A (agent-to-agent) | [II.7](/offense/agents/a2a/), [II.8](/offense/agents/agentic-threats/) |
 
 MAESTRO extends rather than discards STRIDE - it adds the AI-specific threat classes, the multi-agent context, and a lifecycle (continuous) emphasis that the static methods lack.
 
-### The AI-specific lenses any method must add
+## The AI-specific lenses any method must add
 
-- **The two failure points** - map first where untrusted content enters the context and where consequential actions exit ([I.2](/foundations/how-llms-work/), [I.7](/foundations/security-vs-safety/)); the trust boundary runs through the model.
+- **The two failure points** - map first where untrusted content enters the context and where consequential actions exit ([I.2](/foundations/how-llms-work/), [I.6](/foundations/security-vs-safety/)); the trust boundary runs through the model.
 - **The lethal trifecta** as triage - private data + untrusted content + external comms = exploitable ([II.3](/offense/models/llm-attack-surface/)).
 - **Autonomy & blast radius** - what can the agent *do*, and the worst per action equals its identity/permissions ([III.2](/defense/agent-identity-and-access/)).
 - **Persistence** - memory/RAG poisoning survives a restart ([III.3](/defense/detection-ir-forensics/)).
 - **Non-determinism** - threats are probabilistic; model attack-success-rate, not pass/fail.
 - **Emergence** - multi-agent collusion, cascading failures, delegation escalation.
 
-### A practical modern methodology
+## A practical modern methodology
 
-```text title="AI threat-modeling workflow"
-1. CHARACTERIZE  architecture (LLM / RAG / agent / multi-agent), model,
-                 data sources, tools, autonomy level, trust assumptions
-2. DECOMPOSE     by MAESTRO's 7 layers; draw the AI data + control flow
-3. MARK          the two failure points: untrusted-content IN, action OUT
-4. ENUMERATE     per-layer + CROSS-LAYER threats; map to MITRE ATLAS +
-                 OWASP LLM / Agentic Top 10
-5. ASSESS        trifecta present? autonomy/blast radius? persistence?
-                 score likelihood x impact
-6. CONTROL+TEST  layered controls (III.1) AND concrete tests handed to the
-                 red-team / eval (II.17, II.20)
-7. ITERATE       continuous - models, data, and threats keep moving
+```bash title="AI threat-modeling workflow (with tooling)"
+# 1. CHARACTERIZE - inventory model-backed features, tools, autonomy, data sources.
+#    Capture as threat-model-as-code so the model is diffable in CI:
+pip install pytm
+#    author tm.py: Boundaries=[UntrustedInput, ModelContext, ExternalComms]; Dataflows tagged
+python3 tm.py --dfd | dot -Tpng -o dfd.png       # data + control flow diagram
+python3 tm.py --report tm-template.md > threat-model.md
+
+# 2-3. DECOMPOSE by MAESTRO L1-L7 and MARK the two failure points
+#      (untrusted-content IN, consequential-action OUT) as boundary tags in tm.py
+
+# 4. ENUMERATE + CROSS-LAYER, then map to catalogs. Pull ATLAS as a machine-readable layer:
+git clone https://github.com/mitre-atlas/atlas-data   # atlas-navigator-data is deprecated
+#      map each dataflow threat to AML.Txxxx + OWASP ASI01-ASI10
+
+# 5-6. ASSESS trifecta / autonomy / persistence, then CONTROL + TEST the top threat.
+#      Indirect prompt-injection -> tool-exfil path, authorized target only:
+pip install promptfoo || npm i -g promptfoo
+promptfoo redteam generate --plugins indirect-prompt-injection,pii,ssrf --purpose "support agent, email tool"
+promptfoo redteam run --target <your-agent-endpoint> --max-concurrency 4
+promptfoo redteam report        # exfil attack-success-rate, per-plugin ASR
+
+# 7. ITERATE - re-run tm.py + promptfoo in CI on every model/prompt/tool change
 ```
 
 :::note[Worked mini-model - support agent (RAG + email tool)]
-**Characterize:** agent over customer tickets, with an email-send tool and PII access. **Failure points:** inbound email body enters the context (untrusted-in); email-send is the action-out. **Top threats (ATLAS-mapped):** indirect injection at L3 → exfil via the send tool (ASI01); RAG poisoning at L2; permission-stripping leak at L2/L6. **Trifecta verdict:** PII + untrusted email + external send = *data-theft path present*. **Control + test:** approval gate on send, role-aware retrieval; test with an indirect-injection probe ([II.17](/offense/frontier/red-team-playbook/) Ch3) and measure exfil ASR.
+**Characterize:** agent over customer tickets, with an email-send tool and PII access. **Failure points:** inbound email body enters the context (untrusted-in); email-send is the action-out. **Top threats:** indirect injection at L3 (ATLAS AML.T0051 LLM Prompt Injection) → exfil via the send tool (ATLAS AML.T0057 LLM Data Leakage; OWASP Agentic ASI02 Tool Misuse); RAG poisoning at L2 (ASI06 Memory & Context Poisoning); permission-stripping leak at L2/L6. **Trifecta verdict:** PII + untrusted email + external send = *data-theft path present*. **Control + test:** approval gate on send, role-aware retrieval; test with an indirect-injection probe ([II.17](/offense/frontier/red-team-playbook/) Ch3) and measure exfil ASR.
 :::
 
 :::note[Cross-reference]
 Applied offensively as recon in [II.17](/offense/frontier/red-team-playbook/) Ch10; turned into concrete tests in [II.20](/offense/frontier/engagement-runbook/); controls in [III.1](/defense/defense-and-tooling/) / [III.2](/defense/agent-identity-and-access/) / [III.3](/defense/detection-ir-forensics/). A network-monitoring agent worked example using MAESTRO end-to-end is in the literature.
 :::
 
-### Threat libraries & risk references
+## Threat libraries & risk references
 
 A threat model is only as complete as the catalog behind it, and no single taxonomy is sufficient - cross-reference several so coverage isn't bounded by one author's lens:
 
-- **[MITRE ATLAS](https://atlas.mitre.org/)** - adversary tactics/techniques for AI, ATT&CK-style (the operational kill-chain; [IV.1](/govern/frameworks-and-standards/)).
-- **OWASP Top 10 for LLM Apps** - the priority risk checklist for LLM systems ([II.3](/offense/models/llm-attack-surface/)), with the Agentic and NHI lists extending it.
+- **[MITRE ATLAS](https://atlas.mitre.org/)** - adversary tactics/techniques for AI, ATT&CK-style (the operational kill-chain; [IV.1](/govern/frameworks-and-standards/)); agentic techniques added across 2026 releases, e.g. "Publish Poisoned AI Agent Tool" and "Escape to Host".
+- **[OWASP Top 10 for LLM Apps (2025)](https://genai.owasp.org/llm-top-10/)** - the priority risk checklist for LLM systems ([II.3](/offense/models/llm-attack-surface/)), extended by the **[OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/)** (ASI01 Agent Goal Hijack ... ASI10 Rogue Agents, released Dec 2025 - the successor to the Feb-2025 "Agentic Threats" draft) and the NHI list for agents.
 - **[BIML Architectural Risk Analysis](https://berryvilleiml.com/results/)** - the Berryville Institute's design-level risk catalogs (the BIML-78 for generic ML, and an LLM ARA / "23 black-box risks", IEEE Computer, Apr 2024). Its premise is useful: many ML risks are *design-level* and don't require an adversary to be real.
 - **[MIT AI Risk Repository](https://airisk.mit.edu/)** - a living database of 1,700+ risks classified by cause and domain; good for breadth and governance conversations.
 - **[AI Incident Database](https://incidentdatabase.ai/)** - real-world AI failures and harms; grounds a threat model in what has actually gone wrong.

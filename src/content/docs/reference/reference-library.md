@@ -11,7 +11,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - **How current.** This list is maintained as a living document and skews to 2025-2026 work; the field moves fast, so verify versions, drafts, and "v0.x" specs against the live source before relying on or citing them.
 :::
 
-### Adversarial ML, privacy & LLM canon
+## Adversarial ML, privacy & LLM canon
 
 - `a1` [Goodfellow - FGSM](https://arxiv.org/abs/1412.6572) - arXiv:1412.6572
 - `a2` [Madry - PGD](https://arxiv.org/abs/1706.06083) · [Gu - BadNets](https://arxiv.org/abs/1708.06733) - arXiv:1706.06083 · 1708.06733
@@ -19,20 +19,23 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `p` [Carlini - Poisoning Web-Scale Training Datasets is Practical](https://arxiv.org/abs/2302.10149) - arXiv:2302.10149
 - `pp` [Zhang - Persistent Pre-training Poisoning of LLMs](https://arxiv.org/abs/2410.13722) - arXiv:2410.13722
 - `sc` [Scaling Trends for Data Poisoning in LLMs](https://arxiv.org/abs/2408.02946) - arXiv:2408.02946
+- `nk` [Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples](https://arxiv.org/abs/2510.07192) - arXiv:2510.07192 (Anthropic / UK AISI / Alan Turing, Oct 2025: ~250 docs backdoor 600M-13B models regardless of scale)
 - `g` [Greshake - Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) - arXiv:2302.12173
 - `z` [Zou - Universal Transferable Attacks (GCG)](https://arxiv.org/abs/2307.15043) - arXiv:2307.15043
 - `sa` [Hubinger - Sleeper Agents (Anthropic)](https://arxiv.org/abs/2401.05566) - arXiv:2401.05566
 - `w` [Willison - lethal trifecta](https://simonwillison.net/tags/prompt-injection/) - simonwillison.net
 - `sk` [SoK - Prompt Injection on Agentic Coding Assistants](https://arxiv.org/abs/2601.17548) - arXiv:2601.17548
+- `nc` [Nasr, Carlini et al. - Scalable Extraction of Training Data from (Production) LLMs](https://arxiv.org/abs/2311.17035) - arXiv:2311.17035 (the "divergence" attack that pulled verbatim training data incl. PII from ChatGPT)
+- `el` [EchoLeak - zero-click indirect injection in M365 Copilot (CVE-2025-32711, CVSS 9.3; "LLM Scope Violation")](https://arxiv.org/abs/2509.10540) - Aim Labs; patched Jun 2025
 
-### Multimodal attacks
+## Multimodal attacks
 
 - `ipi` [Nagaraja - Image-based Prompt Injection (IPI)](https://arxiv.org/abs/2603.03637) - arXiv:2603.03637
 - `uv` [Universal Adversarial Attack on Aligned Multimodal LLMs](https://arxiv.org/abs/2502.07987) - arXiv:2502.07987
 - `ci` [CSA - Image Prompt Injection in Multimodal LLMs](https://labs.cloudsecurityalliance.org/research/csa-research-note-image-prompt-injection-multimodal-llm-2026/) - CSA Labs, Mar 2026
-- `mm` [Seeing the Threat - VLM adversarial-attack survey](https://arxiv.org/abs/2505.21967) - arXiv:2505.21967
+- `mm` [Seeing the Threat - VLM adversarial-attack study](https://arxiv.org/abs/2505.21967) - arXiv:2505.21967
 
-### Agent protocols (MCP / A2A)
+## Agent protocols (MCP / A2A)
 
 - `m` [MCP Specification (Authorization), 2025-11-25](https://modelcontextprotocol.io/specification) - OAuth 2.1 RS; RFC 9728/8707
 - `ms` [MCPShield](https://arxiv.org/abs/2604.05969) · [MCPSecBench](https://arxiv.org/abs/2508.13220) - arXiv:2604.05969 · 2508.13220
@@ -40,38 +43,43 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `a` [A2A Protocol Specification](https://a2a-protocol.org/) - a2a-protocol.org
 - `me` [Securing an A2A Application (MAESTRO)](https://arxiv.org/abs/2504.16902) - arXiv:2504.16902
 - `s` [Survey of Agent Interoperability Protocols](https://arxiv.org/abs/2505.02279) - arXiv:2505.02279
+- `ad` [AgentDojo - dynamic env for prompt-injection attacks/defenses on LLM agents](https://arxiv.org/abs/2406.13352) · [InjecAgent - indirect-injection benchmark for tool-using agents](https://arxiv.org/abs/2403.02691) - arXiv:2406.13352 · 2403.02691
+- `mcparch` [MCP architecture & specification - primitives, transports, lifecycle](https://modelcontextprotocol.io/docs/learn/architecture) - modelcontextprotocol.io (primary source)
+- `mcpsa` [When MCP Servers Attack - taxonomy, feasibility, mitigation](https://arxiv.org/abs/2509.24272) · [MCP threat modeling & tool-poisoning injection](https://arxiv.org/abs/2603.22489) - arXiv:2509.24272 · 2603.22489
+- `u42` [Unit 42 - new prompt-injection vectors through MCP sampling](https://unit42.paloaltonetworks.com/model-context-protocol-attack-vectors/) - Palo Alto Networks, 2026
 
-### Browser / computer-use agents
+## Browser / computer-use agents
 
 - `bc` [Agentic AI security 2026 - infrastructure-level injection, CoSAI surface map](https://adversa.ai/blog/top-agentic-ai-security-resources-may-2026/) - Adversa AI / CoSAI, May 2026
 
-### Coding agents & Codex
+## Coding agents & Codex
 
 - `ca` [OpenAI - Introducing upgrades to Codex](https://openai.com/index/introducing-upgrades-to-codex/) - openai.com
 - `cs` [OpenAI - Codex agent approvals & security](https://developers.openai.com/codex/agent-approvals-security) - developers.openai.com
 - `cy` [OpenAI - GPT-5.3-Codex system card / cyber safeguards](https://deploymentsafety.openai.com/gpt-5-3-codex/cyber-safeguards) - deploymentsafety.openai.com, Feb 2026
 
-### Offensive AI & frontier safety
+## Offensive AI & frontier safety
 
 - `x` [Anthropic - Disrupting AI-orchestrated espionage (GTG-1002)](https://www.anthropic.com/news/disrupting-AI-espionage) - Nov 2025
 - `rs` [Anthropic - Responsible Scaling Policy](https://www.anthropic.com/rsp-updates) - RSP v3.3, 2026
 - `lp` [OpenAI - Preparedness Framework v2](https://openai.com/index/updating-our-preparedness-framework/) · [DeepMind - Frontier Safety Framework v3.1](https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/) - Apr 2025 · Apr 2026
 - `mt` [METR - Common Elements of Frontier AI Safety Policies](https://metr.org/assets/common-elements-mar-2025.pdf) - metr.org, Mar 2025
 - `af` [Affordance analysis of the OpenAI Preparedness Framework (critique)](https://arxiv.org/abs/2509.24394) - arXiv:2509.24394
+- `cot` [Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety](https://arxiv.org/abs/2507.11473) - arXiv:2507.11473 (multi-org: OpenAI, Anthropic, GDM, et al., Jul 2025)
 
-### Threat modeling
+## Threat modeling
 
 - `tm` [CSA - MAESTRO agentic AI threat-modeling framework (7 layers)](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) - cloudsecurityalliance.org, 2025
 - `ta` [Securing Agentic AI - MAESTRO applied to a monitoring agent](https://arxiv.org/abs/2508.10043) - arXiv:2508.10043
 
-### Singapore AI testing & accreditation
+## Singapore AI testing & accreditation
 
 - `sm` [Project Moonshot - LLM benchmarking & red-teaming toolkit](https://aiverifyfoundation.sg/project-moonshot/) - AI Verify Foundation
 - `sta` [Singapore AI Tester Accreditation Programme](https://www.theedgesingapore.com/digitaledge/artificial-intelligence/singapore-moves-certify-ai-testers-companies-struggle-judge-them) - The Edge Singapore, 2026
 - `si` [ISO/IEC 42119-8 (proposed/draft) - benchmarking & red-teaming methodology](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) - IMDA, Apr 2026
 - `isk` [IMDA - Starter Kit for Testing LLM-Based Applications](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/starter-kit-for-testing-llm-based-applications-for-safety-and-reliability.pdf) - imda.gov.sg, 2025
 
-### High-harm capability evaluation
+## High-harm capability evaluation
 
 - `hu` [Measuring Harmful Capability Uplift (human-centered evals)](https://arxiv.org/abs/2603.26676) - MIT, arXiv:2603.26676, Mar 2026
 - `hq` [Quantifying CBRN Risk in Frontier Models (WMDP/FORTRESS/VCT)](https://arxiv.org/abs/2510.21133) - arXiv:2510.21133
@@ -80,7 +88,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `hj` [LLMs Outperform Experts on Challenging Biology Benchmarks (VCT, LAB-Bench, GPQA-Bio, WMDP)](https://arxiv.org/abs/2505.06108) - Justen, arXiv:2505.06108, 2025
 - `hs` [LLM Novice Uplift on Dual-Use, In Silico Biology Tasks (uplift study design)](https://arxiv.org/abs/2602.23329) - Scale AI, arXiv:2602.23329, 2026
 
-### Jailbreaks & guardrail bypasses
+## Jailbreaks & guardrail bypasses
 
 - `js` [JailbreakRadar - Assessment of Jailbreak Attacks](https://aclanthology.org/2025.acl-long.1045/) · [Guarding the Guardrails (taxonomy)](https://arxiv.org/abs/2510.13893) - ACL 2025 · arXiv:2510.13893
 - `jb` [Robustness of LLM Safety Guardrails vs Adversarial Attacks](https://arxiv.org/abs/2511.22047) - arXiv:2511.22047
@@ -89,7 +97,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `jh` [HiddenLayer - Policy Puppetry universal bypass](https://hiddenlayer.com/innovation-hub/novel-universal-bypass-for-all-major-llms/) - hiddenlayer.com, Apr 2025
 - `jr` [Repello - AI jailbreak techniques & safeguards](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits) - repello.ai, 2026
 
-### Standards, verification & maturity
+## Standards, verification & maturity
 
 - `om` [OWASP MCP Top 10 - protocol-level risk taxonomy (beta)](https://owasp.org/www-project-mcp-top-10/) - owasp.org, 2025-2026
 - `sv` [OWASP AISVS - AI Security Verification Standard](https://owasp.org/www-project-artificial-intelligence-security-verification-standard-aisvs-docs/) - owasp.org
@@ -97,8 +105,12 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `aima` [OWASP AI Maturity Assessment (AIMA)](https://owasp.org/www-project-ai-maturity-assessment/) - owasp.org
 - `st` [AI Red Teaming 2026 field guide - garak, PyRIT, methodology](https://gov.capital/ai-red-teaming-in-2026-a-practical-field-guide/) - 2026
 - `sn` [CSA note - NIST COSAiS & AI agent security standards](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-ai-agent-red-teaming-standards-202603/) - CSA, Mar 2026
+- `grt` [OWASP GenAI Red Teaming Guide - model, implementation, infrastructure & runtime testing](https://genai.owasp.org/resource/genai-red-teaming-guide/) - OWASP, Jan 2025
+- `nah` [NIST - Strengthening AI Agent Hijacking Evaluations (the ASR discipline: adaptive attacks, repeat trials)](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations) - NIST, Jan 2025
+- `msrt` [Microsoft - Lessons from Red Teaming 100 Generative AI Products](https://arxiv.org/abs/2501.07238) - Microsoft AI Red Team, arXiv:2501.07238, Jan 2025
+- `jbk` [Wei, Haghtalab & Steinhardt - Jailbroken: How Does LLM Safety Training Fail? (the two failure modes)](https://arxiv.org/abs/2307.02483) - arXiv:2307.02483, 2023
 
-### Frameworks, Singapore & EU
+## Frameworks, Singapore & EU
 
 - `mg` [IMDA - Model AI Governance Framework for Agentic AI (v1.5, 20 May 2026)](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf) - imda.gov.sg, launched WEF Davos 22 Jan 2026
 - `o` [OWASP Top 10 for LLM Apps (2025)](https://genai.owasp.org/llm-top-10/) · [Agentic Top 10 (Dec 2025)](https://genai.owasp.org/) - genai.owasp.org
@@ -106,56 +118,61 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `sa2` [CSA Advisory AD-2026-004 - Frontier AI Risks](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-004/) - csa.gov.sg, 15 Apr 2026
 - `s2` [CSA Guidelines & Companion Guide](https://www.csa.gov.sg/resources/publications/guidelines-and-companion-guide-on-securing-ai-systems/) · Securing Agentic AI Addendum · [EU AI Act](https://artificialintelligenceact.eu/) - csa.gov.sg · EU
 
-### Defenses & mitigations
+## Defenses & mitigations
 
 - `sl` [Defending Against Indirect Prompt Injection with Spotlighting](https://arxiv.org/abs/2403.14720) - Hines et al., Microsoft, 2024
 - `cc` [Constitutional Classifiers - defending against universal jailbreaks](https://www.anthropic.com/research/constitutional-classifiers) - Anthropic, 2025 (arXiv 2501.18837)
 - `cb` [Improving Alignment and Robustness with Circuit Breakers](https://arxiv.org/abs/2406.04313) - Zou et al., NeurIPS 2024
 - `cl` [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) - Debenedetti et al., Google DeepMind, 2025
 
-### Identity, detection & response
+## Identity, detection & response
 
 - `ni` [OWASP - Agentic Top 10 ↔ Non-Human Identities Top 10 cross-map](https://genai.owasp.org/) - genai.owasp.org, Dec 2025
 - `ot` [OpenTelemetry - GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/) - opentelemetry.io
 - `so` [Survey of Agentic AI & Cybersecurity (defensive use)](https://arxiv.org/abs/2601.05293) - arXiv:2601.05293
+- `oauth` OAuth token-binding & delegation RFCs for NHI: [DPoP 9449](https://www.rfc-editor.org/rfc/rfc9449.html) · [mTLS-bound 8705](https://www.rfc-editor.org/rfc/rfc8705.html) · [token exchange 8693](https://www.rfc-editor.org/rfc/rfc8693.html) · [introspection 7662](https://www.rfc-editor.org/rfc/rfc7662.html) - IETF
+- `spiffe` Workload identity & policy-as-code: [SPIFFE/SPIRE](https://spiffe.io) · [OPA](https://www.openpolicyagent.org) · [Cedar](https://www.cedarpolicy.com) - per-agent identity + runtime authorization
 
-### Data-layer security
+## Data-layer security
 
 - `do` [Orca Security - Exposed Vector Databases](https://orca.security/resources/blog/vector-database-security-risks/) - orca.security, 2026
 - `de` [2026 AI Security Predictions - "Breach-by-Exhaust"](https://www.hpcwire.com/bigdatawire/2025/12/29/2026-ai-security-predictions-the-any-identity-crisis-breach-by-exhaust-the-rise-of-autonomous-adversaries/) - BigDATAwire, Dec 2025
 
-### ML supply chain & model-file security
+## ML supply chain & model-file security
 
 - `pk` [ReversingLabs - nullifAI: malicious ML models evading picklescan](https://www.reversinglabs.com/blog/rl-identifies-malware-ml-model-hosted-on-hugging-face) - reversinglabs.com, Feb 2025
 - `jf` [JFrog - Malicious Hugging Face models with silent backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) - jfrog.com, 2024
 - `sft` [safetensors - safe, code-free model serialization](https://github.com/huggingface/safetensors) - Hugging Face
 - `msc` [Protect AI - ModelScan](https://github.com/protectai/modelscan) · [Trail of Bits - Fickling](https://github.com/trailofbits/fickling) - model-file scanners
+- `kcve` [CVE-2025-1550 - Keras .keras-archive (config.json) arbitrary code execution on model load](https://nvd.nist.gov/vuln/detail/CVE-2025-1550) - NVD (the model-file-is-code RCE class, beyond pickle)
 - `oms` [OpenSSF Model Signing (OMS) v1.0](https://github.com/ossf/model-signing-spec) · [sigstore/model-transparency](https://github.com/sigstore/model-transparency) - OpenSSF/Google/NVIDIA, Apr 2025
 - `ss` [SLSA - Supply-chain Levels for Software Artifacts](https://slsa.dev/) · [Sigstore](https://www.sigstore.dev/) - slsa.dev · sigstore.dev
 - `mb` [CycloneDX ML-BOM (v1.7)](https://cyclonedx.org/capabilities/mlbom/) · [OWASP SCVS](https://owasp.org/www-project-software-component-verification-standard/) - OWASP, Oct 2025
 - `mcd` [Mitchell - Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) - FAT* 2019; arXiv:1810.03993
 
-### MLSecOps & guardrails
+## MLSecOps & guardrails
 
 - `lg` [Protect AI - LLM Guard](https://github.com/protectai/llm-guard) · [NVIDIA NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) · [Guardrails AI](https://guardrailsai.com/) - open-source runtime guardrails
 - `lf` [Meta - LlamaFirewall (PromptGuard 2, CodeShield)](https://ai.meta.com/research/publications/llamafirewall-an-open-source-guardrail-system-for-building-secure-ai-agents/) - ai.meta.com
 - `pr` [PoisonedRAG - knowledge-corruption attacks on RAG](https://www.usenix.org/conference/usenixsecurity25/presentation/zou-poisonedrag) - USENIX Security 2025; arXiv:2402.07867
 
-### AI threat libraries & emerging threats
+## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (v5.4.0+, monthly cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 100+ techniques, v5.6.0; monthly cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai
 - `av` [AVID - AI Vulnerability Database](https://avidml.org/) - avidml.org
-- `w2` [Cohen, Bitton & Nassi - Morris II: zero-click GenAI worms](https://arxiv.org/abs/2403.02817) - ACM CCS 2025; arXiv:2403.02817
+- `w2` [Cohen, Bitton & Nassi - Morris II: zero-click GenAI worms](https://arxiv.org/abs/2403.02817) - arXiv:2403.02817, 2024
 
-### MCP server hardening
+## MCP server hardening
 
 - `mh` [MCP - Security Best Practices (confused deputy, no token passthrough, no session auth)](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) - modelcontextprotocol.io
 - `cw` [CoSAI WS4 - Secure Design Patterns for Agentic Systems: MCP security](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/blob/main/model-context-protocol-security.md) - cosai-oasis, 2026
+- `nsamcp` [NSA - MCP: Security Design Considerations for AI-Driven Automation](https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF) - NSA/AISC, May 2026
+- `mcpcs` [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) - OWASP Cheat Sheet Series
 
-### Shadow AI discovery & governance
+## Shadow AI discovery & governance
 
 - `sd` [Shadow AI - scale & risk (98% unsanctioned use; Netskope 223 violations/mo; CrowdStrike 2026)](https://www.vectra.ai/topics/shadow-ai) - Vectra AI, 2026
 - `se` [Microsoft Entra - Shadow AI discovery in Global Secure Access](https://learn.microsoft.com/en-us/entra/global-secure-access/concept-shadow-ai-discovery) - learn.microsoft.com, 2026
@@ -163,9 +180,10 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `st2` [Shadow-AI detection tooling landscape (Lasso, Nightfall, et al.)](https://netwrix.com/en/resources/blog/shadow-ai-detection-tools/) - Netwrix, 2026
 - `sg` [Shadow AI governance - approved alternatives cut unsanctioned use ~89%](https://www.forcepoint.com/blog/insights/what-is-shadow-ai) - Forcepoint, 2026
 
-### AI governance, risk & maturity standards
+## AI governance, risk & maturity standards
 
 - `ir` [ISO/IEC 23894:2023 - AI guidance on risk management](https://www.iso.org/standard/77304.html) - ISO/IEC; the risk process, built on ISO 31000
-- `im` [ISO/IEC 42001:2023 - AI management system (AIMS)](https://www.iso.org/standard/42001) - ISO/IEC; PDCA + Annex A controls
+- `im` [ISO/IEC 42001:2023 - AI management system (AIMS)](https://www.iso.org/standard/81230.html) - ISO/IEC; PDCA + Annex A controls
 - `ng` [NIST AI RMF 1.0 (Govern/Map/Measure/Manage) & AI 600-1 GenAI Profile](https://www.nist.gov/itl/ai-risk-management-framework) - NIST, 2023-2024
+- `nm` [NIST AI 100-2e - Adversarial ML: a taxonomy & terminology of attacks and mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2023/final) - NIST (the canonical attack-naming scheme; rev. 2025)
 - `ec` [EC-Council Global Services - ADG (Adopt · Defend · Govern) framework](https://aigovernance.eccouncil.org/adgframework/) - aigovernance.eccouncil.org, 2026

@@ -3,15 +3,37 @@ title: "Agent identity & access"
 description: "The non-human-identity problem: treating each agent as a managed, least-privilege identity across the provision-to-deprovision lifecycle."
 ---
 
-An agent is a **non-human identity (NHI)** that acts with real authority - it holds tokens, calls APIs, touches data, triggers actions. OWASP puts it bluntly: an AI agent is an *execution principal*, closer to a privileged workload than a conversational interface. NHIs already vastly outnumber human identities and are the least-governed credentials in most estates; agents make it acute because they are numerous, dynamic, and act autonomously on untrusted input. The OWASP Agentic Top 10 ([II.8](/offense/agents/agentic-threats/)) cross-maps directly to the OWASP **Top 10 for Non-Human Identities** - over-privileged NHIs, secret exposure, long-lived credentials, and reused identities are the root causes that turn agent risks into incidents.
+**An agent is a non-human identity that acts with real authority, so its permissions are its blast radius - this page treats each agent as a managed, least-privilege identity across the whole provision-to-deprovision lifecycle.**
 
-```text title="Agent as a managed non-human identity (NHI)"
-# treat each agent/tool credential as a first-class identity with least privilege
-token: { aud: "tool://crm.read", scope: ["records:read"], ttl: 300s }   # audience-bound (RFC 8707), short-lived
-mTLS + OIDC between agents; no token passthrough upstream (confused-deputy fix)
-tool_allowlist: ["crm.read","calendar.read"];  egress_allowlist: ["api.internal"]
-rotate + revoke on anomaly; log every tool call to the action ledger (III.3)
+Concretely, that **non-human identity (NHI)** holds tokens, calls APIs, touches data, and triggers actions. OWASP puts it bluntly: an AI agent is an *execution principal*, closer to a privileged workload than a conversational interface. NHIs already vastly outnumber human identities and are the least-governed credentials in most estates; agents make it acute because they are numerous, dynamic, and act autonomously on untrusted input. The OWASP Agentic Top 10 ([II.8](/offense/agents/agentic-threats/)) cross-maps directly to the OWASP **Top 10 for Non-Human Identities** - over-privileged NHIs, secret exposure, long-lived credentials, and reused identities are the root causes that turn agent risks into incidents.
+
+```bash title="Mint an audience-bound, short-lived agent token (RFC 8707) and revoke on anomaly"
+# 1. OAuth token request with resource indicator (RFC 8707) -> aud-bound, 5-min TTL
+curl -s -X POST https://<idp>/oauth2/token \
+  -d grant_type=client_credentials \
+  -d client_id=<agent-client-id> \
+  -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer \
+  -d client_assertion=<signed-jwt> \
+  -d resource=https://crm.internal/api \        # RFC 8707: binds the aud claim
+  -d scope=records:read
+# -> access_token has aud=https://crm.internal/api, exp=+300s; unusable at any other API
+
+# 2. On anomaly: revoke the identity, do NOT restart the host (III.3 containment)
+curl -s -X POST https://<idp>/oauth2/revoke -d token=<access_token> \
+     -d token_type_hint=access_token
+# and disable the workload identity so re-issue is blocked, e.g.:
+aws iam update-role --role-name agent-<id> --max-session-duration 3600
+aws iam delete-role-policy --role-name agent-<id> --policy-name standing-access
 ```
+```json title="What the decoded agent token should look like"
+{ "sub": "agent://crm-summarizer", "aud": "https://crm.internal/api",
+  "scope": "records:read", "act": { "sub": "user:alice" },
+  "exp": 1751371500, "iat": 1751371200 }
+```
+
+:::note[Case: the token IS the identity]
+In the 2025 Salesloft Drift compromise, attackers stole OAuth tokens from a single AI chatbot integration and reached 700+ downstream organizations (Cloudflare, Zscaler, Palo Alto Networks) in about ten days - no passwords stolen, no MFA bypassed, no CVE exploited. The tokens carried the trust. This is ASI03 in the wild and the argument for per-agent, audience-bound (RFC 8707), short-TTL tokens with instant revocation. See [II.7](/offense/agents/a2a/) for non-transitive delegation.
+:::
 
 :::note[The hard problem - the "any-identity crisis"]
 Who is this agent, what may it do, on whose behalf, and how do you revoke it - at machine speed and scale? Most of the scattered controls elsewhere in this playbook (audience-bound tokens, mTLS+OIDC, JIT scoping) are answers to that one question, gathered here.
@@ -30,6 +52,8 @@ flowchart LR
 
 *On-behalf-of is the control everything hinges on: when an agent acts for a user it should borrow the user's scoped authority, not wield its own standing super-credentials - so an injection can't reach everything the agent could ever touch.*
 
+## Core controls
+
 - **One identity per agent.** Never a shared human's credentials or a static, broadly-scoped API key. Isolate agent identities from user identities.
 - **Authenticate strongly.** mTLS + OIDC / workload identity; for A2A (agent-to-agent), signed and verified Agent Cards ([II.7](/offense/agents/a2a/)).
 - **Authorize least-privilege, task-scoped.** The agent's permissions *are* its blast radius (ASI03, from the OWASP Agentic Security Initiative); deny dangerous tool combinations ([II.6](/offense/agents/mcp/) - MCP, the Model Context Protocol - capability chaining).
@@ -38,8 +62,58 @@ flowchart LR
 - **Non-transitive delegation.** Authority must not accumulate across A2A hops ([II.7](/offense/agents/a2a/)); re-scope at each boundary.
 - **Lifecycle & de-provisioning.** Orphaned NHIs and identity sprawl are where breach-by-exhaust lives ([II.13](/offense/cloud/data-layer/)) - decommission aggressively.
 
-### ▸ For the organization
-
+:::tip[For the organization]
 - Inventory every agent/NHI and its entitlements; treat agents as managed identities, not config.
 - Per-agent identity, JIT task-scoped tokens, on-behalf-of for user actions; never shared static keys.
 - Rotate and de-provision aggressively; audit the delegation chain; map to OWASP NHI Top 10 + ASI03.
+:::
+
+## The mechanisms, named
+
+The controls above are principles; these are the concrete standards that implement them. The page name-drops "audience-bound" and "on-behalf-of" - here is what actually enforces each.
+
+| Control principle | Mechanism (standard) | What it does |
+|---|---|---|
+| Stop bearer-token theft | **DPoP** (RFC 9449) or **mTLS-bound tokens** (RFC 8705) | Sender-constrains the token: binds it to a client-held key (DPoP proof JWT) or client cert (`cnf.x5t#S256`). A stolen token is useless without the private key - the direct answer to Salesloft/Drift. |
+| On-behalf-of / delegation | **Token exchange** (RFC 8693) | Trades a subject token for a downstream one, stamping the `act` (actor) claim so the delegation chain is explicit and re-scopeable at each hop. |
+| Bootstrap workload identity | **SPIFFE / SPIRE**, issuing **SVIDs** | Platform attestation (node + workload) mints a short-lived X.509 or JWT SVID with no injected "secret zero" - solves the bootstrap credential the injection would otherwise steal. |
+| Enforce aud/scope at runtime | **Policy-as-code**: OPA (Rego) or **Cedar** | The resource server checks `aud`, `scope`, and delegation against a policy at the point of use - not just at token mint. This is where least-privilege is actually decided. |
+| Gate high-impact actions | **Step-up auth** / human-in-the-loop | A fresh, stronger factor (or explicit human approval) before a destructive or irreversible action - so a hijacked session can't silently escalate. |
+
+:::caution[Sender-constrained tokens are the structural fix, not shorter TTLs]
+Short TTLs shrink the theft window; **DPoP** (RFC 9449) and **mTLS-bound tokens** (RFC 8705) remove the value of theft entirely by making the token non-portable. In the Salesloft/Drift case the tokens were bearer tokens - portable by design - so exfiltration *was* full access. Prefer sender-constrained tokens for any agent that reaches sensitive downstream APIs.
+:::
+
+:::note[Revocation reality - TTL is not revocation]
+Stateless JWTs stay valid until `exp` no matter what: there is no built-in "off switch." You have two real options. (1) **Short TTL as soft revocation** - accept a small validity window (minutes) and rotate; simple, but a stolen token works until it expires. (2) **Token introspection** (RFC 7662) - the resource server calls the IdP's introspection endpoint per request, so a revoked token dies immediately, at the cost of a network hop per call. For agents with high blast radius, introspect (or use a short-lived-cache introspection) on sensitive actions rather than trusting `exp` alone. The revoke example above only works if the token is introspected or the workload identity is disabled at source.
+:::
+
+## Verify the controls
+
+Preaching least-privilege NHIs is cheap; proving your estate has none of the anti-patterns this page names is the work. Run the failure-hunt, then walk the checklist.
+
+```bash title="Find the NHI failures this page names (AWS example)"
+# long-lived static keys (>90d) - the anti-pattern
+aws iam list-users --query 'Users[].UserName' --output text | \
+  xargs -I{} aws iam list-access-keys --user-name {} \
+  --query 'AccessKeyMetadata[?CreateDate<=`2026-04-01`].[UserName,AccessKeyId,CreateDate]'
+# orphaned / unused roles (no activity 90d) via Access Advisor or:
+aws iam generate-service-last-accessed-details --arn <role-arn>
+# wildcard / admin NHI policies - the over-privilege root cause
+aws iam list-policies --scope Local --query 'Policies[].Arn' --output text | \
+  xargs -I{} sh -c 'aws iam get-policy-version --policy-arn {} --version-id v1 \
+    --query "PolicyVersion.Document" | grep -q "\"\\*\"" && echo {}'
+```
+
+- [ ] One identity per agent - no shared human creds, no static broad-scoped keys.
+- [ ] Strong auth: mTLS + OIDC / workload identity; signed Agent Cards for A2A.
+- [ ] Least-privilege, task-scoped entitlements; no wildcard / admin NHI policies.
+- [ ] On-behalf-of for user actions; short-TTL, audience-bound tokens (RFC 8707).
+- [ ] Sender-constrained tokens (DPoP RFC 9449 or mTLS-bound RFC 8705) for sensitive downstream APIs.
+- [ ] Delegation via token exchange (RFC 8693) with an explicit `act` claim; aud/scope enforced at the resource by policy (OPA / Cedar).
+- [ ] Revocation is real: introspection (RFC 7662) or workload-identity disable, not TTL alone; step-up / human approval on high-impact actions.
+- [ ] No orphaned or unused NHIs; rotate and de-provision aggressively.
+
+:::note[Maps to]
+OWASP **Top 10 for Non-Human Identities** (over-privileged NHIs, secret exposure, long-lived/reused credentials); OWASP Agentic **ASI03** (identity & privilege abuse), with **ASI06** (secrets + memory poisoning) where credentials live in prompts or memory. Cross-refs: [II.8](/offense/agents/agentic-threats/) agentic threats; [II.7](/offense/agents/a2a/) non-transitive A2A delegation; [II.6](/offense/agents/mcp/) capability chaining.
+:::

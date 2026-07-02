@@ -3,12 +3,14 @@ title: "Orientation & how to use this playbook"
 description: "Read it as a path: one architecture, three protocol layers, and the trust-boundary error behind every vulnerability."
 ---
 
-Read it as a path. Each part builds on the one before: foundations frame the problem, attacks-on-models give you the primitives, the agentic stack shows how those primitives compose into real systems, the frontier stage is where capability becomes the threat, and the final stage turns all of it into defense and advice. Use the glossary and reference library as lookups once you've been through once.
+**This playbook is one path through AI security - read in order, it takes you from how a model works to how to defend and advise on one.**
+
+Read it as a path. Each part builds on the one before: foundations frame the problem, attacks-on-models give you the primitives, the agentic stack shows how those primitives compose into real systems, the frontier stage is where capability becomes the threat, and the final stage turns all of it into defense and advice. Use the [glossary](/reference/glossary/) and [reference library](/reference/reference-library/) as lookups once you've been through once.
 
 Hold one architecture in your head, because nearly every vulnerability here is a **trust-boundary error** - data from one zone treated as instructions in another. The agentic stack is three layers: the **model API** (the reasoning endpoint that can call functions), **MCP** (the agent's vertical reach into tools and data), and **A2A** (horizontal collaboration between agents).
 
 :::note[Reading tracks]
-For an AI-testing / accreditation track, the spine is: **[I.4](/foundations/where-ai-runs/)** (cloud) → **[I.9](/foundations/threat-modeling/)** (threat modeling) → **[II.16](/offense/frontier/frontier-safety-evals/)** (frameworks & thresholds) → **[II.17](/offense/frontier/red-team-playbook/)**-**[II.18](/offense/frontier/jailbreaks/)** (red-team & bypasses) → **[II.19](/offense/frontier/cbrn-eval/)**-**[II.21](/offense/frontier/assurance-dimensions/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[III.3](/defense/detection-ir-forensics/)** (detection/IR) → **[IV.3](/govern/singapore-eu-crossmap/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
+For an AI-testing / accreditation track, the spine is: **[I.4](/foundations/where-ai-runs/)** (cloud) → **[I.8](/foundations/threat-modeling/)** (threat modeling) → **[II.16](/offense/frontier/frontier-safety-evals/)** (frameworks & thresholds) → **[II.17](/offense/frontier/red-team-playbook/)**-**[II.18](/offense/frontier/jailbreaks/)** (red-team & bypasses) → **[II.19](/offense/frontier/cbrn-eval/)**-**[II.21](/offense/frontier/assurance-dimensions/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[III.3](/defense/detection-ir-forensics/)** (detection/IR) → **[IV.5](/govern/singapore-eu-crossmap/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
 :::
 
 ```mermaid
@@ -66,7 +68,7 @@ The table above is the summary. Here is the concrete shape of each layer, so the
 
 A "tool" is just a function you *describe* to the model in JSON. The model never runs it: it emits a request to call it, your code runs the function, and you feed the result back. One round trip of the loop:
 
-```text title="Function calling: one tool-use round trip (Anthropic-style)"
+```bash title="Function calling: one tool-use round trip (Anthropic-style)"
 1. You call the model, passing the tools it is allowed to use:
    POST /v1/messages
    tools:    [ { "name": "get_weather",
@@ -111,7 +113,7 @@ mcp.run()   # stdio by default (local process); or Streamable HTTP for a network
 
 When a client connects, it asks the server what it offers and then calls one. That exchange is plain JSON-RPC:
 
-```text title="What the client sees, and how it invokes a tool"
+```bash title="What the client sees, and how it invokes a tool"
 # client connects and asks: what tools do you have?   method: tools/list
 { "tools": [
     { "name": "get_weather",
@@ -152,7 +154,7 @@ while True:
 
 Where MCP gives an agent tools, A2A lets one agent hand a whole task to another agent, possibly at a different company. Agents find each other by reading a published card:
 
-```text title="What an agent advertises at /.well-known/agent-card.json"
+```bash title="What an agent advertises at /.well-known/agent-card.json"
 GET https://partner.example/.well-known/agent-card.json
 
 { "name": "Invoice Processor",
@@ -171,7 +173,7 @@ GET https://partner.example/.well-known/agent-card.json
 
 RAG is how an agent answers from your documents without retraining: turn the question into a vector, find the closest chunks in a vector database, and paste them into the context before the model answers.
 
-```text title="RAG: question to answer (concrete trace)"
+```bash title="RAG: question to answer (concrete trace)"
 user asks:  "What is our refund window?"
 
 1. embed the question                  -> a query vector

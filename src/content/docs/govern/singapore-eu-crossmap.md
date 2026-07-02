@@ -3,7 +3,9 @@ title: "Singapore & EU cross-map"
 description: "Singapore's secure-by-design, risk-based regime and the EU AI Act - the local instruments an accredited tester assesses against, mapped outward."
 ---
 
-Singapore runs a secure-by-design, risk-based, largely voluntary regime, deliberately interoperable with international norms and a reference for the forthcoming ASEAN framework. The operational machinery for testing against it lives in Project Moonshot and the engagement runbook ([II.20](/offense/frontier/engagement-runbook/)), the assurance dimensions ([II.21](/offense/frontier/assurance-dimensions/)), and the verification/maturity standards ([IV.2](/govern/standards-verification-maturity/)).
+**Singapore's secure-by-design, voluntary-but-accountable regime and the EU AI Act's binding high-risk duties are the two instruments an accredited tester assesses against - this page maps both, and shows how to build once and label many.**
+
+Singapore runs a secure-by-design, risk-based, largely voluntary regime, deliberately interoperable with international norms and a reference for the forthcoming ASEAN framework. The operational machinery for testing against it lives in Project Moonshot and the engagement runbook ([II.20](/offense/frontier/engagement-runbook/)), the assurance dimensions ([II.21](/offense/frontier/assurance-dimensions/)), and the verification/maturity standards ([IV.4](/govern/standards-verification-maturity/)).
 
 :::note[Net of it]
 - "Voluntary" does not mean optional: Singapore's guidance is voluntary, yet organizations stay legally accountable for their agents' actions, and EU AI Act high-risk duties are binding.
@@ -49,19 +51,36 @@ flowchart TB
 A cyber-hygiene *tempo* mandate. Almost every measure is classic good practice; the change is urgency, because the attacker's clock sped up. Brief leadership as "controls right, timelines now too slow."
 :::
 
-### MGF for Agentic AI - the framework assessors work against
+## MGF for Agentic AI - the framework assessors work against
 
-```text title="Mapping a control to Singapore guidance"
-control: "Human-in-the-loop on consequential agent actions"
-  -> IMDA Model AI Governance Framework (GenAI) / MGF for Agentic AI - human oversight
-  -> CSA AD-2026-004 - frontier-AI advisory: monitor + constrain autonomous action
-  -> AI Verify testable principle: "Human agency & oversight"
-# for a SG-regulated client, cite the local instrument each control satisfies
+```bash title="Produce AI Verify evidence, then map it to the SG instrument"
+# Authorized assessment of a client system only. AI Verify is IMDA's open-source
+# testing toolkit (github.com/aiverify-foundation/aiverify) - it runs the
+# technical + process-checklist tests behind an 'AI Verify testable principle'.
+
+# 1. Stand up the toolkit and register the model under test
+git clone https://github.com/aiverify-foundation/aiverify && cd aiverify
+docker compose up -d          # portal + test-engine
+
+# 2. Run the test plugins that back the 'human agency & oversight' principle
+#    (robustness, fairness, and process checklists) against <model-endpoint>
+aiverify-test run \
+  --model <model-endpoint> \
+  --testdataset <held-out.csv> \
+  --groundtruth <labels.csv> \
+  --plugins robustness_toolbox,fairness_metrics_toolbox,process_checklist \
+  --report out/helpdeskgpt_report.json
+
+# 3. Crosswalk the emitted result to the local instrument you must cite:
+#    control 'Human-in-the-loop on consequential agent actions'
+#      -> IMDA MGF for Agentic AI  : Dimension 2 (meaningful human accountability)
+#      -> CSA AD-2026-004          : monitor + constrain autonomous action
+#      -> AI Verify principle      : 'Human agency & oversight' (evidence: report above)
 ```
 
 IMDA launched the **Model AI Governance Framework for Agentic AI** ("MGF for Agentic AI") at the World Economic Forum in Davos on **22 Jan 2026** - the world's first governance framework purpose-built for AI agents that plan, reason, and act autonomously - and published an updated v1.5 on **20 May 2026** adding real-world case studies (e.g. the OpenClaw open-source agent platform) and new best practices for **multi-agent systems**, **managing third-party-agent risk**, and **guarding against automation bias**. It builds on the original 2020 MGF and the 2024 MGF for GenAI. Compliance is **voluntary**, but organizations remain legally accountable for their agents' actions, and it applies to anyone deploying agentic AI in Singapore - in-house or third-party.
 
-It is organized around **four dimensions**, which double as your assessment checklist for an agentic deployment:
+It is organized around **four dimensions**, which double as an assessment checklist for an agentic deployment:
 
 1. **Assess & bound the risks upfront** - define agent boundaries and limit the potential scope of impact at design time.
 2. **Meaningful human accountability** - keep humans ultimately responsible and guard against automation bias (over-trusting a system that has been reliable before).
@@ -71,12 +90,62 @@ It is organized around **four dimensions**, which double as your assessment chec
 The throughline ("define boundaries → bound impact → keep a human accountable → make it traceable") maps directly onto this playbook's spine: the lethal-trifecta triage ([II.3](/offense/models/llm-attack-surface/)), least-privilege agent identity ([III.2](/defense/agent-identity-and-access/)), approval gates and the mitigation matrix ([III.1](/defense/defense-and-tooling/)), and detection/traceability ([III.3](/defense/detection-ir-forensics/)).
 
 :::note[Why it matters]
-Related Singapore work to know: CSA's earlier "Securing Agentic AI" discussion paper, and the global-first **AI Agents Sandbox** that CSA, GovTech and IMDA launched with Google (Aug 2025) to study computer-use agents in real settings - its 20 May 2026 findings push risk-tiered action approval (pre-approval for high-risk/irreversible actions, post-hoc review for reversible ones) and distributing safeguards across platform, organization, and end-user. The MGF is the most directly relevant instrument here: it's the agentic-specific governance an accredited tester will be expected to assess against, it pairs naturally with Project Moonshot and AI Verify for the technical testing ([II.20](/offense/frontier/engagement-runbook/), [II.21](/offense/frontier/assurance-dimensions/)), and - because it's still taking case-study submissions - it remains a live opportunity to contribute. Two adjacent 2026 developments to track: PM Lawrence Wong's Feb 2026 Budget announcement of a **National AI Council** and national AI Missions, and MAS's AI risk-management guidelines for financial institutions (which already name agentic AI).
+Related Singapore work to know: CSA's earlier "Securing Agentic AI" discussion paper, and the global-first **AI Agents Sandbox** that CSA, GovTech and IMDA launched with Google (Aug 2025) to study computer-use agents in real settings - its 20 May 2026 findings push risk-tiered action approval (pre-approval for high-risk/irreversible actions, post-hoc review for reversible ones) and distributing safeguards across platform, organization, and end-user. The MGF is the most directly relevant instrument here: it's the agentic-specific governance an accredited tester will be expected to assess against, it pairs naturally with Project Moonshot and AI Verify for the technical testing ([II.20](/offense/frontier/engagement-runbook/), [II.21](/offense/frontier/assurance-dimensions/)), and it continues to take case-study submissions. Two adjacent 2026 developments to track: PM Lawrence Wong's Feb 2026 Budget announcement of a **National AI Council** and national AI Missions, and MAS's AI risk-management guidelines for financial institutions (which already name agentic AI).
 :::
 
-**EU cross-map:** the EU AI Act is binding and risk-tiered. GPAI (general-purpose AI) obligations have applied since 2 Aug 2025; most remaining obligations, Article 50 transparency, and the Article 49 registration database apply from 2 Aug 2026; and - per the **7 May 2026 "Digital Omnibus" agreement** - the high-risk (Annex III) duties (risk management, data governance, logging, human oversight, robustness & cybersecurity) were pushed to **2 Dec 2027** (Annex I-embedded high-risk to Aug 2028). That deferral is a provisional political agreement pending formal adoption in the Official Journal (expected before Aug 2026); until adoption, 2 Aug 2026 remains the live deadline. The architecture - four risk tiers, conformity assessment, the GPAI track, the AI Office - is unchanged. SG orgs touching EU markets: build to the stricter EU high-risk bar where it applies; CSA/NIST/ISO cover the rest. Build once, label many.
+## EU AI Act - the structure, not just the timeline
 
-:::note[For the organization (Singapore)]
+The Act stacks two independent axes: **who you are in the value chain** (which decides *what* you owe) and **which risk tier your system sits in** (which decides *how much*).
+
+### Roles - who owes what
+
+Obligations attach to your role under Article 3, not to the technology in the abstract. The heaviest duties fall on the **provider**; a **deployer** owes a lighter set (human oversight, use per instructions, some transparency and FRIA duties). The trap is Article 25: a distributor, importer, deployer, or third party who puts their name on a high-risk system, substantially modifies it, or repurposes it to a high-risk use is **deemed a provider** and inherits the full provider obligations.
+
+| Role (Art. 3) | Who they are | Core obligation weight |
+| --- | --- | --- |
+| **Provider** | Develops / has developed an AI system or GPAI model and places it on the market or into service under its own name | Heaviest - conformity assessment, technical docs, QMS, registration, post-market monitoring |
+| **Deployer** | Uses an AI system under its authority in a professional capacity | Lighter - human oversight, use per instructions, input-data relevance, transparency, FRIA where required |
+| **Importer** | EU-established party placing a third-country system on the EU market | Verify provider conformity before placing; keep documentation |
+| **Distributor** | Any other supply-chain party making a system available on the EU market | Verify markings; act on non-conformity |
+
+### Four risk tiers
+
+1. **Unacceptable (Article 5, prohibited since 2 Feb 2025)** - eight banned practices: manipulative/deceptive subliminal techniques causing harm; exploiting age/disability/socio-economic vulnerability; social scoring; purely profiling-based criminal-risk prediction; untargeted facial-image scraping; emotion recognition in workplace/education; biometric categorization inferring sensitive traits; and real-time remote biometric identification in public spaces for law enforcement (narrow carve-outs). No conformity path - these are simply off-limits.
+2. **High-risk (Annex III + Article 6)** - the tier that carries the binding lifecycle duties (risk management, data governance, logging, human oversight, robustness and cybersecurity). See the classification test below.
+3. **Limited / transparency (Article 50)** - disclose AI interaction, machine-mark synthetic media, label deepfakes. Applies 2 Aug 2026.
+4. **Minimal** - everything else; no mandatory obligations.
+
+### The high-risk classification test
+
+An Annex III use-case (biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration, justice) is the entry gate - but **Article 6(3)** filters out systems that do not pose a significant risk. A system escapes high-risk if it meets **any one** of four exhaustive conditions: (a) it performs a narrow procedural task; (b) it improves the result of a completed human activity; (c) it detects decision-making patterns without replacing or influencing the human assessment; or (d) it performs a preparatory task to a relevant assessment. Two hard limits: a system that **profiles natural persons is always high-risk** regardless, and a provider claiming the derogation must **document the assessment and still register** under Article 49(2).
+
+### GPAI - a parallel track
+
+General-purpose AI models (the foundation-model layer) sit on their own track, in force since **2 Aug 2025** with Commission enforcement from **2 Aug 2026**:
+
+- **Baseline GPAI provider** - technical documentation, information for downstream integrators, a copyright policy, and a public training-content summary.
+- **GPAI with systemic risk** - presumed when training compute exceeds **10^25 FLOP** (a handful of frontier providers). Adds model evaluation and adversarial testing, systemic-risk assessment and mitigation, serious-incident reporting, and cybersecurity protection for the model and its weights.
+
+The **GPAI Code of Practice** (final version published 2025, its Safety and Security chapter aimed at the systemic-risk cohort) is the voluntary compliance vehicle - signing it is the presumption-of-conformity route the AI Office steers providers toward.
+
+:::note[Beyond EU and Singapore]
+A multinational advisor should not treat EU + SG as the whole map:
+
+- **United States** - no comprehensive federal AI law; a patchwork instead. The federal posture is pro-development and actively discourages state rules (the current administration favors accelerating US AI over binding federal mandates, and the earlier Biden EO framework has been rolled back). The flagship state law, the **Colorado AI Act (SB 24-205)**, was heavily amended and its effective date pushed to **1 Jan 2027**, shedding much of its original risk-based deployer burden - a signal that even the boldest US state effort is retreating. Expect fragmentation, not convergence.
+- **United Kingdom** - deliberately **no** UK AI Act. A pro-innovation, **regulator-led** model: existing regulators (ICO, Ofcom, FCA, CMA) apply cross-sector principles under existing law rather than a single statute. A narrow bill for the most powerful models has been signaled but keeps slipping.
+
+Practical read: the EU high-risk bar remains the strictest global anchor. Build to it where EU markets are in scope, and the US/UK obligations are largely a subset you already cover.
+:::
+
+**EU cross-map:** the EU AI Act is binding and risk-tiered. GPAI (general-purpose AI) obligations have applied since 2 Aug 2025. The **Digital Omnibus on AI** simplification package - which the **Council gave its final green light on 29 June 2026** - re-cuts the high-risk timeline: the stand-alone (Annex III) high-risk duties (risk management, data governance, logging, human oversight, robustness & cybersecurity) move to **2 Dec 2027**, and product-embedded (Annex I) high-risk to **2 Aug 2028**, with the deferral tied to the availability of harmonized standards.
+
+Crucially, **2 August 2026 does not disappear.** It remains the application date for the parts that switch on then regardless of the deferral: **Article 50 transparency** (disclose AI interaction, machine-mark synthetic audio/image/video/text, label deepfakes), the Article 49 registration database, the governance and notified-body provisions, and the penalty framework (fines up to €35M / 7% of turnover for prohibited practices, €15M / 3% for other breaches). One transition: generative systems already on the market before 2 Aug 2026 get until 2 Dec 2026 to meet the Article 50(2) machine-readable marking of synthetic output. *Only* the high-risk Annex III obligations lift off that date. The amending regulation enters into force on the third day after its Official Journal publication, expected shortly after the 29 June adoption - anchor to the published regulation number once it lands. The architecture - four risk tiers, conformity assessment, the GPAI track, the AI Office - is unchanged. SG orgs touching EU markets: build to the stricter EU high-risk bar where it applies; CSA/NIST/ISO cover the rest. Build once, label many.
+
+:::note[Cite these]
+Base text: Regulation (EU) 2024/1689 (the AI Act). Amending text: the Digital Omnibus on AI simplification regulation - adopted by Council 29 June 2026, publication imminent; insert the Regulation (EU) 2026/xxxx number once the Official Journal cite lands.
+:::
+
+:::tip[For the organization (Singapore)]
 - Adopt CSA Guidelines + Companion Guide as baseline; use the Agentic Addendum's workflow-mapping for any autonomous system.
 - Treat AD-2026-004 as a board-level tempo mandate: tighten patch SLAs, enforce MFA + least privilege now, add machine-speed anomaly detection.
 - EU markets → gap-assess EU AI Act high-risk early; financial institution → align to MAS explicitly.

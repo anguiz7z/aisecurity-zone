@@ -65,9 +65,24 @@
 .site-title { font-family: var(--sl-font-mono); letter-spacing: -0.02em; font-weight: 600; }
 .sidebar-content { font-size: 0.95rem; }
 
-/* Mermaid diagrams - rendered client-side, adaptive light/dark */
-pre.mermaid[data-mermaid] { background: none !important; border: 0; padding: 0; margin: 1.75rem auto; text-align: center; overflow-x: auto; }
+/* Mermaid diagrams - rendered client-side, adaptive light/dark; tap/click to zoom */
+pre.mermaid[data-mermaid] { background: none !important; border: 0; padding: 0; margin: 1.75rem auto; text-align: center; overflow-x: auto; cursor: zoom-in; position: relative; }
 pre.mermaid[data-mermaid] svg { max-width: 100%; height: auto; }
+pre.mermaid[data-mermaid][data-zoom-bound]::after {
+  content: "\2922  tap to zoom"; position: absolute; right: .45rem; bottom: .3rem;
+  font-family: var(--sl-font-mono); font-size: .6rem; letter-spacing: .03em;
+  color: var(--sl-color-gray-3); background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline-light); border-radius: 6px;
+  padding: .1rem .4rem; pointer-events: none; opacity: .8;
+}
+/* Full-screen zoom overlay (diagram opens at natural size, scroll + pinch-zoom) */
+#mz-lightbox { position: fixed; inset: 0; z-index: 9999; display: none; background: rgba(6,7,9,.93); overflow: auto; -webkit-overflow-scrolling: touch; padding: 3.2rem 1rem 1.5rem; }
+#mz-lightbox.open { display: flex; }
+#mz-lb-inner { margin: auto; flex: none; }
+#mz-lb-inner svg { display: block; margin: 0; background: transparent; max-width: none; height: auto; }
+#mz-lb-close { position: fixed; top: .6rem; right: .8rem; z-index: 10000; font-family: var(--sl-font-mono); font-size: .78rem; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: .32rem .85rem; cursor: pointer; }
+#mz-lb-close:hover { background: rgba(255,255,255,.22); }
+@media print { #mz-lightbox { display: none !important; } pre.mermaid[data-mermaid][data-zoom-bound]::after { display: none; } }
 
 /* ---- Landing page (splash) ---- */
 .pb-hero { text-align: center; max-width: 62rem; margin: 0 auto; padding: 0.5rem 0; }
@@ -119,6 +134,17 @@ pre.mermaid[data-mermaid] svg { max-width: 100%; height: auto; }
   .pb-hero__title { font-size: clamp(2rem, 9vw, 3rem); }
   .pb-hero__actions { gap: 0.5rem; }
   .pb-btn { font-size: 0.82rem; padding: 0.55rem 1rem; }
+
+  /* Comfortable touch targets for the header nav controls (was ~32px; aim for 44px).
+     Enlarges the tap area only - the icon stays its size, centered. */
+  starlight-menu-button button,
+  site-search button[data-open-modal] {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 }
 
 /* Print: a clean one-pager (the cheat sheet especially). Hide chrome, never content. */
