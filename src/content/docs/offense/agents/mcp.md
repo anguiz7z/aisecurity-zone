@@ -117,6 +117,10 @@ Context: a wave of MCP CVEs and security audits through early 2026 surfaced wide
 
 For HTTP-based deployments that enable authorization, the server acts as an **OAuth 2.1 Resource Server** (the spec makes auth optional, and stdio transports handle it differently). Publish Protected Resource Metadata so the client finds the right authorization server (RFC 9728, advertised on a 401), and bind every token to a specific server (RFC 8707) - validate the token's audience is itself, never pass tokens upstream.
 
+:::note[Track the next revision]
+A major spec revision, **2026-07-28**, is in release candidate (final expected 28 Jul 2026). It moves MCP to a **stateless protocol core** on ordinary HTTP, tightens OAuth/OIDC alignment, and adds the **Tasks** (long-running work) and **MCP Apps** (server-rendered UI) extensions plus a formal deprecation policy - re-check it before building new servers. 2025-11-25 remains the current stable spec.
+:::
+
 ```mermaid
 sequenceDiagram
   autonumber
