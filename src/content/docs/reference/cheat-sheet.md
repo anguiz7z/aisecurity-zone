@@ -52,6 +52,17 @@ An AI system is exploitable for data theft when it has all three. **Break any on
 - The breach lands through **infrastructure** - identity and detection, not model cleverness.
 - An agent's **permissions are its blast radius.**
 
+## Govern - the framework stack
+
+Four altitudes, *designed to stack* - not four competing options. Map a finding once, report it in every language.
+
+| Instrument | Answers | Certifiable? |
+| --- | --- | --- |
+| **SAIF** ([IV.2](/govern/google-saif/)) | which safeguards to build (4 components → 15 risks → 6 control categories) | no |
+| **NIST AI RMF** ([IV.3](/govern/nist-ai-rmf/)) | how to reason about risk (Govern · Map · Measure · Manage) | no |
+| **ISO/IEC 42001** ([IV.4](/govern/standards-verification-maturity/)) | the auditable management system (clauses 4-10 + Annex A) | **yes** |
+| **EU AI Act** ([IV.5](/govern/singapore-eu-crossmap/)) | the legal floor (Art. 50 transparency live 2 Aug 2026; high-risk deferred to 2 Dec 2027) | conformity |
+
 ---
 
-_Full detail across the playbook. This card distills [Orientation](/foundations/orientation/), [the LLM attack surface](/offense/models/llm-attack-surface/), [MCP](/offense/agents/mcp/), [agent identity](/defense/agent-identity-and-access/), and [defense & tooling](/defense/defense-and-tooling/)._
+_Full detail across the playbook. This card distills [Orientation](/foundations/orientation/), [the LLM attack surface](/offense/models/llm-attack-surface/), [MCP](/offense/agents/mcp/), [agent identity](/defense/agent-identity-and-access/), and [defense & tooling](/defense/defense-and-tooling/). Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/)._

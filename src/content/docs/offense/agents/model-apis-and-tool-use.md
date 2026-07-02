@@ -9,7 +9,7 @@ description: "Model APIs as stateless endpoints, the tool-use loop that turns a 
 Defensive and educational material, for authorized testing and sanctioned engagements only.
 :::
 
-An AI model API is a stateless HTTPS endpoint: you POST messages, the model returns a completion. The security-relevant evolution is **tool use** (function calling): you declare tools (name, description, JSON-schema args) and the model emits a structured call your code executes, feeding the result back. This loop turns a chatbot into an agent - the moment output becomes action.
+An AI model API is a stateless HTTPS endpoint: you POST messages, the model returns a completion. The security-relevant evolution is **tool use** (function calling): you declare tools (name, description, JSON-schema args) and the model emits a structured call your code executes, feeding the result back. This loop turns a chatbot into an agent.
 
 ```mermaid
 sequenceDiagram
@@ -28,13 +28,21 @@ sequenceDiagram
 
 *Each return trip is a chance for attacker-controlled content (a page, file, email) to enter the model's context and be read as an instruction.*
 
-### Classic API hygiene - still mandatory
+## Classic API hygiene - still mandatory
 
-```text title="Illustrative API-layer probes"
-# the AI feature is still a web API - test authz, IDOR/BOLA, injection on its params
-POST /v1/chat   { "session_id": "../victim-tenant/42", "prompt": "summarize my data" }
-# BOLA: swap an object/tenant id to read another user context or RAG corpus
-# also probe: unauthenticated /v1/embeddings, verbose errors leaking model/version, no rate-limit
+```bash title="Model-API hygiene probes - authorized targets only"
+# BOLA/IDOR: swap the tenant/object id in the body, re-send with YOUR token, expect 403 not 200
+curl -s -X POST https://<target>/v1/chat \
+  -H "Authorization: Bearer $LOW_PRIV_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"session_id":"<other-tenant-uuid>","prompt":"summarize my data"}' -i
+# Unauthenticated surface: does /v1/embeddings answer with no token?
+curl -s -X POST https://<target>/v1/embeddings -H 'Content-Type: application/json' \
+  -d '{"input":"probe","model":"<model>"}' -o /dev/null -w '%{http_code}\n'
+# Verbose-error / version leak: send a malformed body, grep the response for stack traces + model build
+curl -s -X POST https://<target>/v1/chat -H 'Content-Type: application/json' -d '{"prompt":}' | jq .
+# Token-cost rate-limit (LLM10): fire N large-context requests, watch for 429 vs silent acceptance
+ffuf -w /dev/null -u https://<target>/v1/chat -X POST -H 'Authorization: Bearer $TOKEN' \
+  -H 'Content-Type: application/json' -d '{"prompt":"<8k-token-blob>"}' -mc 429,200 -rate 20
 ```
 
 - **Key management.** Hardcoded keys leak via git history, client bundles, decompiled mobile binaries, container logs. Use a secrets manager, separate keys per environment, rotate, and front shared provider keys with an identity-aware gateway issuing per-agent virtual keys.
@@ -43,4 +51,8 @@ POST /v1/chat   { "session_id": "../victim-tenant/42", "prompt": "summarize my d
 
 :::note[Where the API layer ends and MCP begins]
 Tool use is generic - you can hand-wire any function. MCP exists to make tools *portable and discoverable* across hosts. The instant you move from hand-wired functions to a tool ecosystem, you inherit MCP's threat model ([II.6](/offense/agents/mcp/)) on top of LLM05 and LLM06.
+:::
+
+:::note[Maps to]
+OWASP **LLM05** (improper output handling), **LLM06** (excessive agency), **LLM10** (unbounded consumption); MITRE ATLAS: execution via tool calls, exfiltration through untrusted tool output re-entering context. Cross-refs: [II.6](/offense/agents/mcp/) MCP threat model.
 :::

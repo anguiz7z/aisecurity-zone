@@ -23,37 +23,54 @@ Defensive and educational material, for authorized testing and sanctioned engage
 | **Membership inference** | Training-set privacy | Was this record used to train? (Shokri) |
 | **Model inversion** | Training-data reconstruction | Recover representative faces from a recognition model (Fredrikson) |
 
+The last two rows are one-line summaries, not the whole story: **membership inference and model inversion - along with attribute inference and gradient-leakage attacks - are developed in depth in [II.2](/offense/models/data-and-privacy-attacks/)**, which is where the privacy-attack methodology, threat models, and defenses live.
+
 :::caution[Offensive note]
 Black-box is rarely a real barrier. Adversarial examples *transfer* across models trained on similar data, so an attacker crafts on a surrogate and fires at your hidden model; extraction turns your black-box into the attacker's white-box. Assume the decision boundary is discoverable.
 :::
 
-```python title="Worked example - the adversarial-example principle (FGSM, illustrative)"
-# A tiny perturbation in the direction that most increases the model's loss
-# flips the prediction while looking unchanged to a human.
-perturbation = epsilon * sign( gradient_of_loss_wrt_input )   # epsilon ~ a few /255
-adversarial_image = original_image + perturbation
-# model(original_image)    -> "stop sign"  (0.98)
-# model(adversarial_image) -> "speed limit" (0.91)   visually identical
-# DEFENSE: adversarial training (train on such examples), input
-# transformation/randomization, and report robustness under PGD, not just FGSM.
+```python title="PGD evasion against a classifier - IBM ART (authorized testing)"
+# pip install adversarial-robustness-toolbox
+# Authorized use: run only against a model you own or are engaged to test.
+import numpy as np
+from art.estimators.classification import PyTorchClassifier
+from art.attacks.evasion import ProjectedGradientDescent
+
+classifier = PyTorchClassifier(
+    model=target_model, loss=loss_fn, optimizer=optimizer,
+    input_shape=(3, 224, 224), nb_classes=1000, clip_values=(0.0, 1.0),
+)
+
+# L-inf PGD: eps=8/255 budget, 40 iterations - the de-facto robustness benchmark.
+attack = ProjectedGradientDescent(
+    estimator=classifier, norm=np.inf,
+    eps=8/255, eps_step=2/255, max_iter=40, targeted=False,
+)
+x_adv = attack.generate(x=x_clean)
+
+print("clean acc:", (classifier.predict(x_clean).argmax(1) == y).mean())
+print("adv   acc:", (classifier.predict(x_adv).argmax(1)   == y).mean())
+# Transfer test: craft on a surrogate, fire at the black-box target (no target gradients needed).
+# DEFENSE: report accuracy under this exact PGD config; adversarial-train on x_adv;
+# add input randomization. FGSM-only numbers overstate robustness.
 ```
 
 That single idea - move along the gradient of the loss - underlies the whole family; stronger attacks (PGD) just iterate it, and transfer means an attacker can craft it on a surrogate model and fire it at yours ([II.18](/offense/frontier/jailbreaks/) covers the text-domain analogue).
 
-### Canon
+## Canon
 
 - **Goodfellow 2014** - Explaining & Harnessing Adversarial Examples (FGSM) - arXiv:1412.6572
 - **Madry 2017** - Resistance to Adversarial Attacks (PGD) - arXiv:1706.06083
 - **Gu 2017** - BadNets - backdoor attacks - arXiv:1708.06733
 - **Tramèr 2016** - Stealing ML Models via Prediction APIs - USENIX Security
 
-**▸ For the organization**
-
+:::tip[For the organization]
 - Inventory every model making a security or eligibility decision; pen-test it as a tamperable control.
 - If you fine-tune or run RAG (retrieval-augmented generation), treat the data pipeline as attacker-reachable: validate sources, sign datasets, test for backdoors before promotion.
 - Rate-limit and monitor prediction APIs against extraction.
+:::
 
-### Model files are executable: serialization & deserialization attacks
+## Model files are executable: serialization & deserialization attacks
 
 A trained model ships as a file, and the common formats are not inert data - they run code when loaded. Python's **pickle** (used by PyTorch's `torch.load`, scikit-learn, and joblib), plus TensorFlow/Keras *Lambda* layers, TorchScript, and HDF5, all permit executable callbacks during deserialization. Loading an attacker's model file is therefore arbitrary code execution on the machine that loads it - a supply-chain RCE (remote code execution) that needs no exploit, just `model.load()`. The pickle RCE primitive has been known since 2011; what changed is that model-sharing hubs turned it into a distribution channel.
 
@@ -69,21 +86,53 @@ class Payload:
 # PyTorch weights_only=True is the default since v2.6; scan in CI before promotion.
 ```
 
-This is live, not theoretical. JFrog found a Hugging Face model carrying a silent reverse-shell backdoor in 2024; in February 2025 ReversingLabs disclosed **nullifAI**, where deliberately "broken" pickle files executed a reverse shell while *evading* Hugging Face's `picklescan`. One study tracked a roughly 5× year-over-year rise in malicious model uploads, on a hub where pickle repositories still see billions of downloads a month. Hugging Face scans uploads (ClamAV for malware, picklescan for pickle imports, TruffleHog for secrets) but *marks* rather than blocks unsafe models - the download-and-run decision is still yours.
+This is live, not theoretical. JFrog found a Hugging Face model carrying a silent reverse-shell backdoor in 2024; in February 2025 ReversingLabs disclosed **nullifAI**, where deliberately "broken" pickle files executed a reverse shell while *evading* Hugging Face's `picklescan`. Protect AI / HiddenLayer hub-scanning reports through 2024-2025 tracked a sharp year-over-year rise in flagged malicious model uploads (see [II.12](/offense/cloud/supply-chain/)). Hugging Face scans uploads (ClamAV for malware, picklescan for pickle imports, TruffleHog for secrets) but *marks* rather than blocks unsafe models - the download-and-run decision is still yours.
 
 :::caution[Offensive note]
 A model file is a payload wrapped in a format people load without thinking. Scanners are denylist-based and provably bypassable - nullifAI is the proof - so treat them as defense-in-depth, not a guarantee. The real fix is format and provenance: weights-only formats remove the code path entirely.
 :::
 
-### Defenses for the model artifact
+## Defenses for the model artifact
 
 - **Prefer [safetensors](https://github.com/huggingface/safetensors)** - it encodes only tensor data, no executable opcodes, so the deserialization-RCE class is designed out.
 - **Use restricted loaders** - PyTorch's weights-only unpickler (`weights_only=True`) is the default from v2.6, refusing arbitrary callables on load.
 - **Scan every third-party model in CI** - [ModelScan](https://github.com/protectai/modelscan) (Protect AI), [Fickling](https://github.com/trailofbits/fickling) (Trail of Bits), and picklescan as a promotion gate before a model reaches a registry.
 - **Treat model files as untrusted executables** - sandbox loading of anything unverified, and require provenance/signing before use ([II.12](/offense/cloud/supply-chain/)).
 
-### Sources
+```bash title="CI model-scan gate before promotion (authorized use)"
+# Fail the pipeline if any third-party artifact carries executable opcodes.
+pip install modelscan fickling
+
+# 1) modelscan (Protect AI) - flags os.system, exec, GLOBAL imports in pickle/H5/Keras.
+modelscan -p ./models/ --show-skipped
+# exit non-zero on findings; -r json emits a machine-readable report for the gate:
+modelscan -p ./models/candidate.pt -r json -o modelscan-report.json
+
+# 2) fickling (Trail of Bits) - static analysis / safety check of a single pickle.
+fickling --check-safety ./models/candidate.pkl
+fickling --trace ./models/candidate.pkl        # dump the opcode stream to inspect __reduce__
+
+# 3) Prefer the format that removes the code path entirely - convert to safetensors:
+python -c "from safetensors.torch import save_file; import torch; \
+  save_file(torch.load('candidate.pt', weights_only=True), 'candidate.safetensors')"
+
+# NOTE: picklescan is denylist-based; the nullifAI models (Feb 2025) evaded it by 7z-wrapping
+# the pickle so it wasn't auto-detected. Run modelscan AND fickling, never picklescan alone.
+```
+
+:::note[Model-artifact test checklist]
+- [ ] Every third-party model scanned by modelscan + fickling in CI, gate on non-zero exit.
+- [ ] Loaders pinned to `weights_only=True` (PyTorch >= 2.6) or safetensors; grep the codebase for `torch.load(` without it.
+- [ ] Untrusted loads sandboxed (no egress, dropped caps).
+- [ ] Provenance verified before use: model signed via **Sigstore/model-signing** (`model_signing verify`) or an equivalent attestation; unsigned artifacts blocked. See [II.12](/offense/cloud/supply-chain/).
+:::
+
+## Sources
 
 - **ReversingLabs 2025** - nullifAI - malicious models evading picklescan - reversinglabs.com, Feb 2025
 - **JFrog 2024** - Malicious HF model, silent backdoor - jfrog.com
 - **PyTorch / HF** - weights-only unpickler (default v2.6+); safetensors - safe model format
+
+:::note[Maps to]
+OWASP **LLM04** (Data & Model Poisoning); **LLM03** (Supply Chain); MITRE ATLAS: evasion, model extraction / theft, model inversion, ML attack staging, ML supply chain. Cross-refs: [II.18](/offense/frontier/jailbreaks/) text-domain analogue, [II.12](/offense/cloud/supply-chain/) supply chain.
+:::

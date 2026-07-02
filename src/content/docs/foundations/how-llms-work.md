@@ -1,23 +1,38 @@
 ---
 title: "How LLMs work"
-description: "Tokens, embeddings, transformers, and the context window."
+description: "How a large language model actually works - tokens, embeddings, attention, the context window, and temperature - and why instructions and data share one channel."
 ---
+
+**An LLM does one thing - predict the next token - and the five mechanics behind that are what make prompt injection unavoidable.**
 
 A large language model is a network trained to do one deceptively small thing: **predict the next token**. Everything else - answering, coding, reasoning - emerges from doing that extremely well, repeatedly.
 
-```text title="How an LLM turns a prompt into output (concrete trace)"
-"AI security is"  --tokenize-->  ["AI"," security"," is"]   (-> token ids)
-  -> model scores next-token probabilities -> sample/argmax -> " hard"
-  -> append and repeat (autoregressive) -> "AI security is hard to get right."
-# everything the model "knows" lives in weights; the prompt is the only runtime control surface
-# which is exactly why prompt injection is the defining new attack class
+```python title="See the real tokens - reproduce the next-token loop (tiktoken)"
+# pip install tiktoken
+import tiktoken
+enc = tiktoken.get_encoding("o200k_base")  # GPT-4o/5-family BPE
+
+text = "AI security is"
+ids = enc.encode(text)
+print(ids)                              # -> [17527, 7203, 382]  (integers, not words)
+print([enc.decode([i]) for i in ids])   # -> ['AI', ' security', ' is']
+
+# The model only ever sees these ids. It scores a probability for every
+# possible next id, samples one (temperature controls how random), appends
+# it, and repeats - the autoregressive loop:
+#   [17527, 7203, 382] -> " hard" -> [17527, 7203, 382, 3479] -> ...
+#
+# Security point: a system prompt, your message, and a web page the model
+# just read are ALL flattened into one flat list of ids in one context
+# window. Attention (next section) cannot tell trusted ids from attacker
+# ids - which is exactly why prompt injection has no clean fix.
 ```
 
 - **Tokens & tokenization.** Text is chopped into subword units called tokens (roughly ¾ of a word each). The model only ever reads and writes tokens, not characters or "words" as you think of them.
 - **Embeddings & vector space.** Each token is turned into an **embedding** - a long list of numbers, a *vector*. Vectors that sit close together mean similar things. This is the basis of search-by-meaning, of RAG (Retrieval-Augmented Generation), and of the [embedding attacks](/offense/models/multimodal-attacks/).
 - **The transformer & attention.** Today's LLMs use the **transformer**, whose key trick is **attention**: for every token, the model weighs how much every other token in view matters. Crucially, attention makes no distinction between tokens from a trusted system prompt and tokens from a web page it just read - they're all in one stream.
 - **The context window.** The fixed-size span of tokens the model can "see" at once - its entire working memory for this request. The system prompt, your message, the conversation, and any retrieved or tool-returned content all live *together* inside it.
-- **Generation & temperature.** The model emits one token, appends it, and predicts again. A **temperature** setting controls how random the choice is. Because output is sampled, behavior is inherently variable - which is why, later, defenses are measured as success *rates*, not pass/fail.
+- **Generation & temperature.** The model emits one token, appends it, and predicts again. A **temperature** setting controls how random the choice is. Because output is sampled, behavior is inherently variable - which is why, later, defenses are measured as success *rates*, not pass/fail. Because a single trial proves nothing, security testing runs each payload many times and reports an attack-success-rate (ASR) - this is why scanners like garak (`--generations N`) and promptfoo run repeated trials per probe rather than one shot; see [II.1](/offense/models/llm-attack-surface/) for the harnesses.
 
 ```mermaid
 flowchart LR
@@ -41,5 +56,13 @@ Trusted instructions and untrusted content share one stream and one attention me
 :::
 
 :::tip[Why this primer pays off]
-Three later sections are almost unreadable without these four words. [Multimodal attacks](/offense/models/multimodal-attacks/) assume you know what a *vision encoder* turning an image into *embeddings* means; the [LLM attack surface](/offense/models/llm-attack-surface/) and [MCP](/offense/agents/mcp/) lean on the *context window* as the prize. The recurring claim that "instructions and data share one channel" is just a plain-English description of the diagram above.
+Three later sections are almost unreadable without these three terms. [Multimodal attacks](/offense/models/multimodal-attacks/) assume you know what a *vision encoder* turning an image into *embeddings* means; the [LLM attack surface](/offense/models/llm-attack-surface/) and [MCP](/offense/agents/mcp/) lean on the *context window* as the prize.
 :::
+
+## Reasoning models & inference-time compute
+
+**A reasoning model spends extra compute *at inference time* - generating a long internal chain-of-thought (CoT) before its answer - and that visible "thinking" is a new asset and a new attack surface.** By 2026, reasoning is the default frontier mode: Claude Opus 4.8, GPT-5.5, Gemini 3.1 Pro, and open-weight DeepSeek V4 all spend extra compute at inference time - generating a long internal chain-of-thought (CoT) before answering - and more thinking tokens generally buys better answers on hard problems. Three security consequences follow, each picked up later:
+
+- **The reasoning trace is sensitive output.** The chain-of-thought routinely restates retrieved data, internal context, or the system prompt while "working through" a task - so it widens the sensitive-disclosure surface ([II.2](/offense/models/data-and-privacy-attacks/)), and logging or displaying traces inherits that exposure.
+- **"Monitor the reasoning" is a fragile defense.** Reading the CoT for signs of misbehavior is tempting, but reasoning is often *unfaithful* - the model rationalizes a predetermined answer and omits the cues that actually drove it (measured CoT faithfulness varies widely between models), and injected content can steer the trace itself. Treat CoT monitoring ([III.3](/defense/detection-ir-forensics/)) as one fragile signal, not a guarantee - it works partly because today's models aren't yet optimized against it. This is the central caution of the July 2025 multi-org position paper *Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety* (arXiv:2507.11473, with authors from OpenAI, Anthropic, and Google DeepMind): CoT monitorability is real but fragile and may degrade as models scale or are trained against monitors.
+- **Thinking is a cost lever.** A prompt that forces a long reasoning chain turns a cheap request into expensive work - a denial-of-wallet vector ([II.3](/offense/models/llm-attack-surface/), Unbounded Consumption) that per-request thinking-budget caps must bound.
