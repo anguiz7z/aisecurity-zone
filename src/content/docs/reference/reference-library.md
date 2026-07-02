@@ -158,7 +158,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 
 ## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 100+ techniques, v5.6.0; monthly cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 100+ techniques, v2026.06 June 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai
