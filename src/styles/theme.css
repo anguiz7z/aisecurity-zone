@@ -542,3 +542,115 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
   letter-spacing: 0.01em;
   text-transform: none;
 }
+
+/* ============================================================================
+   CONTENT WIDTH - let the container use the screen, keep the prose readable
+   Starlight caps the content column at a flat 45rem (720px) at every viewport.
+   Measured on a 1920px monitor: 631px of empty space to the right of the column
+   while the widest table on the page wanted 1215px and had to scroll inside 720.
+   That is the worst of both - unused screen AND horizontal scrolling.
+
+   These two rules separate the two jobs the width was doing at once. The
+   CONTAINER grows with the viewport, so tables, code frames and diagrams get the
+   room they need. Running PROSE stays capped at its own measure, because a
+   120-character line is harder to read, not easier.
+
+   calc() reserves room for the sidebar plus the table of contents, so the column
+   grows only into space that is genuinely free. min() stops it running away on
+   an ultrawide. */
+@media (min-width: 50em) {
+  :root {
+    --sl-content-width: min(58rem, calc(100vw - var(--sl-sidebar-width) - 7rem));
+  }
+}
+@media (min-width: 72em) {
+  /* The table of contents appears at this breakpoint and needs its own column.
+     21rem is what it actually uses once its own gutters are counted; reserving
+     24rem left 374px of dead space on a 1440 laptop. The 76rem ceiling is chosen
+     so the widest table in the book (1215px, in the MCP chapter) fits without
+     scrolling on a 1920 monitor. */
+  :root {
+    --sl-content-width: min(76rem, calc(100vw - var(--sl-sidebar-width) - 21rem));
+  }
+}
+
+/* Wide blocks may use the full container; only running prose is measured. The
+   figure caption tracks the diagram rather than the prose column. */
+.sl-markdown-content > :is(table, pre, .expressive-code, .lifecycle-explorer) {
+  max-width: none;
+}
+
+/* ============================================================================
+   RECORD TABLES - tables that are really lists
+   rehype-table-cards.mjs tags a table with data-records when one of its cells
+   runs past 120 characters. Those are not tables, they are records: five columns
+   of paragraph text that want 1215px, against a 767px column on a laptop and
+   375px on a phone. No amount of page width fixes that.
+
+   Each cell keeps its column header as data-label, so a stacked card still says
+   which column a value came from. Ordinary tables of short values - the cheat
+   sheet, the risk-ID index - are untouched and keep scrolling horizontally with
+   their sticky first column. */
+/* Up to 1600px, which is where the container finally gets wide enough that a
+   five-column table with paragraph cells has somewhere to go. Below it, such a
+   table is unusable however it scrolls: on a 1440 laptop the worst one overshoots
+   its column by 448px. The generated risk-ID index is exempt in the plugin. */
+@media (max-width: 99.99em) {
+  .sl-markdown-content table[data-records] { display: block; border-collapse: separate; }
+  .sl-markdown-content table[data-records] thead { display: none; }
+  .sl-markdown-content table[data-records] tbody { display: block; }
+  .sl-markdown-content table[data-records] tr {
+    display: block;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 8px;
+    padding: 0.35rem 0.9rem 0.7rem;
+    margin-bottom: 0.75rem;
+    background: var(--sl-color-gray-6);
+  }
+  .sl-markdown-content table[data-records] td {
+    display: block;
+    border: 0;
+    padding: 0.5rem 0 0;
+    /* the sticky-first-column rule from the scrolling treatment must not apply */
+    position: static;
+  }
+  .sl-markdown-content table[data-records] td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--sl-font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+    margin-bottom: 0.15rem;
+  }
+  .sl-markdown-content table[data-records] td:empty,
+  .sl-markdown-content table[data-records] td:has(> :only-child:empty) { display: none; }
+  /* The first cell is the record's name, so it reads as the card heading. */
+  .sl-markdown-content table[data-records] td:first-child {
+    font-weight: 600;
+    color: var(--sl-color-white);
+    padding-top: 0.35rem;
+  }
+}
+
+@media print {
+  .sl-markdown-content table[data-records] tr { break-inside: avoid; background: none; }
+}
+
+/* A stacked record card is not a narrow column, so the nowrap rule that keeps
+   LLM01 on one line in a table cell must not apply here - a long command or URL
+   inside a card has nowhere to go and pushes the card off screen. `anywhere`
+   only breaks when it has to, so short identifiers still stay whole. */
+@media (max-width: 99.99em) {
+  .sl-markdown-content table[data-records] td { overflow-wrap: anywhere; }
+  .sl-markdown-content table[data-records] :is(td, th) code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* The card heading must wrap, so the tight first-column rule is undone here. */
+  .sl-markdown-content table[data-records] td:first-child {
+    width: auto;
+    white-space: normal;
+  }
+}
