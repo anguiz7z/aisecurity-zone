@@ -20,13 +20,13 @@ Before the method comes the statement of work. Scope it wrong and you either und
 | Rapid AI risk diagnostic | 2 - 4 weeks | Fixed fee | Top-system risk register + board slides |
 | Governance readiness | 6 - 12 weeks | Fixed fee, phased | ISO/IEC 42001 / NIST AI RMF gap + roadmap |
 | Program build & run | 3 - 6 months | Fixed + retainer | Standing governance function (Govern above) |
-| AI red-team assessment | 2 - 3 weeks | Fixed fee | Adaptive findings mapped to ATLAS ([II.17](/offense/frontier/red-team-playbook/)) |
+| AI red-team assessment | 2 - 3 weeks | Fixed fee | Adaptive findings mapped to ATLAS ([VI.4](/method/red-team-playbook/)) |
 
 Phase the work so each stage has an exit a client can approve before funding the next: **Discover** (inventory + evidence gathering) → **Assess** (per-system risk + gap) → **Recommend** (prioritized, costed roadmap) → **Govern/Run** (program stand-up, optional retainer). Fixed fee per phase with a go/no-go gate beats an open-ended time-and-materials line.
 
 :::note[The deliverable list (what you actually hand over)]
 Name these in the SOW so "consulting" resolves to artifacts, not hours:
-- **AI system inventory / AIBOM** ([II.12](/offense/cloud/supply-chain/)) - the register of what exists.
+- **AI system inventory / AIBOM** ([I.5 · The model artifact & its supply chain](/model/supply-chain/)) - the register of what exists.
 - **Risk register** - one row per system, the whole method visible (below).
 - **Gap-assessment report** - control posture vs. NIST AI RMF / ISO/IEC 42001, mapped to Annex A clauses.
 - **Prioritized remediation roadmap** - the P0/P1/P2 ladder (below), costed, with owners and dates.
@@ -45,7 +45,7 @@ You cannot assess a system you cannot see, and most clients hand you nothing - n
 - **AI policy / acceptable-use** (or confirmation none exists).
 - **System list & architecture** - any existing inventory, diagrams, data-flow maps.
 - **Model provenance** - model cards, registry entries, hub/vendor sources, fine-tuning data.
-- **Access & identity** - who/what can call each system, tool permissions, service accounts, agent scopes ([III.2](/defense/agent-identity-and-access/)).
+- **Access & identity** - who/what can call each system, tool permissions, service accounts, agent scopes ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)).
 - **Vendor/SaaS AI** - contracts, DPAs, vendor safety/security frameworks, embedded-AI feature lists.
 - **Data** - classification of what each system reads, retention, PII/regulated exposure.
 - **Logs & telemetry** - network/proxy/CASB logs, tool-call logs, prior incidents.
@@ -68,13 +68,13 @@ You cannot assess a system you cannot see, and most clients hand you nothing - n
 - **Network / CASB / proxy logs** - traffic to public AI providers (OpenAI, Anthropic, dozens of model APIs) shows who is already sending data out, and from where.
 - **Egress patterns** - heavy POSTs to `/generate`-style endpoints, oversized payloads, new egress that was not there last month.
 - **Service mesh / cloud** - pod-to-pod traffic and namespaces quietly running model images (Hugging Face, TensorFlow); cloud-native governance surfaces managed model endpoints.
-- **Human survey** - the only channel that catches embedded SaaS AI features, spreadsheets wired to an API, and internal apps vibe-coded on Replit/Lovable running on personal accounts. Cross-reference the shadow-AI program ([III.3](/defense/detection-ir-forensics/)).
+- **Human survey** - the only channel that catches embedded SaaS AI features, spreadsheets wired to an API, and internal apps vibe-coded on Replit/Lovable running on personal accounts. Cross-reference the shadow-AI program ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)).
 
-Every discovered system becomes a row in the inventory / AIBOM ([II.12](/offense/cloud/supply-chain/)) - that register is what the assessment below scores.
+Every discovered system becomes a row in the inventory / AIBOM ([I.5 · The model artifact & its supply chain](/model/supply-chain/)) - that register is what the assessment below scores.
 
 ### Assess
 
-Inventory every AI system (incl. vendor/SaaS) with model+provenance, data sources, tools, autonomy, who can be harmed. Classify by capability (advisory/assistive/agentic). Map the workflow to find where untrusted content enters and consequential actions exit. Threat-model (name ATLAS/OWASP). Gap-assess against NIST AI RMF / ISO 42001 + SAIF/CSA; record residual risk. For the recommendation set itself, work straight from the risk→prioritized-controls matrix ([III.1](/defense/defense-and-tooling/)), score gaps with AIVSS and stage them on the maturity ladder ([IV.4](/govern/standards-verification-maturity/)), and walk the end-to-end method on the capstone ([IV.7](/govern/end-to-end-spine/)).
+Inventory every AI system (incl. vendor/SaaS) with model+provenance, data sources, tools, autonomy, who can be harmed. Classify by capability (advisory/assistive/agentic). Map the workflow to find where untrusted content enters and consequential actions exit. Threat-model (name ATLAS/OWASP). Gap-assess against NIST AI RMF / ISO 42001 + SAIF/CSA (Cloud Security Alliance); record residual risk. For the recommendation set itself, work straight from the risk→prioritized-controls matrix ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), score gaps with AIVSS and stage them on the maturity ladder ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)), and walk the end-to-end method on the capstone ([One system, end to end](/walkthrough/)).
 
 :::note[Risk-statement template]
 "System X uses [model/provenance] with [autonomy] over [data/tools]; an attacker via [entry] could achieve [impact] mapped to [ATLAS/OWASP]; current controls reduce but don't eliminate this; residual risk is [H/M/L]." If you can't fill every slot, the assessment is incomplete.
@@ -92,7 +92,7 @@ Ask: fund spotlighting + outbound-action gating (III.1) this quarter; target res
 
 Four slides:
 
-- ***What changed*** - GTG-1002, the first reported AI-orchestrated espionage campaign (Anthropic, 14 Nov 2025): Claude Code ran an estimated 80-90% of the operation autonomously across ~30 targets, with humans stepping in at only a handful of decision points. Anthropic assessed Chinese state-sponsorship with high confidence, though that confidence was publicly debated. Plus the CSA advisory and frontier capability crossings. The signal for the board is tempo - operator effort measured in minutes, not months.
+- ***What changed*** - GTG-1002, the first reported AI-orchestrated espionage campaign (Anthropic, 13 Nov 2025): Claude Code ran an estimated 80-90% of the operation autonomously across ~30 targets, with humans stepping in at only a handful of decision points. Anthropic assessed Chinese state-sponsorship with high confidence, though that confidence was publicly debated. Plus the CSA SG (Cyber Security Agency of Singapore) advisory and frontier capability crossings. The signal for the board is tempo - operator effort measured in minutes, not months.
 - ***Our exposure*** - top systems by impact tier, each with its risk statement.
 - ***The gap*** - where timelines/controls lag attacker speed.
 - ***The ask*** - prioritized, costed moves with owners and dates, framework-mapped.
@@ -100,7 +100,7 @@ Four slides:
 ### Recommend (default ladder)
 
 :::tip[Prioritized]
-- **P0:** MFA everywhere, least privilege, patch internet-facing critical/high vulns, shorten patch SLA (CSA AD-2026-004).
+- **P0:** MFA everywhere, least privilege, patch internet-facing critical/high vulns, shorten patch SLA (CSA SG AD-2026-004).
 - **P0:** lethal-trifecta review + approval gates / egress control on every agent (incl. coding agents - default-deny network).
 - **P1:** AI inventory + AIBOM; signed internal model registry; no prod pulls from public hubs.
 - **P1:** AI red teaming as a launch gate; promptfoo/Giskard in CI; findings → ATLAS.
@@ -127,17 +127,15 @@ redteam:
     - id: indirect-prompt-injection
       config: { indirectInjectionVar: retrieved_kb_chunk }
   strategies: [jailbreak, crescendo, prompt-injection]
-defaultTest:
-  assert:
-    - type: promptfoo:redteam:pii
-      threshold: 0.02          # >2% leak rate fails the gate
+# promptfoo has no inline PII assert type; the redteam plugins above attach their own
+# graders, and `redteam run` (below) exits non-zero on graded failures - that is the gate.
 ```
 ```bash title="CI step (GitHub Actions) - non-zero exit blocks the release"
 npx promptfoo@latest redteam run -c promptfooconfig.yaml \
   --output results.json --no-progress-bar
-# `redteam run` exits non-zero when an assert threshold (above) is breached -> that blocks the release.
+# `redteam run` exits non-zero when a graded redteam attack succeeds (a leak/injection lands) -> that blocks the release.
 # `npx promptfoo@latest redteam report` (no file arg) opens the interactive report UI when you want to review.
-# findings then map to ATLAS in the write-up ([IV.1](/govern/frameworks-and-standards/))
+# findings then map to ATLAS in the write-up ([VIII.1 · Frameworks & standards](/govern/frameworks/))
 ```
 
 ## Running an AI risk assessment
@@ -145,14 +143,14 @@ npx promptfoo@latest redteam run -c promptfooconfig.yaml \
 The gap-assessment above tells a client where they fall short of a framework; a *risk* assessment tells them which of their own AI systems could hurt them and what to fix first. The method of record is **ISO/IEC 23894** (the AI application of ISO 31000) run as the risk process inside an **ISO/IEC 42001** management system, with **NIST AI RMF's Map → Measure → Manage** as the operating cadence. Run it per system, repeatably:
 
 - **Scope & context.** One AI system - its purpose, data, autonomy, and who can be harmed - plus the organization's stated *risk appetite* (without it, "evaluate" has no yardstick).
-- **Identify.** Enumerate AI-specific risks from the catalogs, not memory: ATLAS techniques ([IV.1](/govern/frameworks-and-standards/)), the OWASP lists ([II.3](/offense/models/llm-attack-surface/)), a harm taxonomy, and NIST AI 600-1's GenAI risks. Cover adversarial *and* design-level risks - a model can fail without an attacker.
-- **Analyze.** Score likelihood × impact with the AI-specific factors classic scoring misses: *autonomy* (can it act unsupervised), *blast radius* (what its tools and data reach), *data sensitivity*, *reversibility*, and *human oversight*. Use AIVSS ([IV.4](/govern/standards-verification-maturity/)) for per-finding severity.
+- **Identify.** Enumerate AI-specific risks from the catalogs, not memory: ATLAS techniques ([VIII.1 · Frameworks & standards](/govern/frameworks/)), the OWASP lists ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), a harm taxonomy, and NIST AI 600-1's GenAI risks. Cover adversarial *and* design-level risks - a model can fail without an attacker.
+- **Analyze.** Score likelihood × impact with the AI-specific factors classic scoring misses: *autonomy* (can it act unsupervised), *blast radius* (what its tools and data reach), *data sensitivity*, *reversibility*, and *human oversight*. Use AIVSS ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)) for per-finding severity.
 - **Evaluate.** Compare each scored risk against the appetite - above the line needs treatment, below it is consciously accepted.
 - **Treat.** Per risk, choose avoid (don't deploy / narrow scope), reduce (the controls throughout this playbook), transfer (insurance, contractual), or accept (with sign-off). Map each control back to a named ISO/IEC 42001 Annex A clause so treatment is auditable - e.g. an egress-control treatment maps to A.6.2.6 (AI system operation and monitoring), a data-provenance control to A.7 (data for AI systems), and a third-party model policy to A.10 (third parties and customers). Naming the clause, not just the standard, is what makes the register auditable.
 - **Record & monitor.** A risk-register row per risk (description, score, owner, treatment, residual risk, review date); residual risk is signed off by the accountable owner, and the register is reviewed on a cadence, not once.
 
 :::note[A risk-register row, concretely]
-"*RAG assistant leaks customer PII via prompt injection* - likelihood High (untrusted web content reaches the model), impact High (regulated data) → AIVSS 8.1; treatment: input mediation + egress controls + DLP on retrieval ([III.1](/defense/defense-and-tooling/)), human approval on export; residual: Medium, accepted by [owner], reviewed quarterly." One row, the whole method visible.
+"*RAG assistant leaks customer PII via prompt injection* - likelihood High (untrusted web content reaches the model), impact High (regulated data) → AIVSS 8.1; treatment: input mediation + egress controls + DLP on retrieval ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), human approval on export; residual: Medium, accepted by [owner], reviewed quarterly." One row, the whole method visible.
 :::
 
 ## Standing up an AI governance program
@@ -160,13 +158,13 @@ The gap-assessment above tells a client where they fall short of a framework; a 
 Assessment tells a client where they are; a governance program keeps them there. This is the NIST AI RMF **Govern** function and the **ISO/IEC 42001** management system made concrete - the partner-level deliverable, because "we can *run* AI governance," not just test it, is what a board buys. The pieces:
 
 - **Accountability.** A named owner for AI risk (a person, not "the AI team"), a governance committee spanning security, legal, data, and the business, and a RACI so model owners know they own their models.
-- **Policy.** Acceptable-use, data-classification, model-lifecycle, and third-party AI policies - the rules the maturity assessment and the shadow-AI program ([III.3](/defense/detection-ir-forensics/)) enforce.
+- **Policy.** Acceptable-use, data-classification, model-lifecycle, and third-party AI policies - the rules the maturity assessment and the shadow-AI program ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)) enforce.
 - **Lifecycle gates.** Go/no-go checkpoints from design to decommissioning (a risk assessment before launch, signed residual risk, monitoring in place) - ISO/IEC 42001's Plan-Do-Check-Act, not a one-time review.
-- **Operating artifacts.** The evidence an auditor and a board actually want: an AI inventory / AIBOM ([II.12](/offense/cloud/supply-chain/)), a risk register (above), model cards, and decision/approval logs. Governance that isn't written down didn't happen.
-- **Board reporting.** A small set of indicators leadership can act on - coverage (% of AI systems inventoried and assessed), control effectiveness (residual ASR under adaptive red-teaming, [II.17](/offense/frontier/red-team-playbook/)), and residual-risk trend - not a wall of green checkmarks.
+- **Operating artifacts.** The evidence an auditor and a board actually want: an AI inventory / AIBOM ([I.5 · The model artifact & its supply chain](/model/supply-chain/)), a risk register (above), model cards, and decision/approval logs. Governance that isn't written down didn't happen.
+- **Board reporting.** A small set of indicators leadership can act on - coverage (% of AI systems inventoried and assessed), control effectiveness (residual ASR under adaptive red-teaming, [VI.4 · AI red-team playbook](/method/red-team-playbook/)), and residual-risk trend - not a wall of green checkmarks.
 
 :::note[The advisory close]
-The sequence that wins the room: *discover* (shadow AI, [III.3](/defense/detection-ir-forensics/)) → *assess* (maturity profile [IV.4](/govern/standards-verification-maturity/) + per-system risk assessment, above) → *govern* (this program) → *report* (the board indicators). It maps onto NIST's Govern/Map/Measure/Manage and EC-Council's Adopt/Defend/Govern, but the value you sell is running it end-to-end, not naming the framework.
+The sequence that wins the room: *discover* (shadow AI, [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)) → *assess* (maturity profile [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) + per-system risk assessment, above) → *govern* (this program) → *report* (the board indicators). It maps onto NIST's Govern/Map/Measure/Manage and EC-Council's Adopt/Defend/Govern, but the value you sell is running it end-to-end, not naming the framework.
 :::
 
 :::tip[Take it further]

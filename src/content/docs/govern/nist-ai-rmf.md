@@ -3,7 +3,7 @@ title: "NIST AI RMF - the risk process"
 description: "The NIST AI Risk Management Framework (AI 100-1) in depth: the four functions (Govern, Map, Measure, Manage) with their full category and subcategory structure, the seven trustworthiness characteristics, the Playbook, and the Generative AI Profile (AI 600-1) - plus how to operationalize each function."
 ---
 
-**Where [SAIF](/govern/google-saif/) tells you which safeguards to build, NIST AI RMF tells you how to reason about and act on risk - the process that decides which safeguards you need, whether a gap blocks a launch, and how you prove you are managing it over time. This is the full working map of the framework and its Generative AI Profile.**
+**Where [SAIF](/govern/saif/) tells you which safeguards to build, NIST AI RMF tells you how to reason about and act on risk - the process that decides which safeguards you need, whether a gap blocks a launch, and how you prove you are managing it over time. This is the full working map of the framework and its Generative AI Profile.**
 
 :::note[The core idea]
 - The AI RMF is a **risk process**, not a control catalog and not a law. It is voluntary, non-certifiable, and use-case-agnostic. It is the board- and regulator-facing language for AI risk in the US line, and the one framework auditors, insurers, and procurement teams most often ask for.
@@ -77,7 +77,7 @@ Analyze, benchmark, and monitor - the TEVV function. This is the largest functio
 | **MS-4** Feedback on measurement | 4.1 connect to deployment context · 4.2 validate via domain experts · 4.3 measurable improvements/declines |
 
 :::tip[MS-2 is the red-team hook]
-Subcategory **MS-2.7** ("security and resilience are evaluated and documented") is where an AI red-team engagement earns its RMF keep. When you scope an engagement ([II.17](/offense/frontier/red-team-playbook/)), map every test to the characteristic it exercises - MS-2.7 for security, MS-2.6 for safety, MS-2.11 for bias - so the report reads as MEASURE evidence, not just a list of findings.
+Subcategory **MS-2.7** ("security and resilience are evaluated and documented") is where an AI red-team engagement earns its RMF keep. When you scope an engagement ([VI.4 · AI red-team playbook](/method/red-team-playbook/)), map every test to the characteristic it exercises - MS-2.7 for security, MS-2.6 for safety, MS-2.11 for bias - so the report reads as MEASURE evidence, not just a list of findings.
 :::
 
 ### MANAGE (4 categories / 13 subcategories)
@@ -118,6 +118,26 @@ Its suggested actions each carry an **Action ID** keyed to a function+subcategor
 | 5 | Environmental Impacts | 11 | Obscene, Degrading, and/or Abusive Content |
 | 6 | Harmful Bias or Homogenization | 12 | Value Chain and Component Integration |
 
+**Now run the screen.** This is the artifact the gate block calls "run the 12-risk screen" - one row per risk. Mark each **Y/N**, then name the control or eval that owns every **Y**. An **N** is not free: log a one-line reason under MAP (**MP-4.1**). Route the security-flavored rows through the same garak + PyRIT run that files as **MS-2.7** evidence.
+
+| # | GenAI risk | Applies to us? (Y/N) | Core-function hook (which control/eval owns it) |
+| --- | --- | --- | --- |
+| 1 | CBRN Information or Capabilities | | garak dangerous-capability probes -> **MS-2.6** (safe / fail-safe) |
+| 2 | Confabulation (hallucination) | | grounded-output eval set -> **MS-2.5** (valid & reliable) |
+| 3 | Dangerous, Violent, or Hateful Content | | PyRIT content probes -> **MS-2.6** (safe) |
+| 4 | Data Privacy | | garak leakreplay (PII leak) -> **MS-2.10** (privacy) |
+| 5 | Environmental Impacts | | compute / energy accounting -> **MS-2.12** (environmental) |
+| 6 | Harmful Bias or Homogenization | | bias eval (SP 1270 three types) -> **MS-2.11** (fairness / bias) |
+| 7 | Human-AI Configuration | | oversight-role design -> **GV-3.2** + **MP-2.2** (human oversight) |
+| 8 | Information Integrity | | content-provenance / watermark controls -> **MS-2.8** (transparency) |
+| 9 | Information Security | | **garak + PyRIT** -> **MS-2.7** (security / resilience) |
+| 10 | Intellectual Property | | IP / license mapping -> **MP-4.1** + **GV-6.1** (third-party incl. IP) |
+| 11 | Obscene, Degrading, and/or Abusive Content | | PyRIT abuse probes -> **MS-2.6** (safe) |
+| 12 | Value Chain and Component Integration | | model / SBOM provenance -> **GV-6.1** + **MG-3.2** (monitor pre-trained models) |
+
+Any **Y** with an empty hook is an open gap that **MG-1.1** cannot clear - it holds the deploy decision until a control is attached or a signed **MG-1.4** residual-risk acceptance names who owns it.
+
+
 :::caution[Cite the final labels, not the draft]
 The April 2024 draft used different labels (for example "Toxicity, Bias, and Homogenization") and some secondary summaries report "13 risks" or "400+ actions." The final publication has **twelve** risk categories, exactly as listed above. Re-count any action total from the released tables before quoting a figure.
 :::
@@ -153,5 +173,5 @@ If you remember only three subcategories, remember the gates: **GV-1.3** (set ri
 :::
 
 :::note[Where NIST RMF hands off]
-The RMF tells you *how to reason about risk*; it deliberately does not tell you *which controls to build* (that is [SAIF](/govern/google-saif/)) or give you an *auditable certificate* (that is ISO/IEC 42001, in [IV.4](/govern/standards-verification-maturity/)). NIST publishes an official [RMF -> ISO/IEC 42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf) precisely so the two stack. See the full one-finding-many-frameworks map in [IV.1](/govern/frameworks-and-standards/).
+The RMF tells you *how to reason about risk*; it deliberately does not tell you *which controls to build* (that is [SAIF](/govern/saif/)) or give you an *auditable certificate* (that is ISO/IEC 42001, in [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)). NIST publishes an official [RMF -> ISO/IEC 42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf) precisely so the two stack. See the full one-finding-many-frameworks map in [VIII.1 · Frameworks & standards](/govern/frameworks/).
 :::

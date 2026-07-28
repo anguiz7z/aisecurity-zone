@@ -13,7 +13,7 @@ export default function remarkMermaid() {
             .replace(/>/g, '&gt;');
           return {
             type: 'html',
-            value: `<pre class="mermaid not-content" data-mermaid>${escaped}</pre>`,
+            value: `<pre class="mermaid not-content" data-mermaid data-pagefind-ignore>${escaped}</pre>`,
           };
         }
         walk(child);

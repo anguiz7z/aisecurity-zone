@@ -1,12 +1,15 @@
-/* AI Security Playbook - Starlight theme mapped 1:1 to iaroslavmezin.com tokens
-   (assets/site.css). Warm near-black canvas, amber accent, Spectral serif
-   reading, JetBrains Mono metadata. */
+/* AI Security Playbook - Starlight theme. Warm near-black canvas and amber
+   accent carried over from iaroslavmezin.com; Inter for reading and JetBrains
+   Mono for metadata and code, matching the type system measured off
+   modelcontextprotocol.io. */
 
-@import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
+/* Faces are self-hosted through @fontsource, registered in astro.config.mjs
+   customCss ahead of this file. The variable packages register the family as
+   'Inter Variable' and 'JetBrains Mono Variable' - naming the plain family here
+   would silently drop every glyph on the site to a system fallback. */
 :root {
-  --sl-font: 'Spectral', Georgia, 'Times New Roman', serif;
-  --sl-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --sl-font: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --sl-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }
 
 /* ---------- DARK (default) ---------- */
@@ -76,34 +79,131 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
   padding: .1rem .4rem; pointer-events: none; opacity: .8;
 }
 /* Full-screen zoom overlay (diagram opens at natural size, scroll + pinch-zoom) */
-#mz-lightbox { position: fixed; inset: 0; z-index: 9999; display: none; background: rgba(6,7,9,.93); overflow: auto; -webkit-overflow-scrolling: touch; padding: 3.2rem 1rem 1.5rem; }
+#mz-lightbox { position: fixed; inset: 0; z-index: 9999; display: none; background: color-mix(in srgb, var(--sl-color-bg) 93%, transparent); overflow: auto; -webkit-overflow-scrolling: touch; padding: 3.2rem 1rem 1.5rem; }
 #mz-lightbox.open { display: flex; }
-#mz-lb-inner { margin: auto; flex: none; }
+#mz-lb-inner { margin: auto; flex: none; background: var(--sl-color-bg); border-radius: 10px; padding: 0.5rem; }
 #mz-lb-inner svg { display: block; margin: 0; background: transparent; max-width: none; height: auto; }
 #mz-lb-close { position: fixed; top: .6rem; right: .8rem; z-index: 10000; font-family: var(--sl-font-mono); font-size: .78rem; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); border-radius: 999px; padding: .32rem .85rem; cursor: pointer; }
 #mz-lb-close:hover { background: rgba(255,255,255,.22); }
 @media print { #mz-lightbox { display: none !important; } pre.mermaid[data-mermaid][data-zoom-bound]::after { display: none; } }
 
-/* ---- Landing page (splash) ---- */
-.pb-hero { text-align: center; max-width: 62rem; margin: 0 auto; padding: 0.5rem 0; }
-.pb-hero__eyebrow { font-family: var(--sl-font-mono); font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sl-color-gray-3); }
-.pb-hero__title { font-family: var(--sl-font); font-weight: 600; font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.04; letter-spacing: -0.022em; margin: 0.5rem 0 0; color: var(--sl-color-white); }
+.pb-cred { margin: 0.6rem 0 0; font-family: var(--sl-font-mono); font-size: 0.78rem; line-height: 1.6; color: var(--sl-color-gray-3); }
+.pb-cred a { color: var(--sl-color-gray-2); text-decoration: underline; text-underline-offset: 2px; }
+.pb-cred a:hover { color: var(--sl-color-text-accent); }
+
+/* Figure caption - the italic line directly under a diagram, given a consistent book-wide treatment */
+.sl-markdown-content pre.mermaid[data-mermaid] + p:has(> em:only-child) {
+  text-align: center; font-size: 0.82rem; line-height: 1.5; color: var(--sl-color-gray-3);
+  max-width: 44rem; margin: 0.1rem auto 1.75rem;
+}
+/* Mobile - keep the zoom hint unmistakable; inherently-wide diagrams (sequence) stay readable via the lightbox */
+@media (max-width: 640px) {
+  pre.mermaid[data-mermaid] { margin-top: 1.25rem; margin-bottom: 0.4rem; }
+  pre.mermaid[data-mermaid][data-zoom-bound]::after { opacity: 1; font-size: 0.64rem; padding: 0.15rem 0.5rem; }
+  .sl-markdown-content pre.mermaid[data-mermaid] + p:has(> em:only-child) { font-size: 0.8rem; }
+}
+
+/* ================= Landing page (splash) =================
+   Structure, not rebrand: same warm near-black, same amber. What changed is
+   the order and the density - the first screen
+   now carries a usable artifact instead of a book cover, and routing is by job.
+
+   Interactive edges use --pb-edge, which clears WCAG 1.4.11 (3:1) in both
+   themes. The old hairline (rgba(255,255,255,.07) = ~1.1:1) did not. */
+:root, :root[data-theme='dark'] { --pb-edge: var(--sl-color-gray-4); --pb-badge-fg: var(--sl-color-accent); }
+:root[data-theme='light'] { --pb-edge: var(--sl-color-gray-3); --pb-badge-fg: var(--sl-color-accent-high); }
+
+/* Starlight's splash template still renders an empty title panel above the hero:
+   48px of nothing at the top of the most valuable screen on the site. */
+main:has(.pb-hero) > .content-panel:first-of-type { display: none; }
+main:has(.pb-hero) > .content-panel { border-top: 0; }
+
+.pb-hero { text-align: center; max-width: 52rem; margin: 0 auto; padding: 0.25rem 0 0; }
+.pb-hero__eyebrow { font-family: var(--sl-font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sl-color-gray-3); margin: 0; }
+.pb-hero__title { font-family: var(--sl-font); font-weight: 600; font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.05; letter-spacing: -0.022em; margin: 0.45rem 0 0; color: var(--sl-color-white); }
 .pb-accent { color: var(--sl-color-text-accent); }
-.pb-hero__tagline { font-size: clamp(1.05rem, 2.3vw, 1.35rem); color: var(--sl-color-gray-2); max-width: 44rem; margin: 1rem auto 0; line-height: 1.55; }
-.pb-boot { display: inline-block; text-align: left; font-family: var(--sl-font-mono); font-size: 0.8rem; line-height: 1.85; background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-hairline); border-radius: 12px; padding: 0.9rem 1.4rem; margin: 1.9rem auto 0; color: var(--sl-color-gray-2); box-shadow: 0 18px 50px rgba(0,0,0,0.35); }
-.pb-boot > div { white-space: pre; }
-.pb-prompt { color: var(--sl-color-accent-high); }
-.pb-dim { color: var(--sl-color-gray-4); }
-.pb-ok { color: #5bd1c5; }
-:root[data-theme='light'] .pb-ok { color: #0e8f86; }
-.pb-hero__actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.9rem; }
-.pb-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--sl-font-mono); font-size: 0.9rem; padding: 0.62rem 1.25rem; border-radius: 999px; text-decoration: none; border: 1px solid var(--sl-color-hairline-light); color: var(--sl-color-white); transition: all 0.2s var(--ease, ease); }
+.pb-hero__tagline { font-size: clamp(1rem, 1.9vw, 1.2rem); color: var(--sl-color-gray-2); max-width: 40rem; margin: 0.7rem auto 0; line-height: 1.5; }
+
+/* Search is the primary action on a lookup system - not "start reading". */
+.pb-search {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; max-width: 34rem;
+  margin: 1.4rem auto 0; padding: 0.7rem 0.9rem; min-height: 48px;
+  background: var(--sl-color-gray-6); border: 1px solid var(--pb-edge);
+  border-radius: 12px; cursor: pointer; text-align: left; color: var(--sl-color-gray-3);
+  transition: border-color 0.15s, color 0.15s;
+}
+.pb-search:hover, .pb-search:focus-visible { border-color: var(--sl-color-text-accent); color: var(--sl-color-gray-2); }
+.pb-search__ic { width: 18px; height: 18px; flex: none; color: var(--sl-color-text-accent); }
+.pb-search__ph { flex: 1; min-width: 0; font-family: var(--sl-font-mono); font-size: 0.8rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-search__ph b { color: var(--sl-color-gray-2); font-weight: 500; }
+.pb-search__kbd { display: flex; gap: 2px; flex: none; }
+.pb-search__kbd kbd { font-family: var(--sl-font-mono); font-size: 0.66rem; padding: 2px 5px; border-radius: 5px; background: var(--sl-color-gray-5); color: var(--sl-color-gray-3); }
+@media (max-width: 50rem) { .pb-search__kbd { display: none; } }
+
+/* Credibility as generated facts, not adjectives. */
+.pb-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 0.9rem; margin: 0.9rem 0 0; font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
+.pb-stats span { display: inline-flex; align-items: center; }
+.pb-stats span + span::before { content: '·'; margin-right: 0.9rem; color: var(--sl-color-gray-4); }
+.pb-stats a { color: var(--sl-color-gray-2); text-decoration: underline; text-underline-offset: 2px; }
+.pb-stats a:hover { color: var(--sl-color-text-accent); }
+
+.pb-block { margin-top: 2.6rem; }
+.pb-section-label { font-family: var(--sl-font-mono); font-size: 0.74rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sl-color-gray-3); margin: 0 0 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--sl-color-hairline-light); }
+.pb-lede { font-size: 1rem; line-height: 1.55; color: var(--sl-color-gray-2); margin: 0 0 1rem; max-width: 46rem; }
+.pb-lede b { color: var(--sl-color-white); font-weight: 600; }
+.pb-more { font-size: 0.9rem; line-height: 1.5; color: var(--sl-color-gray-3); margin: 0.9rem 0 0; }
+.pb-more a { color: var(--sl-color-text-accent); }
+
+/* The artifact: the lethal trifecta, above the second scroll. */
+.pb-tri { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.pb-leg { position: relative; background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-hairline); border-left: 3px solid var(--sl-color-accent); border-radius: 10px; padding: 0.8rem 0.95rem; }
+.pb-leg__n { position: absolute; top: 0.7rem; right: 0.8rem; font-family: var(--sl-font-mono); font-size: 0.7rem; color: var(--sl-color-gray-4); }
+.pb-leg__t { font-family: var(--sl-font); font-size: 1.02rem; font-weight: 600; color: var(--sl-color-white); margin: 0 0 0.25rem; line-height: 1.25; }
+.pb-leg__q { font-size: 0.92rem; line-height: 1.45; color: var(--sl-color-gray-2); margin: 0 0 0.55rem; }
+.pb-leg__fix { font-family: var(--sl-font-mono); font-size: 0.72rem; line-height: 1.5; color: var(--sl-color-gray-3); margin: 0; }
+.pb-leg__fix span { display: block; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-badge-fg); }
+
+/* Route by job. Each card names the task AND what you walk away with. */
+.pb-jobs { display: grid; gap: 0.7rem; grid-template-columns: 1fr; }
+@media (min-width: 50rem) { .pb-jobs { grid-template-columns: 1fr 1fr; gap: 0.8rem; } }
+.pb-job {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; row-gap: 0.2rem;
+  align-content: start; padding: 0.85rem 0.95rem; min-height: 88px;
+  background: var(--sl-color-gray-6); border: 1px solid var(--pb-edge); border-radius: 10px;
+  text-decoration: none; transition: border-color 0.15s, background 0.15s;
+}
+.pb-job:hover, .pb-job:focus-visible { border-color: var(--sl-color-text-accent); background: var(--sl-color-gray-5); }
+.pb-job__ref { grid-row: 1 / span 2; align-self: start; display: inline-flex; align-items: center; justify-content: center; min-width: 3.1rem; padding: 0.28rem 0.4rem; border-radius: 7px; background: var(--sl-color-accent-low); color: var(--pb-badge-fg); font-family: var(--sl-font-mono); font-size: 0.72rem; font-weight: 600; }
+.pb-job__task { font-family: var(--sl-font); font-size: 1.02rem; font-weight: 600; line-height: 1.3; color: var(--sl-color-white); }
+.pb-job:hover .pb-job__task { color: var(--sl-color-text-accent); }
+.pb-job__gets { font-family: var(--sl-font-mono); font-size: 0.72rem; line-height: 1.5; color: var(--sl-color-gray-3); }
+
+/* The book's own structure - kept, but compressed to a map instead of eating two screens. */
+.pb-parts { list-style: none; margin: 0; padding: 0; border: 1px solid var(--sl-color-hairline); border-radius: 10px; overflow: hidden; }
+.pb-parts li + li { border-top: 1px solid var(--sl-color-hairline-light); }
+.pb-parts a { display: grid; grid-template-columns: 2.4rem 1fr auto; align-items: center; gap: 0.7rem; padding: 0.7rem 0.9rem; text-decoration: none; background: var(--sl-color-gray-6); transition: background 0.15s; }
+.pb-parts a:hover { background: var(--sl-color-gray-5); }
+.pb-parts__n { font-family: var(--sl-font-mono); font-size: 0.9rem; font-weight: 600; color: var(--pb-badge-fg); }
+.pb-parts__body { min-width: 0; }
+.pb-parts__name { display: block; font-family: var(--sl-font); font-size: 1rem; font-weight: 600; color: var(--sl-color-white); line-height: 1.3; }
+.pb-parts__count { font-family: var(--sl-font-mono); font-size: 0.68rem; font-weight: 400; color: var(--sl-color-gray-3); margin-left: 0.4rem; }
+.pb-parts__blurb { display: block; font-size: 0.86rem; line-height: 1.4; color: var(--sl-color-gray-3); margin-top: 0.1rem; }
+.pb-parts__arrow { color: var(--sl-color-gray-4); }
+.pb-parts a:hover .pb-parts__arrow { color: var(--sl-color-text-accent); }
+
+/* Freshness proof - generated from the newest changelog heading. */
+.pb-fresh { display: flex; align-items: center; flex-wrap: wrap; gap: 0.3rem 0.7rem; margin: 0.8rem 0 0; font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
+.pb-fresh strong { color: var(--sl-color-gray-1); font-weight: 500; }
+.pb-fresh a { color: var(--sl-color-text-accent); text-decoration: none; }
+.pb-fresh a:hover { text-decoration: underline; }
+.pb-fresh__dot { width: 7px; height: 7px; border-radius: 50%; background: #5bd1c5; flex: none; }
+:root[data-theme='light'] .pb-fresh__dot { background: #0d857c; }
+
+/* Kept for reuse; the ghost border was ~1.1:1 against the canvas - now 3:1+. */
+.pb-btn { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--sl-font-mono); font-size: 0.9rem; padding: 0.62rem 1.25rem; border-radius: 999px; text-decoration: none; border: 1px solid var(--pb-edge); color: var(--sl-color-white); transition: all 0.2s var(--ease, ease); }
 .pb-btn--primary { background: var(--sl-color-text-accent); color: var(--sl-color-black); border-color: var(--sl-color-text-accent); font-weight: 600; }
 .pb-btn--primary:hover { filter: brightness(1.1); }
 .pb-btn--ghost:hover { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
-.pb-section-label { font-family: var(--sl-font-mono); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sl-color-gray-3); margin: 3.5rem 0 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--sl-color-hairline-light); }
-.pb-foot { font-family: var(--sl-font-mono); font-size: 0.82rem; color: var(--sl-color-gray-3); text-align: center; margin-top: 3.5rem; }
-.pb-foot a { color: var(--sl-color-text-accent); }
 
 /* Author card pinned to the top of the sidebar */
 .pb-author { display: block; margin: 0 0 1.25rem; padding: 0.7rem 0.85rem; border: 1px solid var(--sl-color-hairline-light); border-radius: 8px; background: var(--sl-color-gray-6); text-decoration: none; transition: border-color 0.2s; }
@@ -119,7 +219,7 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
 .pb-byline:hover { color: var(--sl-color-text-accent); }
 .pb-byline__by { color: var(--sl-color-gray-3); }
 .pb-byline__arrow { color: var(--sl-color-text-accent); }
-@media (max-width: 50rem) { .pb-byline { display: none; } }
+@media (max-width: 49.99rem) { .pb-byline { display: none; } }
 
 /* ---- Mobile & print polish ---- */
 /* Meta links under the landing cards */
@@ -130,10 +230,14 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
 /* On phones, wide tables scroll horizontally instead of breaking the layout
    (this site has many comparison/threat-catalog tables). LinkedIn traffic is mostly mobile. */
 @media (max-width: 50rem) {
-  .sl-markdown-content table { display: block; overflow-x: auto; white-space: nowrap; }
-  .pb-hero__title { font-size: clamp(2rem, 9vw, 3rem); }
-  .pb-hero__actions { gap: 0.5rem; }
+  .sl-markdown-content table { display: block; overflow-x: auto; }
+  .sl-markdown-content table :is(th, td) { white-space: normal; min-width: 7.5rem; }
+  .sl-markdown-content table :is(th, td):first-child { position: sticky; left: 0; background: var(--sl-color-bg); }
+  .pb-hero__title { font-size: clamp(1.95rem, 8.2vw, 2.7rem); }
   .pb-btn { font-size: 0.82rem; padding: 0.55rem 1rem; }
+  .pb-block { margin-top: 2.1rem; }
+  .pb-tri { gap: 0.55rem; }
+  .pb-parts a { grid-template-columns: 2rem 1fr auto; padding: 0.65rem 0.75rem; }
 
   /* Comfortable touch targets for the header nav controls (was ~32px; aim for 44px).
      Enlarges the tap area only - the icon stays its size, centered. */
@@ -149,8 +253,216 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
 
 /* Print: a clean one-pager (the cheat sheet especially). Hide chrome, never content. */
 @media print {
-  header, .sidebar-pane, .right-sidebar, .pagination-links, mobile-starlight-toc, .pb-byline { display: none !important; }
+  /* force the light token set - printing in dark theme otherwise puts ~1.3:1 text on white paper */
+  :root, :root[data-theme='dark'] {
+    --sl-color-white: #1c1b16; --sl-color-gray-1: #24241f; --sl-color-gray-2: #34332c;
+    --sl-color-gray-3: #6a675e; --sl-color-bg: #fff; --sl-color-text: #24241f;
+    --sl-color-text-accent: #6b4410; --sl-color-hairline: rgba(20,18,12,.25);
+    /* Surface + edge tokens too, or every card component (chapter chip, part
+       index rows, landing cards) prints as a black block on white paper. */
+    --sl-color-gray-4: #97948b; --sl-color-gray-5: #d8d3c7; --sl-color-gray-6: #fff;
+    --sl-color-accent-low: #f0e6d2; --sl-color-accent: #b9781a;
+    --pb-edge: #b9b5aa; --pb-badge-fg: #6b4410;
+  }
+  header, .sidebar-pane, .right-sidebar, .pagination-links, mobile-starlight-toc, .pb-byline, .lifecycle-explorer, .pb-cred { display: none !important; }
   main { padding: 0 !important; }
+  body { background: #fff !important; color: #24241f !important; }
   .sl-markdown-content table { display: table; width: 100%; white-space: normal; }
-  a { color: inherit; }
+  /* the screen measure would otherwise waste a third of the page width */
+  .sl-markdown-content > :is(p, ul, ol, blockquote, dl) { max-width: none; }
+  .sl-markdown-content :is(th, td):first-child { position: static; }
+  /* the links ARE the content in this book - print the destination */
+  a { color: inherit; text-decoration: underline; }
+  .sl-markdown-content a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 0.75em; word-break: break-all; }
+  .sl-markdown-content a[href^='/']::after { content: ' (aisecurity.zone' attr(href) ')'; font-size: 0.75em; }
+  :is(h1, h2, h3) { break-after: avoid; }
+  :is(pre, table, blockquote, .starlight-aside) { break-inside: avoid; }
+  @page { margin: 16mm 14mm; }
+}
+
+/* ---------- I.9 interactive lifecycle explorer (hydrated client-side; see astro.config head) ---------- */
+.lifecycle-explorer { --sx-teal: #5bd1c5; --sx-red: #ff6b5e; margin: 1.5rem 0 0; }
+:root[data-theme='light'] .lifecycle-explorer { --sx-teal: #0d857c; --sx-red: #b83227; }
+.lifecycle-explorer .sx-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.lifecycle-explorer .sx-pill { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: var(--sl-font-mono); font-size: 0.8rem; line-height: 1; background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); border: 1px solid var(--sl-color-hairline); transition: border-color .15s, color .15s, background .15s; }
+.lifecycle-explorer .sx-pill:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+.lifecycle-explorer .sx-pill[aria-selected='true'] { background: var(--sl-color-accent-low); color: var(--sl-color-accent); border: 2px solid var(--sl-color-accent); padding: 5px 11px; font-weight: 600; }
+.lifecycle-explorer .sx-dot { display: inline-flex; align-items: center; justify-content: center; width: 19px; height: 19px; border-radius: 50%; font-size: 0.68rem; background: var(--sl-color-gray-5); color: var(--sl-color-gray-3); }
+.lifecycle-explorer .sx-pill[aria-selected='true'] .sx-dot { background: var(--sl-color-accent); color: var(--sl-color-bg); }
+.lifecycle-explorer .sx-cross { color: var(--sl-color-accent); font-size: 0.6rem; }
+.lifecycle-explorer .sx-loops { margin: 0 0 12px; font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
+.lifecycle-explorer .sx-panel { background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-hairline); border-radius: 12px; padding: 1.1rem 1.25rem; }
+.lifecycle-explorer .sx-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.lifecycle-explorer .sx-badge { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: var(--sl-color-accent-low); color: var(--sl-color-accent); font-family: var(--sl-font-mono); font-size: 1.15rem; font-weight: 600; flex-shrink: 0; }
+.lifecycle-explorer .sx-htext { flex: 1; min-width: 200px; }
+.lifecycle-explorer .sx-title { margin: 0 0 5px; font-family: var(--sl-font); font-size: 1.15rem; font-weight: 600; color: var(--sl-color-white); line-height: 1.2; }
+.lifecycle-explorer .sx-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.lifecycle-explorer .sx-tag { font-family: var(--sl-font-mono); font-size: 0.68rem; padding: 2px 8px; border-radius: 5px; background: var(--sl-color-gray-5); color: var(--sl-color-gray-2); }
+.lifecycle-explorer .sx-tag.sx-rmf { background: var(--sl-color-accent-low); color: var(--sl-color-accent); }
+.lifecycle-explorer .sx-one { margin: 0 0 14px; font-family: var(--sl-font); font-style: italic; font-size: 1rem; color: var(--sl-color-gray-2); line-height: 1.5; }
+.lifecycle-explorer .sx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.lifecycle-explorer .sx-card { background: var(--sl-color-bg); border: 1px solid var(--sl-color-hairline); border-radius: 10px; padding: 11px 13px; min-width: 0; }
+.lifecycle-explorer .sx-cardhd { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-family: var(--sl-font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+.lifecycle-explorer .sx-ic { width: 15px; height: 15px; flex-shrink: 0; }
+.lifecycle-explorer .sx-card ul { margin: 0; padding-left: 16px; list-style: none; }
+.lifecycle-explorer .sx-card li { position: relative; margin: 0 0 5px; font-family: var(--sl-font); font-size: 0.9rem; line-height: 1.45; color: var(--sl-color-text); }
+.lifecycle-explorer .sx-card li::before { content: '\2013'; position: absolute; left: -14px; color: var(--sl-color-gray-4); }
+.lifecycle-explorer .sx-look .sx-cardhd { color: var(--sl-color-accent); }
+.lifecycle-explorer .sx-how .sx-cardhd { color: var(--sl-color-gray-2); }
+.lifecycle-explorer .sx-impl .sx-cardhd { color: var(--sx-teal); }
+.lifecycle-explorer .sx-threat .sx-cardhd { color: var(--sx-red); }
+.lifecycle-explorer .sx-t { display: flex; flex-direction: column; gap: 1px; margin-bottom: 8px; }
+.lifecycle-explorer .sx-tname { font-family: var(--sl-font); font-size: 0.9rem; line-height: 1.35; color: var(--sl-color-text); }
+.lifecycle-explorer .sx-tid { font-family: var(--sl-font-mono); font-size: 0.68rem; color: var(--sx-red); align-self: flex-start; }
+.lifecycle-explorer .sx-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.lifecycle-explorer .sx-nav button { font-family: var(--sl-font-mono); font-size: 0.78rem; padding: 6px 13px; border-radius: 8px; cursor: pointer; background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); border: 1px solid var(--sl-color-hairline); transition: border-color .15s, color .15s; }
+.lifecycle-explorer .sx-nav button:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }
+.lifecycle-explorer .sx-prog { font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
+
+/* ================= Wayfinding layer =================
+   The book has an address space (I.x / II.x) that ~790 in-body cross-references
+   depend on, and until now the site rendered it nowhere a reader or a search
+   index could see it. These three blocks put it on the page, in the sidebar
+   gutter, and on a per-part overview - without touching the brand tokens. */
+
+/* --- The chapter address bar, above every doc H1 --- */
+.pb-chapno {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  margin: 1rem 0 -.4rem; font-family: var(--sl-font-mono);
+  font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--sl-color-gray-3);
+}
+.pb-chapno__id {
+  color: var(--pb-badge-fg); letter-spacing: .04em;
+  border: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+  background: var(--sl-color-accent-low);
+  border-radius: 5px; padding: .12rem .45rem;
+}
+.pb-chapno__f + .pb-chapno__f::before { content: '· '; color: var(--sl-color-gray-4); }
+
+/* --- Sidebar: the numeral as a dim gutter, so the chapter NAME carries the weight --- */
+.sidebar-content a[data-n] { display: flex; align-items: baseline; gap: .5em; }
+.sidebar-content a[data-n]::before {
+  content: attr(data-n); flex: none; min-width: 2.7em;
+  font-family: var(--sl-font-mono); font-size: .72em;
+  color: var(--sl-color-gray-4); font-variant-numeric: tabular-nums;
+}
+.sidebar-content a[data-n] > span:first-of-type { flex: 1; min-width: 0; }
+.sidebar-content a[data-n][aria-current='page']::before { color: var(--sl-color-text-accent); }
+
+/* --- Part overview rows: one stacked card per chapter (a 2-up grid makes the
+       descriptions unreadable at 375px, which is where most of this is read) --- */
+.pb-index__grp {
+  font-family: var(--sl-font-mono); font-size: .68rem; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--sl-color-gray-3); margin: 1.6rem 0 .5rem;
+}
+.pb-index__row {
+  display: grid; grid-template-columns: 3.1rem 1fr; gap: .7rem;
+  padding: .75rem .9rem; margin-bottom: .5rem; text-decoration: none;
+  background: var(--sl-color-gray-6); border: 1px solid var(--pb-edge); border-radius: 10px;
+  transition: border-color .15s;
+}
+.pb-index__row:hover, .pb-index__row:focus-visible { border-color: var(--sl-color-text-accent); }
+.pb-index__n { font-family: var(--sl-font-mono); font-size: .78rem; font-weight: 600; color: var(--pb-badge-fg); }
+.pb-index__main { display: flex; flex-direction: column; gap: .18rem; min-width: 0; }
+.pb-index__t { font-weight: 600; color: var(--sl-color-white); line-height: 1.3; }
+.pb-index__d { font-size: .88rem; line-height: 1.45; color: var(--sl-color-gray-3); }
+.pb-index__m {
+  font-family: var(--sl-font-mono); font-size: .66rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--sl-color-gray-4);
+}
+@media (max-width: 640px) {
+  .pb-index__row { grid-template-columns: 2.6rem 1fr; gap: .55rem; padding: .7rem .75rem; }
+  .pb-index__d { font-size: .84rem; }
+}
+
+/* The search placeholder names two real identifiers on purpose (it teaches what
+   the box is for); at 375px it needs the extra character budget to say both. */
+@media (max-width: 420px) {
+  .pb-search__ph { font-size: .72rem; }
+}
+
+/* ============================================================================
+   TYPE SCALE AND RHYTHM
+   Measured off modelcontextprotocol.io in a live browser and mapped onto this
+   site. The mechanism that makes that site read as tidy is not a clever scale,
+   it is restraint plus a strict 8px grid: h1 30/36, h2 24/32, body 16/24, and
+   section spacing carried by margin rather than by ever-larger type.
+
+   Two deliberate deviations, both because this book is far denser than theirs:
+   h3 is 18px rather than body-size (84 H3s across the corpus need to survive a
+   scan), and body leading is 1.6 rather than 1.5 (pages run to 6,000 words).
+   ========================================================================= */
+:root {
+  --sl-text-h1: 1.875rem;  /* 30px */
+  --sl-text-h2: 1.5rem;    /* 24px */
+  --sl-text-h3: 1.125rem;  /* 18px */
+  --sl-text-h4: 1rem;      /* 16px */
+  --sl-text-h5: 0.875rem;  /* 14px */
+  --sl-line-height: 1.6;
+  --sl-line-height-headings: 1.25;
+}
+
+/* Starlight re-declares the ladder inside @media (min-width: 50em). Media
+   queries add no specificity, so this plain :root block wins on source order
+   at every width because theme.css is registered last. */
+
+.sl-markdown-content :is(h1, h2, h3, h4, h5, h6):not(:where(.not-content *)) {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+/* Starlight renders the page title in PageTitle.astro, OUTSIDE
+   .sl-markdown-content, so the rule above never reaches it. */
+h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+.sl-markdown-content h1:not(:where(.not-content *)) { line-height: 1.2; }
+.sl-markdown-content h2:not(:where(.not-content *)) { line-height: 1.333; }
+.sl-markdown-content :is(h3, h4, h5, h6):not(:where(.not-content *)) {
+  line-height: 1.333; letter-spacing: -0.01em;
+}
+
+/* Section spacing. Starlight gives every heading a flat 1.5em top margin, which
+   at 24px is 36px and makes an H2 boundary look like an H3 boundary. These two
+   rules match its selector shape exactly, so they tie on specificity (0,1,2)
+   and win on source order. */
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h2:not(:where(.not-content *)) { margin-top: 3rem; }
+.sl-markdown-content :not(h1, h2, h3, h4, h5, h6) + h3:not(:where(.not-content *)) { margin-top: 2rem; }
+
+/* Measure. Inter's '0' advance is 0.631em and its real average prose character
+   is 7.65px at 16px, both measured in the browser - so a ch-based cap that was
+   correct for a serif is badly wrong here. Uncapped, the column ran 84
+   characters. 54ch is 545px, which is 71 characters.
+   The container stays 45rem so tables, code frames and diagrams keep their full
+   width; only running prose is capped. The child combinator is load-bearing: it
+   keeps the cap out of the 259 asides, where a max-width would leave a dead
+   gutter inside a bordered box. */
+.sl-markdown-content > :is(p, ul, ol, blockquote, dl):not(:where(.not-content *)) {
+  max-width: 54ch;
+}
+
+/* Inline code, measured off the same source: 14px, weight 500, a 5% wash rather
+   than a hard fill, 4px radius. Beats markdown.css at (0,1,2) vs (0,1,1). */
+.sl-markdown-content :not(pre) > code:not(:where(.not-content *)) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: var(--sl-color-bg-inline-code);
+  border-radius: 4px;
+  padding: 0.125rem 0.375rem;
+}
+
+/* An identifier is a single token and must never be hyphenated or broken across
+   lines. Starlight sets `overflow-wrap: anywhere` on inline code to stop long
+   tokens overflowing, which in a narrow table cell turned LLM01 into five stacked
+   characters. Scoped to tables so long code spans in prose still wrap. */
+.sl-markdown-content table :is(td, th) code {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+/* Let the first column take exactly the width of its content and give the rest
+   to the column that actually needs it. `width: 1%` is the standard trick: with
+   auto layout the browser reads it as "as narrow as the content allows". */
+.sl-markdown-content table th:first-child,
+.sl-markdown-content table td:first-child {
+  width: 1%;
+  white-space: nowrap;
 }

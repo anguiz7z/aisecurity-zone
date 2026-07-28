@@ -1,0 +1,59 @@
+---
+// The "see the shape of it" surface. Starlight sidebar groups take no link, so
+// until now there was no page anywhere that answered "what is in Part II?".
+//
+// Every row here is derived: the order, number, title and grouping come from
+// src/nav.mjs, the one-line summary is the page's own frontmatter description,
+// and the read time is counted off the body. Adding a chapter updates all four
+// overview pages with no edit here.
+import { getCollection } from 'astro:content';
+import { CHAPTERS } from '../nav.mjs';
+
+interface Props {
+  /** 'I' | 'II' | 'III' | 'IV' */
+  part: string;
+}
+const { part } = Astro.props;
+
+const docs = await getCollection('docs');
+const bySlug = new Map(docs.map((e) => [e.slug, e]));
+
+const rows = Object.values(CHAPTERS)
+  .filter((c) => c.part === part && c.kind !== 'overview')
+  .map((c) => {
+    const entry = bySlug.get(c.slug);
+    // Prose only - fenced code would inflate a runbook's read time by ~40%.
+    const words = (entry?.body.replace(/```[\s\S]*?```/g, '').match(/\S+/g) ?? []).length;
+    return {
+      ...c,
+      description: entry?.data.description ?? '',
+      mins: Math.max(1, Math.round(words / 220)),
+    };
+  });
+
+const groups = [...new Set(rows.map((r) => r.group))];
+---
+
+<div class="pb-index not-content">
+  {
+    groups.map((g) => (
+      <>
+        {g && <p class="pb-index__grp">{g}</p>}
+        {rows
+          .filter((r) => r.group === g)
+          .map((r) => (
+            <a class="pb-index__row" href={r.link}>
+              <span class="pb-index__n">{r.num}</span>
+              <span class="pb-index__main">
+                <span class="pb-index__t">{r.title}</span>
+                <span class="pb-index__d">{r.description}</span>
+                <span class="pb-index__m">
+                  {r.kind} · {r.mins} min read
+                </span>
+              </span>
+            </a>
+          ))}
+      </>
+    ))
+  }
+</div>

@@ -4,7 +4,9 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "astro dev",
+    "prebuild": "node scripts/relabel-xrefs.mjs --check && node scripts/build-index.mjs",
+    "dev": "node scripts/build-index.mjs && astro dev",
+    "relabel": "node scripts/relabel-xrefs.mjs --write",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
@@ -12,7 +14,10 @@
   "dependencies": {
     "@astrojs/sitemap": "3.2.1",
     "@astrojs/starlight": "^0.28.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "astro": "^4.16.0",
+    "mermaid": "^11.16.0",
     "sharp": "^0.33.5"
   },
   "overrides": {

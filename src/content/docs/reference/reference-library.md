@@ -6,7 +6,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 **The primary-source spine behind the playbook: the papers, specs, standards, and vendor advisories its claims rest on - grouped by topic, each with a short ID the body text cites inline.**
 
 :::note[How to use this]
-- **The codes.** Each entry leads with a short ID in backticks (`` `g` `` = Greshake on indirect injection). When the body text says something like "as `g` shows," it points here. IDs are unique within this page.
+- **The codes.** Each entry leads with a short ID in backticks (`` `g` `` = Greshake on indirect injection). The codes are a compact internal index for this page; body text cites sources inline (arXiv links, vendor pages) and this page is the whole-book bibliography. IDs are unique within this page.
 - **Primary sources first.** Where a topic has both a paper and a vendor write-up, the paper leads. arXiv IDs and publication dates are given so you can find the version of record.
 - **How current.** This list is maintained as a living document and skews to 2025-2026 work; the field moves fast, so verify versions, drafts, and "v0.x" specs against the live source before relying on or citing them.
 :::
@@ -47,6 +47,16 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `mcparch` [MCP architecture & specification - primitives, transports, lifecycle](https://modelcontextprotocol.io/docs/learn/architecture) - modelcontextprotocol.io (primary source)
 - `mcpsa` [When MCP Servers Attack - taxonomy, feasibility, mitigation](https://arxiv.org/abs/2509.24272) · [MCP threat modeling & tool-poisoning injection](https://arxiv.org/abs/2603.22489) - arXiv:2509.24272 · 2603.22489
 - `u42` [Unit 42 - new prompt-injection vectors through MCP sampling](https://unit42.paloaltonetworks.com/model-context-protocol-attack-vectors/) - Palo Alto Networks, 2026
+- `mcpver` [MCP - protocol versioning & the current stable revision](https://modelcontextprotocol.io/specification/versioning) - modelcontextprotocol.io (primary source; check before citing any spec version)
+- `mcpdep` [MCP - deprecated features registry](https://modelcontextprotocol.io/specification/draft/deprecated) · [Feature lifecycle policy - 12-month window, 90-day expedited floor](https://modelcontextprotocol.io/community/feature-lifecycle) - modelcontextprotocol.io
+- `mcpext` [MCP extensions - reverse-DNS identifiers, opt-in, independent versioning](https://modelcontextprotocol.io/extensions/overview) · [Extension client support matrix](https://modelcontextprotocol.io/extensions/client-matrix) - modelcontextprotocol.io
+- `mcpcli` [MCP client concepts - Roots, Sampling, Elicitation; roots are not a security boundary](https://modelcontextprotocol.io/docs/learn/client-concepts) - modelcontextprotocol.io
+- `mcpcbp` [MCP client best practices - programmatic tool calling, progressive discovery, per-call authorization](https://modelcontextprotocol.io/docs/develop/clients/client-best-practices) - modelcontextprotocol.io
+- `mcpchg` [MCP changelog 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/changelog) · [draft changelog - the SEP-to-change map](https://modelcontextprotocol.io/specification/draft/changelog) - modelcontextprotocol.io
+- `mcpsdk` [MCP SDK tiers - conformance & security-response commitments](https://modelcontextprotocol.io/community/sdk-tiers) · [SDK list by tier](https://modelcontextprotocol.io/docs/sdk) · [conformance suite](https://github.com/modelcontextprotocol/conformance) - modelcontextprotocol.io / GitHub
+- `mcpta` [MCP Tool Annotations Interest Group - six competing SEPs open](https://modelcontextprotocol.io/community/interest-groups/tool-annotations) - modelcontextprotocol.io, Apr 2026
+- `ciscmcp` [CIS Controls v8.1 - Model Context Protocol Companion Guide v1.0](https://www.cisecurity.org/insights/white-papers/controls-v8-1-model-context-protocol-companion-guide) - Center for Internet Security, Apr 2026. 82pp; interprets all 18 Controls for MCP, four deployment patterns with trust-boundary diagrams, and an appendix mapping ~20 MCP CVEs to Safeguards. Licence **CC BY-NC-ND 4.0**. Companion guides also exist for [AI/LLM](https://www.cisecurity.org/insights/white-papers/controls-v8-1-ai-llm-companion-guide) and AI agents
+- `owaspast` [OWASP Agentic Skills Top 10 (AST01-AST10)](https://owasp.org/) - OWASP GenAI Security Project. **Working draft, in community review at time of writing** - the risk set covers agent "skill" bundles (`SKILL.md` instructions plus code and resources). Cite as emerging, not settled; re-check for a published release before relying on the item numbering
 
 ## Browser / computer-use agents
 
@@ -61,7 +71,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 ## Offensive AI & frontier safety
 
 - `x` [Anthropic - Disrupting AI-orchestrated espionage (GTG-1002)](https://www.anthropic.com/news/disrupting-AI-espionage) - Nov 2025
-- `rs` [Anthropic - Responsible Scaling Policy](https://www.anthropic.com/rsp-updates) - RSP v3.3, 2026
+- `rs` [Anthropic - Responsible Scaling Policy](https://www.anthropic.com/rsp-updates) - RSP v3.4, 2026
 - `lp` [OpenAI - Preparedness Framework v2](https://openai.com/index/updating-our-preparedness-framework/) · [DeepMind - Frontier Safety Framework v3.1](https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/) - Apr 2025 · Apr 2026
 - `mt` [METR - Common Elements of Frontier AI Safety Policies](https://metr.org/assets/common-elements-mar-2025.pdf) - metr.org, Mar 2025
 - `af` [Affordance analysis of the OpenAI Preparedness Framework (critique)](https://arxiv.org/abs/2509.24394) - arXiv:2509.24394
@@ -158,7 +168,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 
 ## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 100+ techniques, v2026.06 June 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, ~84 techniques, ~56 sub-techniques, v2026.06 June 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai

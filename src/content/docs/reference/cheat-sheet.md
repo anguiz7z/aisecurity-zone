@@ -58,11 +58,11 @@ Four altitudes, *designed to stack* - not four competing options. Map a finding 
 
 | Instrument | Answers | Certifiable? |
 | --- | --- | --- |
-| **SAIF** ([IV.2](/govern/google-saif/)) | which safeguards to build (4 components → 15 risks → 6 control categories) | no |
-| **NIST AI RMF** ([IV.3](/govern/nist-ai-rmf/)) | how to reason about risk (Govern · Map · Measure · Manage) | no |
-| **ISO/IEC 42001** ([IV.4](/govern/standards-verification-maturity/)) | the auditable management system (clauses 4-10 + Annex A) | **yes** |
-| **EU AI Act** ([IV.5](/govern/singapore-eu-crossmap/)) | the legal floor (Art. 50 transparency live 2 Aug 2026; high-risk deferred to 2 Dec 2027) | conformity |
+| **SAIF** ([VIII.2](/govern/saif/)) | which safeguards to build (4 components → 15 risks → 6 control categories) | no |
+| **NIST AI RMF** ([VIII.3](/govern/nist-ai-rmf/)) | how to reason about risk (Govern · Map · Measure · Manage) | no |
+| **ISO/IEC 42001** ([VIII.4](/govern/iso-42001-and-maturity/)) | the auditable management system (clauses 4-10 + Annex A) | **yes** |
+| **EU AI Act** ([VIII.5](/govern/jurisdictions/)) | the legal floor (Art. 50 transparency live 2 Aug 2026; high-risk deferred to 2 Dec 2027) | conformity |
 
 ---
 
-_Full detail across the playbook. This card distills [Orientation](/foundations/orientation/), [the LLM attack surface](/offense/models/llm-attack-surface/), [MCP](/offense/agents/mcp/), [agent identity](/defense/agent-identity-and-access/), and [defense & tooling](/defense/defense-and-tooling/). Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/)._
+_Full detail across the playbook. This card distills [Orientation](/orientation/), [the LLM attack surface](/context/prompt-injection/), [MCP](/protocol/mcp/), [agent identity](/protocol/agent-identity/), and [defense & tooling](/context/guardrails/). Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/); grab a command from the [tooling roster](/reference/tooling/) or a deliverable from [templates](/reference/templates/)._
