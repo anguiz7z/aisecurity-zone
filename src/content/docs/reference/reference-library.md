@@ -57,6 +57,9 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `mcpta` [MCP Tool Annotations Interest Group - six competing SEPs open](https://modelcontextprotocol.io/community/interest-groups/tool-annotations) - modelcontextprotocol.io, Apr 2026
 - `ciscmcp` [CIS Controls v8.1 - Model Context Protocol Companion Guide v1.0](https://www.cisecurity.org/insights/white-papers/controls-v8-1-model-context-protocol-companion-guide) - Center for Internet Security, Apr 2026. 82pp; interprets all 18 Controls for MCP, four deployment patterns with trust-boundary diagrams, and an appendix mapping ~20 MCP CVEs to Safeguards. Licence **CC BY-NC-ND 4.0**. Companion guides also exist for [AI/LLM](https://www.cisecurity.org/insights/white-papers/controls-v8-1-ai-llm-companion-guide) and AI agents
 - `owaspast` [OWASP Agentic Skills Top 10 (AST01-AST10)](https://owasp.org/) - OWASP GenAI Security Project. **Working draft, in community review at time of writing** - the risk set covers agent "skill" bundles (`SKILL.md` instructions plus code and resources). Cite as emerging, not settled; re-check for a published release before relying on the item numbering
+- `mcpsbp` [MCP Security Best Practices, 2026-07-28 revision](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices) - modelcontextprotocol.io. Named attacks with normative mitigations: confused deputy, token passthrough, SSRF, **state handle hijacking**, local server compromise, OAuth URL injection, stdio proxy escalation, mix-up attacks and localhost redirect impersonation, plus scope minimization
+- `mcp2607` [MCP `2026-07-28` stable release](https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28) - GitHub, 28 Jul 2026. "This release marks the stable release of the `2026-07-28` revision." The [versioning page](https://modelcontextprotocol.io/specification/versioning) still named 2025-11-25 as current on 29 Jul 2026, so cite both
+- `mcp52869` [CVE-2026-52869 - MCP Python SDK routes sessions by id without verifying the principal](https://nvd.nist.gov/vuln/detail/CVE-2026-52869) - NVD, 15 Jul 2026. CVSS 7.1, fixed 1.27.2. The empirical case behind the spec's State Handle Hijacking section
 
 ## Browser / computer-use agents
 
@@ -181,6 +184,9 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `cw` [CoSAI WS4 - Secure Design Patterns for Agentic Systems: MCP security](https://github.com/cosai-oasis/ws4-secure-design-agentic-systems/blob/main/model-context-protocol-security.md) - cosai-oasis, 2026
 - `nsamcp` [NSA - MCP: Security Design Considerations for AI-Driven Automation](https://media.defense.gov/2026/Jun/02/2003943289/-1/-1/0/CSI_MCP_SECURITY.PDF) - NSA/AISC, May 2026
 - `mcpcs` [OWASP MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html) - OWASP Cheat Sheet Series
+- `awsmcp` [CVE-2026-16584 - AWS API MCP Server skips policy checks after an init failure](https://nvd.nist.gov/vuln/detail/CVE-2026-16584) - NVD, 23 Jul 2026. CWE-455, 0.2.13 to 1.3.46, fixed 1.3.47. The 2026 reference case for a guardrail failing open for a whole process lifetime
+- `mcprb` [CVE-2025-66414 (TypeScript SDK, fixed 1.24.0)](https://nvd.nist.gov/vuln/detail/CVE-2025-66414) and [CVE-2025-66416 (Python SDK, fixed 1.23.0)](https://nvd.nist.gov/vuln/detail/CVE-2025-66416) - NVD, both CVSS 8.1. DNS-rebinding protection present but off by default; the two SDKs sit on different version lines
+- `ccwf` [CVE-2026-54316 - Claude Code pre-approved `huggingface.co` as a bare hostname for WebFetch](https://nvd.nist.gov/vuln/detail/CVE-2026-54316) - NVD, 23 Jun 2026. 0.2.54 to 2.1.162, fixed 2.1.163. A domain-level allowlist is not an exfiltration control when the domain is attacker-writable
 
 ## Shadow AI discovery & governance
 
