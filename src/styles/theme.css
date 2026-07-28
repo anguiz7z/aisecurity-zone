@@ -41,7 +41,13 @@
 /* ---------- LIGHT ---------- */
 :root[data-theme='light'] {
   --sl-color-accent-low: #f0e6d2;
-  --sl-color-accent: #b9781a;
+  /* Was #b9781a, carried over from iaroslavmezin.com. On that site it sits on
+     darker furniture; on this parchment canvas it measured 3.17:1, so every
+     inline link in light theme failed WCAG AA for body text. #8f5a12 is the same
+     hue two steps down: 5.02:1 on the canvas, and 5.77:1 under white for the
+     current-page sidebar chip. The dark theme was already fine at 8.88:1 and is
+     unchanged. */
+  --sl-color-accent: #8f5a12;
   --sl-color-accent-high: #6b4410;
 
   --sl-color-white: #1c1b16;   /* headings (darkest) */
@@ -61,7 +67,7 @@
   --sl-color-hairline: rgba(20, 18, 12, 0.12);
   --sl-color-hairline-light: rgba(20, 18, 12, 0.08);
   --sl-color-text: #34332c;
-  --sl-color-text-accent: #b9781a;
+  --sl-color-text-accent: #8f5a12;
 }
 
 /* terminal accents - mono site title + sidebar labels, like the site's metadata */
@@ -261,7 +267,7 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
     /* Surface + edge tokens too, or every card component (chapter chip, part
        index rows, landing cards) prints as a black block on white paper. */
     --sl-color-gray-4: #97948b; --sl-color-gray-5: #d8d3c7; --sl-color-gray-6: #fff;
-    --sl-color-accent-low: #f0e6d2; --sl-color-accent: #b9781a;
+    --sl-color-accent-low: #f0e6d2; --sl-color-accent: #8f5a12;
     --pb-edge: #b9b5aa; --pb-badge-fg: #6b4410;
   }
   header, .sidebar-pane, .right-sidebar, .pagination-links, mobile-starlight-toc, .pb-byline, .lifecycle-explorer, .pb-cred { display: none !important; }
@@ -465,4 +471,74 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
 .sl-markdown-content table td:first-child {
   width: 1%;
   white-space: nowrap;
+}
+
+/* ============================================================================
+   ASIDES - an urgency ramp, not a topic ramp
+   264 asides, and none of Starlight's four stock hue triads were ever remapped,
+   so the single most repeated component on the site was wearing default docs
+   blue and purple on a warm amber canvas.
+
+   The ramp is deliberately ordered by how loud a thing deserves to be, not by
+   what topic it belongs to. `note` is 151 of the 264: it is context, so it is
+   the quietest element on the page and carries no hue at all. Amber is spent on
+   `caution`, where it means something, and only `danger` is allowed to run hot.
+
+   Every pair below was computed against WCAG 2.x: body text clears 4.5:1, the
+   title clears 3:1 as large text, and the 4px rule clears 3:1 as a UI element.
+   ========================================================================= */
+:root,
+:root[data-theme='dark'] {
+  /* note - neutral */
+  --sl-color-blue-low: #14171d;
+  --sl-color-blue: #6f6a60;
+  --sl-color-blue-high: #d3cec3;
+  /* tip - teal, the one cool note, so it reads as an aside to the amber */
+  --sl-color-purple-low: #0f1c1b;
+  --sl-color-purple: #4fb8a8;
+  --sl-color-purple-high: #a5e0d6;
+  /* caution - the brand amber, spent where it carries meaning */
+  --sl-color-orange-low: #211809;
+  --sl-color-orange: #e4a23f;
+  --sl-color-orange-high: #f0cf95;
+  /* danger - ember, adjacent to the amber but hotter */
+  --sl-color-red-low: #25110d;
+  --sl-color-red: #ea7460;
+  --sl-color-red-high: #f5b8ab;
+  /* success is not an aside type here, but Badge uses it for the runbook chips */
+  --sl-color-green-low: #0f1c14;
+  --sl-color-green: #6bb583;
+  --sl-color-green-high: #b3dcc0;
+}
+:root[data-theme='light'] {
+  --sl-color-blue-low: #eae5da;
+  --sl-color-blue: #78746a;
+  --sl-color-blue-high: #3a382f;
+  --sl-color-purple-low: #e2efec;
+  --sl-color-purple: #0a6f67;
+  --sl-color-purple-high: #064d46;
+  --sl-color-orange-low: #f5e9d4;
+  --sl-color-orange: #a3650f;
+  --sl-color-orange-high: #6b4410;
+  --sl-color-red-low: #f8e4df;
+  --sl-color-red: #b74c35;
+  --sl-color-red-high: #7c2f1f;
+  --sl-color-green-low: #e0efe4;
+  --sl-color-green: #3f7d55;
+  --sl-color-green-high: #2a5a3b;
+}
+
+/* The 0.25rem stock bar is heavy at this density. A 3px rule plus a rounded
+   corner makes an aside read as a bordered block rather than a coloured slab. */
+.sl-markdown-content .starlight-aside {
+  border-inline-start-width: 3px;
+  border-radius: 0 8px 8px 0;
+  padding: 0.9rem 1rem;
+}
+/* Stock is --sl-text-h5 (18px), which makes a "Note" label louder than the
+   sentence it introduces. 14px at 600 reads as a label without competing. */
+.sl-markdown-content .starlight-aside__title {
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
 }
