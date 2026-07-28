@@ -1,0 +1,4 @@
+# Normalize line endings so a Windows checkout does not bake CRLF into the repo.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary

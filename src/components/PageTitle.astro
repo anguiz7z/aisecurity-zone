@@ -1,13 +1,47 @@
 ---
-// On the splash landing, Starlight renders the frontmatter `title` as a page
-// heading above the custom hero - a duplicate of the hero title. Hide it on the
-// home page only; keep it on doc pages (where it's the page's actual heading).
+// Two jobs.
+//
+// 1. On the splash landing, Starlight renders the frontmatter `title` as a page
+//    heading above the custom hero - a duplicate of the hero title. Hide it on
+//    the home page only.
+//
+// 2. On every doc page, print the chapter's address above the H1. The book has
+//    ~790 in-body cross-references that say "[II.6]", and until now not one of
+//    the 51 pages told you that you had arrived at II.6. The chip also carries
+//    the two Pagefind facets: PageTitle renders inside <main data-pagefind-body>,
+//    so this text is indexed with no plugin and no second search implementation.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { CHAPTERS } from '../nav.mjs';
+
 const isHome = Astro.url.pathname === '/';
+const meta = CHAPTERS[Astro.props.slug];
 ---
 
 {
   !isHome && (
-    <Default {...Astro.props}><slot /></Default>
+    <>
+      {meta && (
+        <p class="pb-chapno not-content">
+          {meta.num && (
+            <span class="pb-chapno__id" data-pagefind-meta="section">
+              {meta.num}
+            </span>
+          )}
+          <span class="pb-chapno__f" data-pagefind-filter="Part">
+            {meta.partLabel ? `${meta.part} · ${meta.partLabel}` : 'Reference'}
+          </span>
+          {/* Reference pages would otherwise read "REFERENCE · REFERENCE" - the
+              part and the kind are the same fact there. */}
+          {meta.kind !== 'reference' && (
+            <span class="pb-chapno__f" data-pagefind-filter="Type">
+              {meta.kind}
+            </span>
+          )}
+        </p>
+      )}
+      <Default {...Astro.props}>
+        <slot />
+      </Default>
+    </>
   )
 }

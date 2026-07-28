@@ -1,0 +1,49 @@
+---
+// A big, obvious search affordance for the landing page.
+//
+// Why: this is a 51-chapter lookup system, and on mobile the only search control
+// is an unlabelled 44px icon in the header - and the splash template renders no
+// sidebar and no hamburger, so the landing page otherwise exposes 8 of 51 pages.
+// This button just forwards to Starlight's own Pagefind modal, so there is no
+// second search implementation to maintain.
+//
+// Note: Pagefind only exists in a production build. In `astro dev` the header
+// button stays disabled and this shows the same "production builds only" state.
+---
+
+{/* data-pagefind-ignore: the placeholder names real identifiers (MCP07, LLM01),
+    and without this the landing page outranks the chapter that actually
+    documents them. */}
+<button type="button" class="pb-search" data-pb-search data-pagefind-ignore aria-label="Search the playbook">
+  <svg class="pb-search__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+  <span class="pb-search__ph">Search <b>MCP07</b>, <b>LLM01</b>, a CVE, a tool name&hellip;</span>
+  <kbd class="pb-search__kbd"><kbd>Ctrl</kbd><kbd>K</kbd></kbd>
+</button>
+
+<script>
+  const header = () =>
+    document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+
+  function open() {
+    const b = header();
+    if (b && !b.disabled) {
+      b.click();
+      return true;
+    }
+    return false;
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement | null;
+    if (!t?.closest('[data-pb-search]')) return;
+    // Must be deferred. Starlight's openModal registers a window-level
+    // "click outside closes me" listener synchronously; forwarding in the same
+    // tick lets our own still-bubbling click reach it and close the dialog again.
+    setTimeout(() => {
+      // Starlight enables its button after hydration; retry once if we were early.
+      if (!open()) setTimeout(open, 250);
+    }, 0);
+  });
+</script>

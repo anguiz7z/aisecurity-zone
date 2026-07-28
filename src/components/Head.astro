@@ -67,3 +67,203 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 <meta name="author" content="Iaroslav Mezin" />
 <meta name="theme-color" content="#0b0c0f" />
 <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+<script>
+  // Mermaid, bundled and pinned. This used to be an inline head script that did
+  // `import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/...'` on every
+  // one of the 57 pages: an unpinned major range on a third-party CDN, pulling
+  // ~29 requests before anything could render. In a book with a supply chain
+  // chapter that was a credibility problem before it was a speed one.
+  //
+  // It lives here rather than in astro.config's `head` array because a Starlight
+  // head entry is emitted as a raw tag and can never be bundled. As a component
+  // script Astro bundles it, so the version is locked by package.json and the
+  // import is deferred until a page actually has a diagram - 29 of 57 do not.
+  type Mermaid = typeof import('mermaid').default;
+  let mermaid: Mermaid | undefined;
+
+  const isLight = () => document.documentElement.dataset.theme === 'light';
+  const nodes = () =>
+    Array.from(document.querySelectorAll<HTMLElement>('pre.mermaid[data-mermaid]'));
+
+  // One fill, one stroke weight, one text style, no decorative color, and labels
+  // set at body size so a diagram reads as part of the sentence rather than as an
+  // illustration pasted in. Measured off modelcontextprotocol.io and mapped onto
+  // this site's warm canvas.
+  const config = (light: boolean) => ({
+    startOnLoad: false,
+    securityLevel: 'loose' as const,
+    theme: 'base' as const,
+    fontFamily: "'Inter Variable', Inter, system-ui, sans-serif",
+    themeVariables: {
+      fontFamily: "'Inter Variable', Inter, system-ui, sans-serif",
+      fontSize: '16px',
+      // The node plane sits one step above the canvas, never a saturated fill.
+      primaryColor: light ? '#ffffff' : '#14171d',
+      primaryBorderColor: light ? '#6a675e' : '#a8a296',
+      primaryTextColor: light ? '#24241f' : '#e8e4da',
+      secondaryColor: light ? '#ffffff' : '#14171d',
+      secondaryBorderColor: light ? '#6a675e' : '#a8a296',
+      secondaryTextColor: light ? '#24241f' : '#e8e4da',
+      tertiaryColor: light ? '#ffffff' : '#14171d',
+      tertiaryBorderColor: light ? '#6a675e' : '#a8a296',
+      tertiaryTextColor: light ? '#24241f' : '#e8e4da',
+      background: light ? '#f2efe7' : '#0b0c0f',
+      mainBkg: light ? '#ffffff' : '#14171d',
+      nodeBorder: light ? '#6a675e' : '#a8a296',
+      nodeTextColor: light ? '#24241f' : '#e8e4da',
+      lineColor: light ? '#6a675e' : '#8e887c',
+      textColor: light ? '#24241f' : '#e8e4da',
+      titleColor: light ? '#1c1b16' : '#e8e4da',
+      edgeLabelBackground: light ? '#f2efe7' : '#0b0c0f',
+      clusterBkg: light ? '#eae5da' : '#111419',
+      clusterBorder: light ? '#b9b5aa' : '#3a3d45',
+      // Sequence diagrams reuse the same two planes rather than mermaid's pastels.
+      actorBkg: light ? '#ffffff' : '#14171d',
+      actorBorder: light ? '#6a675e' : '#a8a296',
+      actorTextColor: light ? '#24241f' : '#e8e4da',
+      actorLineColor: light ? '#6a675e' : '#8e887c',
+      signalColor: light ? '#6a675e' : '#8e887c',
+      signalTextColor: light ? '#24241f' : '#e8e4da',
+      labelBoxBkgColor: light ? '#eae5da' : '#111419',
+      labelBoxBorderColor: light ? '#b9b5aa' : '#3a3d45',
+      labelTextColor: light ? '#24241f' : '#e8e4da',
+      loopTextColor: light ? '#24241f' : '#e8e4da',
+      noteBkgColor: light ? '#f0e6d2' : '#2c2110',
+      noteBorderColor: light ? '#b9781a' : '#e4a23f',
+      noteTextColor: light ? '#24241f' : '#e8e4da',
+    },
+    flowchart: { curve: 'basis' as const, useMaxWidth: true, htmlLabels: true },
+    sequence: { useMaxWidth: true },
+  });
+
+  let overlay: HTMLElement | null = null;
+  function lightbox() {
+    if (overlay) return overlay;
+    const existing = document.getElementById('mz-lightbox');
+    if (existing) return (overlay = existing);
+    const ov = document.createElement('div');
+    ov.id = 'mz-lightbox';
+    ov.innerHTML =
+      '<button id="mz-lb-close" aria-label="Close diagram">Close ✕</button><div id="mz-lb-inner"></div>';
+    ov.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t === ov || t.id === 'mz-lb-close') ov.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') ov.classList.remove('open');
+    });
+    document.body.appendChild(ov);
+    return (overlay = ov);
+  }
+
+  function bindZoom() {
+    const ov = lightbox();
+    for (const pre of nodes()) {
+      if (pre.dataset.zoomBound) continue;
+      pre.dataset.zoomBound = '1';
+      pre.setAttribute('role', 'button');
+      pre.setAttribute('tabindex', '0');
+      pre.setAttribute('aria-label', 'Enlarge diagram');
+      const open = () => {
+        const svg = pre.querySelector('svg');
+        if (!svg) return;
+        const inner = document.getElementById('mz-lb-inner');
+        if (!inner) return;
+        inner.innerHTML = '';
+        const clone = svg.cloneNode(true) as SVGElement;
+        const vb = (svg.getAttribute('viewBox') ?? '').split(/\s+/);
+        const w = vb.length === 4 ? parseFloat(vb[2]) : 0;
+        if (w) {
+          clone.removeAttribute('width');
+          clone.removeAttribute('height');
+          clone.style.maxWidth = 'none';
+          clone.style.width = Math.round(w) + 'px';
+          clone.style.height = 'auto';
+        }
+        inner.appendChild(clone);
+        ov.classList.add('open');
+      };
+      pre.addEventListener('click', open);
+      pre.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    }
+  }
+
+  let busy = false;
+  let pending = false;
+  async function render() {
+    if (busy) {
+      pending = true;
+      return;
+    }
+    const els = nodes();
+    if (!els.length) return; // 29 of 57 pages exit here and never fetch mermaid
+    if (!mermaid) mermaid = (await import('mermaid')).default;
+    busy = true;
+    try {
+      mermaid.initialize(config(isLight()));
+      for (const el of els) {
+        if (el.dataset.src === undefined) el.dataset.src = el.textContent ?? '';
+        // Every decorative classDef is stripped: per-diagram color coding is what
+        // made 30 diagrams look like 30 different hands, and the theme above now
+        // carries the whole visual system.
+        //
+        // One exception. A diagram may mark the single node under discussion with
+        // `class SomeNode focus`, and gets the brand amber for it. The classDef
+        // itself is injected here rather than authored, so the accent cannot
+        // drift back into a rainbow: there is exactly one accent style on the
+        // site and it is theme-aware. `classDiagram` is safe from the strip
+        // because \b fails between "class" and "D".
+        const FOCUS = /^\s*class\s+[\w,]+\s+focus\s*$/;
+        const STYLE = /^\s*class\s+[\w,]+\s+\w+\s*$/;
+        const kept = (el.dataset.src ?? '').split('\n').filter((l) => {
+          if (/^\s*classDef\b/.test(l)) return false;
+          if (FOCUS.test(l)) return true;
+          return !STYLE.test(l);
+        });
+        if (kept.some((l) => FOCUS.test(l))) {
+          const light = isLight();
+          kept.push(
+            `  classDef focus fill:${light ? '#f0e6d2' : '#2c2110'},` +
+              `stroke:${light ? '#b9781a' : '#e4a23f'},stroke-width:1px,` +
+              `color:${light ? '#24241f' : '#e8e4da'}`
+          );
+        }
+        el.textContent = kept.join('\n');
+        el.removeAttribute('data-processed');
+        try {
+          await mermaid.run({ nodes: [el] }); // per node: one bad diagram cannot block the rest
+        } catch (e) {
+          console.error('mermaid render failed:', e);
+        }
+      }
+      bindZoom();
+    } finally {
+      busy = false;
+      if (pending) {
+        pending = false;
+        void render();
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => void render());
+  } else {
+    void render();
+  }
+  document.addEventListener('astro:page-load', () => void render());
+  new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.attributeName === 'data-theme') {
+        void render();
+        return;
+      }
+    }
+  }).observe(document.documentElement, { attributes: true });
+</script>

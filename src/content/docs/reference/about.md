@@ -18,9 +18,31 @@ One idea organizes everything that follows. For modern AI systems the decisive s
 Retrieval, browser agents, coding agents, MCP, and identity all turn out to be variations on the same theme once those five are held in view.
 
 :::note[How to use this]
-The sections run foundations → advanced, but each stands alone - jump via the contents below. Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/). The incident board ([II.15](/offense/frontier/incident-board/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them.
+The sections run foundations → advanced, but each stands alone - start anywhere via the sidebar. Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/). The incident board ([The 2026 incident board](/reference/incidents/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them.
 :::
 
 :::caution[Security, legal & privacy notice]
 This document is for **defensive research, security assessment, and authorized testing only**. Do not use its methods, prompts, or examples against systems you do not own or lack written authorization to test. It is **not legal or compliance advice**; privacy, security, and export-control obligations vary by jurisdiction and use case - obtain qualified counsel where required. Do not place real personal data, credentials, or regulated information into testing workflows without authority, a lawful basis, and a retention plan.
 :::
+
+## Diagram conventions
+
+Every diagram in this book is Mermaid, rendered in the browser so it adapts to the
+theme, and it obeys one rule: **restraint carries the meaning, colour does not.**
+
+- **One fill, one stroke weight.** Nodes share a single fill and a single 1px
+  stroke. Edges and arrowheads share one grey. This is set once in the renderer,
+  not per diagram, so thirty figures look like one hand.
+- **Labels are set at body size, in the body face.** A diagram should read as part
+  of the sentence around it, not as an illustration pasted in.
+- **Decorative `classDef` lines are stripped at render time.** Adding colour to a
+  diagram has no effect, which is deliberate.
+- **One accent per diagram, at most.** Mark the single node under discussion with
+  `class SomeNode focus` and it gets the brand amber. The style itself is injected
+  by the renderer, so there is exactly one accent on the site and it is
+  theme-aware. If a diagram needs two accents, it is really two diagrams.
+- **If it would read better as a table, make it a table.** A flowchart that is
+  just a list with arrows costs a reader more than it gives.
+
+The type system follows the same logic: Inter for reading and headings, JetBrains
+Mono for code and metadata, on a strict 8px spacing grid.

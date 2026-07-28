@@ -1,0 +1,114 @@
+---
+// Landing-page facts, derived from the content collection at build time so they
+// can never drift (the old hero hard-coded "50 chapters, ~96k words" and was
+// already wrong). Nothing here is hand-maintained.
+import { getCollection } from 'astro:content';
+import { CHAPTERS } from '../nav.mjs';
+
+// "Chapter" means a numbered chapter (I.1 … IV.7). Counting files instead would
+// fold in the landing page, the four Part overviews, the reference desk and the
+// generated risk-ID index, and quietly inflate every number on this page.
+const numbered = Object.values(CHAPTERS).filter((c) => c.num);
+const numberedSlugs = new Set(numbered.map((c) => c.slug));
+
+const docs = await getCollection('docs');
+const chapters = docs.filter((d) => numberedSlugs.has(d.slug));
+
+// Prose words only - fenced code blocks would inflate this by ~40%.
+const words = chapters.reduce(
+  (n, d) => n + (d.body.replace(/```[\s\S]*?```/g, '').match(/\S+/g)?.length ?? 0),
+  0
+);
+const kwords = Math.round(words / 1000);
+
+// Unique CVEs referenced anywhere in the book - the "this is grounded in real
+// incidents" number, and it goes up on its own every time the board is updated.
+const cves = new Set(
+  chapters.flatMap((d) => d.body.match(/CVE-\d{4}-\d{4,7}/g) ?? [])
+).size;
+
+// Freshness: the newest "## " heading in the changelog, e.g. "July 2026 - incident update".
+const changelog = docs.find((d) => d.slug === 'reference/changelog');
+const latest = changelog?.body.match(/^##\s+(.+?)\s*$/m)?.[1] ?? '';
+
+export interface Props {
+  /** 'strip' = the hero stat line. 'parts' = the four-part map rows. */
+  variant?: 'strip' | 'parts' | 'fresh';
+}
+const { variant = 'strip' } = Astro.props;
+
+// Only the blurb is editorial. Name, count and destination come from nav.mjs, so
+// adding a chapter updates this row without anyone remembering to.
+const BLURB = {
+  I: 'The weights: training, poisoning, adversarial ML, the model supply chain',
+  II: 'The context window: prompt injection, jailbreaks, multimodal, guardrails',
+  III: 'The agent loop: tools, memory, persistence, containment',
+  IV: 'The protocol layer: model APIs, MCP, A2A, non-human identity',
+  V: 'The infrastructure: cloud, red-teaming, the data layer',
+  VI: 'The method: threat modeling, red teaming, running an engagement',
+  VII: 'The program: secure SDLC, Agent DLC, detection and IR, retirement',
+  VIII: "Govern it: SAIF, NIST AI RMF, ISO 42001, jurisdictions, the advisor's playbook",
+};
+
+const parts = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].map((n) => {
+  const inPart = Object.values(CHAPTERS).filter((c) => c.part === n);
+  return {
+    n,
+    name: inPart[0]?.partLabel ?? n,
+    // The Part overview page, so the reader lands on "here is the shape of it"
+    // rather than being dropped into chapter one.
+    href: inPart.find((c) => c.kind === 'overview')?.link ?? inPart[0]?.link,
+    n_: inPart.filter((c) => c.num).length,
+    blurb: BLURB[n],
+  };
+});
+---
+
+{
+  variant === 'strip' && (
+    <p class="pb-stats">
+      <span>{chapters.length} chapters</span>
+      <span>~{kwords}k words</span>
+      <span>{cves} CVEs mapped</span>
+      <span>
+        one author, <a href="https://www.linkedin.com/in/iaroslavmezin/">Iaroslav Mezin</a>
+      </span>
+    </p>
+  )
+}
+
+{
+  variant === 'fresh' && latest && (
+    <p class="pb-fresh">
+      <span class="pb-fresh__dot" aria-hidden="true" />
+      Currently tracking: <strong>{latest}</strong>
+      <span aria-hidden="true">·</span>
+      <a href="/reference/changelog/">what changed</a>
+      <span aria-hidden="true">·</span>
+      <a href="/reference/incidents/">the incident board</a>
+    </p>
+  )
+}
+
+{
+  variant === 'parts' && (
+    <ul class="pb-parts">
+      {parts.map((p) => (
+        <li>
+          <a href={p.href}>
+            <span class="pb-parts__n">{p.n}</span>
+            <span class="pb-parts__body">
+              <span class="pb-parts__name">
+                {p.name} <span class="pb-parts__count">{p.n_} chapters</span>
+              </span>
+              <span class="pb-parts__blurb">{p.blurb}</span>
+            </span>
+            <span class="pb-parts__arrow" aria-hidden="true">
+              &rarr;
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

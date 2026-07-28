@@ -5,37 +5,110 @@ template: splash
 tableOfContents: false
 editUrl: false
 lastUpdated: false
+# Without this the tab and the Google result both read
+# "AI Security Playbook | AI Security Playbook".
+head:
+  - tag: title
+    content: "The AI Security Playbook - a practitioner's field manual"
 ---
 
 import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Stats from '../../components/PlaybookStats.astro';
+import SearchLauncher from '../../components/SearchLauncher.astro';
 
 <div class="pb-hero not-content">
-  <div class="pb-hero__eyebrow">Offensive security · for the agentic age</div>
+  <p class="pb-hero__eyebrow">Offensive security · for the agentic age</p>
   <h1 class="pb-hero__title">The AI Security <span class="pb-accent">Playbook</span></h1>
-  <p class="pb-hero__tagline">A practitioner's field manual for securing models, agents, and the cloud they run on - from how a model works to how to run a defensible program.</p>
-  <div class="pb-hero__actions">
-    <a class="pb-btn pb-btn--primary" href="/foundations/orientation/">Start reading →</a>
-    <a class="pb-btn pb-btn--ghost" href="/offense/frontier/red-team-playbook/">Jump to red-teaming</a>
-    <a class="pb-btn pb-btn--ghost" href="/govern/advisors-playbook/">For security leaders</a>
+  <p class="pb-hero__tagline">How AI systems actually get attacked - and what actually stops it. Written for the people who have to test one, defend one, or sign one off.</p>
+  <SearchLauncher />
+  <Stats variant="strip" />
+</div>
+
+<div class="pb-block not-content">
+  <h2 class="pb-section-label">The 90-second triage</h2>
+  <p class="pb-lede">An AI system is exploitable for data theft when it has all three at once. <b>Break any one leg and the path closes.</b></p>
+  <div class="pb-tri">
+    <div class="pb-leg">
+      <span class="pb-leg__n">1</span>
+      <h3 class="pb-leg__t">Private data</h3>
+      <p class="pb-leg__q">Can it reach data you would not publish?</p>
+      <p class="pb-leg__fix"><span>Break it</span> scope access on-behalf-of the user, just in time</p>
+    </div>
+    <div class="pb-leg">
+      <span class="pb-leg__n">2</span>
+      <h3 class="pb-leg__t">Untrusted content</h3>
+      <p class="pb-leg__q">Does it read text an attacker can influence?</p>
+      <p class="pb-leg__fix"><span>Break it</span> quarantine or spotlight untrusted input</p>
+    </div>
+    <div class="pb-leg">
+      <span class="pb-leg__n">3</span>
+      <h3 class="pb-leg__t">External comms</h3>
+      <p class="pb-leg__q">Can it send data out - mail, webhook, API?</p>
+      <p class="pb-leg__fix"><span>Break it</span> allowlist egress; gate irreversible actions</p>
+    </div>
+  </div>
+  <p class="pb-more"><a href="/reference/cheat-sheet/">The rest of the one-page cheat sheet</a> - the trust-boundary principle, the agentic stack, where the controls live. Made to be screenshotted.</p>
+</div>
+
+<div class="pb-block not-content">
+  <h2 class="pb-section-label">What do you have to do?</h2>
+  <p class="pb-lede">Nobody arrives here to read a book. Pick the job; each one lands on the chapter that does it.</p>
+  <div class="pb-jobs">
+    <a class="pb-job" href="/protocol/mcp-runbook/">
+      <span class="pb-job__ref">IV.3</span>
+      <span class="pb-job__task">Assess an MCP server or client</span>
+      <span class="pb-job__gets">Seven phases, run at a terminal · real commands · one finding per phase</span>
+    </a>
+    <a class="pb-job" href="/method/engagement/">
+      <span class="pb-job__ref">VI.5</span>
+      <span class="pb-job__task">Scope and run a red-team engagement</span>
+      <span class="pb-job__gets">Rules of engagement · the six-phase spine · attack-success-rate that survives review</span>
+    </a>
+    <a class="pb-job" href="/program/agent-lifecycle/">
+      <span class="pb-job__ref">VII.2</span>
+      <span class="pb-job__task">Ship an agent without shipping a breach</span>
+      <span class="pb-job__gets">Stage-by-stage controls, clickable · what to look for, build, and secure at each one</span>
+    </a>
+    <a class="pb-job" href="/program/detection-and-ir/">
+      <span class="pb-job__ref">VII.3</span>
+      <span class="pb-job__task">Work out what broke, and respond</span>
+      <span class="pb-job__gets">What to log, what the signal looks like, and how to do forensics on a tool-call trace</span>
+    </a>
+    <a class="pb-job" href="/reference/templates/">
+      <span class="pb-job__ref">Copy</span>
+      <span class="pb-job__task">Write the risk register, or the board slide</span>
+      <span class="pb-job__gets">SOW block · evidence request · risk-register row · the two-audience report · a CI gate</span>
+    </a>
+    <a class="pb-job" href="/govern/jurisdictions/">
+      <span class="pb-job__ref">VIII.5</span>
+      <span class="pb-job__task">Answer "are we ready for the EU AI Act?"</span>
+      <span class="pb-job__gets">The obligations, the dates that bite, and the Singapore cross-map</span>
+    </a>
+    <a class="pb-job" href="/reference/cheat-sheet/">
+      <span class="pb-job__ref">Card</span>
+      <span class="pb-job__task">Explain the risk to someone in five minutes</span>
+      <span class="pb-job__gets">One page: the principle, the trifecta, the stack, the controls that matter</span>
+    </a>
+    <a class="pb-job" href="/orientation/">
+      <span class="pb-job__ref">Start</span>
+      <span class="pb-job__task">Learn this properly, from zero</span>
+      <span class="pb-job__gets">Orientation, then the reading path - no prior AI background assumed</span>
+    </a>
   </div>
 </div>
 
-<div class="pb-section-label">The four parts</div>
+<div class="pb-block not-content">
+  <h2 class="pb-section-label">Or take the whole path</h2>
+  <Stats variant="parts" />
+  <Stats variant="fresh" />
+</div>
 
-<CardGrid>
-  <LinkCard title="I · Foundations" href="/foundations/how-a-model-works/" description="How models, LLMs, agents and the cloud they run on actually work - the groundwork before the attacks make sense." />
-  <LinkCard title="II · Offense" href="/offense/models/adversarial-ml/" description="Attacks on models and agents, MCP & A2A, cloud and supply chain, the frontier - plus a hands-on red-team playbook." />
-  <LinkCard title="III · Defense" href="/defense/defense-and-tooling/" description="Agent identity (NHI), detection, incident response, forensics, and the tooling that holds it together." />
-  <LinkCard title="IV · Govern" href="/govern/frameworks-and-standards/" description="Frameworks and standards, maturity, the Singapore / EU cross-map, and the advisor's playbook." />
-</CardGrid>
-
-<div class="pb-section-label">Start here for…</div>
-
-<CardGrid>
-  <LinkCard title="…red-teaming AI" href="/offense/frontier/red-team-playbook/" description="The hands-on offensive playbook: recon, exploit each surface, chain to impact, report - with worked examples." />
-  <LinkCard title="…securing an AI rollout" href="/govern/advisors-playbook/" description="For a security lead or CISO: assess, explain, and run a defensible program, with the board spine." />
-  <LinkCard title="…building agents" href="/foundations/orientation/" description="For engineers: the one mental model - the agent loop, and the trust boundary every vulnerability rides on." />
-  <LinkCard title="…getting oriented" href="/foundations/how-a-model-works/" description="New to AI security? Start at the beginning - how a model actually works, in plain terms." />
-</CardGrid>
-
-<p class="pb-meta-links"><a href="/reference/cheat-sheet/">One-page cheat sheet</a> · <a href="/reference/changelog/">What's changed</a> · <a href="/reference/glossary/">Glossary</a></p>
+<div class="pb-block">
+  <h2 class="pb-section-label not-content">The reference desk</h2>
+  <CardGrid>
+    <LinkCard title="Tooling roster" href="/reference/tooling/" description="Every tool the book runs, with its real invocation and the chapter that owns it." />
+    <LinkCard title="Glossary" href="/reference/glossary/" description="Every term defined once, in the words a practitioner would use." />
+    <LinkCard title="Reference library" href="/reference/reference-library/" description="The primary sources behind the claims - specs, papers, advisories, standards." />
+    <LinkCard title="About & disclosures" href="/reference/about/" description="Who wrote this, how it is verified, and the security, legal and privacy notice." />
+  </CardGrid>
+</div>
