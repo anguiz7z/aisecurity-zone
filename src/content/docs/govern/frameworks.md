@@ -42,7 +42,7 @@ The single most common mistake is treating these as rival options to choose betw
 
 CIS has now published **companion guides** that reinterpret the existing Safeguards for three AI surfaces - AI/LLM, AI agents, and **MCP** ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) - without inventing new Controls. The MCP guide is the most useful of the three for a practitioner: it organizes MCP into four deployment patterns (local stdio, remote Streamable HTTP, gateway-mediated, third-party), names gateway-mediated as the default for high-impact workflows, and maps published MCP CVEs back to the Safeguards that would have caught them. It also states the same rule this book and Google's SAIF both arrive at independently - **authorization must be enforced deterministically at the gateway or server, never delegated to model output.** Three unrelated sources converging on one control principle is about as strong as guidance gets in this field.
 
-:::caution[Check the licence before you reuse it]
+:::caution[Check the license before you reuse it]
 The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercial, and *no derivatives*. You may share them internally with attribution, but you may not publish a modified or remixed version, and commercial use needs CIS's prior approval. Cite them and link to them; build your own crosswalk in your own words rather than republishing theirs.
 :::
 

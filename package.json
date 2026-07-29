@@ -7,6 +7,7 @@
     "prebuild": "node scripts/relabel-xrefs.mjs --check && node scripts/check-selflinks.mjs && node scripts/build-index.mjs",
     "dev": "node scripts/build-index.mjs && astro dev",
     "relabel": "node scripts/relabel-xrefs.mjs --write",
+    "audit": "node scripts/audit-format.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"
