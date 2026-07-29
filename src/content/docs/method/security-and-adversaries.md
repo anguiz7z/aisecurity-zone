@@ -17,7 +17,7 @@ For agents, reinterpret CIA around the *context window*: confidentiality (can an
 
 ## Who attacks AI, and how the surface widens
 
-The actor set is the familiar one - nation-states (e.g. GTG-1002, the Chinese state-sponsored actor Anthropic disclosed in Nov 2025 as the first reported AI-orchestrated espionage campaign, using an agent to run ~80-90% of the intrusion against ~30 targets autonomously; see [VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), financially-motivated criminals, insiders, hacktivists, and researchers - but AI hands each of them new leverage:
+The actor set is the familiar one - nation-states (e.g. GTG-1002, the Chinese state-sponsored actor Anthropic disclosed in Nov 2025 as the first reported AI-orchestrated espionage campaign, using an agent to run ~80-90% of the intrusion against ~30 targets autonomously; the section below on offensive AI covers it in full), financially-motivated criminals, insiders, hacktivists, and researchers - but AI hands each of them new leverage:
 
 - **Cheaper sophisticated tooling** - capability that used to require a team is now a prompt away.
 - **Machine-speed execution** - attacks that ran at human pace now run at machine pace.
@@ -48,12 +48,8 @@ Name those three and the attack *class* follows: **evasion** and **prompt inject
 [ ] Synthetic-media incidents in scope: is provenance (C2PA) verification wired into intake?
 ```
 
-:::note[Where this goes next]
-With security vs safety and the threat landscape in view, the next two pages hand you the reusable maps: the attack surface and lifecycle ([VI.2 · The five boundaries](/method/five-boundaries/)) and threat modeling ([VI.3 · Threat modeling for AI systems](/method/threat-modeling/)).
-:::
+That is the landscape as it stands. The rest of this chapter is the part of it that changed fastest: what happens when the frontier model is the one attacking.
 
-<!-- MERGED from offense/frontier/offensive-ai during the IA migration. The prose below is verbatim -
-     it still needs folding into the sections above rather than sitting after them. -->
 
 ## Offensive AI - frontier models as the attacker
 
@@ -147,4 +143,8 @@ Public tools a red team uses to reproduce this capability - or a blue team uses 
 
 :::note[Maps to]
 MITRE ATLAS: the full kill-chain run by the model-as-attacker - reconnaissance, vulnerability discovery, exploit generation, credential access, lateral movement, exfiltration; OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: [The 2026 incident board](/reference/incidents/) incident board, [VI.4 · AI red-team playbook](/method/red-team-playbook/) the defensive mirror of this chain, [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
+:::
+
+:::note[Where this goes next]
+With security vs safety and the threat landscape in view, the next two pages hand you the reusable maps: the attack surface and lifecycle ([VI.2 · The five boundaries](/method/five-boundaries/)) and threat modeling ([VI.3 · Threat modeling for AI systems](/method/threat-modeling/)).
 :::
