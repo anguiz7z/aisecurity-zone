@@ -442,7 +442,7 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
    keeps the cap out of the 259 asides, where a max-width would leave a dead
    gutter inside a bordered box. */
 .sl-markdown-content > :is(p, ul, ol, blockquote, dl):not(:where(.not-content *)) {
-  max-width: 54ch;
+  max-width: none;
 }
 
 /* Inline code, measured off the same source: 14px, weight 500, a 5% wash rather
@@ -560,7 +560,7 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
    an ultrawide. */
 @media (min-width: 50em) {
   :root {
-    --sl-content-width: min(58rem, calc(100vw - var(--sl-sidebar-width) - 7rem));
+    --sl-content-width: min(50rem, calc(100vw - var(--sl-sidebar-width) - 7rem));
   }
 }
 @media (min-width: 72em) {
@@ -570,7 +570,7 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
      so the widest table in the book (1215px, in the MCP chapter) fits without
      scrolling on a 1920 monitor. */
   :root {
-    --sl-content-width: min(76rem, calc(100vw - var(--sl-sidebar-width) - 21rem));
+    --sl-content-width: min(50rem, calc(100vw - var(--sl-sidebar-width) - 21rem));
   }
 }
 
@@ -654,3 +654,28 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
     white-space: normal;
   }
 }
+
+
+/* ============================================================================
+   READING SIZE AND THE OVERHANG
+   Two swings at this got it wrong in opposite directions: a wide column with
+   capped prose left a 547px hole beside the text on a 16-inch laptop, and a
+   fixed narrow column fixed the hole by making the page narrow and shifting it
+   left. Both came from one unstated fact: 16px prose cannot fill a 1092px
+   column. That is 143 characters per line.
+
+   So the type grows with the screen. At 17px the column can be half again as
+   wide as it was and still read at roughly 98 characters. The column stays
+   centered - nothing shifts. */
+@media (min-width: 1100px) {
+  .sl-markdown-content { font-size: 1.0625rem; }
+  :root { --sl-text-h3: 1.1875rem; }
+}
+
+/* No overhang, deliberately. Starlight right-aligns the content column inside
+   its pane, so on a 1920 screen there is 228px of free space to the LEFT of the
+   column and 24px to the right. A symmetric overhang needs the column centered,
+   and re-centering shifts every page sideways - not worth it on a live site for
+   a handful of wide tables. Tables wider than the column keep the horizontal
+   scroll with the sticky first column, which is what they always had, and the
+   prose-heavy ones already restack as cards. */
