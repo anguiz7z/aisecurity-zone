@@ -219,8 +219,8 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
         // drift back into a rainbow: there is exactly one accent style on the
         // site and it is theme-aware. `classDiagram` is safe from the strip
         // because \b fails between "class" and "D".
-        const FOCUS = /^\s*class\s+[\w,]+\s+focus\s*$/;
-        const STYLE = /^\s*class\s+[\w,]+\s+\w+\s*$/;
+        const FOCUS = /^\s*class\s+[\w,]+\s+focus\s*;?\s*$/;
+        const STYLE = /^\s*class\s+[\w,]+\s+\w+\s*;?\s*$/;
         const kept = (el.dataset.src ?? '').split('\n').filter((l) => {
           if (/^\s*classDef\b/.test(l)) return false;
           if (FOCUS.test(l)) return true;
