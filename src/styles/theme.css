@@ -442,7 +442,7 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
    keeps the cap out of the 259 asides, where a max-width would leave a dead
    gutter inside a bordered box. */
 .sl-markdown-content > :is(p, ul, ol, blockquote, dl):not(:where(.not-content *)) {
-  max-width: 54ch;
+  max-width: none;
 }
 
 /* Inline code, measured off the same source: 14px, weight 500, a 5% wash rather
@@ -544,40 +544,58 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
 }
 
 /* ============================================================================
-   CONTENT WIDTH - let the container use the screen, keep the prose readable
-   Starlight caps the content column at a flat 45rem (720px) at every viewport.
-   Measured on a 1920px monitor: 631px of empty space to the right of the column
-   while the widest table on the page wanted 1215px and had to scroll inside 720.
-   That is the worst of both - unused screen AND horizontal scrolling.
+   CONTENT WIDTH - the column IS the reading measure, and wide things break out
+   The first attempt at this had it backwards: the container grew with the
+   viewport while running prose stayed capped at 54ch, so on a 1920 monitor the
+   text filled less than half its own column and the page read as sparse and
+   ragged. A cap inside a wide container just moves the empty space inside.
 
-   These two rules separate the two jobs the width was doing at once. The
-   CONTAINER grows with the viewport, so tables, code frames and diagrams get the
-   room they need. Running PROSE stays capped at its own measure, because a
-   120-character line is harder to read, not easier.
+   So the column is sized for reading and prose fills it edge to edge. Only the
+   elements that genuinely need more room - tables, code frames, diagrams, the
+   lifecycle explorer - are allowed past it, and they extend to the RIGHT so
+   their left edge stays aligned with the prose. Nothing else moves.
 
-   calc() reserves room for the sidebar plus the table of contents, so the column
-   grows only into space that is genuinely free. min() stops it running away on
-   an ultrawide. */
+   41rem gives roughly 80 characters at 16px Inter, measured, which is the top of
+   the comfortable band rather than the 94 characters Starlight's 45rem default
+   produces with this face. */
+:root {
+  --sl-content-width: 41rem;
+  /* How far a wide block may reach past the column, bounded by the space that is
+     actually free once the sidebar and the table of contents have taken theirs. */
+  --pb-bleed: 0rem;
+}
 @media (min-width: 50em) {
-  :root {
-    --sl-content-width: min(58rem, calc(100vw - var(--sl-sidebar-width) - 7rem));
-  }
+  /* No table of contents yet, so the slack is the whole margin either side. */
+  :root { --pb-bleed: max(0rem, calc((100vw - var(--sl-sidebar-width) - 41rem) / 2 - 1rem)); }
 }
 @media (min-width: 72em) {
-  /* The table of contents appears at this breakpoint and needs its own column.
-     21rem is what it actually uses once its own gutters are counted; reserving
-     24rem left 374px of dead space on a 1440 laptop. The 76rem ceiling is chosen
-     so the widest table in the book (1215px, in the MCP chapter) fits without
-     scrolling on a 1920 monitor. */
+  /* Starlight sizes the main pane as content + half the leftover, and the table
+     of contents takes the other half. So the free space beside the column is
+     exactly that half, less a gutter so a wide table never touches the ToC rule.
+     Deriving it from the same geometry Starlight uses is the only way this stays
+     correct as the viewport changes. */
   :root {
-    --sl-content-width: min(76rem, calc(100vw - var(--sl-sidebar-width) - 21rem));
+    --pb-bleed: max(0rem, calc((100vw - 2 * var(--sl-sidebar-width) - 41rem) / 2 - 3rem));
+  }
+  /* And the column has to sit flush left inside that pane, or the slack lands on
+     the wrong side and every breakout runs straight into the ToC. */
+  :global([data-has-sidebar][data-has-toc]) .main-pane {
+    --sl-content-margin-inline: 0 auto;
+  }
+  [data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: 0 auto;
   }
 }
 
-/* Wide blocks may use the full container; only running prose is measured. The
-   figure caption tracks the diagram rather than the prose column. */
-.sl-markdown-content > :is(table, pre, .expressive-code, .lifecycle-explorer) {
-  max-width: none;
+/* The breakout. `max-content` lets a block ask for its natural width; the
+   max-width stops it taking more than the free space. A block narrower than the
+   column is untouched, so short tables still line up with the prose. */
+.sl-markdown-content > :is(table, .expressive-code, pre.mermaid, .lifecycle-explorer) {
+  max-width: calc(100% + max(0rem, var(--pb-bleed)));
+}
+.sl-markdown-content > :is(table, .expressive-code) {
+  width: max-content;
+  min-width: 100%;
 }
 
 /* ============================================================================
