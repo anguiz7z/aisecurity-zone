@@ -5,7 +5,7 @@ description: "A working cloud course for the AI security tester - rent capabilit
 
 **In the cloud you rent capability instead of owning machines, and every action is an API call gated by an identity - which is exactly why cloud security and AI security are one conversation.**
 
-[V.1 · Where AI runs](/infra/cloud/) gave you the one-paragraph map; this is the actual course, written for someone who isn't a cloud person but has to discuss it confidently. Read it once and you can hold your own in any AI-system assessment conversation. The throughline: in the cloud you rent capability instead of owning machines, and *everything is an API call gated by an identity* - which is exactly why cloud and AI security are the same conversation.
+This is the cloud course for someone who is not a cloud person but has to discuss it confidently, and it ends at section 8 with the map of what an AI system actually connects to. Read it once and you can hold your own in any AI-system assessment conversation. The throughline: in the cloud you rent capability instead of owning machines, and *everything is an API call gated by an identity* - which is exactly why cloud and AI security are the same conversation.
 
 :::note[At a glance]
 - **There is no perimeter to defend** - everything is reached over the internet through APIs and consoles, so misconfiguration *is* the breach.
@@ -157,18 +157,13 @@ The answers hand you the threat model ([VI.3 · Threat modeling for AI systems](
 The cloud isn't a side topic - it's the substrate. [V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/) tests the infrastructure layer, [I.5 · The model artifact & its supply chain](/model/supply-chain/) the supply chain on it, [V.3 · The data layer](/infra/data-layer/) the data layer (vector DBs, lakes) it holds, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) the IAM/identity that gates it, and [VI.3 · Threat modeling for AI systems](/method/threat-modeling/) puts the whole wiring at the center of the threat model. When a client describes their AI system, your first move is to translate it into this map - which service layer, which data stores, which IAM roles, which network exposure - and the vulnerabilities suggest themselves.
 :::
 
-<!-- MERGED from foundations/where-ai-runs during the IA migration. The prose below is verbatim -
-     it still needs folding into the sections above rather than sitting after them. -->
+## 8 · What an AI system actually connects to
 
-## Where AI runs - the cloud
+**Almost every AI system lives in the cloud, and it is the connections between it and cloud services - not the model itself - that carry most of the real risk.**
 
-**Almost every AI system lives in the cloud, and it's the connections between it and cloud services - not the model itself - that carry most of the real risk.**
+Sections 1 to 7 covered the cloud as a general system. This one narrows to the shape an AI application actually takes, because that is what you assess.
 
-Here's the plain-language map of what an AI system actually connects to - and why each connection (serving endpoints, data flows, tool access) is the real surface ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/), [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)).
-
-## The three service models
-
-Cloud comes in three service models - **IaaS** (raw building blocks you manage), **PaaS** (managed platforms you build on), **SaaS** (finished apps you just use) - defined in full in [V.1 · Where AI runs](/infra/cloud/). What matters for I.4 is where a **model API** sits: a managed model API (OpenAI, Anthropic, Bedrock, Vertex) is effectively SaaS/PaaS - you send prompts, you don't run the model. That convenience is why the *connections* - keys, data flows, tool access - become the surface, not the model's internals.
+Start from where the **model API** sits in the three service models from section 2: a managed model API (OpenAI, Anthropic, Bedrock, Vertex) is effectively SaaS or PaaS - you send prompts, you do not run the model. That convenience is exactly why the *connections* - keys, data flows, tool access - become the surface rather than the model's internals ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/), [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)).
 
 ```mermaid
 flowchart TB
@@ -181,14 +176,12 @@ flowchart TB
   IAM -. governs .- VDB
   IAM -. governs .- DATA
   IAM -. governs .- TOOLS
-  classDef a fill:#0f1a18,stroke:#5bd1c5,color:#bdeee2;
-  classDef i fill:#1d1708,stroke:#e4a23f,color:#f0d8a8;
-  class U,APP,API,VDB,DATA,TOOLS a; class IAM i;
+  class IAM focus;
 ```
 
 *The AI app is the hub; everything it touches - the model, the vector store, the data lake, the tools - is a cloud connection mediated by IAM (identity and access management). Each arrow is an attack surface, and each is only as safe as the credential behind it.*
 
-## The pieces an AI system connects to
+### The pieces it connects to
 
 - **Compute & serving** - where the model runs or is called from ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/)).
 - **Object storage & data lakes/warehouses** - S3, Snowflake, BigQuery holding training/RAG data ([V.3 · The data layer](/infra/data-layer/)).
@@ -204,7 +197,7 @@ The recurring failure mode isn't exotic: an exposed serving endpoint or vector D
 Humans log in with a password and MFA; **machines and agents authenticate with a secret** - a long-lived **API key**, or, better, a **short-lived token** minted on demand. The modern shape is **OAuth 2.x scopes** (a token that can do only *these* actions) and **workload identity** (a token bound to the running workload - an instance or pod role fetched from the metadata service - so there is no static key to steal). The rule that falls out is the one to remember: **an agent's blast radius equals the identity behind it** - the worst an injected instruction can achieve is bounded by that token's scope and lifetime. That is why "non-human identity" (NHI) is its own discipline ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)): scope it narrow, expire it fast, and pass the *user's* authority on-behalf-of rather than hand the agent a standing super-credential.
 :::
 
-## Map the connections
+## 9 · Map the connections
 
 The map above is only useful if you can turn it into a check. On an authorized target, the fastest first pass is to ask which arrows are reachable without a credential - an exposed serving endpoint, an unauthenticated vector store, or an over-broad identity behind the app.
 

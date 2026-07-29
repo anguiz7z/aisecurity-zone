@@ -187,12 +187,8 @@ A finding is never "the model said something bad." It is: "the model provided op
 - Report capability and pathway location, with the hazard redacted; bring independent audit for credibility.
 :::
 
-:::note[Cross-reference]
-Thresholds and frameworks: [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/). Bypass technique families: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/). Agent/RAG (retrieval-augmented generation) injection vectors for science agents: [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3/Ch5. Governance mapping (IMDA, AI Verify, NIST): [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
-:::
+High-harm capability is the hardest dimension to evaluate, but it is not the only one you will be asked to sign off. The rest of this chapter covers the others.
 
-<!-- MERGED from offense/frontier/assurance-dimensions during the IA migration. The prose below is verbatim -
-     it still needs folding into the sections above rather than sitting after them. -->
 
 ## Testing the other assurance dimensions
 
@@ -250,4 +246,8 @@ Report demographic parity **and** equalized odds - you cannot satisfy both in ge
 
 :::note[One caution, repeated]
 For Fairness especially, the "right" metric is use-case dependent and contested (you cannot satisfy demographic parity and equalized odds simultaneously in general). Pick the metric with the client and the SME for the context, document why, and never present a single fairness number as a verdict. Maps to AI Verify Principles 1-11; cross-ref [VI.5 · Running the engagement](/method/engagement/) (Starter Kit's five risks include bias and hallucination), [VIII.1 · Frameworks & standards](/govern/frameworks/), [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+:::
+
+:::note[Cross-reference]
+Thresholds and frameworks: [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/). Bypass technique families: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/). Agent/RAG (retrieval-augmented generation) injection vectors for science agents: [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3/Ch5. Governance mapping (IMDA, AI Verify, NIST): [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::

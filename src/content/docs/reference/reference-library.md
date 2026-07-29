@@ -24,7 +24,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `z` [Zou - Universal Transferable Attacks (GCG)](https://arxiv.org/abs/2307.15043) - arXiv:2307.15043
 - `sa` [Hubinger - Sleeper Agents (Anthropic)](https://arxiv.org/abs/2401.05566) - arXiv:2401.05566
 - `w` [Willison - lethal trifecta](https://simonwillison.net/tags/prompt-injection/) - simonwillison.net
-- `sk` [SoK - Prompt Injection on Agentic Coding Assistants](https://arxiv.org/abs/2601.17548) - arXiv:2601.17548
+- `sk` [Prompt Injection Attacks on Agentic Coding Assistants - vulnerabilities in skills, tools and protocol ecosystems](https://arxiv.org/abs/2601.17548) - arXiv:2601.17548
 - `nc` [Nasr, Carlini et al. - Scalable Extraction of Training Data from (Production) LLMs](https://arxiv.org/abs/2311.17035) - arXiv:2311.17035 (the "divergence" attack that pulled verbatim training data incl. PII from ChatGPT)
 - `el` [EchoLeak - zero-click indirect injection in M365 Copilot (CVE-2025-32711, CVSS 9.3; "LLM Scope Violation")](https://arxiv.org/abs/2509.10540) - Aim Labs; patched Jun 2025
 
