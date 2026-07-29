@@ -464,14 +464,13 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
   overflow-wrap: normal;
   word-break: normal;
 }
-/* Let the first column take exactly the width of its content and give the rest
-   to the column that actually needs it. `width: 1%` is the standard trick: with
-   auto layout the browser reads it as "as narrow as the content allows". */
-.sl-markdown-content table th:first-child,
-.sl-markdown-content table td:first-child {
-  width: 1%;
-  white-space: nowrap;
-}
+/* Deliberately NO width or white-space rule on the first column. An earlier
+   version set `width: 1%; white-space: nowrap` to keep identifiers like LLM01
+   on one line, but nowrap sizes a column to its longest cell, so on any table
+   whose first column holds a phrase it took 547px of an 800px table and starved
+   the columns carrying the actual text. Identifiers are protected by the
+   `code { white-space: nowrap }` rule above, which is the narrow fix the
+   problem actually needed. */
 
 /* ============================================================================
    ASIDES - an urgency ramp, not a topic ramp
@@ -591,11 +590,12 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
    which column a value came from. Ordinary tables of short values - the cheat
    sheet, the risk-ID index - are untouched and keep scrolling horizontally with
    their sticky first column. */
-/* Up to 1600px, which is where the container finally gets wide enough that a
-   five-column table with paragraph cells has somewhere to go. Below it, such a
-   table is unusable however it scrolls: on a 1440 laptop the worst one overshoots
-   its column by 448px. The generated risk-ID index is exempt in the plugin. */
-@media (max-width: 99.99em) {
+/* At every width. The reading column is capped at 50rem, so a five-column table
+   with paragraph cells has nowhere to go on any screen - it was rendering as a
+   cramped, scrolling table on a 1728 laptop and as cards on a 1440 one, which is
+   the wrong way round and unpredictable either way. The generated risk-ID index
+   is exempt in the plugin, because it is scanned down its first column. */
+@media all {
   .sl-markdown-content table[data-records] { display: block; border-collapse: separate; }
   .sl-markdown-content table[data-records] thead { display: none; }
   .sl-markdown-content table[data-records] tbody { display: block; }
@@ -642,7 +642,7 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
    LLM01 on one line in a table cell must not apply here - a long command or URL
    inside a card has nowhere to go and pushes the card off screen. `anywhere`
    only breaks when it has to, so short identifiers still stay whole. */
-@media (max-width: 99.99em) {
+@media all {
   .sl-markdown-content table[data-records] td { overflow-wrap: anywhere; }
   .sl-markdown-content table[data-records] :is(td, th) code {
     white-space: normal;
