@@ -28,14 +28,14 @@ This document is for **defensive research, security assessment, and authorized t
 ## Diagram conventions
 
 Every diagram in this book is Mermaid, rendered in the browser so it adapts to the
-theme, and it obeys one rule: **restraint carries the meaning, colour does not.**
+theme, and it obeys one rule: **restraint carries the meaning, color does not.**
 
 - **One fill, one stroke weight.** Nodes share a single fill and a single 1px
   stroke. Edges and arrowheads share one grey. This is set once in the renderer,
   not per diagram, so thirty figures look like one hand.
 - **Labels are set at body size, in the body face.** A diagram should read as part
   of the sentence around it, not as an illustration pasted in.
-- **Decorative `classDef` lines are stripped at render time.** Adding colour to a
+- **Decorative `classDef` lines are stripped at render time.** Adding color to a
   diagram has no effect, which is deliberate.
 - **One accent per diagram, at most.** Mark the single node under discussion with
   `class SomeNode focus` and it gets the brand amber. The style itself is injected
