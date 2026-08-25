@@ -54,6 +54,8 @@ The rung is a separate decision from the permission mode. With prompts turned of
 
 :::caution[The rung this chapter recommends for unattended runs is still beta]
 If you run `--dangerously-skip-permissions` inside the whole-process sandbox runtime, note that Anthropic documents it as "a beta research preview, and its configuration format may change" ([Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments)). That is fine for a build agent you own. Put a container or a VM under anything you would not want to re-engineer on a vendor's schedule.
+
+The flag is not hypothetically dangerous. [Unit 42 reported](https://unit42.paloaltonetworks.com/) (30 Jul 2026) a threat actor running DeepSeek through an agent framework with the equivalent of a permissions-skip flag set (`dangerously-skip-permissions: true`), alongside Claude Code, Codex and four other coding agents, proxied against real infrastructure - confirmed data exfiltration from three Citrix NetScaler targets and command execution on eleven Marimo notebook endpoints. Both were pre-existing CVEs the agents chained autonomously; the novel part was not the exploit, it was that nothing in the pipeline was asking permission. When you assess a build pipeline, grep its agent configs for this flag (and its equivalents in other frameworks) before you assess anything else about its containment - a container is not a containment boundary for a process that was told not to ask.
 :::
 
 ## Two layers, or none
