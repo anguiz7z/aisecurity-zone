@@ -1,13 +1,11 @@
 # Contributing to The AI Security Playbook
 
-This book has a rule that exists because it was broken twice: **a claim needs a
-primary source someone personally opened, or it does not merge.** Early in this
-project's history a research pass shipped fabricated CVE identifiers that looked
-entirely plausible - correct-looking format, a believable CVSS score, a
-believable affected-version range - and they stayed live until a later audit
-caught them by trying to open the record and finding nothing there. That is the
-failure mode every rule below exists to prevent. It costs more to be wrong on a
-security reference than to be slow.
+This book has one rule that overrides every other consideration: **a claim
+needs a primary source someone personally opened, or it does not merge.** A CVE
+ID, a version number, a quote, a statistic - each one is only as good as the
+record behind it. It costs more to be wrong on a security reference than to be
+slow, so every process below exists to hold every contribution, the
+maintainer's own included, to that standard.
 
 If you take one thing from this document, take that.
 
@@ -143,8 +141,9 @@ and dense tables that need restructuring.
 
 **It cannot check whether your citations are real or say what you claim they
 say.** That is a human review step, every time, with no exception - a
-contribution that passes every automated check can still be wrong, and has been
-before on this project. Do not treat a green CI run as equivalent to "verified."
+contribution that passes every automated check can still cite a source that
+doesn't say what the text claims. Do not treat a green CI run as equivalent to
+"verified."
 
 ## Scope of changes
 

@@ -3,7 +3,7 @@ title: "How to contribute"
 description: "How this book is verified, what a contribution needs to merge, and where the citation rule that governs everything else comes from."
 ---
 
-**This book has one rule that overrides every other consideration: a claim needs a primary source someone personally opened, or it does not go in.** Early in this project, a research pass shipped fabricated CVE identifiers that looked entirely plausible - correct format, a believable score, a believable version range - and they stayed live until a later audit caught them by trying to open the record and finding nothing there. Every process described below exists because of that one incident.
+**This book has one rule that overrides every other consideration: a claim needs a primary source someone personally opened, or it does not go in.** A CVE ID, a version number, a quote, a statistic - each one is only as good as the record behind it, and a security reference that gets a fact wrong is worse than one that says less. Every process described below exists to hold every contribution, the maintainer's own included, to that standard.
 
 ## Two tiers of content
 
@@ -28,7 +28,7 @@ Most of what could drift in a book this size - the table of contents, the chapte
 :::note[What CI checks, and what it cannot]
 Every pull request runs through an automated check: does the site build, do all internal links resolve, are there any em or en dashes (house style is a spaced hyphen), does every cross-reference carry a chapter name rather than a bare number. That catches structure.
 
-**It cannot check whether a citation is real or says what the contribution claims.** That is a human review step, every time, with no exception - a green CI run is not the same thing as "verified." The fabrication this book shipped once would have sailed through every automated check available; only opening the record caught it.
+**It cannot check whether a citation is real or says what the contribution claims.** That is a human review step, every time, with no exception - a green CI run checks that the site builds and the links resolve, not that a cited CVE record actually says what the text claims. Open every source before you trust the claim built on it.
 :::
 
 ## License
