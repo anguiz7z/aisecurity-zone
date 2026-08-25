@@ -15,7 +15,11 @@ Defensive and educational material, for authorized testing and sanctioned engage
 - Instructions hidden in content the model ingests (indirect prompt injection) are the security-critical case, far more than a user typing "ignore your instructions."
 :::
 
-| ID | Risk | In practice |
+:::caution[A 2026 edition exists - this table is still the 2025 IDs]
+OWASP published a 2026 edition of the LLM Top 10 on **6 August 2026**, reported by multiple independent outlets ([Help Net Security](https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/), [cybersecuritynews.com](https://cybersecuritynews.com/owasp-genai-llm-top-10-2026/)) - `genai.owasp.org` itself returned 403 Forbidden to automated retrieval on every attempt made for this update, so the table below has **not** been re-verified against the primary source and still carries the **2025** IDs and ordering. What is well-corroborated across both secondary sources: the methodology changed to 75% expert vote / 25% real incident data (6,639 incidents analyzed); **`LLM07` System Prompt Leakage was renamed "Hidden Context Exposure"** with broadened scope beyond just the system prompt; Prompt Injection and Sensitive Info Disclosure held #1/#2; Excessive Agency moved up to #3; and Improper Output Handling fell to #10. Treat rank order and any ID *other than the LLM07 rename* as unconfirmed until you can open the primary list yourself.
+:::
+
+| ID | Risk (2025 edition) | In practice |
 | --- | --- | --- |
 | `LLM01` | Prompt Injection | Direct or indirect (hidden in fetched page/file/email/tool result); 2025 edition extends to multimodal |
 | `LLM02` | Sensitive Info Disclosure | PII, keys, system-prompt content leaking through outputs |
@@ -23,7 +27,7 @@ Defensive and educational material, for authorized testing and sanctioned engage
 | `LLM04` | Data & Model Poisoning | Tampered training/fine-tune data (see [I.3](/model/training-data/)) |
 | `LLM05` | Improper Output Handling | Treating output as trusted - to shell, SQL, browser unsanitized |
 | `LLM06` | Excessive Agency | Too much functionality, permission, or autonomy |
-| `LLM07` | System Prompt Leakage | New 2025 - extraction of hidden instructions & embedded secrets |
+| `LLM07` | System Prompt Leakage | **Renamed "Hidden Context Exposure" in the 2026 edition** - extraction of hidden instructions & embedded secrets |
 | `LLM08` | Vector & Embedding Weaknesses | New 2025 - RAG (retrieval-augmented generation) attacks: poisoned indices, inversion, cross-tenant leakage |
 | `LLM09` | Misinformation | Confident hallucination, incl. slopsquatting of hallucinated packages |
 | `LLM10` | Unbounded Consumption | Cost/DoS via uncapped compute |
@@ -157,5 +161,5 @@ Defenses are conventional and effective: input-size and max-output caps, token q
 :::
 
 :::note[Maps to]
-MITRE ATLAS: prompt injection, jailbreak; the full OWASP LLM Top 10 (2025) mapping is in the table above (edition current as of June 2026 - OWASP had not published a 2026 revision at time of writing). Cross-refs: [I.3 · Training data](/model/training-data/) data poisoning, [I.4 · Adversarial machine learning](/model/adversarial-ml/) extraction-by-exhaustion, [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) GCG and universal jailbreaks, [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) agent kill-chain.
+MITRE ATLAS: prompt injection, jailbreak; the table above is the OWASP LLM Top 10 **2025 edition** IDs. A 2026 edition released 6 Aug 2026 (see the caution box above) - re-verify the full ranked list against `genai.owasp.org` directly once it is reachable, rather than trusting this page's ordering past the one confirmed rename. Cross-refs: [I.3 · Training data](/model/training-data/) data poisoning, [I.4 · Adversarial machine learning](/model/adversarial-ml/) extraction-by-exhaustion, [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) GCG and universal jailbreaks, [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) agent kill-chain.
 :::

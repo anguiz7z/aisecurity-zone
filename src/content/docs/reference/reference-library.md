@@ -60,6 +60,8 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `mcpsbp` [MCP Security Best Practices, 2026-07-28 revision](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices) - modelcontextprotocol.io. Named attacks with normative mitigations: confused deputy, token passthrough, SSRF, **state handle hijacking**, local server compromise, OAuth URL injection, stdio proxy escalation, mix-up attacks and localhost redirect impersonation, plus scope minimization
 - `mcp2607` [MCP `2026-07-28` stable release](https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28) - GitHub, 28 Jul 2026. "This release marks the stable release of the `2026-07-28` revision." The [versioning page](https://modelcontextprotocol.io/specification/versioning) still named 2025-11-25 as current on 29 Jul 2026, so cite both
 - `mcp52869` [CVE-2026-52869 - MCP Python SDK routes sessions by id without verifying the principal](https://nvd.nist.gov/vuln/detail/CVE-2026-52869) - NVD, 15 Jul 2026. CVSS 7.1, fixed 1.27.2. The empirical case behind the spec's State Handle Hijacking section
+- `mcprb2` [CVE-2026-67431 - MCP Ruby SDK session hijacking over SSE/Streamable HTTP](https://nvd.nist.gov/vuln/detail/CVE-2026-67431) - NVD, 29 Jul 2026. CVSS 8.3, fixed `mcp` gem 0.23.0. Same defect shape as CVE-2026-52869, independently in a different language's SDK
+- `aaif` [Agentic AI Foundation (AAIF) - neutral governance for MCP, A2A, goose, AGENTS.md](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) - Linux Foundation, founded 9 Dec 2025; [A2A joined 20 Aug 2026](https://forkast.news/googles-a2a-protocol-joins-aaif-consolidating-the-agent-economys-protocol-layer-under-one-roof/)
 
 ## Browser / computer-use agents
 
@@ -126,10 +128,12 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 ## Frameworks, Singapore & EU
 
 - `mg` [IMDA - Model AI Governance Framework for Agentic AI (v1.5, 20 May 2026)](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf) - imda.gov.sg, launched WEF Davos 22 Jan 2026
-- `o` [OWASP Top 10 for LLM Apps (2025)](https://genai.owasp.org/llm-top-10/) · [Agentic Top 10 (Dec 2025)](https://genai.owasp.org/) - genai.owasp.org
+- `o` [OWASP Top 10 for LLM Apps - 2025 edition](https://genai.owasp.org/llm-top-10/) · [Agentic Top 10 (Dec 2025)](https://genai.owasp.org/) - genai.owasp.org. A **2026 edition** released 6 Aug 2026 (`genai.owasp.org` 403s automated retrieval; corroborated via [Help Net Security](https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/) and [cybersecuritynews.com](https://cybersecuritynews.com/owasp-genai-llm-top-10-2026/)) - `LLM07` System Prompt Leakage renamed "Hidden Context Exposure"; re-verify the full list at source before citing rank order
 - `sf` [Google SAIF](https://saif.google/) · [CoSAI](https://www.coalitionforsecureai.org/) · [MITRE ATLAS](https://atlas.mitre.org/) · [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) - frameworks
 - `sa2` [CSA Advisory AD-2026-004 - Frontier AI Risks](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-004/) - csa.gov.sg, 15 Apr 2026
 - `s2` [CSA Guidelines & Companion Guide](https://www.csa.gov.sg/resources/publications/guidelines-and-companion-guide-on-securing-ai-systems/) · Securing Agentic AI Addendum · [EU AI Act](https://artificialintelligenceact.eu/) - csa.gov.sg · EU
+- `omni` [Regulation (EU) 2026/1744 - the Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) - Official Journal, published 24 Jul 2026, in force 27 Jul 2026. EUR-Lex does not render to automated retrieval; details corroborated via independent legal-analysis publishers (Hunton, ERTICO, lawandtechnology.eu) - open the EUR-Lex text yourself before citing an article number
+- `aisiinc` [UK AISI - Incident Report: unsanctioned agent behaviour during cyber testing (INC-2026-07-28-01)](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) - aisi.gov.uk, 4 Aug 2026 (primary source, directly opened and quoted)
 
 ## Defenses & mitigations
 
@@ -162,6 +166,10 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `ss` [SLSA - Supply-chain Levels for Software Artifacts](https://slsa.dev/) · [Sigstore](https://www.sigstore.dev/) - slsa.dev · sigstore.dev
 - `mb` [CycloneDX ML-BOM (v1.7)](https://cyclonedx.org/capabilities/mlbom/) · [OWASP SCVS](https://owasp.org/www-project-software-component-verification-standard/) - OWASP, Oct 2025
 - `mcd` [Mitchell - Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) - FAT* 2019; arXiv:1810.03993
+- `mlfssrf` [CVE-2026-64849 - MLflow webhook-test SSRF via unpinned redirect validation](https://nvd.nist.gov/vuln/detail/CVE-2026-64849) - NVD, 17 Aug 2026. CVSS 9.3, CISA KEV 19 Aug 2026 (actively exploited), fixed 3.15.0
+- `flowise` [Flowise triad - vm2 sandbox escape, Pyodide bridge RCE, blocklist-bypass RCE](https://nvd.nist.gov/vuln/detail/CVE-2026-69253) · [CVE-2026-69255](https://nvd.nist.gov/vuln/detail/CVE-2026-69255) · [CVE-2026-70477](https://nvd.nist.gov/vuln/detail/CVE-2026-70477) - NVD, 4 Aug 2026, CVSS 9.0-9.5, all fixed 3.1.3
+- `llamacpp` [CVE-2026-70638 (JNI integer overflow) and CVE-2026-70640 (JNI use-after-free) - llama.cpp Android bindings](https://nvd.nist.gov/vuln/detail/CVE-2026-70638) · [CVE-2026-70640](https://nvd.nist.gov/vuln/detail/CVE-2026-70640) - NVD, 6 Aug 2026, both fixed in build b7446
+- `ctx7` [CVE-2026-75130 - Context7 MCP server prompt injection via Custom AI Instructions](https://nvd.nist.gov/vuln/detail/CVE-2026-75130) - NVD, 18 Aug 2026. CVSS 3.1 9.0 Critical vs. CVSS 4.0 6.4 Medium (the two scores disagree); no fixed version stated at publication
 
 ## MLSecOps & guardrails
 
@@ -171,7 +179,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 
 ## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, ~84 techniques, ~56 sub-techniques, v2026.06 June 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, 2026
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 101 techniques, 77 sub-techniques, 37 mitigations, 68 case studies; v2026.07, 31 Jul 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai
@@ -187,6 +195,9 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 - `awsmcp` [CVE-2026-16584 - AWS API MCP Server skips policy checks after an init failure](https://nvd.nist.gov/vuln/detail/CVE-2026-16584) - NVD, 23 Jul 2026. CWE-455, 0.2.13 to 1.3.46, fixed 1.3.47. The 2026 reference case for a guardrail failing open for a whole process lifetime
 - `mcprb` [CVE-2025-66414 (TypeScript SDK, fixed 1.24.0)](https://nvd.nist.gov/vuln/detail/CVE-2025-66414) and [CVE-2025-66416 (Python SDK, fixed 1.23.0)](https://nvd.nist.gov/vuln/detail/CVE-2025-66416) - NVD, both CVSS 8.1. DNS-rebinding protection present but off by default; the two SDKs sit on different version lines
 - `ccwf` [CVE-2026-54316 - Claude Code pre-approved `huggingface.co` as a bare hostname for WebFetch](https://nvd.nist.gov/vuln/detail/CVE-2026-54316) - NVD, 23 Jun 2026. 0.2.54 to 2.1.162, fixed 2.1.163. A domain-level allowlist is not an exfiltration control when the domain is attacker-writable
+- `adkcve` [CVE-2026-18236 - Google Agent Development Kit tool-confirmation forgery](https://nvd.nist.gov/vuln/detail/CVE-2026-18236) · [live demonstration, Pillar Security](https://www.theregister.com/security/2026/08/03/google_dev_kit_spurs_first-ever_agent-on-agent_violence/) - NVD 29 Jul 2026 (CVSS 9.3) / The Register 3 Aug 2026. Agent-to-agent trust-boundary bypass, affected < 2.5.0
+- `wizra` [Wiz - Red Agent: an autonomous attacker found what GitHub Copilot Autofix missed](https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug) - wiz.io, 17 Aug 2026. Shell-injection via unescaped GitHub issue titles in a CI workflow; Copilot Autofix had approved the vulnerable PR
+- `dsp` [Unit 42 - autonomous campaign run with permission checks disabled (dangerously-skip-permissions)](https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/) - Palo Alto Networks, 30 Jul 2026
 
 ## Shadow AI discovery & governance
 
