@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read CONTRIBUTING.md first
+    url: https://github.com/anguiz7z/aisecurity-zone/blob/main/CONTRIBUTING.md
+    about: The citation rule, house style, and how the numbering system works - read this before opening an issue or a PR.

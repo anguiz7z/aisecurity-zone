@@ -18,7 +18,7 @@ One idea organizes everything that follows. For modern AI systems the decisive s
 Retrieval, browser agents, coding agents, MCP, and identity all turn out to be variations on the same theme once those five are held in view.
 
 :::note[How to use this]
-The sections run foundations → advanced, but each stands alone - start anywhere via the sidebar. Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/). The incident board ([The 2026 incident board](/reference/incidents/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them.
+The sections run foundations to advanced, but each stands alone - start anywhere via the sidebar. Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/). The incident board ([The 2026 incident board](/reference/incidents/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them. This is a living, open document - see [how to contribute](/reference/contributing/) for the citation standard everything here is held to, and how to propose a correction or a new chapter.
 :::
 
 :::caution[Security, legal & privacy notice]
@@ -31,7 +31,7 @@ Every diagram in this book is Mermaid, rendered in the browser so it adapts to t
 theme, and it obeys one rule: **restraint carries the meaning, color does not.**
 
 - **One fill, one stroke weight.** Nodes share a single fill and a single 1px
-  stroke. Edges and arrowheads share one grey. This is set once in the renderer,
+  stroke. Edges and arrowheads share one gray. This is set once in the renderer,
   not per diagram, so thirty figures look like one hand.
 - **Labels are set at body size, in the body face.** A diagram should read as part
   of the sentence around it, not as an illustration pasted in.

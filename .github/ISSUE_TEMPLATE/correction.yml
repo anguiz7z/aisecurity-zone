@@ -1,0 +1,26 @@
+name: Correction
+description: Something in the book is wrong, outdated, or no longer matches its source.
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page (URL or file path)
+      placeholder: https://aisecurity.zone/protocol/mcp/ or src/content/docs/protocol/mcp.md
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What the book currently says
+      description: Quote the exact sentence or claim.
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should say instead, with a source
+      description: Link the primary source that supports the correction.
+    validations:
+      required: true

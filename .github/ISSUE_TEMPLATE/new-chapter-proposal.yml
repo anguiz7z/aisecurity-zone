@@ -1,0 +1,36 @@
+name: New chapter proposal
+description: Propose a new chapter or a significant restructure. Open this BEFORE writing the chapter - the numbering is load-bearing across hundreds of cross-references.
+title: "[Chapter proposal] "
+labels: ["new-chapter", "needs-discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The book is organized by system layer (the model, the context window, the agent loop, the protocol layer, the infrastructure), then by what you do with each layer (the method, the program, governance) - see `src/nav.mjs` for the current map. A new chapter needs an agreed home before it's worth writing.
+  - type: input
+    id: title
+    attributes:
+      label: Proposed chapter title
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Proposed placement
+      description: Which part, and which of "how it works / how it breaks / how you hold it" (or the equivalent grouping for that part)?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this needs its own chapter
+      description: What does it cover that no existing chapter does? Check the reference library and existing chapters first.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: What primary sources will this draw on
+      description: A rough source list - specs, vendor docs, CVEs, research papers. You don't need the final citations yet, just evidence this is a well-sourced topic.
+    validations:
+      required: true

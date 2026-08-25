@@ -1,0 +1,59 @@
+name: New incident-board entry
+description: Propose a new row for the 2026 incident board - a real, sourced security event.
+title: "[Incident] "
+labels: ["incident-board", "needs-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The incident board is the highest-scrutiny page in this book. Every field below is checked before this gets merged.
+  - type: input
+    id: source-url
+    attributes:
+      label: Primary source URL
+      description: The CVE record, vendor advisory, or original writeup - not a news article about it, unless that IS the primary source.
+      placeholder: https://nvd.nist.gov/vuln/detail/CVE-2026-XXXXX
+    validations:
+      required: true
+  - type: dropdown
+    id: source-type
+    attributes:
+      label: Is this a primary or secondary source?
+      description: Primary = the CVE record itself, the vendor's own advisory/blog, the researcher's own writeup. Secondary = a news article, an aggregator, a summary of someone else's finding.
+      options:
+        - Primary - I opened the actual record/advisory myself
+        - Secondary - I could not find or open a primary source
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, in your own words
+      description: What did the attacker actually do? Which layer was involved (model, context window, agent loop, protocol, infrastructure)?
+    validations:
+      required: true
+  - type: textarea
+    id: lesson
+    attributes:
+      label: The practitioner lesson
+      description: What should a defender do differently because of this? An incident with no actionable lesson is not a good fit for the board.
+    validations:
+      required: true
+  - type: input
+    id: maps-to
+    attributes:
+      label: Which chapter(s) does this map to?
+      description: e.g. "IV.2 MCP, III.5 consent and containment" - see src/nav.mjs for the full chapter list if unsure.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I opened the source URL myself and it says what I'm claiming.
+          required: true
+        - label: I checked src/content/docs/reference/incidents.md and this isn't already there.
+          required: true
+        - label: I am not the reporting vendor/researcher trying to get free promotion for a product (this is a security reference, not a link farm).
+          required: true
