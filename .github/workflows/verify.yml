@@ -1,0 +1,50 @@
+name: Verify
+
+# Runs the same checks a contributor is asked to run locally (see CONTRIBUTING.md),
+# so a pull request is mechanically checked before a human reviewer has to read
+# it closely. What this catches: broken internal links, self-referencing links,
+# un-relabeled cross-references, em/en dashes, and a build failure.
+#
+# What it CANNOT catch: whether a citation is real, or says what the PR claims
+# it says. That is a human review step every time - see CONTRIBUTING.md.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: House style - no em/en dashes
+        run: npm run check:dashes
+
+      - name: Cross-reference lint, self-link guard, generated index (prebuild), then build
+        run: npm run build
+
+      - name: Internal link check (built site)
+        run: npm run check:links
+
+      - name: Formatting audit (informational - does not fail the build)
+        run: npm run audit
+        continue-on-error: true
+
+      - name: Reminder
+        if: always()
+        run: |
+          echo "::notice::These checks verify structure, not truth. A citation link resolving does not mean it says what the PR claims - that still needs a human to open it. See CONTRIBUTING.md."

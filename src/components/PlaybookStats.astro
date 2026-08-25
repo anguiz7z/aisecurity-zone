@@ -23,8 +23,14 @@ const kwords = Math.round(words / 1000);
 
 // Unique CVEs referenced anywhere in the book - the "this is grounded in real
 // incidents" number, and it goes up on its own every time the board is updated.
+// Deliberately scoped to ALL docs, not `chapters`: the incident board and the
+// reference library are unnumbered reference pages, and the incident board is
+// where most of the CVEs actually live. Scanning only numbered chapters here
+// silently undercounted the stat by nearly half - the comment said "anywhere
+// in the book" while the code did not do that, which is exactly the kind of
+// drift this file exists to prevent.
 const cves = new Set(
-  chapters.flatMap((d) => d.body.match(/CVE-\d{4}-\d{4,7}/g) ?? [])
+  docs.flatMap((d) => d.body.match(/CVE-\d{4}-\d{4,7}/g) ?? [])
 ).size;
 
 // Freshness: the newest "## " heading in the changelog, e.g. "July 2026 - incident update".
