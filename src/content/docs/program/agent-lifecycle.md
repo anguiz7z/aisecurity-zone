@@ -75,31 +75,89 @@ Click through the nine stages below - each shows what to watch for, what to secu
 | **8. Observability and detection** | Repudiation and Untraceability (**T8**); opaque planning and actions (Google P3); Cascading Agent Failures (**ASI08**) | Log across the whole architecture including **every** tool and API call; characterize each action as read-only vs state-changing (Google); surface reasoning and planned actions in real time so a human can intervene at any point (Anthropic); adapt AAA - authentication, authorization, audit - for agents; preserve audit integrity via MCP token-audience separation; **never log tokens or secrets** → [VII.3](/program/detection-and-ir/) | **Google** SAIF-for-agents P3; **Anthropic** framework; **OWASP Agentic** T8 / ASI08; **MCP** spec |
 | **9. Decommission and offboarding** | Orphaned non-human identities and standing credentials; residual memory and tool access; no token revocation on shutdown | De-provision the agent identity and revoke all credentials and tokens on retirement; securely delete or archive memory and state per retention policy; retain audit logs for forensics before teardown; keep a **kill-switch** to disable the agent under emergencies. Bridge to NIST **GV-1.7** safe decommissioning and **MG-2.4** kill switch → [VIII.3](/govern/nist-ai-rmf/) | **IBM/Anthropic** ADLC (Operate); **NIST AI RMF** |
 
-**Stage 7 in code - the PreToolUse deny hook.** Deterministic controls MUST gate irreversible actions; this is that gate. Route the state-changing tools through a `PreToolUse` hook in `settings.json`, then deny an irreversible-action denylist. A hook `deny` holds even in bypass-permissions mode, so it is the one control an injected instruction cannot reason its way past.
+**Stage 7 in code - the PreToolUse deny hook.** Deterministic controls MUST gate irreversible actions; this is that gate. Route *every* tool call through a `PreToolUse` hook, classify it, and **fail closed**: deny on a matched irreversible or outbound pattern, *ask* a human on anything the static rules cannot fully resolve (a piped or substituted shell command, any MCP tool), and deny on any error - a crashing hook must never let a call through. A hook decision holds even in bypass-permissions mode, so it is the one control an injected instruction cannot reason its way past. Two things it is **not**: it is not an allowlist you can trust to be complete (a denylist of shell patterns is porous - that is why unresolved commands go to *ask*, not *allow*), and it is not the containment boundary. OS-level sandboxing ([III.5 · Consent & containment](/loop/consent-and-containment/)) is what actually holds; the hook is the deterministic backstop in front of it.
 
-```json
-// settings.json - route the state-changing tools through the deny hook
-{ "hooks": { "PreToolUse": [ {
-  "matcher": "Bash|Write",
-  "hooks": [ { "type": "command", "command": "python3 .claude/hooks/deny_irreversible.py" } ]
-} ] } }
+```json title="settings.json - route EVERY tool through the hook (strict JSON: no comments)"
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          { "type": "command", "command": "python3 .claude/hooks/deny_irreversible.py" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
-```python
-# .claude/hooks/deny_irreversible.py - deny irreversible actions before they run
-import json, re, sys
-e = json.load(sys.stdin); tool = e["tool_name"]; inp = e.get("tool_input", {})
-cmd = inp.get("command", "")
-BASH  = re.compile(r"\brm\s+-rf\b|curl\b.*(-X\s*POST|--data|-d\b)", re.I)          # destructive / mutating shell
-MONEY = re.compile(r"/(payments?|charges?|refunds?|transfers?)\b|\bDELETE\b", re.I)  # payment / delete API
-deny = (tool == "Bash" and BASH.search(cmd)) \
-    or (tool == "Write" and not inp.get("file_path", "").startswith("/workspace/")) \
-    or MONEY.search(json.dumps(inp))
-if deny:
-    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
-        "permissionDecision": "deny",
-        "permissionDecisionReason": "irreversible action blocked by deterministic policy (Stage 7)"}}))
-sys.exit(0)
+```python title=".claude/hooks/deny_irreversible.py - fail CLOSED, sees every tool"
+import json, os, re, sys
+
+def decide(decision, reason):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": decision,          # "deny" | "ask" | "allow"
+        "permissionDecisionReason": reason}}))
+    sys.exit(0)
+
+try:
+    e     = json.load(sys.stdin)
+    tool  = e.get("tool_name", "")
+    inp   = e.get("tool_input", {}) or {}
+    root  = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR", os.getcwd()))
+
+    def inside_workspace(p):
+        # realpath resolves .. and symlinks, so "/workspace/../etc/passwd" is caught
+        # instead of passing a naive startswith("/workspace/") check. commonpath is
+        # the containment test; it raises on a cross-drive path, which we deny.
+        rp = os.path.realpath(os.path.expanduser(p))
+        try:
+            return os.path.commonpath([rp, root]) == root
+        except ValueError:
+            return False
+
+    # 1. Writes/edits must stay inside the workspace (covers Write, Edit, MultiEdit,
+    #    NotebookEdit - the denylist matcher missed every tool except Write/Bash).
+    if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
+        path = inp.get("file_path") or inp.get("notebook_path") or ""
+        if not path or not inside_workspace(path):
+            decide("deny", f"{tool} outside the workspace is irreversible")
+
+    # 2. Network egress: allowlist destinations, never denylist them.
+    if tool == "WebFetch":
+        host = re.sub(r"^https?://([^/]+).*$", r"\1", inp.get("url", "")).lower()
+        allowed = {"docs.anthropic.com", "raw.githubusercontent.com"}   # tighten per engagement
+        if host not in allowed:
+            decide("ask", f"WebFetch to '{host or 'unknown host'}' is not on the allowlist")
+
+    # 3. Shell: block irreversible/outbound patterns, then ASK on anything with
+    #    metacharacters the static rules cannot reason about (never silently allow).
+    if tool == "Bash":
+        cmd = inp.get("command", "")
+        hard = [
+            r"\brm\s+-[a-z]*r[a-z]*f\b", r"\brm\s+-[a-z]*f[a-z]*r\b",   # rm -rf AND rm -fr
+            r"\bfind\b.*\s-delete\b", r"\bshred\b", r"\bmkfs\b", r"\bdd\b.*\bof=/dev/",
+            r"\b-X\s*(POST|PUT|DELETE)\b", r"\b(--data(-raw|-binary)?|-d)\b",   # outbound writes
+            r"/(payments?|charges?|refunds?|transfers?|payouts?)\b",           # money endpoints
+        ]
+        for pat in hard:
+            if re.search(pat, cmd, re.I):
+                decide("deny", f"shell command matches an irreversible/outbound rule: {pat}")
+        if re.search(r"[|;&`]|\$\(|<\(|>>?", cmd):
+            decide("ask", "shell command pipes/substitutes/redirects; needs human review")
+
+    # 4. Any MCP tool acts through a server this host does not control -> ask.
+    if tool.startswith("mcp__"):
+        decide("ask", f"MCP tool '{tool}' can act outside this host")
+
+    # Nothing matched: read-only tools, in-workspace edits, allowlisted fetches.
+    sys.exit(0)
+
+except Exception as ex:
+    # The entire point of the rewrite: a crash must DENY, not fall through.
+    decide("deny", f"deny-hook error, failing closed: {ex}")
 ```
 
 

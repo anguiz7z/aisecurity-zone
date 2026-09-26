@@ -51,7 +51,12 @@ aws iam delete-role-policy --role-name agent-<id> --policy-name standing-access
 #           DELETE /servicePrincipals/{id}/appRoleAssignments/{id}
 gh api -X DELETE /orgs/<org>/installations/<installation_id>   # GitHub App uninstall
 
-# 3) Kill the standing secrets, not just the sessions.
+# 3) Kill the standing secrets - at the PROVIDER first, then your stored copy.
+#    Deleting the Secrets Manager entry only removes YOUR copy; a key that already
+#    leaked stays valid at the provider until you revoke it THERE. So revoke/rotate
+#    the key in the provider's own key management first (Anthropic Console > API
+#    keys, OpenAI dashboard, or their key API), then remove the local copy:
+# <revoke or rotate the provider API key at the provider first>
 aws secretsmanager delete-secret --secret-id agent/<id>/provider-key \
   --force-delete-without-recovery
 

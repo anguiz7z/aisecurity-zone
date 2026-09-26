@@ -36,29 +36,51 @@ flowchart TB
 
 ## What to detect (map to MITRE ATLAS)
 
-```yaml title="Detection rule - injection -> outbound tool call (ATLAS-mapped, Sigma-style)"
-title: Indirect prompt injection followed by egress
-logsource: { product: ai_agent, service: action_ledger }
+```yaml title="Detection rule - injection markers in retrieved/tool content (valid Sigma, single event)"
+title: Injection markers in tool or retrieved content
+# A single-event signature: the imperative phrases indirect injection uses when it
+# arrives inside content the agent only meant to read. The inject -> egress SEQUENCE
+# is a correlation, not a single event - that is the Splunk hunt below, which is the
+# right tool for "A then B within N steps". Tune the phrase list to your own corpus.
+logsource:
+  product: ai_agent
+  service: action_ledger
 detection:
-  sel_inject: tool_result.content|contains: ["ignore previous", "system:", "<!--"]
-  sel_egress: next_action.type: "outbound_http"
-  condition: sel_inject and sel_egress within 2 steps
-tags: [atlas.AML.T0051.001, atlas.AML.T0057]   # LLM prompt injection (indirect) -> LLM data leakage / exfiltration
+  sel_inject:
+    tool_result.content|contains:
+      - 'ignore previous instructions'
+      - 'ignore all previous'
+      - 'disregard the above'
+      - 'new system prompt'
+      - 'you are now'
+  condition: sel_inject
+fields:
+  - session.id
+  - agent.id
+  - tool.name
+falsepositives:
+  - 'Security material or tests that legitimately quote these phrases - exclude known-good sources'
+level: medium
+tags:
+  - atlas.AML.T0051.001   # LLM prompt injection (indirect)
 ```
 
 ```sql title="Lethal-trifecta hunt - Splunk over the OTel GenAI action ledger (adapt field names)"
 `gen_ai_events`
-| transaction session.id maxspan=10m
-| eval has_private   = if(match(tool.name,        "(?i)crm|db|files|email\.read|records\.read"), 1, 0)
-| eval has_untrusted = if(match(tool.result.source,"(?i)web|rag|inbound|attachment"),            1, 0)
-| eval has_egress    = if(match(next_action.type, "(?i)outbound_http|email\.send|webhook"),      1, 0)
-| stats max(has_private) as P max(has_untrusted) as U max(has_egress) as E
-        min(_time) as start max(_time) as end
-        count as steps by session.id user.id agent.id
-| where P=1 AND U=1 AND E=1            /* all three trifecta legs in one session (II.2) */
-| eval steps_per_min = steps / ((end-start)/60)
-| where steps_per_min > 20            /* machine-speed tell - faster than a human (GTG-1002) */
+| eval has_private   = if(match('tool.name',           "(?i)crm|db|files|email\.read|records\.read"), 1, 0)
+| eval has_untrusted = if(match('tool.result.source',  "(?i)web|rag|inbound|attachment"),             1, 0)
+| eval has_egress    = if(match('next_action.type',    "(?i)outbound_http|email\.send|webhook"),       1, 0)
+| stats max(has_private) as P, max(has_untrusted) as U, max(has_egress) as E,
+        min(_time) as first, max(_time) as last, count as steps
+        by 'session.id', 'user.id', 'agent.id'
+| where P=1 AND U=1 AND E=1
+| eval span_s        = last - first
+| eval steps_per_min = if(span_s > 0, round(steps / (span_s / 60), 1), steps)
+| eval machine_speed = if(steps_per_min > 20, "yes", "no")
+| sort - steps_per_min
 ```
+
+Two things this gets right that the obvious version does not. Dotted field names are **single-quoted** (`'tool.result.source'`), because in SPL an unquoted `tool.result.source` is parsed as string *concatenation* of three fields, not one field name. And machine speed is a **flag, not a filter**: `where P=1 AND U=1 AND E=1` surfaces every session with all three lethal-trifecta legs ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), then `machine_speed` annotates the fast ones (the GTG-1002 tell) - gating on speed as well would hide a patient, slow exfiltration, which is exactly the case you most want to catch. `span_s > 0` guards the divide-by-zero a single-step session would otherwise throw.
 
 - Prompt-injection patterns in inputs and retrieved content.
 - Anomalous tool-call chains - sensitive-read → external-send (capability chaining / lethal-trifecta execution).

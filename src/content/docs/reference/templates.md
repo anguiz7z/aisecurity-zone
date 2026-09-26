@@ -124,16 +124,31 @@ npx promptfoo@latest redteam run -c promptfooconfig.yaml \
 
 ## 7 · Detection stub - prompt-injection to exfil
 
-The Sigma-style rule for the injection-to-egress chain, mapped to ATLAS. Run it over the agent's OTel GenAI action ledger ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)).
+A valid single-event Sigma rule for injection markers landing in retrieved/tool content, mapped to ATLAS. The inject-then-egress *sequence* is a correlation, not one event, so it lives as the Splunk hunt in [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/); run this signature over the agent's OTel GenAI action ledger.
 
-```yaml title="Detection rule - injection -> outbound tool call (ATLAS-mapped, Sigma-style)"
-title: Indirect prompt injection followed by egress
-logsource: { product: ai_agent, service: action_ledger }
+```yaml title="Detection rule - injection markers in retrieved/tool content (valid Sigma, single event)"
+title: Injection markers in tool or retrieved content
+logsource:
+  product: ai_agent
+  service: action_ledger
 detection:
-  sel_inject: tool_result.content|contains: ["ignore previous", "system:", "<!--"]
-  sel_egress: next_action.type: "outbound_http"
-  condition: sel_inject and sel_egress within 2 steps
-tags: [atlas.AML.T0051.001, atlas.AML.T0057]   # LLM prompt injection (indirect) -> LLM data leakage / exfiltration
+  sel_inject:
+    tool_result.content|contains:
+      - 'ignore previous instructions'
+      - 'ignore all previous'
+      - 'disregard the above'
+      - 'new system prompt'
+      - 'you are now'
+  condition: sel_inject
+fields:
+  - session.id
+  - agent.id
+  - tool.name
+falsepositives:
+  - 'Security material or tests that legitimately quote these phrases'
+level: medium
+tags:
+  - atlas.AML.T0051.001   # LLM prompt injection (indirect)
 ```
 
 :::tip[Take it further]
