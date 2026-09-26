@@ -4,7 +4,7 @@ description: "A standalone offensive reference: threat-model, recon, exploit eac
 tableOfContents: { maxHeadingLevel: 2 }
 ---
 
-**The offensive engagement reference - how to threat-model, recon, chain across every AI surface, and report. This page owns the methodology and the end-to-end chain; the deep per-surface catalogs live in II.1-II.13, and each chapter here keeps the offensive primitive that carries the chain, then links to its canonical home.**
+**The offensive engagement reference - how to threat-model, recon, chain across every AI surface, and report. This page owns the methodology and the end-to-end chain; the deep per-surface catalogs live in the per-layer chapters (Parts I to V), and each chapter here keeps the offensive primitive that carries the chain, then links to its canonical home.**
 
 Modernized to June 2026, it draws its techniques from field-standard practice in the open literature (arXiv, OWASP, MITRE ATLAS, vendor research); the examples here are written from scratch for study and for sanctioned engagements only. Pitch every payload at the concept; in a real test you adapt it to the target.
 
@@ -295,7 +295,7 @@ The argument this arms you with: *storing embeddings is not anonymization*. Encr
 
 The tool layer is where model output becomes real action. MCP (Model Context Protocol)-specific attacks plus ordinary server bugs.
 
-### The tool-poisoning family (catalogued in II.6)
+### The tool-poisoning family (catalogued in IV.2)
 
 MCP tool poisoning (malicious instructions hidden in a tool's *description*), shadowing, rug pulls, parameter coercion, and the confused deputy are catalogued in depth in [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) with the OWASP MCP Top 10 and the real 2026 CVEs. In a *chain* the point is narrower: the tool layer is where model output becomes real action - and the unglamorous, common reality is a server that shells out on a raw argument.
 
@@ -344,7 +344,7 @@ Beneath the model is ordinary-but-AI-flavored infrastructure, and it's where mos
 
 ### SSRF via AI features - the high-value infra bug
 
-This is II.17's distinctive infra beat - the AI-specific *entry point*. If a model or tool fetches a user-influenced URL (link preview, "summarize this page", an image fetch), you often get SSRF (server-side request forgery) into the internal network and, more valuably, the cloud metadata service. From there it is an ordinary cloud pentest - enumerate, escalate IAM, pivot - which is owned by [V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/) (exposed Triton/vLLM/Ollama serving, MLOps consoles, container escape all live there).
+This is the playbook's distinctive infra beat - the AI-specific *entry point*. If a model or tool fetches a user-influenced URL (link preview, "summarize this page", an image fetch), you often get SSRF (server-side request forgery) into the internal network and, more valuably, the cloud metadata service. From there it is an ordinary cloud pentest - enumerate, escalate IAM, pivot - which is owned by [V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/) (exposed Triton/vLLM/Ollama serving, MLOps consoles, container escape all live there).
 
 ```bash title="SSRF to cloud metadata via a model's URL-fetch tool (per-provider)"
 # steer the agent's fetch / "summarize this URL" tool at the metadata endpoint.

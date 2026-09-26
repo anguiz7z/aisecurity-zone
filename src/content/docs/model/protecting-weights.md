@@ -130,7 +130,7 @@ The selling proposition is that you no longer have to trust the infrastructure o
 - **Performance is no longer the objection.** NVIDIA's July 2026 benchmark on an HGX B300 serving a 397B-parameter FP8 model reports a band **across concurrency levels 4 to 256**: throughput and time-per-output-token from -2.0% / -1.6% at the light end to -7.5% / -8.1% at the worst, and under 4% with longer inputs. Treat it as a vendor benchmark and re-measure on your own shape, but "it is too slow" is stale.
 - **Capacity and topology are the objection.** Azure's confidential GPU SKU gives one H100 NVL per VM and does not support live migration, so host maintenance is an outage.
 - **You inherit a firmware and driver treadmill.** Attestation compares measurements against a reference integrity manifest, so every driver, firmware and image update is a policy change. Plan that process before the first deployment, not after the first failed key release.
-- **Debugging gets harder on purpose.** Performance counters are disabled to close side channels. Build observability inside the boundary ([VII.3](/program/detection-and-ir/)).
+- **Debugging gets harder on purpose.** Performance counters are disabled to close side channels. Build observability inside the boundary ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)).
 
 ## Worth it, or theater
 
@@ -144,7 +144,7 @@ The selling proposition is that you no longer have to trust the infrastructure o
 | Sold as a defense against prompt injection or model extraction | **Theater, and worth correcting.** Wrong layer entirely ([II.5](/context/guardrails/)) |
 
 :::note[The regulatory hook]
-EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic risk to "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model." The GPAI Code of Practice (published 10 July 2025) is the compliance vehicle and has a Safety and Security chapter. **UNVERIFIED:** this book has not read that chapter's text, so it does not assert what the chapter says about weights specifically, nor the widely repeated account that an earlier draft set RAND SL3 as a floor before the final made it a reference point. Verify against the published chapter before citing a level to a client. See [VIII.5 · Jurisdictions](/govern/jurisdictions/).
+EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic risk to "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model." The GPAI Code of Practice (published 10 July 2025) is the compliance vehicle and has a Safety and Security chapter. **UNVERIFIED:** this book has not read that chapter's text, so it does not assert what the chapter says about weights specifically, nor the widely repeated account that an earlier draft set RAND SL3 as a floor before the final made it a reference point. Verify against the published chapter before citing a level to a client. See [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::
 
 :::tip[For the organization]

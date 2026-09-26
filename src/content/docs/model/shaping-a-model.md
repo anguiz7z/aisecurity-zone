@@ -33,7 +33,7 @@ A base model isn't shipped raw, and it isn't the same thing as a chatbot or an a
 # - this is indirect prompt injection, owned by [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/).
 ```
 
-- **Agents.** An **agent** is an LLM wired to *tools* (via [function calling](/protocol/model-apis/)), plus memory and a loop, so it can take actions in the world, not just answer. This is the leap from "chatbot" to "system that does things," and the whole point of Part II.
+- **Agents.** An **agent** is an LLM wired to *tools* (via [function calling](/protocol/model-apis/)), plus memory and a loop, so it can take actions in the world, not just answer. This is the leap from "chatbot" to "system that does things," and the whole point of Part III (the agent loop).
 
 :::note[Three things people wrongly treat as the same]
 An **LLM** answers from frozen weights. A **RAG system** is an LLM plus a retrieval step over a document store. An **agent** is an LLM plus tools and autonomy. Their risk profiles differ sharply - RAG widens the injection surface, agents add the ability to *act* on an injection - so naming which one you're looking at is the first move in any assessment.
@@ -50,7 +50,7 @@ Write down the answer before you test - it sets your whole scope.
 
 ## Anatomy of an agent
 
-"An LLM plus tools and a loop" is the one-line definition; because the agent is the object most of Part II attacks, it is worth seeing its four parts and how they wire together.
+"An LLM plus tools and a loop" is the one-line definition; because the agent is the object most of Part III attacks, it is worth seeing its four parts and how they wire together.
 
 - **The model** - the reasoning core that decides what to do next.
 - **Tools** - functions the model can call to *act*: send email, run code, query a database, call an [MCP server](/protocol/mcp/). Each tool is a standing privilege.
@@ -66,7 +66,7 @@ observe   # read prompt + retrieved docs + tool results   <- untrusted content e
 # The loop IS the risk: any text the model reads on any turn - a web page, a
 # tool result, a memory entry - can steer the next "act". So an agent's blast
 # radius equals its tools plus its identity, and the load-bearing defenses are
-# least-privilege tools and a human gate on consequential actions (III.1, III.2).
+# least-privilege tools and a human gate on consequential actions (III.5).
 ```
 
 This is why the same injection that only produces a wrong *answer* in a chatbot produces a wrong *action* in an agent - and why Parts II-III return to the loop again and again.

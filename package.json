@@ -4,11 +4,12 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/relabel-xrefs.mjs --check && node scripts/check-selflinks.mjs && node scripts/build-index.mjs",
+    "prebuild": "node scripts/relabel-xrefs.mjs --check && node scripts/check-chapter-refs.mjs && node scripts/check-selflinks.mjs && node scripts/build-index.mjs",
     "dev": "node scripts/build-index.mjs && astro dev",
     "relabel": "node scripts/relabel-xrefs.mjs --write",
     "audit": "node scripts/audit-format.mjs",
     "check:dashes": "node scripts/check-dashes.mjs",
+    "check:refs": "node scripts/check-chapter-refs.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:selflinks": "node scripts/check-selflinks.mjs",
     "verify": "npm run check:dashes && npm run build && npm run check:links",

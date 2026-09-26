@@ -86,7 +86,7 @@ Inventory every AI system (incl. vendor/SaaS) with model+provenance, data source
 Risk: "Our support agent can read CRM data and send email - an injected web page or
   ticket could make it exfiltrate customer records (the lethal trifecta)."
 Likelihood / impact: <H/M/L>   Exposure: <tier-1 systems affected>
-Ask: fund spotlighting + outbound-action gating (III.1) this quarter; target residual <L>.
+Ask: fund spotlighting + outbound-action gating (II.5) this quarter; target residual <L>.
 # one risk = one plain sentence, one number, one decision the board can act on
 ```
 

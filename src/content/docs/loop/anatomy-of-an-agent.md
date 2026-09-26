@@ -55,7 +55,7 @@ Every one of these lands in the same context window with the same weight. None i
 - **The agent's own configuration.** Repository-supplied instruction files, project settings, skills, and hooks are attacker-controlled the moment you clone an untrusted repo. Vendors now treat them that way: Claude Code refuses to honor several sandbox keys from a project's `.claude/settings.json` specifically so that "a checked-out project can't switch filesystem isolation off" ([Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing), fetched 29 Jul 2026).
 - **Tool definitions and their metadata.** Names, descriptions, and JSON schemas are prose that reaches the model before any tool runs. The MCP specification is explicit that clients "**MUST** consider tool annotations to be untrusted unless they come from trusted servers" ([MCP spec, Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)).
 - **Tool results.** Web pages, files, database rows, API responses ([III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)).
-- **Retrieved documents.** RAG output is a tool result pre-selected for relevance to the user's question, which is a helpful property for an attacker planting content ([V.3](/infra/data-layer/)).
+- **Retrieved documents.** RAG output is a tool result pre-selected for relevance to the user's question, which is a helpful property for an attacker planting content ([V.3 · The data layer](/infra/data-layer/)).
 - **Durable memory.** Anything the agent wrote in a previous session, including things it wrote because it was told to.
 - **Subagent and peer output.** Another model's completion is untrusted input with trusted-looking provenance ([IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/)).
 - **The environment itself.** Filenames, symlink targets, git refs, environment variables, terminal output. The 2026 sandbox escapes in [III.2 · Coding agents & Codex security](/loop/coding-agents/) all begin here rather than in prose.
@@ -100,7 +100,7 @@ OpenAI's guidance is to start with one agent and split only when subdivision "ma
 3. **Memory:** what survives the session, who can write it, and is the write gated?
 4. **Loop:** what stops it, and how many iterations run before a human sees anything?
 
-The answers feed the threat model ([VI.3](/method/threat-modeling/)) and the containment sizing in [III.5 · Consent & containment](/loop/consent-and-containment/).
+The answers feed the threat model ([VI.3 · Threat modeling for AI systems](/method/threat-modeling/)) and the containment sizing in [III.5 · Consent & containment](/loop/consent-and-containment/).
 :::
 
 :::note[Maps to]
