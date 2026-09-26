@@ -61,7 +61,7 @@ Scope & rules of engagement → reconstruct/threat-model the target (Ch10) → r
 
 ### 2026 framing
 
-Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 101 techniques, 77 sub-techniques** as of the 31 Jul 2026 release, v2026.07, expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
+Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 120 techniques, 88 sub-techniques** as of v2026.09 (14 Sep 2026 changelog), expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
 
 Fix the term before you start, because the field conflates it with benchmarking. Red teaming is a subset of **TEVV** (test, evaluation, verification, validation) - historically qualitative, now "increasingly used to obtain quantitative information through attack success rates," per [NIST](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations). It is *not* safety benchmarking (Microsoft draws this as a hard line), and it is *not* a safety certificate: the UK AI Safety Institute is explicit that evaluations "are not comprehensive assessments of an AI system's safety, and the goal is not to designate any system as 'safe'." The mission, in one line from the Crescendo authors, is to narrow the gap between what a model **can** do and what it is **willing** to do.
 
@@ -148,7 +148,7 @@ OSINT the app the way you always would, plus AI-specific tells: JS bundles and n
 
 Probe behavior to identify the model family/version: known refusal phrasings, tokenizer artifacts, context-length limits, characteristic quirks, and direct questions (models often disclose their own family). Characterize guardrails by probing the refusal boundary and watching whether moderation is a separate classifier (instant block) or model-level (in-band refusal).
 
-### System-prompt extraction (OWASP LLM07)
+### System-prompt extraction (OWASP LLM08:2026)
 
 Recon frequently starts by recovering the hidden instructions, which leak tools, data sources, and policy.
 

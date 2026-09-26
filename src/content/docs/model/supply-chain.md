@@ -77,7 +77,7 @@ Against a real MLOps estate, the same issues surface repeatedly:
 - **Floating tags instead of pinned commit hashes** - a moving supply-chain target.
 - **Production pulls direct from public hubs** - no internal, scanned mirror.
 - **Exposed MLflow tracking server** - remote unauthenticated file overwrite (CVE-2023-6018) & auth-bypass account creation (CVE-2023-6014), deserialization RCE (CVE-2024-37052 and the related CVE-2024-37053 through CVE-2024-37060), and - three years and multiple CVE classes later - still SSRF: [CVE-2026-64849](https://nvd.nist.gov/vuln/detail/CVE-2026-64849) (CVSS 9.3, unauthenticated, added to CISA KEV 19 Aug 2026) validated a webhook-test URL once, then followed redirects on delivery without pinning the validated address, reaching cloud metadata. Same lesson every time: an unauthenticated MLflow instance is not a dev convenience, it is a standing RCE/SSRF target.
-- **Exposed Ray dashboard** - "ShadowRay" unauthenticated job-submission RCE (CVE-2023-48022), disputed by the vendor but actively exploited in the wild.
+- **Exposed Ray dashboard** - "ShadowRay" unauthenticated job-submission RCE (CVE-2023-48022), disputed by the vendor but actively exploited in the wild. A second Ray RCE, [CVE-2025-62593](https://github.com/ray-project/ray/security/advisories/GHSA-q279-jhrf-cc6v) (a DNS-rebinding path reachable from a victim's browser, CVSS 4.0 9.4), landed 26 Nov 2025 and is fixed in Ray 2.52.0 - patch past both.
 - **Kubeflow / Jupyter notebook servers without auth** - unauthenticated code execution on the cluster.
 
 ```bash title="Sweep the estate for exposed MLOps services (authorized testing only)"
