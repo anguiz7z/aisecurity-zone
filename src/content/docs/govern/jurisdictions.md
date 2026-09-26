@@ -55,27 +55,30 @@ A cyber-hygiene *tempo* mandate. Almost every measure is classic good practice; 
 
 ```bash title="Produce AI Verify evidence, then map it to the SG instrument"
 # Authorized assessment of a client system only. AI Verify is IMDA's open-source
-# testing toolkit (github.com/aiverify-foundation/aiverify) - it runs the
-# technical + process-checklist tests behind an 'AI Verify testable principle'.
+# testing framework (github.com/aiverify-foundation/aiverify): a web portal that
+# runs stock test plugins and process checklists, one bundle per 'AI Verify
+# testable principle'. Testing is driven through the portal (or the test-engine
+# library) - there is no single-command CLI, so do not expect one.
 
-# 1. Stand up the toolkit and register the model under test
-git clone https://github.com/aiverify-foundation/aiverify && cd aiverify
-docker compose up -d          # portal + test-engine
+# 1. Stand up the portal + test-engine worker. The compose and k8s manifests live
+#    under deployment/; follow that directory's README for the current bring-up.
+git clone https://github.com/aiverify-foundation/aiverify
+cd aiverify/deployment/docker-compose && docker compose up -d
 
-# 2. Run the test plugins that back the 'human agency & oversight' principle
-#    (robustness, fairness, and process checklists) against <model-endpoint>
-aiverify-test run \
-  --model <model-endpoint> \
-  --testdataset <held-out.csv> \
-  --groundtruth <labels.csv> \
-  --plugins robustness_toolbox,fairness_metrics_toolbox,process_checklist \
-  --report out/helpdeskgpt_report.json
+# 2. In the portal, create a project for <model + held-out dataset + ground truth>
+#    and run the stock plugins by their real package names (stock-plugins/):
+#      aiverify.stock.process-checklist                        -> Human agency & oversight, Transparency, Accountability
+#      aiverify.stock.robustness-toolbox                       -> Robustness & security
+#      aiverify.stock.fairness-metrics-toolbox-for-classification -> Fairness
+#    The technical plugins need a Scikit-learn / TF / PyTorch model + labelled CSV;
+#    the process checklist is evidence-and-attestation, not a technical test.
+#    (To script it instead of clicking: pip install aiverify-test-engine.)
 
-# 3. Crosswalk the emitted result to the local instrument you must cite:
+# 3. Crosswalk the generated report to the local instrument you must cite:
 #    control 'Human-in-the-loop on consequential agent actions'
 #      -> IMDA MGF for Agentic AI  : Dimension 2 (meaningful human accountability)
 #      -> CSA AD-2026-004          : monitor + constrain autonomous action
-#      -> AI Verify principle      : 'Human agency & oversight' (evidence: report above)
+#      -> AI Verify principle      : 'Human agency & oversight' (process-checklist evidence)
 ```
 
 IMDA launched the **Model AI Governance Framework for Agentic AI** ("MGF for Agentic AI") at the World Economic Forum in Davos on **22 Jan 2026** - the world's first governance framework purpose-built for AI agents that plan, reason, and act autonomously - and published an updated v1.5 on **20 May 2026** adding real-world case studies (e.g. the OpenClaw open-source agent platform) and new best practices for **multi-agent systems**, **managing third-party-agent risk**, and **guarding against automation bias**. It builds on the original 2020 MGF and the 2024 MGF for GenAI. Compliance is **voluntary**, but organizations remain legally accountable for their agents' actions, and it applies to anyone deploying agentic AI in Singapore - in-house or third-party.

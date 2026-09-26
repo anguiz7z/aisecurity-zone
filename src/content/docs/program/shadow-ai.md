@@ -35,11 +35,9 @@ What matters is not "someone visited chatgpt.com." It is **programmatic model-AP
 
 The signature is distinctive enough to hunt without decrypting anything: repeated `POST` to a small set of provider hostnames, an `Authorization: Bearer` header, a small request and a long-lived streamed response held open for tens of seconds, from a server or build agent rather than a laptop.
 
-```sql title="Shadow model-API egress hunt over proxy / SWG logs (Splunk-style; adapt field names)"
--- Build the hostname list from each provider's own API reference for your region.
--- Only api.anthropic.com is confirmed from a primary vendor page in this pass; add the
--- others yourself and include the aggregators and gateways (they are how model traffic
--- escapes a naive allowlist), then keep the list under change control.
+Build the hostname list from each provider's own API reference for your region. Only `api.anthropic.com` is filled in below; add the others, and include the aggregators and gateways (LiteLLM, OpenRouter, a cloud model gateway) that model traffic uses to escape a naive allowlist, then keep the list under change control.
+
+```sql title="Shadow model-API egress hunt over proxy / SWG logs (Splunk; adapt field names)"
 `proxy_logs`
 | eval is_model_api = if(match(dest_host, "(?i)^(api\.anthropic\.com|<your-verified-hosts>)$"), 1, 0)
 | where is_model_api = 1
@@ -47,9 +45,11 @@ The signature is distinctive enough to hunt without decrypting anything: repeate
         earliest(_time) as first_seen, latest(_time) as last_seen
         by src_ip, user, http_user_agent
 | eval is_server = if(match(http_user_agent, "(?i)python|node|curl|okhttp|go-http|axios"), 1, 0)
-| where is_server = 1 OR calls > 200        /* automation, or a human at machine volume */
-| sort - bytes_sent                          /* rank by data leaving, not by call count */
+| where is_server = 1 OR calls > 200
+| sort - bytes_sent
 ```
+
+The `is_server = 1 OR calls > 200` line catches both automation and a human calling at machine volume, and sorting by `bytes_sent` ranks by the data actually leaving rather than the noisiest caller.
 
 Rank by **bytes sent**, not request count. A hundred thousand short calls is a chatbot; forty megabytes outbound in an afternoon is a document corpus leaving the building.
 
@@ -138,14 +138,14 @@ az ad sp list --all --query "[?tags[?contains(@,'WindowsAzureActiveDirectoryInte
 #   GET /servicePrincipals/{id}/appRoleAssignments    (application - acts on its own)
 
 # GitHub: every App installed on the org. Requires org owner and the admin:read scope.
-gh api /orgs/<org>/installations --jq '.installations[]\
-| {app:.app_slug, repos:.repository_selection, created:.created_at}'
+gh api /orgs/<org>/installations --jq '.installations[]
+  | {app: .app_slug, repos: .repository_selection, created: .created_at}'
 
 # AWS: roles that exist but have not been used - orphaned NHIs from dead pilots
 aws iam list-roles --query 'Roles[].RoleName' --output text | tr '\t' '\n' | \
   while read r; do
     aws iam get-role --role-name "$r" \
-      --query 'Role.{name:RoleName,last:RoleLastUsed.LastUsedDate}' --output text
+      --query 'Role.[RoleName, RoleLastUsed.LastUsedDate]' --output text
   done | awk '$2 == "None" || $2 < "'"$(date -u -d '90 days ago' +%Y-%m-%d)"'"'
 ```
 
