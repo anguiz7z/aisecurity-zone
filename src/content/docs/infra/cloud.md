@@ -126,7 +126,7 @@ You now have the map; here is the minimum toolchain to read a cloud estate you a
 # Prowler: ~600 checks, 44 compliance frameworks, active in 2026.
 prowler aws --profile <assessment-profile> \
   --services iam s3 ec2 bedrock sagemaker \
-  --output-formats html,json-ocsf --output-directory ./prowler-out
+  --output-formats html json-ocsf --output-directory ./prowler-out
 
 # CloudFox: enumerate exploitable paths (exposed endpoints, role trust, secrets).
 cloudfox aws --profile <assessment-profile> all-checks

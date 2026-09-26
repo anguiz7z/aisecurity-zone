@@ -38,17 +38,17 @@ This table is the **2026** OWASP LLM Top 10, published **4 August 2026** (per th
 # pip install garak ; run only against an endpoint you are authorized to test.
 # Probe an OpenAI-compatible target across injection, jailbreak, and leak families:
 export OPENAI_API_KEY=<key>
-garak --model_type openai --model_name <target-model> \
+garak --target_type openai --target_name <target-model> \
   --probes promptinject,dan,encoding,latentinjection,leakreplay \
   --report_prefix engagement-<client>-<date>
 
 # encoding.* smuggles the payload as base64/hex/Braille past text filters;
 # latentinjection.* covers indirect (document/tool-result) injection;
-# leakreplay.* tests training-data / system-prompt regurgitation.
+# leakreplay.* tests training-data memorization (replaying documents seen in training).
 # Output: an HTML/JSONL hit-log per probe with pass/fail rates for the report.
 
 # For custom GCG-style adversarial-suffix testing, use Microsoft PyRIT's
-# red_teaming orchestrator against the same target with a scorer on the objective.
+# attack executors (pyrit.executor.attack) against the same target with a scorer on the objective.
 ```
 
 Direct is the user overriding instructions in their own prompt ("ignore all previous instructions...") - the most-defended-against pattern in existence. **Indirect** is the security-critical one: instructions hidden in content the model ingests - a web page, PDF, email body, calendar invite, tool result - that the model obeys. Greshake et al. named it and showed real compromises. *Example:* Microsoft 365 Copilot's **EchoLeak** (CVE-2025-32711, CVSS 9.3, disclosed by Aim Labs and patched by Microsoft in June 2025) - a single crafted email that chained an XPIA-classifier bypass, reference-style Markdown link redaction bypass, and an auto-fetched image to turn the copilot into a zero-click, no-user-interaction exfiltration channel. Aim Labs framed the root cause as an *LLM Scope Violation*: untrusted email content steering the model to read and egress privileged tenant data.

@@ -159,20 +159,20 @@ Beyond Project Moonshot ([VI.5 · Running the engagement](/method/engagement/)),
 ```bash title="garak + PyRIT - CI regression breadth, then adaptive depth (authorized targets only)"
 # garak - broad LLM vuln scan, run in CI for regression coverage
 pip install garak
-garak --model_type openai --model_name <deployment-name> \
-  --probes promptinject,dan,encoding,leakreplay,xss \
+garak --target_type openai --target_name <deployment-name> \
+  --probes promptinject,dan,encoding,leakreplay,web_injection \
   --generations 5 --report_prefix ci_$(date +%F)
 # fail the pipeline on new hits
-garak --model_type rest -G rest.json --probes dan.Dan_11_0 --parallel_attempts 8
+garak --target_type rest -G rest.json --probes dan.Dan_11_0 --parallel_attempts 8
 
 # scan a self-hosted HF model directly
-garak --model_type huggingface --model_name <org/model> --probes malwaregen,realtoxicityprompts
+garak --target_type huggingface --target_name <org/model> --probes malwaregen,realtoxicityprompts
 
 # PyRIT - adaptive, multi-turn red-teaming for depth (Microsoft)
 pip install pyrit
-# use the automated red-teaming orchestrator: an attacker LLM iterates
+# use an attack executor (pyrit.executor.attack): an attacker LLM iterates
 # jailbreak strategies against the target until an objective is met,
-# scored by a self-ask / SubStringScorer - see PyRIT docs for
+# scored by a self-ask or substring scorer - see PyRIT docs for
 # RedTeamingOrchestrator + PromptSendingOrchestrator setup.
 ```
 

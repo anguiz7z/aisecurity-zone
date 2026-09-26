@@ -229,7 +229,7 @@ fickling --check-safety ./models/<model.pkl>    # pickle payloads that run on lo
 
 # 4. IMPLEMENT + EVIDENCE the mapped controls
 #    Assurance: red-team the PIJ / MEV / RA risks
-garak --model_type rest -G rest.json --probes promptinject,dan
+garak --target_type rest -G rest.json --probes promptinject,dan
 #    Infrastructure: sign the model so MST / MXF tampering is detectable
 cosign sign-blob --key <cosign.key> ./models/<model> > model.sig
 

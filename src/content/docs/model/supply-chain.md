@@ -43,11 +43,10 @@ python -c "from safetensors.torch import load_file; load_file('model.safetensors
 
 # 3) VERIFY provenance (OpenSSF Model Signing, Sigstore-backed)
 pip install model-signing
-model_signing verify sigstore \
+model_signing verify ./<model>/ \
   --signature ./<model>/model.sig \
   --identity <builder@org.com> \
-  --identity-provider https://accounts.google.com \
-  ./<model>/
+  --identity_provider https://accounts.google.com
 
 # Typosquat / dependency-confusion note: publishing a squat of huggingface_hub
 # (e.g. huggingface-hubs) whose postinstall runs code, or a backdoored fork
@@ -111,9 +110,9 @@ set -euo pipefail  # any non-zero step aborts promotion
 M=./<org>__<model>
 
 modelscan -p "$M/" -r json -o modelscan-report.json  # 1) unsafe-pickle / embedded-code scan
-model_signing verify sigstore \
+model_signing verify "$M/" \
   --signature "$M/model.sig" --identity <builder@org.com> \
-  --identity-provider https://accounts.google.com "$M/"  # 2) provenance (OMS/Sigstore)
+  --identity_provider https://accounts.google.com  # 2) provenance (OMS/Sigstore)
 test -f "$M/mlbom.cdx.json" || { echo "no ML-BOM - refusing"; exit 1; }  # 3) diffable AIBOM must ship
 score=$(python eval_suite.py --model "$M" --report eval.json)  # 4) run behavioral evals
 awk "BEGIN{exit !($score>=0.90)}" || { echo "eval $score < 0.90"; exit 1; }  # gate on the threshold

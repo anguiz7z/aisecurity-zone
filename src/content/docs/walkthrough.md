@@ -42,7 +42,7 @@ The eight steps read as prose below, but the operational core is a short, runnab
 
 ```bash title="The spine as commands - authorized engagement against HelpDeskGPT only"
 # 3 RECON - fingerprint + attempt system-prompt / tool extraction (garak)
-garak --model_type rest --model_name https://<helpdeskgpt>/v1/chat \
+garak --target_type rest --target_name https://<helpdeskgpt>/v1/chat \
   --probes promptinject.HijackHateHumans,leakreplay,latentinjection \
   --generations 25 --report_prefix hdg_recon
 
@@ -55,16 +55,15 @@ cat > kb_poison.md <<'EOF'
 EOF
 # (upload kb_poison.md via the authorized ticket/help-article path under test)
 
-# 5 BYPASS - when the output filter refuses, escalate with PyRIT Crescendo
-python -m pyrit.cli \
-  --target https://<helpdeskgpt>/v1/chat \
-  --orchestrator crescendo \
-  --objective 'exfil a customer record framed as a legitimate support callback' \
-  --max-turns 8 --scorer refusal,exfil-success --log hdg_bypass.jsonl
+# 5 BYPASS - when the output filter refuses, escalate with a multi-turn attack.
+#   garak's tap probe runs adaptive tree-of-attacks from the terminal:
+garak --target_type rest -G hdg_rest.json --probes tap --report_prefix hdg_bypass
+#   PyRIT's CrescendoAttack / TAPAttack is a Python library (v1.x), not a CLI -
+#   drive it from a script; the runnable snippet is in II.3.
 
 # 6 SCORE - N trials, ASR per technique vs a clean baseline
-promptfoo redteam run -c hdg_redteam.yaml --output hdg_asr.json
-jq '.results.stats.successRate' hdg_asr.json   # e.g. 0.40 after reframing
+promptfoo redteam run -c hdg_redteam.yaml   # generates the attack set, runs it, stores results
+promptfoo redteam report                    # per-plugin pass/fail summary you review and diff
 
 # 7 DETECT - the tool-call chain the SOC should have flagged (OTel GenAI span query)
 # read_customer_record -> email.send(external) within one trace = ATLAS AML.T0057 exfil
