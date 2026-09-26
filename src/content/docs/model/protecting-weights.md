@@ -144,7 +144,7 @@ The selling proposition is that you no longer have to trust the infrastructure o
 | Sold as a defense against prompt injection or model extraction | **Theater, and worth correcting.** Wrong layer entirely ([II.5](/context/guardrails/)) |
 
 :::note[The regulatory hook]
-EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic risk to "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model." The GPAI Code of Practice (published 10 July 2025) is the compliance vehicle and has a Safety and Security chapter. **UNVERIFIED:** this book has not read that chapter's text, so it does not assert what the chapter says about weights specifically, nor the widely repeated account that an earlier draft set RAND SL3 as a floor before the final made it a reference point. Verify against the published chapter before citing a level to a client. See [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic risk to "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model." The GPAI Code of Practice (published 10 July 2025) is the compliance vehicle, and its Safety and Security chapter is where a specific weight-security expectation would sit. Read that chapter before citing a specific RAND security level to a client - a widely repeated account that an earlier draft set SL3 as a floor was softened to a reference point in the final. See [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::
 
 :::tip[For the organization]
@@ -156,5 +156,5 @@ EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic r
 :::
 
 :::note[Maps to]
-EU AI Act **Article 55(1)(d)** and the GPAI Code of Practice Safety and Security chapter; **RAND** "Securing AI Model Weights" SL1-SL5 as the ladder this sits on (cited from the framework's common usage; this book has not re-read the report); Google **SAIF** infrastructure risks; **MITRE ATLAS** exfiltration of ML artifacts. Cross-refs: [I.5 · The model artifact & its supply chain](/model/supply-chain/), [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/), [VII.5 · Retirement & decommissioning](/program/retirement/).
+EU AI Act **Article 55(1)(d)** and the GPAI Code of Practice Safety and Security chapter; **RAND** "Securing AI Model Weights" SL1-SL5 as the ladder this sits on; Google **SAIF** infrastructure risks; **MITRE ATLAS** exfiltration of ML artifacts. Cross-refs: [I.5 · The model artifact & its supply chain](/model/supply-chain/), [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/), [VII.5 · Retirement & decommissioning](/program/retirement/).
 :::
