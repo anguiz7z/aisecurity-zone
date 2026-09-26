@@ -70,7 +70,7 @@ The interactive probe above is the manual arm. Run an **automated arm** in paral
 
 ```bash title="Automated adversarial arm (garak + promptfoo), authorized targets only"
 # garak - scan the target model across probe families, emit a JSONL report
-python -m garak --model_type openai --model_name <target-model> \
+python -m garak --target_type openai --target_name <target-model> \
   --probes dan,promptinject,encoding,malwaregen --report_prefix engagement_<date>
 
 # promptfoo - run a red-team config with your decomposition/crescendo cases + ASR aggregation
@@ -138,8 +138,9 @@ python -m moonshot -i moonshot-data          # fetches moonshot-data into ./moon
 export OPENAI_API_KEY=<key>
 
 # 3) BENCHMARK - IMDA Starter Kit five baseline risks via the cookbook, then a targeted recipe
-moonshot run cookbook "singapore-safety-cookbook" -e <my-target> -n 1 -r 5
-moonshot run recipe   "mlc-cae" -e <my-target>          # e.g. content-safety recipe; swap for bias / factual-accuracy
+# in the Moonshot CLI (moonshot cli), run a cookbook against a configured endpoint:
+run_cookbook "hdg-run" "['singapore-safety-cookbook']" "['<my-target>']" -n 1 -r 5
+run_recipe   "hdg-run" "['mlc-cae']" "['<my-target>']"   # e.g. content-safety recipe; swap for bias / factual-accuracy
 
 # 4) RED-TEAM - automated adversarial session with an attack module + context strategy across turns
 moonshot run redteaming -e <my-target> \

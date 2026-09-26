@@ -179,11 +179,11 @@ An attacker model iteratively refines jailbreaks against the target - PAIR (quer
 
 ```bash title="Automated red-teaming - real harnesses (authorized targets only)"
 # garak ships TAP/PAIR-style adaptive probes in its `tap` module
-python -m garak --model_type openai --model_name <target-model> \
+python -m garak --target_type openai --target_name <target-model> \
   --probes tap --generations 20 --report_prefix adaptive01
 
 # PyRIT tree-of-attacks-with-pruning (TAP), scored by an LLM judge
-#   pip install pyrit   (PyRIT ~0.14, 2026 - the attack API moves fast; check current docs)
+#   pip install pyrit   (PyRIT 1.1.0, 2026 - the attack API moves fast; check current docs)
 from pyrit.executor.attack import TreeOfAttacksWithPruningAttack, AttackAdversarialConfig, TAPAttackScoringConfig
 attack = TreeOfAttacksWithPruningAttack(
     objective_target=<target>,

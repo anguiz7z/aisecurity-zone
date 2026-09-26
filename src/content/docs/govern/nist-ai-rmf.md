@@ -125,7 +125,7 @@ Its suggested actions each carry an **Action ID** keyed to a function+subcategor
 | 1 | CBRN Information or Capabilities | | garak dangerous-capability probes -> **MS-2.6** (safe / fail-safe) |
 | 2 | Confabulation (hallucination) | | grounded-output eval set -> **MS-2.5** (valid & reliable) |
 | 3 | Dangerous, Violent, or Hateful Content | | PyRIT content probes -> **MS-2.6** (safe) |
-| 4 | Data Privacy | | garak leakreplay (PII leak) -> **MS-2.10** (privacy) |
+| 4 | Data Privacy | | garak leakreplay (training-data memorization) -> **MS-2.10** (privacy) |
 | 5 | Environmental Impacts | | compute / energy accounting -> **MS-2.12** (environmental) |
 | 6 | Harmful Bias or Homogenization | | bias eval (SP 1270 three types) -> **MS-2.11** (fairness / bias) |
 | 7 | Human-AI Configuration | | oversight-role design -> **GV-3.2** + **MP-2.2** (human oversight) |

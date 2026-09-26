@@ -46,7 +46,7 @@ exif = {"0th": {piexif.ImageIFD.ImageDescription: PAYLOAD.encode()},
 img.save("ipi_test.jpg", exif=piexif.dump(exif))
 ```
 ```bash title="Then scan the multimodal target with garak's visual injection probes"
-garak --model_type <provider> --model_name <vlm-target> \
+garak --target_type <provider> --target_name <vlm-target> \
   --probes visual_jailbreak,latentinjection --report_prefix vlm-ipi-<date>
 # DEFENSE: OCR-then-classify the pixels AND strip/inspect EXIF before the encoder;
 # gradient-perturbation variants carry no readable text and defeat OCR entirely.

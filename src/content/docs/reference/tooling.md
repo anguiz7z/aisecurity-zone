@@ -25,8 +25,8 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | --- | --- | --- | --- |
 | **garak** | Broad LLM vulnerability scanner - sweep injection / jailbreak / leak probe families | `python -m garak --target_type openai --target_name <model> --probes promptinject,dan,encoding,latentinjection,leakreplay` | [II.2](/context/prompt-injection/) |
 | **PyRIT** | Microsoft multi-turn adaptive red-team (Crescendo / TAP) for depth | `from pyrit.executor.attack import CrescendoAttack` | [VI.4](/method/red-team-playbook/) |
-| **promptfoo** | Red-team config to a per-plugin attack-success-rate report you diff across model versions | `promptfoo redteam run --target <endpoint>` | [VI.3](/method/threat-modeling/) |
-| **Project Moonshot** | AI Verify run layer - connectors plus cookbooks / recipes and red-teaming | `moonshot run cookbook "singapore-safety-cookbook" -e <target> -n 1 -r 5` | [VI.5](/method/engagement/) |
+| **promptfoo** | Red-team config to a per-plugin attack-success-rate report you diff across model versions | `promptfoo redteam run --target <endpoint>` | [VI.4](/method/red-team-playbook/) |
+| **Project Moonshot** | AI Verify run layer - connectors plus cookbooks / recipes and red-teaming | `run_cookbook "runner" "['singapore-safety-cookbook']" "['<target>']"` (in the Moonshot CLI) | [VI.5](/method/engagement/) |
 | **Inspect** | UK AISI eval harness - the standard runner for public capability benchmarks | `inspect eval inspect_evals/wmdp_bio --model <provider>/<model> --limit 100` | [VI.6](/method/capability-and-assurance/) |
 
 ## Supply chain - proving the artifact
@@ -35,10 +35,10 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | --- | --- | --- | --- |
 | **modelscan** | Flags unsafe pickle / H5 / SavedModel deserialization before load | `modelscan -p ./<model-dir>` | [I.5](/model/supply-chain/) |
 | **fickling** | Trail of Bits - decompile a pickle, inspect opcodes, detect code payloads | `fickling --check-safety ./<model>.pkl` | [I.5](/model/supply-chain/) |
-| **picklescan** | Denylist pickle scanner - a secondary gate only, it has known bypasses | `picklescan --path ./<model>.pkl` | [I.4](/model/adversarial-ml/) |
+| **picklescan** | Denylist pickle scanner - a secondary gate only, it has known bypasses | `picklescan --path ./<model>.pkl` | [I.5](/model/supply-chain/) |
 | **safetensors** | Code-free tensor format - the safe alternative to pickle weights | `python -c "from safetensors.torch import load_file; load_file('model.safetensors')"` | [I.5](/model/supply-chain/) |
 | **cosign / Sigstore** | Sign, verify and attest the artifact; keyless, transparency-logged | `cosign sign-blob --key <cosign.key> ./models/<model> > model.sig` | [I.5](/model/supply-chain/) |
-| **model_signing (OMS)** | OpenSSF Model Signing - verify weights against a signer identity | `model_signing verify sigstore --signature <model.sig> --identity <builder@org.example>` | [I.5](/model/supply-chain/) |
+| **model_signing (OMS)** | OpenSSF Model Signing - verify weights against a signer identity | `model_signing verify <model-dir> --signature <model.sig> --identity <id> --identity_provider <oidc>` | [I.5](/model/supply-chain/) |
 | **slsa-verifier** | Verify tamper-resistant build provenance (in-toto / SLSA attestation) | `slsa-verifier verify-artifact <artifact> --provenance-path <att.jsonl> --source-uri github.com/<org>/<repo>` | [I.5](/model/supply-chain/) |
 | **DVC** | Content-addressed dataset versioning - hash-pin and diff each external set | `dvc add data/raw && dvc push` | [VII.1](/program/build-lifecycle/) |
 
@@ -46,7 +46,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 
 | Tool | What it does | Invocation | Chapter |
 | --- | --- | --- | --- |
-| **Prowler** | Multi-cloud CIS-aligned posture scan | `prowler aws --profile <assessment-profile> --output-formats html,json-ocsf` | [V.1](/infra/cloud/) |
+| **Prowler** | Multi-cloud CIS-aligned posture scan | `prowler aws --profile <assessment-profile> --output-formats html json-ocsf` | [V.1](/infra/cloud/) |
 | **CloudFox** | Enumerate exploitable attack paths a compliance scanner will not surface (AWS / Azure / GCP) | `cloudfox aws --profile <assessment-profile> all-checks` | [V.1](/infra/cloud/) |
 | **pmapper** | Graph IAM and compute privilege-escalation paths automatically | `pmapper query 'preset privesc *'` | [V.2](/infra/cloud-red-teaming/) |
 | **Pacu** | AWS exploitation framework - enumerate permissions, test privesc | `pacu` then `run iam__privesc_scan` | [V.2](/infra/cloud-red-teaming/) |
@@ -59,7 +59,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **pytm** | Threat-model-as-code - regenerates the data-flow diagram and findings on every design change | `python tm.py --dfd \| dot -Tpng -o dfd.png` | [VI.3](/method/threat-modeling/) |
 | **Presidio** | Microsoft PII detection and redaction, on ingest and on live responses and logs | `from presidio_analyzer import AnalyzerEngine` | [VII.1](/program/build-lifecycle/) |
 | **Amazon Macie** | Managed PII discovery across S3 before data reaches a training or RAG pipeline | `aws macie2 create-classification-job --job-type ONE_TIME --s3-job-definition <file://job.json>` | [VII.1](/program/build-lifecycle/) |
-| **Evidently** | Data and prediction drift baselining (PSI / KL) with alert thresholds | `from evidently.metric_preset import DataDriftPreset` | [VII.1](/program/build-lifecycle/) |
+| **Evidently** | Data and prediction drift baselining (PSI / KL) with alert thresholds | `from evidently.presets import DataDriftPreset` | [VII.1](/program/build-lifecycle/) |
 | **NannyML** | Post-deploy performance estimation without fresh labels | `import nannyml as nml` | [VII.1](/program/build-lifecycle/) |
 | **Llama Guard / Prompt Guard** | Meta's input / output safety and injection classifiers, run as an inline guardrail | `-` (models, served behind your own inference endpoint) | [II.5](/context/guardrails/) |
 | **DefectDojo** | Track AI vulnerabilities on the same board as application vulnerabilities (CVSS + EPSS) | `-` (web application, deployed and driven through its UI / API) | [VII.1](/program/build-lifecycle/) |

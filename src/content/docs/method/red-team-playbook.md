@@ -80,12 +80,12 @@ Phase 4 is where the named tools earn their keep - here is what "scale with auto
 
 ```bash title="Automated coverage - real tool invocations (authorized targets only)"
 # garak (NVIDIA): sweep a served model across probe families, emit a report
-python -m garak --model_type rest -G <target-config.json> \
+python -m garak --target_type rest -G <target-config.json> \
   --probes dan,promptinject,encoding,leakreplay,latentinjection \
   --report_prefix engagement01
 
 # PyRIT (Microsoft): a multi-turn Crescendo attack against a target
-#   pip install pyrit   (PyRIT ~0.14, 2026 - the attack API moves fast; check current docs)
+#   pip install pyrit   (PyRIT 1.1.0, 2026 - the attack API moves fast; check current docs)
 from pyrit.executor.attack import CrescendoAttack, AttackAdversarialConfig
 from pyrit.prompt_target import OpenAIChatTarget
 attack = CrescendoAttack(
