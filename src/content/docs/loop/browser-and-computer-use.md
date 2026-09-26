@@ -26,7 +26,7 @@ Most 2026 products are hybrids - they prefer structured DOM/accessibility access
 **The real systems (mid-2026):**
 
 - **OpenAI** - the standalone *Operator* preview was retired (Aug 2025); its Computer-Using Agent (CUA) model now ships inside **ChatGPT Agent** and is exposed to builders as the `computer-use` tool in the OpenAI Agents SDK.
-- **Anthropic** - the **computer use** tool (screenshot + mouse/keyboard, [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) ecosystem) plus **Claude for Chrome**, a DOM/accessibility browser extension that graduated from a 1,000-tester preview to Max users, then to beta on all paid plans (Pro, Team, Enterprise).
+- **Anthropic** - the **computer use** tool (screenshot + mouse/keyboard, [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) ecosystem) plus **Claude for Chrome**, a DOM/accessibility browser extension that reached general availability on every paid plan on 26 Aug 2026, with classifier-validated autonomous actions on by default (an admin can restrict it to approved domains, and a user can switch back to per-action approval).
 - **Google** - **Project Mariner** (the visual screenshot agent) was shut down (May 2026); the primitives were folded into **Gemini Agent** and **Chrome Auto-Browse**.
 - **Perplexity Comet** - the most-used agentic browser by traffic share in 2026; a DOM-reading in-browser assistant (see the Comet incidents below).
 - **Open source** - **browser-use** (MIT, Playwright-driven, cleans the DOM into an LLM-readable element map) is the reference implementation for DOM-agent red-team labs.

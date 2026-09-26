@@ -128,11 +128,11 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 ## Frameworks, Singapore & EU
 
 - `mg` [IMDA - Model AI Governance Framework for Agentic AI (v1.5, 20 May 2026)](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf) - imda.gov.sg, launched WEF Davos 22 Jan 2026
-- `o` [OWASP Top 10 for LLM Apps - 2025 edition](https://genai.owasp.org/llm-top-10/) · [Agentic Top 10 (Dec 2025)](https://genai.owasp.org/) - genai.owasp.org. A **2026 edition** released 6 Aug 2026 (`genai.owasp.org` 403s automated retrieval; corroborated via [Help Net Security](https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/) and [cybersecuritynews.com](https://cybersecuritynews.com/owasp-genai-llm-top-10-2026/)) - `LLM07` System Prompt Leakage renamed "Hidden Context Exposure"; re-verify the full list at source before citing rank order
+- `o` [OWASP Top 10 for LLM Apps - 2026 edition](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10) · [Agentic (ASI) Top 10 (Dec 2025)](https://genai.owasp.org/) - the OWASP GenAI Security Project. The 2026 LLM list was published 4 Aug 2026 (the resource page dates it 3 Aug); 2025's `LLM07` System Prompt Leakage was renamed and renumbered to `LLM08:2026` Hidden Context Exposure, and `LLM07:2026` is now Misinformation. Full ranked list in [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)
 - `sf` [Google SAIF](https://saif.google/) · [CoSAI](https://www.coalitionforsecureai.org/) · [MITRE ATLAS](https://atlas.mitre.org/) · [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) - frameworks
 - `sa2` [CSA Advisory AD-2026-004 - Frontier AI Risks](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-004/) - csa.gov.sg, 15 Apr 2026
 - `s2` [CSA Guidelines & Companion Guide](https://www.csa.gov.sg/resources/publications/guidelines-and-companion-guide-on-securing-ai-systems/) · Securing Agentic AI Addendum · [EU AI Act](https://artificialintelligenceact.eu/) - csa.gov.sg · EU
-- `omni` [Regulation (EU) 2026/1744 - the Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) - Official Journal, published 24 Jul 2026, in force 27 Jul 2026. EUR-Lex does not render to automated retrieval; details corroborated via independent legal-analysis publishers (Hunton, ERTICO, lawandtechnology.eu) - open the EUR-Lex text yourself before citing an article number
+- `omni` [Regulation (EU) 2026/1744 - the Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) - Official Journal, published 24 Jul 2026, in force 27 Jul 2026. Open the EUR-Lex consolidated text yourself before citing a specific article number (the amending regulation renumbers around the points it inserts)
 - `aisiinc` [UK AISI - Incident Report: unsanctioned agent behaviour during cyber testing (INC-2026-07-28-01)](https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing) - aisi.gov.uk, 4 Aug 2026 (primary source, directly opened and quoted)
 
 ## Defenses & mitigations
@@ -179,7 +179,7 @@ description: "Primary sources for the playbook - adversarial ML, agent protocols
 
 ## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 101 techniques, 77 sub-techniques, 37 mitigations, 68 case studies; v2026.07, 31 Jul 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 120 techniques, 88 sub-techniques, 40 mitigations, 73 case studies; v2026.09, 14 Sep 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai

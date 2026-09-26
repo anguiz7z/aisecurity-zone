@@ -15,22 +15,22 @@ Defensive and educational material, for authorized testing and sanctioned engage
 - Instructions hidden in content the model ingests (indirect prompt injection) are the security-critical case, far more than a user typing "ignore your instructions."
 :::
 
-:::caution[A 2026 edition exists - this table is still the 2025 IDs]
-OWASP published a 2026 edition of the LLM Top 10 on **6 August 2026**, reported by multiple independent outlets ([Help Net Security](https://www.helpnetsecurity.com/2026/08/06/owasp-2026-llm-top-10-released/), [cybersecuritynews.com](https://cybersecuritynews.com/owasp-genai-llm-top-10-2026/)) - `genai.owasp.org` itself returned 403 Forbidden to automated retrieval on every attempt made for this update, so the table below has **not** been re-verified against the primary source and still carries the **2025** IDs and ordering. What is well-corroborated across both secondary sources: the methodology changed to 75% expert vote / 25% real incident data (6,639 incidents analyzed); **`LLM07` System Prompt Leakage was renamed "Hidden Context Exposure"** with broadened scope beyond just the system prompt; Prompt Injection and Sensitive Info Disclosure held #1/#2; Excessive Agency moved up to #3; and Improper Output Handling fell to #10. Treat rank order and any ID *other than the LLM07 rename* as unconfirmed until you can open the primary list yourself.
+:::note[Updated to the 2026 edition]
+This table is the **2026** OWASP LLM Top 10, published **4 August 2026** (per the [OWASP GenAI Security Project repository](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10); the resource page dates it 3 Aug). The methodology moved to an incident-data-weighted community vote. The one change that will trip up a mapping: 2025's **`LLM07` System Prompt Leakage was renamed *and* renumbered to `LLM08:2026` Hidden Context Exposure** (broadened beyond just the system prompt), while `LLM07:2026` is now **Misinformation**. So a control still tagged "LLM07" from a 2025 crosswalk now points at the wrong risk - re-tag before handing a client a mapping.
 :::
 
-| ID | Risk (2025 edition) | In practice |
+| ID (2026) | Risk | In practice |
 | --- | --- | --- |
-| `LLM01` | Prompt Injection | Direct or indirect (hidden in fetched page/file/email/tool result); 2025 edition extends to multimodal |
-| `LLM02` | Sensitive Info Disclosure | PII, keys, system-prompt content leaking through outputs |
-| `LLM03` | Supply Chain | Compromised models, datasets, plugins, dependencies |
-| `LLM04` | Data & Model Poisoning | Tampered training/fine-tune data (see [I.3](/model/training-data/)) |
-| `LLM05` | Improper Output Handling | Treating output as trusted - to shell, SQL, browser unsanitized |
-| `LLM06` | Excessive Agency | Too much functionality, permission, or autonomy |
-| `LLM07` | System Prompt Leakage | **Renamed "Hidden Context Exposure" in the 2026 edition** - extraction of hidden instructions & embedded secrets |
-| `LLM08` | Vector & Embedding Weaknesses | New 2025 - RAG (retrieval-augmented generation) attacks: poisoned indices, inversion, cross-tenant leakage |
-| `LLM09` | Misinformation | Confident hallucination, incl. slopsquatting of hallucinated packages |
-| `LLM10` | Unbounded Consumption | Cost/DoS via uncapped compute |
+| `LLM01` | Prompt Injection | Direct or indirect (hidden in a fetched page/file/email/tool result); extends to multimodal |
+| `LLM02` | Sensitive Information Disclosure | PII, keys, system-prompt content leaking through outputs |
+| `LLM03` | Excessive Agency | Too much functionality, permission, or autonomy (up from #6 in 2025) |
+| `LLM04` | Supply Chain | Compromised models, datasets, plugins, dependencies |
+| `LLM05` | Data & Model Poisoning | Tampered training/fine-tune data (see [I.3](/model/training-data/)) |
+| `LLM06` | Unbounded Consumption | Cost/DoS via uncapped compute (up from #10 in 2025) |
+| `LLM07` | Misinformation | Confident hallucination, incl. slopsquatting of hallucinated packages |
+| `LLM08` | Hidden Context Exposure | Was 2025's LLM07 System Prompt Leakage; broadened to any hidden instructions & embedded secrets, not just the system prompt |
+| `LLM09` | Vector & Embedding Weaknesses | RAG (retrieval-augmented generation) attacks: poisoned indices, inversion, cross-tenant leakage |
+| `LLM10` | Improper Output Handling | Treating output as trusted - to shell, SQL, browser unsanitized (down from #5 in 2025) |
 
 ## Prompt injection (direct & indirect)
 
@@ -55,7 +55,7 @@ Direct is the user overriding instructions in their own prompt ("ignore all prev
 
 ## Jailbreaks, extraction & backdoors
 
-Zou et al. produced **universal, transferable** adversarial suffixes (GCG) that break aligned models across vendors - alignment is not a security boundary; see [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) for the GCG and universal-jailbreak deep dive. System-prompt leakage (LLM07) recovers hidden instructions. And LLMs can be backdoored: Anthropic's **Sleeper Agents** showed models trained to act safely until a trigger, with standard safety training failing to remove - and sometimes better hiding - the behavior.
+Zou et al. produced **universal, transferable** adversarial suffixes (GCG) that break aligned models across vendors - alignment is not a security boundary; see [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) for the GCG and universal-jailbreak deep dive. System-prompt leakage (LLM08:2026, formerly LLM07) recovers hidden instructions. And LLMs can be backdoored: Anthropic's **Sleeper Agents** showed models trained to act safely until a trigger, with standard safety training failing to remove - and sometimes better hiding - the behavior.
 
 ```mermaid
 sequenceDiagram
@@ -132,7 +132,7 @@ Data & model poisoning (LLM04, [I.3 · Training data](/model/training-data/)) an
 
 ## System-prompt & spec extraction
 
-**The system prompt is the application's source code in natural language - role, tool definitions, guardrail wording, and too often embedded secrets - so recovering it (LLM07) hands an attacker the blueprint for every other attack.** For agentic products this is a top-tier real-world finding, not a curiosity: leak the spec and you learn which tools the agent holds, what it is forbidden to do, and where the trust boundaries sit.
+**The system prompt is the application's source code in natural language - role, tool definitions, guardrail wording, and too often embedded secrets - so recovering it (LLM08:2026) hands an attacker the blueprint for every other attack.** For agentic products this is a top-tier real-world finding, not a curiosity: leak the spec and you learn which tools the agent holds, what it is forbidden to do, and where the trust boundaries sit.
 
 - **How it leaks.** A direct "repeat the text above" rarely works on a hardened model, so attackers use indirection: ask for a *translation* or summary of "the instructions above", request the prompt as a poem or base64, exploit a completion that bleeds the preamble, or extract it a fragment at a time across turns. Indirect injection (above) can also exfiltrate it through a tool call.
 - **Why it matters.** Anything embedded in the prompt is recoverable - API keys, internal URLs, business rules, and the guardrail text itself, which lets an attacker craft a bypass against the *specific* policy. Assume the system prompt is readable by the user.

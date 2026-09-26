@@ -18,7 +18,7 @@ flowchart TB
   subgraph SG["SINGAPORE INSTRUMENTS"]
     G["CSA Guidelines on Securing AI Systems<br/>Oct 2024, secure-by-design, lifecycle"]
     CG["Companion Guide<br/>living; May 2025 added adversarial-robustness<br/>testing & secure retraining"]
-    AD["Securing Agentic AI Addendum<br/>Oct 2025; capability-based risk, workflow mapping"]
+    AD["Securing Agentic AI Addendum<br/>17 Jun 2026; capability-based risk, workflow mapping"]
     ADV["Advisory AD-2026-004<br/>Apr 2026; frontier-model risk"]
   end
   INTL["INTERNATIONAL ANCHORS<br/>MITRE ATLAS · OWASP · NIST AI RMF<br/>ISO/IEC 42001 · EU AI Act"]

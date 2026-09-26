@@ -35,7 +35,7 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **RAG** - Retrieval-Augmented Generation - fetching documents at inference and feeding them to the model instead of retraining. ([II.2](/context/prompt-injection/))
 
-**System prompt** - Hidden instructions setting a model's role and rules; leakable (OWASP LLM07). Steers behavior, does not enforce it - not a security boundary.
+**System prompt** - Hidden instructions setting a model's role and rules; leakable (OWASP LLM08:2026). Steers behavior, does not enforce it - not a security boundary.
 
 **Temperature** - A sampling setting controlling how random/creative output is. Why a jailbreak or guardrail result is a rate, not a guarantee.
 
@@ -157,7 +157,7 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **Supply chain (AI)** - Risk in pulled-in components: pretrained models (unsafe deserialization), poisoned datasets, malicious or typosquatted packages and MCP servers, slopsquatting. ([I.5](/model/supply-chain/))
 
-**System-prompt / spec extraction** - Recovering a model's hidden system prompt (OWASP LLM07) - its role, tool definitions, guardrail wording, and any embedded secrets - which hands an attacker the blueprint for further attacks. ([II.2](/context/prompt-injection/))
+**System-prompt / spec extraction** - Recovering a model's hidden system prompt (OWASP LLM08:2026) - its role, tool definitions, guardrail wording, and any embedded secrets - which hands an attacker the blueprint for further attacks. ([II.2](/context/prompt-injection/))
 
 **Tool poisoning** - Hidden instructions placed in a tool's description or schema, which the model reads as trusted; fires merely by the tool being connected. A rug pull swaps a clean description for a poisoned one later. ([IV.2](/protocol/mcp/))
 
