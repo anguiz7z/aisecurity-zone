@@ -124,9 +124,9 @@ The payoff is the table below: pick any recurring real-world finding, and read a
 | **Prompt injection** ([II.2](/context/prompt-injection/)) | PIJ → Input Validation; Adversarial Training | MS-2.7 (security); MG-1.3 | 8.1 operation; Annex A life cycle | Art. 15 robustness *(high-risk → 2 Dec 2027; Annex III deferred by Digital Omnibus, adopted 29 June 2026)* |
 | **Training-data poisoning** ([I.3](/model/training-data/)) | DP → Training Data Sanitization; Integrity Mgmt | MP-2.3; MS-2.7 | 6.1.2 risk assessment; Annex A data | Art. 10 data governance *(high-risk)* |
 | **Sensitive-data disclosure** | SDD → Privacy-Enhancing Tech; Output Validation | MS-2.10 (privacy); MP-5.1 | 6.1.4 impact assessment; Annex A data | GDPR interplay; "strict necessity" for bias data |
-| **Model exfiltration / IP theft** ([I.4](/model/adversarial-ml/)) | MXF → Model & Data Access Controls | MP-4.1 (IP); MG-3.1 | Annex A third-party & resources | Art. 53 GPAI copyright policy |
+| **Model exfiltration / IP theft** ([I.6](/model/protecting-weights/)) | MXF → Model & Data Access Controls | MP-4.1 (IP); MG-3.1 | Annex A third-party & resources | Art. 55(1)(d) GPAI cybersecurity (systemic risk) |
 | **Rogue agent action** ([III.4](/loop/persistence-and-propagation/)) | RA → Agent Permissions; Agent Observability | GV-3.2 (oversight); MG-2.4 (kill switch) | 5.3 roles; Annex A use of AI | Art. 14 human oversight *(high-risk)* |
-| **Hallucination / false output** | IMO → Output Validation & Sanitization | MS-2.5 (valid & reliable); MS-2.9 | 8.2/8.3 operation; Annex A life cycle | Art. 50(1) inform user it is AI |
+| **Hallucination / false output** | IMO → Output Validation & Sanitization | MS-2.5 (valid & reliable); MS-2.9 | 8.2/8.3 operation; Annex A life cycle | Art. 15 accuracy & robustness (high-risk) |
 | **Undisclosed synthetic content / deepfake** | User Transparency & Controls | GV-1.2; MS-2.8 | Annex A info for interested parties | **Art. 50(2)/(4)** - transparency date 2 Aug 2026 holds; Digital Omnibus adds a 4-month grace on the 50(2) marking duty for systems on-market pre-2 Aug 2026 (effective 2 Dec 2026) |
 | **Ungoverned shadow AI / no inventory** | Governance → Risk & Product Governance | GV-1.6 (inventory); GV-1.7 (decommission) | 4.3/4.4 scope; 9.2 internal audit | Art. 49/71 registration *(high-risk)* |
 
