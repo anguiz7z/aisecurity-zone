@@ -55,7 +55,7 @@ tags: [atlas.AML.T0051.001, atlas.AML.T0057]   # LLM prompt injection (indirect)
 | stats max(has_private) as P max(has_untrusted) as U max(has_egress) as E
         min(_time) as start max(_time) as end
         count as steps by session.id user.id agent.id
-| where P=1 AND U=1 AND E=1            /* all three trifecta legs in one session (II.3) */
+| where P=1 AND U=1 AND E=1            /* all three trifecta legs in one session (II.2) */
 | eval steps_per_min = steps / ((end-start)/60)
 | where steps_per_min > 20            /* machine-speed tell - faster than a human (GTG-1002) */
 ```

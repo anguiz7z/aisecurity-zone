@@ -79,7 +79,7 @@ aws s3api list-object-versions --bucket <weights-bucket> --prefix <model>/ \
 
 **Sourced, and load-bearing:** under S3 Object Lock **compliance mode** an object version "can't be overwritten or deleted by any user, including the root user in your AWS account," retention cannot be shortened, and "the only way to delete an object under the compliance mode before its retention date expires is to delete the associated AWS account." If someone applied a compliance-mode lock to a bucket holding training data or checkpoints, a deletion commitment to a regulator is one you cannot keep. Check before you make it.
 
-**Reasoned:** deregister the model as a *governed retirement*, not a silent delete, so [VII.4](/program/shadow-ai/) does not rediscover it. And keep the deny policy in place after retirement - a policy deny on the retired version is what stops an old client resurrecting the endpoint.
+**Reasoned:** deregister the model as a *governed retirement*, not a silent delete, so [VII.4 · Finding the AI you do not know about](/program/shadow-ai/) does not rediscover it. And keep the deny policy in place after retirement - a policy deny on the retired version is what stops an old client resurrecting the endpoint.
 
 ## 3. Vector stores and their entitlements
 
@@ -105,7 +105,7 @@ curl -s -X DELETE http://<vdb-host>:6333/collections/<collection>
 #    live grant on whatever replaces this store.
 ```
 
-**Reasoned:** treat the embeddings as source data, because they are partially reversible ([V.3](/infra/data-layer/)). "We deleted the documents but kept the index for reuse" is not a deletion.
+**Reasoned:** treat the embeddings as source data, because they are partially reversible ([V.3 · The data layer](/infra/data-layer/)). "We deleted the documents but kept the index for reuse" is not a deletion.
 
 ## 4. Prompt and trace logs are a retention problem
 
@@ -134,7 +134,7 @@ The FTC has repeatedly ordered destruction of models built on improperly collect
 
 **Reasoned, in full.** No standard specifies a decommissioning record for AI systems, so this is the minimum this book would defend in an audit: a dated **retirement certificate** naming the system and its owner; the stop-use criteria met; the inventory row as it stood at retirement; a per-item disposition (destroyed, retained until date X, preserved under hold Y) with the method and, for crypto-erase, the key identifier and destruction timestamp; the verification evidence (the empty query result, the failed authorization attempt, the storage-reclamation confirmation); the approvals; and the retained audit logs themselves, moved out of the retired system's own control.
 
-That last point matters most in an investigation: keep the tamper-evident action ledger, and make sure the retired system's identity cannot write to it ([VII.3](/program/detection-and-ir/)). A decommissioning that destroys its own audit trail is indistinguishable from a cover-up.
+That last point matters most in an investigation: keep the tamper-evident action ledger, and make sure the retired system's identity cannot write to it ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)). A decommissioning that destroys its own audit trail is indistinguishable from a cover-up.
 
 :::tip[For the organization]
 - Sequence it: revoke authority, destroy keys, delete data, prove deletion, write the certificate.
@@ -147,5 +147,5 @@ That last point matters most in an investigation: keep the tamper-evident action
 :::
 
 :::note[Maps to]
-NIST AI RMF **GV-1.7** (safe decommissioning) and **MG-2.4**, which requires mechanisms "to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use" (NIST does not use the phrase "kill switch"), via [VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/); NIST **SP 800-88 Rev. 2**; EU AI Act **Articles 18 and 19**, GDPR **Article 17**, PDPA **section 25**, via [VIII.5 · Jurisdictions](/govern/jurisdictions/); ISO/IEC 42001's AI system life cycle control set ([VIII.4](/govern/iso-42001-and-maturity/)); OWASP **LLM02** and `CWE-459` incomplete cleanup. Cross-refs: [VII.1 · The secure AI SDLC](/program/build-lifecycle/) stage 8, [VII.2 · The Agent Development Lifecycle](/program/agent-lifecycle/) stage 9, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/), [V.3 · The data layer](/infra/data-layer/), [I.6 · Protecting weights in use](/model/protecting-weights/).
+NIST AI RMF **GV-1.7** (safe decommissioning) and **MG-2.4**, which requires mechanisms "to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use" (NIST does not use the phrase "kill switch"), via [VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/); NIST **SP 800-88 Rev. 2**; EU AI Act **Articles 18 and 19**, GDPR **Article 17**, PDPA **section 25**, via [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/); ISO/IEC 42001's AI system life cycle control set ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)); OWASP **LLM02** and `CWE-459` incomplete cleanup. Cross-refs: [VII.1 · The secure AI SDLC](/program/build-lifecycle/) stage 8, [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/) stage 9, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/), [V.3 · The data layer](/infra/data-layer/), [I.6 · Protecting weights in use](/model/protecting-weights/).
 :::

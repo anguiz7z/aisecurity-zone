@@ -8,7 +8,7 @@ description: "The five independent discovery feeds for shadow AI - egress, cloud
 :::note[Start here]
 - Shadow AI is not one thing. It is a chat tab, a SaaS feature you already pay for, an OAuth grant, a `pip install openai` in an existing service, a coding agent on a laptop, and a service principal nobody owns. Each hides from a different sensor.
 - **In this book's experience the highest-yield feed is the one people forget: your own cloud control plane.** Bedrock, Azure AI and Vertex usage inside your own accounts is ungoverned AI that never appears in a CASB report because it never leaves the tenant.
-- Discovery only counts when it terminates in a **record with an owner**. A list nobody is accountable for is the same as no list ([VIII.4](/govern/iso-42001-and-maturity/)).
+- Discovery only counts when it terminates in a **record with an owner**. A list nobody is accountable for is the same as no list ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).
 :::
 
 [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) makes the case for why discovery matters. This page is the runbook.
@@ -96,7 +96,7 @@ aws ce get-cost-and-usage --time-period Start=<start>,End=<end> --granularity MO
   | grep -Ei 'p4d|p5|g5|g6|inf|trn|Bedrock'
 ```
 
-The AWS asymmetry is worth internalizing: plain model invocation shows up for free, agentic invocation does not ([VII.2](/program/agent-lifecycle/)).
+The AWS asymmetry is worth internalizing: plain model invocation shows up for free, agentic invocation does not ([VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/)).
 
 ## Feed 3 - the developer surface
 
@@ -171,7 +171,7 @@ The least technical feed has the best precision. Card and expense records show A
 | Retention and retire-by date | Turns discovery into a lifecycle instead of a snapshot |
 
 :::caution[Blocking without a substitute makes discovery harder]
-Block a popular tool without providing an approved equivalent and usage moves to personal devices and personal accounts, where none of the five feeds can see it. The block improves the dashboard and worsens the exposure. Pair every block with a sanctioned alternative and an in-line explanation, and measure sanctioned-versus-unsanctioned adoption rather than block counts ([VIII.6](/govern/advisors-playbook/)).
+Block a popular tool without providing an approved equivalent and usage moves to personal devices and personal accounts, where none of the five feeds can see it. The block improves the dashboard and worsens the exposure. Pair every block with a sanctioned alternative and an in-line explanation, and measure sanctioned-versus-unsanctioned adoption rather than block counts ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
 :::
 
 :::tip[For the organization]

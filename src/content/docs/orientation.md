@@ -5,7 +5,7 @@ description: "Read it as a path: one architecture, three protocol layers, and th
 
 **This playbook is one path through AI security - read in order, it takes you from how a model works to how to defend and advise on one.**
 
-Read it as a path. Each part builds on the one before: foundations frame the problem, attacks-on-models give you the primitives, the agentic stack shows how those primitives compose into real systems, the frontier stage is where capability becomes the threat, and the final stage turns all of it into defense and advice. Use the [glossary](/reference/glossary/) and [reference library](/reference/reference-library/) as lookups once you've been through once.
+Read it as a path. The book is organized by system layer, and each layer is covered the same three ways - how it works, how it's attacked, how you defend it - so the attack and its control sit on the same shelf instead of in different halves of the book. Parts I to V walk the stack from the model outward to the infrastructure; Parts VI to VIII turn that into method, program, and governance. Use the [glossary](/reference/glossary/) and [reference library](/reference/reference-library/) as lookups once you've been through once.
 
 Hold one architecture in your head, because nearly every vulnerability here is a **trust-boundary error** - data from one zone treated as instructions in another. The agentic stack is three layers: the **model API** (the reasoning endpoint that can call functions), **MCP** (the agent's vertical reach into tools and data), and **A2A** (horizontal collaboration between agents).
 
@@ -22,20 +22,20 @@ Hold one architecture in your head, because nearly every vulnerability here is a
 
 
 :::note[Reading tracks]
-For an AI-testing / accreditation track, the spine is: **[V.1 · Where AI runs](/infra/cloud/)** (cloud) → **[VI.3 · Threat modeling for AI systems](/method/threat-modeling/)** (threat modeling) → **[I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)** (frameworks & thresholds) → **[VI.4 · AI red-team playbook](/method/red-team-playbook/)**-**[II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/)** (red-team & bypasses) → **[VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/)**-**[VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)** (detection/IR) → **[VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
+For an AI-testing / accreditation track, the spine is: **[V.1 · Where AI runs](/infra/cloud/)** (cloud) → **[VI.3 · Threat modeling for AI systems](/method/threat-modeling/)** (threat modeling) → **[I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)** (frameworks & thresholds) → **[VI.4 · AI red-team playbook](/method/red-team-playbook/)**-**[II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/)** (red-team & bypasses) → **[VI.5 · Running the engagement](/method/engagement/)**-**[VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)** (detection/IR) → **[VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
 :::
 
 ```mermaid
 flowchart TB
   U["Human or calling application"]
-  subgraph BRAIN["REASONING LAYER · II.5"]
+  subgraph BRAIN["REASONING LAYER · IV.1"]
     API["AI Model API<br/>tool-use / function-calling loop"]
   end
-  subgraph VERT["TOOL & CONTEXT LAYER · MCP · II.6"]
+  subgraph VERT["TOOL & CONTEXT LAYER · MCP · IV.2"]
     MC["MCP Client"]
     MS["MCP Servers"]
   end
-  subgraph HORIZ["INTER-AGENT LAYER · A2A · II.7"]
+  subgraph HORIZ["INTER-AGENT LAYER · A2A · IV.4"]
     RA["Remote agents via Agent Cards"]
   end
   U --> API
@@ -74,7 +74,7 @@ In MCP, **host** (the app you use), **client** (the connector it opens per serve
 
 ## What the stack actually looks like
 
-The table above is the summary. Here is the concrete shape of each layer, so the attacks later read as tampering with something you can already picture. Everything in this subsection is normal, benign mechanics - the offensive treatment lives in Part II ([IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/) through [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/), [V.3 · The data layer](/infra/data-layer/)).
+The table above is the summary. Here is the concrete shape of each layer, so the attacks later read as tampering with something you can already picture. Everything in this subsection is normal, benign mechanics - the offensive treatment lives in the protocol and infrastructure layers ([IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/) through [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/), [V.3 · The data layer](/infra/data-layer/)).
 
 ### 1. The model API and function calling
 
@@ -159,7 +159,7 @@ while True:
         continue
     return reply.text                     # no tool wanted, so the task is done
 # the model is the brain; the loop is the agency.
-# every result appended is also a place untrusted text can enter (II.8).
+# every result appended is also a place untrusted text can enter (II.2).
 ```
 
 ### 4. An A2A agent card
@@ -178,7 +178,7 @@ GET https://partner.example/.well-known/agent-card.json
     { "id": "extract-invoice",
       "description": "Parse an invoice PDF into structured fields." } ] }
 # another agent reads this card to discover the partner, then delegates a task to its url.
-# trusting a card you did not verify is where impersonation and task tampering start (II.7).
+# trusting a card you did not verify is where impersonation and task tampering start (IV.4).
 ```
 
 ### 5. Retrieval (RAG)
@@ -194,9 +194,9 @@ user asks:  "What is our refund window?"
 3. build the prompt:   system_prompt + RETRIEVED CHUNKS + the question
 4. the model answers from the chunks:  "Your refund window is 30 days."
 # the retrieved text lands in the SAME context as instructions,
-# so a poisoned document is an injection vector, and the vector DB is an asset to protect (II.13).
+# so a poisoned document is an injection vector, and the vector DB is an asset to protect (V.3).
 ```
 
 :::note[Sources blended here]
-The arXiv canon (adversarial ML → agent protocols), OWASP / NIST / MITRE / Google SAIF-CoSAI / IBM frameworks, vendor research and threat intelligence from Anthropic, Google and OpenAI, Singapore's CSA instruments, and a consolidated offensive-technique set (Part II).
+The arXiv canon (adversarial ML → agent protocols), OWASP / NIST / MITRE / Google SAIF-CoSAI / IBM frameworks, vendor research and threat intelligence from Anthropic, Google and OpenAI, Singapore's CSA instruments, and a consolidated offensive-technique set (the red-team playbook, [VI.4 · AI red-team playbook](/method/red-team-playbook/)).
 :::

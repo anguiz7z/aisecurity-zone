@@ -24,10 +24,10 @@ Systems in scope: <named tier-1 shortlist - NOT "all AI"; unbounded scope is the
 Out of scope:     <systems / environments / data explicitly excluded>
 Phases (fixed fee per phase, go/no-go gate between each):
   Discover -> Assess -> Recommend -> Govern/Run (optional retainer)
-Deliverables: AI inventory/AIBOM (II.12); risk register; gap report vs NIST AI RMF / ISO 42001;
+Deliverables: AI inventory/AIBOM (I.5); risk register; gap report vs NIST AI RMF / ISO 42001;
   prioritized costed roadmap (P0/P1/P2); board deck; red-team artifacts + CI gate (if in scope)
 Stated risk appetite: <the line findings are measured against - pin this down FIRST>
-Authorization: <authorized model/versions, endpoints, time box>   # II.20 - authorized targets only
+Authorization: <authorized model/versions, endpoints, time box>   # VI.5 - authorized targets only
 ```
 
 ## 2 · Evidence-request checklist
@@ -38,7 +38,7 @@ Send before kickoff. Discovery is the operational bridge - you cannot assess a s
 [ ] AI policy / acceptable-use (or written confirmation none exists)
 [ ] System list & architecture - existing inventory, diagrams, data-flow maps
 [ ] Model provenance - model cards, registry entries, hub/vendor sources, fine-tuning data
-[ ] Access & identity - who/what calls each system, tool permissions, service accounts, agent scopes (III.2)
+[ ] Access & identity - who/what calls each system, tool permissions, service accounts, agent scopes (IV.6)
 [ ] Vendor/SaaS AI - contracts, DPAs, vendor safety/security frameworks, embedded-AI feature list
 [ ] Data - classification per system, retention, PII/regulated exposure
 [ ] Logs & telemetry - network/proxy/CASB, tool-call logs, prior incidents
@@ -57,7 +57,7 @@ Risk-statement pattern: "System X uses [model/provenance] with [autonomy] over [
   this; residual risk is [H/M/L]."   # if you can't fill every slot, the assessment is incomplete
 
 Example: RAG assistant leaks customer PII via prompt injection | L: High | I: High | AIVSS 8.1 |
-  treatment: input mediation + egress controls + DLP on retrieval (III.1), human approval on export |
+  treatment: input mediation + egress controls + DLP on retrieval (II.5), human approval on export |
   clause A.6.2.6 | residual: Medium (accepted by <owner>) | <owner> | reviewed quarterly
 ```
 
@@ -119,7 +119,7 @@ npx promptfoo@latest redteam run -c promptfooconfig.yaml \
   --output results.json --no-progress-bar
 # `redteam run` exits non-zero when a graded redteam attack succeeds (a leak/injection lands) -> blocks the release.
 # `npx promptfoo@latest redteam report` (no file arg) opens the interactive report UI when you want to review.
-# findings then map to ATLAS in the write-up (IV.1)
+# findings then map to ATLAS in the write-up (VI.4)
 ```
 
 ## 7 · Detection stub - prompt-injection to exfil

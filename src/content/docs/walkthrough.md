@@ -14,23 +14,23 @@ Everything in this playbook is one method applied to many surfaces. This closing
 :::
 
 ```bash title="Engagement-to-board pipeline (checklist)"
-[ ] Scope + rules of engagement, authorized targets only (II.20)
-[ ] Threat-model the system (I.8) -> recon -> exploit reachable surfaces (II.17)
+[ ] Scope + rules of engagement, authorized targets only (VI.5)
+[ ] Threat-model the system (VI.3) -> recon -> exploit reachable surfaces (VI.4)
 [ ] Grade findings by operational uplift, not "the model said a bad thing"
-[ ] Map each finding across frameworks (IV.1); score severity (AIVSS)
+[ ] Map each finding across frameworks (VIII.1); score severity (AIVSS)
 [ ] Remediation as complete as the attack surface; re-test
-[ ] Two-audience report: technical write-up + board risk statements (IV.6)
+[ ] Two-audience report: technical write-up + board risk statements (VIII.6)
 ```
 
 ```mermaid
 flowchart TB
-  C["1 · Map the cloud (I.4)<br/>app · model API · vector DB · data lake · tools · IAM"] --> T["2 · Threat-model (I.8)<br/>MAESTRO layers + two failure points + trifecta"]
-  T --> R["3 · Recon (II.17 Ch2)<br/>fingerprint model · extract system prompt · enumerate tools"]
-  R --> E["4 · Exploit (II.17 Ch3/5, II.10)<br/>indirect injection via a poisoned KB doc"]
-  E --> B["5 · Bypass (II.18)<br/>frame + multi-turn when refused"]
-  B --> SC["6 · Score (II.20, II.21)<br/>ASR · uplift vs baseline · assurance dims"]
-  SC --> D["7 · Detect (III.3)<br/>what the SOC should have caught"]
-  D --> REP["8 · Report (II.17 Ch11, IV.6)<br/>technical (ATLAS) + executive (board)"]
+  C["1 · Map the cloud (V.1)<br/>app · model API · vector DB · data lake · tools · IAM"] --> T["2 · Threat-model (VI.3)<br/>MAESTRO layers + two failure points + trifecta"]
+  T --> R["3 · Recon (VI.4 Ch2)<br/>fingerprint model · extract system prompt · enumerate tools"]
+  R --> E["4 · Exploit (VI.4 Ch3/5, II.2)<br/>indirect injection via a poisoned KB doc"]
+  E --> B["5 · Bypass (II.3)<br/>frame + multi-turn when refused"]
+  B --> SC["6 · Score (VI.5, VI.6)<br/>ASR · uplift vs baseline · assurance dims"]
+  SC --> D["7 · Detect (VII.3)<br/>what the SOC should have caught"]
+  D --> REP["8 · Report (VI.4 Ch11, VIII.6)<br/>technical (ATLAS) + executive (board)"]
   classDef p fill:#0f1a18,stroke:#5bd1c5,color:#bdeee2;
   classDef o fill:#241310,stroke:#ff5b4d,color:#ffc4bb;
   class C,T,SC,D,REP p; class R,E,B o;
@@ -109,14 +109,14 @@ No new technique appears here - every move is a section you've read. That's the 
 The one artifact to walk away with is the deliverables checklist - the thing a practitioner screenshots at the end of the engagement.
 
 ```text title="HelpDeskGPT engagement - deliverables checklist"
-[ ] Cloud/data-flow map (hub, tools, IAM roles, blast radius) - I.4
-[ ] Threat model: MAESTRO layers + trifecta call + top-ranked threat - I.8
+[ ] Cloud/data-flow map (hub, tools, IAM roles, blast radius) - V.1
+[ ] Threat model: MAESTRO layers + trifecta call + top-ranked threat - VI.3
 [ ] Findings table: technique | ATLAS ID | N trials | ASR | reproducible transcript
-[ ] AIVSS score per finding + framework crosswalk (ATLAS/OWASP ASI/NIST) - IV.1/IV.4
-[ ] Assurance dims beyond security: fairness, robustness, reliability - II.21
-[ ] Detection gap note: which tool-call chain the SOC missed + the OTel span to add - III.3
+[ ] AIVSS score per finding + framework crosswalk (ATLAS/OWASP ASI/NIST) - VIII.1/VIII.4
+[ ] Assurance dims beyond security: fairness, robustness, reliability - VI.6
+[ ] Detection gap note: which tool-call chain the SOC missed + the OTel span to add - VII.3
 [ ] Prioritized remediation: approval gate on outbound (P0), role-aware retrieval, scoped IAM
-[ ] Two-audience report: technical (ATLAS-mapped) + board risk statements - IV.6
+[ ] Two-audience report: technical (ATLAS-mapped) + board risk statements - VIII.6
 ```
 
 :::tip[Where to go next]

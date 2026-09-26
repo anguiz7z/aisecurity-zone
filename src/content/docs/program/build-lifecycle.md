@@ -3,18 +3,18 @@ title: "The secure AI SDLC"
 description: "The software development lifecycle for AI systems, stage by stage - what to look for, how to do it, what to implement, and the threats at each - anchored in NIST SSDF SP 800-218A."
 ---
 
-**I.7 mapped the lifecycle of a *model*; this is the lifecycle of the *build* - the secure software development lifecycle (SDLC) for AI systems, with the control that attaches at each stage and the threat it answers.**
+**[VI.2 · The five boundaries](/method/five-boundaries/) mapped the lifecycle of a *model*; this is the lifecycle of the *build* - the secure software development lifecycle (SDLC) for AI systems, with the control that attaches at each stage and the threat it answers.**
 
 :::note[Before the stages]
 - The **model lifecycle** ([VI.2 · The five boundaries](/method/five-boundaries/)) tracks a trained artifact; the **secure SDLC** here tracks how a *team* designs, ships, and operates the software around it. Same filing habit, different map.
 - The spine is anchored in NIST **SSDF SP 800-218A** (the generative-AI profile of the Secure Software Development Framework, active since July 2024) and IBM's five action areas. Task IDs like **PS.1.3** are verbatim from 800-218A.
 - Each of the eight stages below is broken out four ways - **what to look for · how to do it · what to implement · threats and risks** - so it reads as a working checklist, not a diagram.
-- The **GOVERN / MAP / MEASURE / MANAGE** tags are this book's mapping onto the NIST AI RMF ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)), not a NIST-endorsed ordering - RMF treats GOVERN as cross-cutting. For *agentic* systems this SDLC is necessary but not sufficient: agents add four more stages, in [VII.2 · Agent Development Lifecycle](/program/agent-lifecycle/).
+- The **GOVERN / MAP / MEASURE / MANAGE** tags are this book's mapping onto the NIST AI RMF ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)), not a NIST-endorsed ordering - RMF treats GOVERN as cross-cutting. For *agentic* systems this SDLC is necessary but not sufficient: agents add four more stages, in [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/).
 :::
 
 ## Model lifecycle vs build lifecycle
 
-[VI.2 · The five boundaries](/method/five-boundaries/) gave you two reusable maps - the four-region attack surface and the six-stage *model* lifecycle. Those track the trained artifact. This page is the third map in that Foundations cluster: the *build* lifecycle a development team actually runs, from "should we even use AI here" to "how do we retire it safely."
+[VI.2 · The five boundaries](/method/five-boundaries/) gave you two reusable maps - the four-region attack surface and the six-stage *model* lifecycle. Those track the trained artifact. This page is the third of those maps: the *build* lifecycle a development team actually runs, from "should we even use AI here" to "how do we retire it safely."
 
 Two bodies of work make it concrete. NIST **SP 800-218A** augments the base SSDF with AI-specific tasks, keeping the same **PO / PS / PW / RV** practice groups (Prepare the Organization, Protect the Software, Produce Well-Secured Software, Respond to Vulnerabilities). IBM's *Framework for Securing Generative AI* maps the same ground to five action areas - secure the **data**, the **model**, the **usage**, the **infrastructure**, and establish **governance**. This page fuses the two into an eight-stage spine.
 
@@ -349,10 +349,10 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2025), OWASP Age
 
 ## Where each stage attaches
 
-The stages are the *when*; [VI.2 · The five boundaries](/method/five-boundaries/)'s five boundaries are the *where*. Data sourcing (3) is an **Inputs** and **Model and runtime** problem; model build (4) is **Model and runtime**; deploy and operate (6-7) reach into **Tools and actions** and **External assets and identities**. Holding both coordinates - stage and boundary - is exactly how the frameworks in Part IV file their controls, so the SDLC walks straight into SAIF/CoSAI ([VIII.2 · Google SAIF](/govern/saif/)), the NIST AI RMF ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)), and MITRE ATLAS.
+The stages are the *when*; [VI.2 · The five boundaries](/method/five-boundaries/)'s five boundaries are the *where*. Data sourcing (3) is an **Inputs** and **Model and runtime** problem; model build (4) is **Model and runtime**; deploy and operate (6-7) reach into **Tools and actions** and **External assets and identities**. Holding both coordinates - stage and boundary - is exactly how the frameworks in Part VIII file their controls, so the SDLC walks straight into SAIF/CoSAI ([VIII.2 · Google SAIF](/govern/saif/)), the NIST AI RMF ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)), and MITRE ATLAS.
 
 :::note[Two lifecycles, one system]
-The SDLC here secures the *software* around a model. When that software is an **agent** - it plans, calls tools, keeps memory, and takes actions in a loop - the build lifecycle grows four more stages (tool and MCP integration, memory, deploy-time identity (NHI), runtime guardrails) and testing shifts from code-first to evaluation-first. That is the **Agent Development Lifecycle** in [VII.2 · Agent Development Lifecycle](/program/agent-lifecycle/). Read this page for the platform; read that one for the agent on top of it.
+The SDLC here secures the *software* around a model. When that software is an **agent** - it plans, calls tools, keeps memory, and takes actions in a loop - the build lifecycle grows four more stages (tool and MCP integration, memory, deploy-time identity (NHI), runtime guardrails) and testing shifts from code-first to evaluation-first. That is the **Agent Development Lifecycle** in [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/). Read this page for the platform; read that one for the agent on top of it.
 :::
 
 ## Maps to

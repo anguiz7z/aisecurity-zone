@@ -75,10 +75,10 @@ By 2026 the consensus architectural answer to tool misuse and tool poisoning ([O
 tool_allowlisting:   filtered discovery - return only tools this agent is authorized to see/call
 arg_validation:      schema-check and constrain parameters before dispatch (block path traversal, over-broad queries)
 descriptor_scanning: reject/quarantine tool descriptions carrying instruction-like content (poisoning, shadowing)
-credential_brokering: inject short-lived scoped creds server-side; the agent never holds the secret ([III.2])
+credential_brokering: inject short-lived scoped creds server-side; the agent never holds the secret ([IV.6])
 egress_control:      region-lock, PII-redact, and allowlist outbound destinations - the trifecta "external comms" gate
 server_allowlisting: only pre-vetted MCP servers in the registry; block rug-pull/unpinned servers (ASI04)
-audit:               log every call (JSON-RPC + args) into the SIEM ([III.3]) for trajectory monitoring
+audit:               log every call (JSON-RPC + args) into the SIEM ([VII.3]) for trajectory monitoring
 ```
 
 In the topology it sits at the **Action** layer, between the model's tool-call decision and the tool itself, and it is where the mitigation matrix's "excessive agency / tool misuse" and "agent identity / NHI abuse" rows are actually implemented. Reference points: AWS Bedrock AgentCore Gateway, Cloudflare MCP Server Portals, and open-source gateways (Lasso, Lunar, MintMCP). Treat the gateway as one layer, not the fix - it enforces policy but does not read intent, so it sits *inside* defense-in-depth, not in place of it.

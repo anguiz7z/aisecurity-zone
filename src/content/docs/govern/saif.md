@@ -60,8 +60,8 @@ Every SAIF risk carries a short code - learn the codes, because the controls and
 | **Model** | Model Reverse Engineering (**MRE**) · Prompt Injection (**PIJ**) · Model Evasion (**MEV**) · Sensitive Data Disclosure (**SDD**) · Inferred Sensitive Data (**ISD**) |
 | **Application** | Insecure Integrated Component (**IIC**) · Insecure Model Output (**IMO**) · Rogue Actions (**RA**) |
 
-:::note[Read the codes against the offense sections]
-These fifteen are the same attacks the offense pillar teaches - just governance-tagged. PIJ is prompt injection ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)); DP is data poisoning ([I.3 · Training data](/model/training-data/)); MXF is model extraction ([I.4 · Adversarial machine learning](/model/adversarial-ml/)); RA is the agent acting on a hijacked goal ([III.4 · Persistence & propagation](/loop/persistence-and-propagation/)). The value of the code is that it lets you say "we tested PIJ and MEV, we did not test MDT" in a language a board and an auditor both accept.
+:::note[Read the codes against the attack chapters]
+These fifteen are the same attacks the book's attack chapters teach - just governance-tagged. PIJ is prompt injection ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)); DP is data poisoning ([I.3 · Training data](/model/training-data/)); MXF is model extraction ([I.4 · Adversarial machine learning](/model/adversarial-ml/)); RA is the agent acting on a hijacked goal ([III.4 · Persistence & propagation](/loop/persistence-and-propagation/)). The value of the code is that it lets you say "we tested PIJ and MEV, we did not test MDT" in a language a board and an auditor both accept.
 :::
 
 ### Model creator vs model consumer - what a pure consumer can descope
@@ -155,7 +155,7 @@ The control names alone are opaque; here is what each of the less-obvious ones a
 | **Risk Governance** | Inventory, measure, and monitor *residual* AI risk across the organization |
 
 :::tip[The Assurance category is where this book lives]
-The four Assurance controls - **Red Teaming, Vulnerability Management, Threat Detection, Incident Response** - are cross-cutting because they apply to all fifteen risks. The entire offense pillar (Part II) is an expansion of SAIF's "Red Teaming" control; the defense pillar (Part III) expands "Threat Detection" and "Incident Response." SAIF names them; this book tells you how to execute them.
+The four Assurance controls - **Red Teaming, Vulnerability Management, Threat Detection, Incident Response** - are cross-cutting because they apply to all fifteen risks. The [VI.4 · AI red-team playbook](/method/red-team-playbook/) is an expansion of SAIF's "Red Teaming" control; [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) expands "Threat Detection" and "Incident Response." SAIF names them; this book tells you how to execute them.
 :::
 
 ## The SAIF Risk Assessment

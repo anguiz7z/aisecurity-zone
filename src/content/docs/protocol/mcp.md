@@ -259,7 +259,7 @@ Make auth mandatory and audience-bound (kills the unauthenticated-RCE and confus
 The checklist above is deploy-time; two more layers close the loop.
 
 :::tip[Run it against your own estate]
-This chapter is the protocol and the threat model. The step-by-step procedure - inventory the servers on an endpoint, enumerate what each exposes, read what the model reads, run the three authorization tests that fail most often, chain it, then pin and report - is [II.6a, the MCP assessment runbook](/protocol/mcp-runbook/). Take it to a terminal.
+This chapter is the protocol and the threat model. The step-by-step procedure - inventory the servers on an endpoint, enumerate what each exposes, read what the model reads, run the three authorization tests that fail most often, chain it, then pin and report - is [IV.3 · MCP assessment runbook](/protocol/mcp-runbook/). Take it to a terminal.
 :::
 
 **Test the server like any other software, plus the AI-specific parts.** Scope an assessment to its tools, resources, and transports; **fuzz every tool's input schema** (malformed types, oversized values, injection payloads) to surface the command-injection and validation gaps; run SAST/SCA on the server code for the shell-out and deserialization sinks that produce the real CVEs; and wire those checks into CI as break-build gates, so a poisoned dependency or a re-introduced sink fails the pipeline ([I.5 · The model artifact & its supply chain](/model/supply-chain/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
@@ -315,5 +315,5 @@ The NSA's *Security Design Considerations for AI-Driven Automation Leveraging MC
 :::
 
 :::note[Maps to]
-OWASP **MCP Top 10** · OWASP **Top 10 for LLM Apps 2025** ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) · OWASP **Agentic** (T1-T15 / ASI01-ASI10, [III.4 · Persistence & propagation](/loop/persistence-and-propagation/)) · **MITRE ATLAS** · the securing-agents lifecycle in [VII.2 · Agent Development Lifecycle](/program/agent-lifecycle/) · the standards stack in [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/).
+OWASP **MCP Top 10** · OWASP **Top 10 for LLM Apps 2025** ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) · OWASP **Agentic** (T1-T15 / ASI01-ASI10, [III.4 · Persistence & propagation](/loop/persistence-and-propagation/)) · **MITRE ATLAS** · the securing-agents lifecycle in [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/) · the standards stack in [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/).
 :::

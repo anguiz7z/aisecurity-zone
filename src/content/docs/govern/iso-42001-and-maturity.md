@@ -36,7 +36,7 @@ C11 Adversarial Robustness & Attack Resistance
        results are documented.                                       [L2]
 # Confirm the exact sub-numbering against the AISVS 1.0 chapter files on
 # github.com/OWASP/AISVS before quoting an ID in a report -> feeds the
-# engagement (II.20) and the maturity score (AIMA).
+# engagement (VI.5) and the maturity score (AIMA).
 ```
 
 | Standard | What it is / answers | Use it to |

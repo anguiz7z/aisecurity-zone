@@ -18,7 +18,7 @@ curl -s -X POST https://<idp>/oauth2/token \
   -d scope=records:read
 # -> access_token has aud=https://crm.internal/api, exp=+300s; unusable at any other API
 
-# 2. On anomaly: revoke the identity, do NOT restart the host (III.3 containment)
+# 2. On anomaly: revoke the identity, do NOT restart the host (III.5 containment)
 curl -s -X POST https://<idp>/oauth2/revoke -d token=<access_token> \
      -d token_type_hint=access_token
 # and disable the workload identity so re-issue is blocked, e.g.:

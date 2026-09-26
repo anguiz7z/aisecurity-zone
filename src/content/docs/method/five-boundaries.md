@@ -29,7 +29,7 @@ The four regions tell you *where* things live; the idea that organizes the whole
 Retrieval, browser and coding agents, MCP, and identity all turn out to be the same theme once these five are in view: **keep untrusted input from reaching a privileged action.** Hold this path alongside the four regions - the region names the component, the boundary names the step - and the decisive one is almost always the last: what the model is *allowed to do* with what it just read.
 
 ```bash title="Enumerating an AI attack surface (authorized targets only)"
-# 0. Which features are model-backed, and what sits behind each? (fingerprint - II.17 Ch2)
+# 0. Which features are model-backed, and what sits behind each? (fingerprint - VI.4 Ch2)
 #    Probe an OpenAI-compatible endpoint for model id + guardrail behavior:
 curl -s https://<target>/v1/models -H "Authorization: Bearer $KEY" | jq '.data[].id'
 curl -s https://<target>/v1/chat/completions -H "Authorization: Bearer $KEY" \
@@ -42,10 +42,10 @@ npx @modelcontextprotocol/inspector --cli <mcp-server-url> --method tools/list
 pip install modelscan fickling
 modelscan -p ./model_dir            # flags unsafe pickle/keras/TF ops, ranks Critical/High
 fickling --check-safety model.pkl   # detects code-execution payloads in pickled weights
-#    prefer safetensors; treat any .pkl/.bin/.pt from an untrusted source as RCE (II.12)
+#    prefer safetensors; treat any .pkl/.bin/.pt from an untrusted source as RCE (I.5)
 
 # 3. Which actions are irreversible/outbound? (email, payments, code exec) - map from tools/list
-# the answers are the map you attack (II.17) and defend (III.1)
+# the answers are the map you attack (VI.4) and defend (III.5)
 ```
 
 The **lifecycle** is the second map: data collection → training/fine-tuning → evaluation → deployment → monitoring → retirement. Attacks attach at each stage (poisoning at training, extraction and injection at inference, drift and abuse in production), and so do controls. Thinking in lifecycle stages is what turns a list of attacks into a defensible program - it tells you *where* a given control belongs.
@@ -60,5 +60,5 @@ The **lifecycle** is the second map: data collection → training/fine-tuning �
 | **Retirement** | Data exhaust - forgotten vector DBs, prompt logs ([V.3](/infra/data-layer/)) | Decommission identities; purge stores |
 
 :::note[Use this as your filing system]
-As you move through Part II, place each attack on both maps: which surface region, which lifecycle stage. That two-coordinate habit is exactly how the frameworks in Part IV (SAIF/CoSAI, NIST AI RMF, MITRE ATLAS) organize their controls, so you arrive at governance already fluent. This map tracks the *model*; the *build* lifecycles a team runs - the secure SDLC ([VII.1 · The secure AI SDLC](/program/build-lifecycle/)) and, for agents, the Agent DLC ([VII.2 · Agent Development Lifecycle](/program/agent-lifecycle/)) - are the companion views.
+As you move through Part II, place each attack on both maps: which surface region, which lifecycle stage. That two-coordinate habit is exactly how the frameworks in Part IV (SAIF/CoSAI, NIST AI RMF, MITRE ATLAS) organize their controls, so you arrive at governance already fluent. This map tracks the *model*; the *build* lifecycles a team runs - the secure SDLC ([VII.1 · The secure AI SDLC](/program/build-lifecycle/)) and, for agents, the Agent DLC ([VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/)) - are the companion views.
 :::

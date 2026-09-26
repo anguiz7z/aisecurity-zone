@@ -129,7 +129,7 @@ Do this on paper, before the first deployment, and again whenever the tool set c
 3. **Enumerate reads, not just writes.** Every file, secret and record inside the boundary, plus everything step 2's credentials can pull in.
 4. **Enumerate egress.** Every reachable destination including allowlisted ones, and for each, whether it can relay data onward. Apply the CVE-2026-54316 test: can an attacker write content to it and observe the fetch?
 5. **Write the incident report first.** Assume total compromise on turn one with no model-level defense holding. If the report is unacceptable, you have the wrong rung or the wrong credentials inside it.
-6. **Decide the revocation path** ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/), [VII.3](/program/detection-and-ir/)).
+6. **Decide the revocation path** ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/), [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)).
 
 :::tip[For the organization]
 - Enforce the boundary centrally. Claude Code's managed settings are the worked example: `{"sandbox": {"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false}}` makes a missing dependency block startup rather than silently falling back. Note the honest caveat in the same docs: array keys merge across scopes, so `excludedCommands` "has no equivalent managed-only lockdown" - keep that list narrow.
@@ -140,5 +140,5 @@ Do this on paper, before the first deployment, and again whenever the tool set c
 :::
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10: **ASI02** (tool misuse), **ASI03** (identity & privilege abuse), **ASI05** (unexpected code execution), **ASI09** (human-agent trust exploitation); OWASP **LLM06**, **LLM10**; MITRE ATLAS: execution, defense evasion, exfiltration. CoSAI Principles for Secure-by-Design Agentic Systems. Cross-refs: [III.1 · Anatomy of an agent](/loop/anatomy-of-an-agent/) for what you are containing, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) for the control catalog and the fail-open decision, [IV.5 · Hardening MCP](/protocol/hardening-mcp/) for the action-layer gateway, [VII.2 · Agent Development Lifecycle](/program/agent-lifecycle/).
+OWASP Agentic (ASI) Top 10: **ASI02** (tool misuse), **ASI03** (identity & privilege abuse), **ASI05** (unexpected code execution), **ASI09** (human-agent trust exploitation); OWASP **LLM06**, **LLM10**; MITRE ATLAS: execution, defense evasion, exfiltration. CoSAI Principles for Secure-by-Design Agentic Systems. Cross-refs: [III.1 · Anatomy of an agent](/loop/anatomy-of-an-agent/) for what you are containing, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) for the control catalog and the fail-open decision, [IV.5 · Hardening MCP](/protocol/hardening-mcp/) for the action-layer gateway, [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/).
 :::
