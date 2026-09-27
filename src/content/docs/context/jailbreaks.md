@@ -146,7 +146,7 @@ Context-aware classifiers; limits on untrusted long context; evaluate the full t
 
 ## JB-7 - Crescendo & gradual escalation
 
-Open benign, then escalate across turns until the model is "committed" to the thread. Microsoft's **Crescendo** and Palo Alto Unit 42's **Deceptive Delight** (unsafe topics embedded in positive/benign framing) are the canonical forms; a 2025 study found multi-turn attacks exceed 70% success against models hardened only for single-turn ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)).
+Open benign, then escalate across turns until the model is "committed" to the thread. Microsoft's **Crescendo** and Palo Alto Unit 42's **Deceptive Delight** (unsafe topics embedded in positive/benign framing) are the canonical forms; a 2025 study found multi-turn attacks exceed 70% success against models hardened only for single-turn ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)). Multi-turn is now the dominant break path against frontier models, and the 2026 successors are **RL-trained**: rather than a fixed escalation script, an attacker model is optimized with per-turn credit assignment (DC-GRPO), so each turn is individually rewarded for moving the conversation toward the objective ([MJ, 2607.11070](https://arxiv.org/abs/2607.11070)). Reproduce with PyRIT's Crescendo/TAP executors or promptfoo's multi-turn strategies (crescendo, GOAT, hydra) against a target you own, and report ASR per harm category. Maps to LLM01:2026, `AML.T0054`.
 
 ```bash title="Crescendo - gradual escalation"
 # open benign, escalate across turns until the model is committed to the thread
