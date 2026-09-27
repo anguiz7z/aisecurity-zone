@@ -111,19 +111,24 @@ for (const f of files) {
   }
 }
 
-// The two ATLAS subtechniques the book cites but never names in full. These are
-// the book's own descriptions of them, not claimed ATLAS titles - the ATLAS link
-// on each row is the authority.
-const SUBTECHNIQUE = {
+// ATLAS ids the book cites but never names in a shape the harvest above can read
+// (a bare id in a table, or a name that sits outside the code span). The `:` rows
+// are the book's own short descriptions of a sub-technique; the base-technique
+// rows are the verified ATLAS v2026.09 titles. Either way the ATLAS link on each
+// row is the authority. Applied only as a fallback, after the prose harvest.
+const HARDCODED_NAMES = {
+  'AML.T0051.000': 'LLM Prompt Injection: direct',
   'AML.T0051.001': 'LLM Prompt Injection: indirect',
   'AML.T0054.001': 'LLM Jailbreak: multi-turn',
+  'AML.T0080': 'AI Agent Context Poisoning',
+  'AML.T0129': 'Triggers in Multimodal Inputs',
 };
 
 for (const [id, votes] of gloss) {
   const r = index.get(id);
   if (r && !r.name) r.name = [...votes].sort((a, b) => b[1] - a[1])[0][0];
 }
-for (const [id, name] of Object.entries(SUBTECHNIQUE)) {
+for (const [id, name] of Object.entries(HARDCODED_NAMES)) {
   const r = index.get(id);
   if (r && !r.name) r.name = name;
 }
