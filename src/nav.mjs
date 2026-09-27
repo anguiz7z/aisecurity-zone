@@ -19,6 +19,7 @@ export const sidebar = [
     items: [
       { label: 'By risk ID', link: '/reference/by-id/', badge: { text: 'LLM01 · ASI06', variant: 'note' } },
       { label: 'Cheat sheet', link: '/reference/cheat-sheet/' },
+      { label: 'Map & score a finding', link: '/reference/mapping-and-severity/' },
       { label: 'Tooling roster', link: '/reference/tooling/' },
       { label: 'Glossary', link: '/reference/glossary/' },
     ],
@@ -222,6 +223,7 @@ export const sidebar = [
       { label: 'The 2026 incident board', link: '/reference/incidents/' },
       { label: 'Tooling roster', link: '/reference/tooling/' },
       { label: 'Templates & checklists', link: '/reference/templates/' },
+      { label: 'Map & score a finding', link: '/reference/mapping-and-severity/' },
       { label: 'Glossary', link: '/reference/glossary/' },
       { label: 'Reference library', link: '/reference/reference-library/' },
       { label: "What's new", link: '/reference/changelog/' },

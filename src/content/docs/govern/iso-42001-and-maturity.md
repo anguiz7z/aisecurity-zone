@@ -64,7 +64,7 @@ Think of it as a chain an assessor walks: **AISVS** sets the requirements you ve
 
 ### Scoring a finding with AIVSS - a worked example
 
-AIVSS starts from a CVSS v4.0 base score, then adds an **Agentic AI Risk Score (AARS)** driven by the agentic amplifiers, and finally applies a mitigation discount. The core math (v0.8):
+**AIVSS (AI Vulnerability Scoring System) is an [OWASP project](https://aivss.owasp.org/)** (spec v0.8; v1.0 expected end of 2026). It starts from a CVSS v4.0 base score, then adds an **Agentic AI Risk Score (AARS)** driven by the agentic amplifiers, and finally applies a mitigation discount. The core math (v0.8):
 
 ```text title="AIVSS - from CVSS base to a 0-10 agentic score"
 Risk Gap  = 10 - CVSS_Base                       # headroom the amplifiers can fill
