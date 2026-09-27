@@ -17,6 +17,7 @@ export const sidebar = [
     label: 'Find what you need',
     collapsed: false,
     items: [
+      { label: 'Attack index - by task', link: '/attack-index/' },
       { label: 'By risk ID', link: '/reference/by-id/', badge: { text: 'LLM01 · ASI06', variant: 'note' } },
       { label: 'Cheat sheet', link: '/reference/cheat-sheet/' },
       { label: 'Map & score a finding', link: '/reference/mapping-and-severity/' },
@@ -24,6 +25,7 @@ export const sidebar = [
   },
   { label: 'Orientation & how to use this', link: '/orientation/' },
   { label: 'One system, end to end', link: '/walkthrough/' },
+  { label: 'RAG, end to end', link: '/rag/' },
   {
     // Part 1 of the book: the system, five layers from the model outward. Named
     // as a section so the reader sees the two organizing halves, not eight peers.
