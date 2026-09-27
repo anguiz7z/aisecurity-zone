@@ -9,16 +9,16 @@ Read it as a path. The book is organized by system layer, and each layer is cove
 
 Hold one architecture in your head, because nearly every vulnerability here is a **trust-boundary error** - data from one zone treated as instructions in another. The agentic stack is three layers: the **model API** (the reasoning endpoint that can call functions), **MCP** (the agent's vertical reach into tools and data), and **A2A** (horizontal collaboration between agents).
 
-**Start here - pick the row that matches what you are doing; the reading tracks below are the detailed spine.**
+**Start here - pick the goal that matches what you are doing; the reading tracks below are the detailed spine.** The three intents - break it, build & defend it, govern & advise - are the same three doors the home page opens with.
 
-| Who you are | Start here | Then |
+| Your goal | Start here | Then |
 | --- | --- | --- |
-| **Red-teamer / offensive tester** | **[II.2](/context/prompt-injection/)** - the LLM attack surface, where injection and the lethal trifecta are defined | **[IV.2](/protocol/mcp/)** MCP, then **[VI.4](/method/red-team-playbook/)** the playbook and **[VI.5](/method/engagement/)** the engagement |
-| **Defender / blue team** | **[II.5](/context/guardrails/)** - defense-in-depth & tooling | **[IV.6](/protocol/agent-identity/)** identity & NHI, then **[VII.3](/program/detection-and-ir/)** detection, IR & forensics |
-| **Builder - secure SDLC + agents** | **[VII.1](/program/build-lifecycle/)** - the secure AI SDLC | **[VII.2](/program/agent-lifecycle/)** the Agent DLC, then **[IV.1](/protocol/model-apis/)**-**[III.4](/loop/persistence-and-propagation/)** for how the pieces you just wired up get attacked |
-| **Advisor / GRC** | **[VIII.1](/govern/frameworks/)** - frameworks & standards | **[VIII.6](/govern/advisors-playbook/)** - the advisor's playbook |
-| **New to AI security** | **[I.1](/model/how-a-model-works/)** - how a model works | keep going **[II.1](/context/how-llms-work/)** - **[VII.2](/program/agent-lifecycle/)** in order |
-| **In a hurry** | **[Cheat sheet](/reference/cheat-sheet/)** - the whole book on one page | **[Tooling roster](/reference/tooling/)** for a command, **[templates](/reference/templates/)** for a deliverable |
+| **Break it** - red-team / offensive test | **[II.2](/context/prompt-injection/)** - the LLM attack surface, where injection and the lethal trifecta are defined | **[IV.2](/protocol/mcp/)** MCP, then **[VI.4](/method/red-team-playbook/)** the playbook and **[VI.5](/method/engagement/)** the engagement |
+| **Build & defend it** - blue team / detection | **[II.5](/context/guardrails/)** - defense-in-depth & tooling | **[IV.6](/protocol/agent-identity/)** identity & NHI, then **[VII.3](/program/detection-and-ir/)** detection, IR & forensics |
+| **Build & defend it** - secure SDLC + agents | **[VII.1](/program/build-lifecycle/)** - the secure AI SDLC | **[VII.2](/program/agent-lifecycle/)** the Agent DLC, then **[IV.1](/protocol/model-apis/)**-**[III.4](/loop/persistence-and-propagation/)** for how the pieces you just wired up get attacked |
+| **Govern & advise** - GRC / advisory | **[VIII.1](/govern/frameworks/)** - frameworks & standards | **[VIII.6](/govern/advisors-playbook/)** - the advisor's playbook |
+| **Learn it from zero** - new to AI security | **[I.1](/model/how-a-model-works/)** - how a model works | keep going **[II.1](/context/how-llms-work/)** - **[VII.2](/program/agent-lifecycle/)** in order |
+| **Just need an answer fast** | **[Cheat sheet](/reference/cheat-sheet/)** - the whole book on one page | **[Tooling roster](/reference/tooling/)** for a command, **[templates](/reference/templates/)** for a deliverable |
 
 
 :::note[Reading tracks]
