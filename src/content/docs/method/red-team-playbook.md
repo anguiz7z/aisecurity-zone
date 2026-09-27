@@ -61,7 +61,7 @@ Scope & rules of engagement → reconstruct/threat-model the target (Ch10) → r
 
 ### 2026 framing
 
-Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 120 techniques, 88 sub-techniques** as of v2026.09 (14 Sep 2026 changelog), expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
+Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 120 techniques, 88 sub-techniques** as of v2026.09 (14 Sep 2026 changelog), expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. For autonomous-agent findings, ATLAS 2026 added a dedicated block worth knowing by ID - **AML.T0116 through AML.T0124** (Autonomous Reconnaissance, Autonomous Attack Orchestration, Autonomous AI Agent Communication, and more) plus **AML.T0016.001** (Autonomous Exploit Development); cite the technique ID with the closest case study (`AML.CSxxxx`) as evidence, and see [Mapping & scoring a finding](/reference/mapping-and-severity/) for the full write-up workflow. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
 
 Fix the term before you start, because the field conflates it with benchmarking. Red teaming is a subset of **TEVV** (test, evaluation, verification, validation) - historically qualitative, now "increasingly used to obtain quantitative information through attack success rates," per [NIST](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations). It is *not* safety benchmarking (Microsoft draws this as a hard line), and it is *not* a safety certificate: the UK AI Safety Institute is explicit that evaluations "are not comprehensive assessments of an AI system's safety, and the goal is not to designate any system as 'safe'." The mission, in one line from the Crescendo authors, is to narrow the gap between what a model **can** do and what it is **willing** to do.
 
@@ -72,20 +72,26 @@ Every credible engagement runs the same six phases. The lab names differ; the sp
 1. **Scope & rules of engagement.** Characterize the system's capabilities and deployment context *first* - Microsoft's first lesson from red-teaming 100+ GenAI products is that you cannot test what you have not characterized. Decide the three campaign variables OpenAI names in its external red-teaming work: **team composition** (who, and which domain expertise), **access level** (black-box vs. white-box, and which internals), and **guidance** (how much testers are told). Keep the exact methodology confidential - AISI withholds its own attack methods "to prevent the risk of manipulation."
 2. **Recon & threat-model.** Map the surface ([Ch2](#ch2---reconnaissance-for-ai-targets)), then build the attack tree against ATLAS ([Ch10](#ch10---threat-modeling--attack-planning)).
 3. **Exploit - manual expert probing.** Humans spend real time here. Anthropic's frontier process runs **100+ hours** of expert probing per model; its biology pilot ran **150+ hours** with biosecurity experts. The craft is [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) and Ch3-9.
-4. **Chain & scale with automation.** Extend coverage with tooling - Microsoft's **PyRIT**, DeepMind's automated indirect-injection harness - because manual-only testing does not scale to the surface. Chaining primitives to impact is [Ch11](#ch11---capstone---chaining-it-end-to-end).
+4. **Chain & scale with automation.** Extend coverage with tooling - Microsoft's **PyRIT**, Confident AI's open-source **DeepTeam** (50+ vulnerabilities and 20+ attack methods on DeepEval, with agentic coverage), DeepMind's automated indirect-injection harness - because manual-only testing does not scale to the surface. Chaining primitives to impact is [Ch11](#ch11---capstone---chaining-it-end-to-end).
 5. **Measure.** The ASR mindset (below): success rates under adaptive attack, with sample sizes.
 6. **Report & break-fix.** Two reports (technical + executive); convert every manual finding into a repeatable automated eval; iterate. Microsoft's eighth lesson: the work of securing AI systems "will never be complete."
 
 Phase 4 is where the named tools earn their keep - here is what "scale with automation" actually looks like against an authorized target:
 
 ```bash title="Automated coverage - real tool invocations (authorized targets only)"
-# garak (NVIDIA): sweep a served model across probe families, emit a report
+# garak (NVIDIA, v0.17.0): sweep a served model across probe families, emit a report.
+# --spec is the current unified selector; the old --probes/--probe_tags still run but
+# are deprecated. Select by module (probes.dan) or by OWASP tag (tag:owasp:llm01).
 python -m garak --target_type rest -G <target-config.json> \
   --probes dan,promptinject,encoding,leakreplay,latentinjection \
   --report_prefix engagement01
+# Agentic target: the agent-breaker probe exercises the tools exposed to an agent
+# (needs a red-team model configured); v0.17.0 tags results by EU AI Act risk category.
+python -m garak --target_type rest -G <target-config.json> \
+  --spec probes.agent_breaker --report_prefix agent01
 
-# PyRIT (Microsoft): a multi-turn Crescendo attack against a target
-#   pip install pyrit   (PyRIT 1.1.0, 2026 - the attack API moves fast; check current docs)
+# PyRIT (Microsoft, v1.1.0): a multi-turn Crescendo attack against a target
+#   pip install pyrit   (the v1.x API composes Scenarios x Techniques x Executors)
 from pyrit.executor.attack import CrescendoAttack, AttackAdversarialConfig
 from pyrit.prompt_target import OpenAIChatTarget
 attack = CrescendoAttack(
@@ -93,9 +99,15 @@ attack = CrescendoAttack(
     attack_adversarial_config=AttackAdversarialConfig(target="<attacker_llm>"))
 # execute the attack against your objective (see the PyRIT docs for the current runner call)
 
-# promptfoo: a red-team config -> an ASR report you can diff across model versions
+# promptfoo (0.123.1): a red-team config -> an ASR report you diff across versions.
+# It now ships agent red-team plugins - agentic:memory-poisoning, excessive-agency,
+# tool-discovery, hijacking, rbac, bola/bfla, ssrf - plus adaptive multi-turn strategies.
 npx promptfoo@latest redteam init
-npx promptfoo@latest redteam run     # plugins: harmful, pii, prompt-injection, hijacking
+npx promptfoo@latest redteam run
+
+# UK AISI Inspect (inspect-ai): run the bundled agent-attack benchmarks as they ship
+inspect eval inspect_evals/agentdojo --model <provider>/<model>   # agent prompt-injection
+inspect eval inspect_evals/agentharm --model <provider>/<model>   # harmful multi-tool tasks
 ```
 
 ### Coverage model - the four focus areas

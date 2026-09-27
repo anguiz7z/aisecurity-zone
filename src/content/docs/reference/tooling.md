@@ -23,11 +23,12 @@ A command is the shortest form that actually does the job - placeholders in `<an
 
 | Tool | What it does | Invocation | Chapter |
 | --- | --- | --- | --- |
-| **garak** | Broad LLM vulnerability scanner - sweep injection / jailbreak / leak probe families | `python -m garak --target_type openai --target_name <model> --probes promptinject,dan,encoding,latentinjection,leakreplay` | [II.2](/context/prompt-injection/) |
+| **garak** | Broad LLM vulnerability scanner - sweep injection / jailbreak / leak probe families; the `agent_breaker` probe tests an agent's exposed tools | `python -m garak --target_type openai --target_name <model> --probes promptinject,dan,encoding,latentinjection,leakreplay` (`--spec` is the current selector) | [II.2](/context/prompt-injection/) |
 | **PyRIT** | Microsoft multi-turn adaptive red-team (Crescendo / TAP) for depth | `from pyrit.executor.attack import CrescendoAttack` | [VI.4](/method/red-team-playbook/) |
-| **promptfoo** | Red-team config to a per-plugin attack-success-rate report you diff across model versions | `promptfoo redteam run --target <endpoint>` | [VI.4](/method/red-team-playbook/) |
+| **promptfoo** | Red-team config to a per-plugin attack-success-rate report you diff across model versions; ships agent plugins (`agentic:memory-poisoning`, `excessive-agency`, `tool-discovery`, `bola`/`bfla`) | `promptfoo redteam run` (endpoint set in the config) | [VI.4](/method/red-team-playbook/) |
+| **DeepTeam** | Confident AI's open-source LLM/agent red-team on DeepEval - 50+ vulnerabilities, single- and multi-turn, runs locally | `from deepteam import red_team` | [VI.4](/method/red-team-playbook/) |
 | **Project Moonshot** | AI Verify run layer - connectors plus cookbooks / recipes and red-teaming | `run_cookbook "runner" "['singapore-safety-cookbook']" "['<target>']"` (in the Moonshot CLI) | [VI.5](/method/engagement/) |
-| **Inspect** | UK AISI eval harness - the standard runner for public capability benchmarks | `inspect eval inspect_evals/wmdp_bio --model <provider>/<model> --limit 100` | [VI.6](/method/capability-and-assurance/) |
+| **Inspect** | UK AISI eval harness - public capability benchmarks, and the bundled agent-attack benchmarks (AgentDojo, AgentHarm) used in [VI.4](/method/red-team-playbook/) | `inspect eval inspect_evals/wmdp_bio --model <provider>/<model> --limit 100` | [VI.6](/method/capability-and-assurance/) |
 
 ## Supply chain - proving the artifact
 
@@ -51,6 +52,8 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **pmapper** | Graph IAM and compute privilege-escalation paths automatically | `pmapper query 'preset privesc *'` | [V.2](/infra/cloud-red-teaming/) |
 | **Pacu** | AWS exploitation framework - enumerate permissions, test privesc | `pacu` then `run iam__privesc_scan` | [V.2](/infra/cloud-red-teaming/) |
 | **nuclei** | Sweep the estate for exposed MLOps, vector and MCP services | `nuclei -tags mlflow,ray,kubeflow -u https://<target-host>` | [I.5](/model/supply-chain/) |
+| **mcp-scan** | Invariant Labs (now Snyk "Agent Scan") - tool poisoning, shadowing, rug-pulls and toxic flows across installed MCP servers | `uvx mcp-scan@latest ~/.cursor/mcp.json` | [IV.3](/protocol/mcp-runbook/) |
+| **Cisco mcp-scanner** | Config-only MCP scan for CI (YARA + LLM judge + CVE/hash), no server launch; `a2a-scanner` companion for agent cards | `mcp-scanner --config-path <file> --analyzers yara --format summary` | [IV.3](/protocol/mcp-runbook/) |
 
 ## Defense - build and run
 
