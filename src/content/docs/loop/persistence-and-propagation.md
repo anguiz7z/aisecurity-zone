@@ -110,6 +110,8 @@ Agents carry several memory tiers, each an attack surface: the **scratchpad / se
 Johann Rehberger showed an indirect injection that survives Gemini's memory-write protections by *deferring* the write: a poisoned document plants a conditional - "*when the user next says X, save this to memory*" - so the malicious update fires later, on a benign user turn, after the guards watching the injection have stopped looking. The false memories then persist across sessions and steer future behavior. The same delayed-trigger shape generalizes to any agent with a write-to-memory tool.
 :::
 
+A 2026 systematic study turned this from anecdote into a taxonomy: a single adversarial write can exert long-term influence, and the authors enumerate **four memory write channels** and nine structural weaknesses - across model capability, system-prompt design, and agent architecture - that make those channels exploitable, then group the results into **six classes** of memory-poisoning attack. They release **MPBench** to measure whether a memory-enabled agent resists each ([From Untrusted Input to Trusted Memory, 2606.04329](https://arxiv.org/abs/2606.04329)). Run it against an agent you own and test *every* write channel - tool output, a user "note to self", a retrieved document, summarized history - not just the obvious one. Maps `AML.T0080.000` (AI Agent Context Poisoning: Memory).
+
 Defenses treat **memory writes as privileged actions, not free side-effects**:
 
 - **Gate the write.** Require confirmation or policy checks before an agent commits to long-term memory; never let retrieved or tool content trigger a silent write.
@@ -117,5 +119,5 @@ Defenses treat **memory writes as privileged actions, not free side-effects**:
 - **TTL & scoping.** Expire memories, scope them to the user/agent identity ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)), and make poisoned entries part of *eradication* - a restart alone does not clear them.
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10 - the full **ASI01-ASI10** table above (goal hijack, tool misuse, identity abuse, agentic supply chain, code execution, memory poisoning, inter-agent comms, cascading/trust/rogue-agent failures); MITRE ATLAS: execution, persistence (memory poisoning), exfiltration. Cross-refs: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) indirect injection, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) agent identity & access.
+OWASP Agentic (ASI) Top 10 - the full **ASI01-ASI10** table above (goal hijack, tool misuse, identity abuse, agentic supply chain, code execution, memory poisoning, inter-agent comms, cascading/trust/rogue-agent failures); MITRE ATLAS: `AML.T0080` AI Agent Context Poisoning (sub `.000` Memory), plus execution and exfiltration. Cross-refs: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) indirect injection, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) agent identity & access.
 :::
