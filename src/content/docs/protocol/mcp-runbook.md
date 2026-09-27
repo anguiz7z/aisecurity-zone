@@ -185,12 +185,21 @@ npx @modelcontextprotocol/inspector --cli <server-cmd> --method tools/list \
 Scanners help, with one caveat that belongs in the method rather than a footnote:
 
 ```bash title="Static scanning"
+# mcp-scan (Invariant Labs, now Snyk "Agent Scan") - tool poisoning, tool
+# shadowing, rug-pulls (tool-pinning by hash), cross-server toxic flows
 uvx mcp-scan@latest                 # scans installed client configs
 uvx mcp-scan@latest ~/.cursor/mcp.json
+
+# Cisco AI Defense mcp-scanner (pip: cisco-ai-mcp-scanner) - config scan for CI,
+# YARA rules + an LLM judge + CVE/hash checks, no server launch required
+uv tool install --python 3.13 cisco-ai-mcp-scanner
+mcp-scanner --config-path ~/.cursor/mcp.json --analyzers yara --format summary
 ```
 
+Pick the scanner to the risk. **mcp-scan** and Cisco's **mcp-scanner** ([github.com/cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner), with an `a2a-scanner` companion for agent cards) are the two to run in an assessment - the Cisco one can scan a config file offline (add other analyzers to the YARA pass), so it fits a pipeline gate where launching the server is not acceptable. **MCPSecBench** ([github.com/AIS2Lab/MCPSecBench](https://github.com/AIS2Lab/MCPSecBench)) is a research benchmark of the known MCP attack classes across the four surfaces, useful for calibrating what a scanner should catch - its own runs report current defenses stopping under a third. It is a small research repo, so check maintenance before you depend on it.
+
 :::caution[Scanning a stdio server launches it]
-A stdio "scan" has to start the server to ask it anything, so scanning an untrusted server means **executing untrusted code on the scanning host**. Do it in a throwaway VM or container, never on the analyst workstation, and never on a production endpoint.
+A stdio "scan" has to start the server to ask it anything, so scanning an untrusted server means **executing untrusted code on the scanning host**. Do it in a throwaway VM or container, never on the analyst workstation, and never on a production endpoint. A static, config-only scanner (the Cisco offline mode above) avoids this by never starting the server.
 :::
 
 ## Phase 7 - Report
