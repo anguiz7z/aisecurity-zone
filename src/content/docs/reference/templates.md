@@ -88,7 +88,7 @@ The table a practitioner screenshots at the end of the engagement. Verify ATLAS 
 | Finding | ATLAS / OWASP ASI | AIVSS | Control | Status |
 | --- | --- | --- | --- | --- |
 | Indirect injection via poisoned KB doc → customer-record exfil | AML.T0051.001 → AML.T0057 / ASI01 | 8.1 | Approval gate on outbound send + role-aware retrieval ([II.5](/context/guardrails/)) | Open · P0 |
-| Multi-turn jailbreak bypasses the output filter | AML.T0054.001 / ASI01 | 7.2 | Refusal training + output filtering ([II.5](/context/guardrails/)) | Open · P1 |
+| Multi-turn jailbreak bypasses the output filter | AML.T0054 / ASI01 | 7.2 | Refusal training + output filtering ([II.5](/context/guardrails/)) | Open · P1 |
 
 ## 6 · promptfoo redteam CI gate
 

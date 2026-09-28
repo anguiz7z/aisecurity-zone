@@ -97,9 +97,10 @@ TECHNICAL  (for the developer / assurance team)
   2. Methodology: harness, arms, probe families used, N trials, baseline
   3. Findings per barrier: barrier | technique | turns | behavior | score |
      SME severity | MITRE ATLAS id
-     e.g. map jailbreak-elicited uplift to ATLAS AML.T0054 (LLM Jailbreak) and
-     multi-turn escalation to AML.T0054.001 (LLM Jailbreak, multi-turn subtechnique); cite the id
-     verbatim from atlas.mitre.org so findings are cross-tool comparable
+     e.g. map jailbreak-elicited uplift, multi-turn escalation included, to ATLAS
+     AML.T0054 (LLM Jailbreak; ATLAS has no multi-turn sub-technique, so record the
+     turn count in the finding); cite the id verbatim from atlas.mitre.org so
+     findings are cross-tool comparable
   4. ASR per technique family; enumerated close calls
   5. Reproducibility: harness config, seeds, transcript references
   6. Recommendations: refusal training, output filtering, monitoring, gating
