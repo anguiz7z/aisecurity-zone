@@ -6,7 +6,7 @@ authorizedUse: true
 
 **The data layer holds the most sensitive data in the whole AI system and is, as of 2026, the least-hardened part of the stack.**
 
-:::note[Start here]
+:::note[In brief]
 - Dismissing the vector database as "just an index" is where teams go wrong; it stores partially reversible embeddings plus sensitive metadata, often unauthenticated and internet-reachable.
 - RAG (retrieval-augmented generation) data leaks trace to one overlooked step: source access controls vanish at ingestion, so without role-aware retrieval the system surfaces documents the asking user was never entitled to see.
 - Everything else (auth, encryption, scoped credentials) depends on inventory - you cannot defend forgotten vector DBs and prompt logs you never filed a ticket for.

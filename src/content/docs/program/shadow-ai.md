@@ -1,11 +1,11 @@
 ---
-title: "Finding the AI you do not know about"
+title: "Shadow AI - finding the AI you do not know about"
 description: "The five independent discovery feeds for shadow AI - egress, cloud control plane, developer surface, identity, and money - and how to turn findings into an inventory with owners."
 ---
 
 **You cannot threat-model, secure, or retire a system you have never heard of, so discovery is the control that precedes every other control in this part - and it takes five independent feeds, because none of them sees all of it.**
 
-:::note[Start here]
+:::note[The gist]
 - Shadow AI is not one thing. It is a chat tab, a SaaS feature you already pay for, an OAuth grant, a `pip install openai` in an existing service, a coding agent on a laptop, and a service principal nobody owns. Each hides from a different sensor.
 - **In this book's experience the highest-yield feed is the one people forget: your own cloud control plane.** Bedrock, Azure AI and Vertex usage inside your own accounts is ungoverned AI that never appears in a CASB report because it never leaves the tenant.
 - Discovery only counts when it terminates in a **record with an owner**. A list nobody is accountable for is the same as no list ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).

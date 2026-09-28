@@ -1,5 +1,5 @@
 ---
-title: "Tooling roster"
+title: "Tools & commands"
 description: "Every tool the playbook actually runs, in one place - offense, eval, supply chain, cloud, defense and identity - each with its real invocation and the chapter that owns it."
 ---
 

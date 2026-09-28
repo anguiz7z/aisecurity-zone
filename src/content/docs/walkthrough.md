@@ -1,6 +1,9 @@
 ---
 title: One system, end to end
 description: "One realistic target - HelpDeskGPT - walked through the full spine: cloud map, threat model, engagement, scoring, detection, report."
+next:
+  link: /model/
+  label: 'Part I · The model'
 ---
 
 **AI security is one disciplined method - map, model, exploit, bypass, score, detect, report - applied to a shifting surface, and this capstone walks one realistic target, HelpDeskGPT, through the whole spine so the playbook reads as a story, not a shelf.**

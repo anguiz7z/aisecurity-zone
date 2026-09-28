@@ -47,15 +47,17 @@ export interface Props {
 const { variant = 'strip', only } = Astro.props;
 
 // Only the blurb is editorial. Name, count and destination come from nav.mjs, so
-// adding a chapter updates this row without anyone remembering to.
+// adding a chapter updates this row without anyone remembering to. The blurb is
+// NOT updated automatically, though: it should name every chapter's topic, since
+// a reader scanning this map cannot see a chapter the blurb leaves out.
 const BLURB = {
-  I: 'The weights: training, poisoning, adversarial ML, the model supply chain',
+  I: 'The weights: training, poisoning, adversarial ML, supply chain, protecting weights, frontier capability',
   II: 'The context window: prompt injection, jailbreaks, multimodal, guardrails',
-  III: 'The agent loop: tools, memory, persistence, containment',
+  III: 'The agent loop: how agents work, coding and browser agents, memory poisoning, containment',
   IV: 'The protocol layer: model APIs, MCP, A2A, non-human identity',
-  V: 'The infrastructure: cloud, red-teaming, the data layer',
-  VI: 'The method: threat modeling, red teaming, running an engagement',
-  VII: 'The program: secure SDLC, Agent DLC, detection and IR, retirement',
+  V: 'The infrastructure: cloud, cloud red-teaming, the data layer and vector stores',
+  VI: 'The method: adversaries, threat modeling, red teaming, running an engagement, evaluations',
+  VII: 'The program: secure SDLC, Agent DLC, detection and IR, shadow AI, retirement',
   VIII: "Govern it: SAIF, NIST AI RMF, ISO 42001, jurisdictions, the advisor's playbook",
 };
 

@@ -20,6 +20,13 @@ const meta = CHAPTERS[Astro.props.slug];
 //    place, every such page - it used to be the same danger box pasted into each
 //    chapter by hand. Kept out of the search index so it does not match 20+ pages.
 const authorizedUse = Astro.props.entry?.data?.authorizedUse === true;
+// The Part name in the chip links up to that Part's overview, so the address
+// bar doubles as a breadcrumb. Not on the overview page itself.
+const overview = meta?.part
+  ? Object.values(CHAPTERS).find((c) => c.part === meta.part && c.kind === 'overview')
+  : undefined;
+const partHref = overview && overview.slug !== Astro.props.slug ? overview.link : null;
+const partText = meta?.partLabel ? `${meta.part} · ${meta.partLabel}` : 'Reference';
 ---
 
 {
@@ -33,7 +40,7 @@ const authorizedUse = Astro.props.entry?.data?.authorizedUse === true;
             </span>
           )}
           <span class="pb-chapno__f" data-pagefind-filter="Part">
-            {meta.partLabel ? `${meta.part} · ${meta.partLabel}` : 'Reference'}
+            {partHref ? <a href={partHref}>{partText}</a> : partText}
           </span>
           {/* Reference pages would otherwise read "REFERENCE · REFERENCE" - the
               part and the kind are the same fact there. */}

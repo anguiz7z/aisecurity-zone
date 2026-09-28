@@ -23,6 +23,11 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
   <SearchLauncher />
   <Stats variant="strip" />
   <Stats variant="fresh" />
+  <nav class="pb-intents" aria-label="Jump to what you are here to do">
+    <a href="#door-break">Break it</a>
+    <a href="#door-build">Build & defend it</a>
+    <a href="#door-govern">Govern & advise</a>
+  </nav>
 </div>
 
 <div class="pb-block not-content">
@@ -54,37 +59,40 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
 
 <div class="pb-block not-content">
   <h2 class="pb-section-label">What are you here to do?</h2>
-  <p class="pb-lede">Three doors. Pick the one that matches the job; each opens onto the chapters that do it.</p>
+  <p class="pb-lede">Three doors. Pick the one that matches the job; each opens onto the pages that do it. A chapter number marks a chapter; <b>Ref</b> marks a reference page.</p>
   <div class="pb-doors">
-    <div class="pb-door">
+    <div class="pb-door" id="door-break">
       <h3 class="pb-door__title">Break it</h3>
       <p class="pb-door__purpose">Assess an AI system you are authorized to test, from recon to the report.</p>
       <ul class="pb-door__links">
-        <li><a href="/attack-index/"><span class="pb-door__ref">Index</span><span class="pb-door__job">Every technique, organized by objective</span></a></li>
+        <li><a href="/attack-index/"><span class="pb-door__ref">Ref</span><span class="pb-door__job">Attack index: every technique, by objective</span></a></li>
         <li><a href="/protocol/mcp-runbook/"><span class="pb-door__ref">IV.3</span><span class="pb-door__job">Assess an MCP server or client</span></a></li>
         <li><a href="/method/engagement/"><span class="pb-door__ref">VI.5</span><span class="pb-door__job">Scope and run an engagement</span></a></li>
+        <li><a href="/reference/mapping-and-severity/"><span class="pb-door__ref">Ref</span><span class="pb-door__job">Map & score a finding for the report</span></a></li>
       </ul>
     </div>
-    <div class="pb-door">
+    <div class="pb-door" id="door-build">
       <h3 class="pb-door__title">Build & defend it</h3>
       <p class="pb-door__purpose">Ship AI features and agents without shipping a breach, then catch what gets through.</p>
       <ul class="pb-door__links">
         <li><a href="/program/agent-lifecycle/"><span class="pb-door__ref">VII.2</span><span class="pb-door__job">Ship an agent, stage by stage</span></a></li>
         <li><a href="/context/guardrails/"><span class="pb-door__ref">II.5</span><span class="pb-door__job">Guardrails that hold, and how to prove it</span></a></li>
         <li><a href="/program/detection-and-ir/"><span class="pb-door__ref">VII.3</span><span class="pb-door__job">Detect it, respond, and investigate</span></a></li>
+        <li><a href="/program/shadow-ai/"><span class="pb-door__ref">VII.4</span><span class="pb-door__job">Shadow AI: find the AI you do not know about</span></a></li>
       </ul>
     </div>
-    <div class="pb-door">
+    <div class="pb-door" id="door-govern">
       <h3 class="pb-door__title">Govern & advise</h3>
       <p class="pb-door__purpose">Answer the board, the auditor, and the regulator with something defensible.</p>
       <ul class="pb-door__links">
         <li><a href="/govern/jurisdictions/"><span class="pb-door__ref">VIII.5</span><span class="pb-door__job">The EU AI Act and Singapore - the dates that bite</span></a></li>
-        <li><a href="/reference/mapping-and-severity/"><span class="pb-door__ref">Score</span><span class="pb-door__job">Map a finding to the frameworks and score it</span></a></li>
-        <li><a href="/reference/templates/"><span class="pb-door__ref">Copy</span><span class="pb-door__job">The risk-register row and the board slide</span></a></li>
+        <li><a href="/govern/frameworks/"><span class="pb-door__ref">VIII.1</span><span class="pb-door__job">Map one finding across NIST, ISO and SAIF</span></a></li>
+        <li><a href="/govern/iso-42001-and-maturity/"><span class="pb-door__ref">VIII.4</span><span class="pb-door__job">ISO/IEC 42001 certification and a maturity assessment</span></a></li>
+        <li><a href="/reference/templates/"><span class="pb-door__ref">Ref</span><span class="pb-door__job">Templates: the risk-register row and the board slide</span></a></li>
       </ul>
     </div>
   </div>
-  <p class="pb-more">New to AI security? <a href="/orientation/">Start from zero with the Orientation</a> - no prior background assumed - or <a href="/walkthrough/">follow one system end to end</a>.</p>
+  <p class="pb-more">New to AI security? <a href="/orientation/">Start here with the basics</a> - no prior background assumed - or <a href="/walkthrough/">follow one system end to end</a>.</p>
 </div>
 
 <div class="pb-block not-content">
@@ -99,7 +107,7 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
 <div class="pb-block">
   <h2 class="pb-section-label not-content">The reference desk</h2>
   <CardGrid>
-    <LinkCard title="Tooling roster" href="/reference/tooling/" description="Every tool the book runs, with its real invocation and the chapter that owns it." />
+    <LinkCard title="Tools & commands" href="/reference/tooling/" description="Every tool the book runs, with its real invocation and the chapter that owns it." />
     <LinkCard title="Glossary" href="/reference/glossary/" description="Every term defined once, in the words a practitioner would use." />
     <LinkCard title="Reference library" href="/reference/reference-library/" description="The primary sources behind the claims - specs, papers, advisories, standards." />
     <LinkCard title="About & disclosures" href="/reference/about/" description="Who wrote this, how it is verified, and the security, legal and privacy notice." />

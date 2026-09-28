@@ -2,6 +2,8 @@
 title: "Cheat sheet - AI security on one page"
 description: "The playbook distilled: the trust-boundary principle, the lethal trifecta, the agentic stack, and the controls that matter - one page to screenshot."
 tableOfContents: false
+prev: false
+next: false
 ---
 
 **The whole playbook on one page - the reusable scaffolding you'll keep coming back to. Made to be screenshotted.**
@@ -65,4 +67,4 @@ Four altitudes, *designed to stack* - not four competing options. Map a finding 
 
 ---
 
-_Full detail across the playbook. This card distills [Orientation](/orientation/), [the LLM attack surface](/context/prompt-injection/), [MCP](/protocol/mcp/), [agent identity](/protocol/agent-identity/), and [defense & tooling](/context/guardrails/). Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/); grab a command from the [tooling roster](/reference/tooling/) or a deliverable from [templates](/reference/templates/)._
+_Full detail across the playbook. This card distills [Start here - the basics](/orientation/), [the LLM attack surface](/context/prompt-injection/), [MCP](/protocol/mcp/), [agent identity](/protocol/agent-identity/), and [defense & tooling](/context/guardrails/). Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/); grab a command from [tools & commands](/reference/tooling/) or a deliverable from [templates](/reference/templates/)._
