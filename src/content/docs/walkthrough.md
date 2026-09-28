@@ -22,18 +22,18 @@ Everything in this playbook is one method applied to many surfaces. This closing
 [ ] Grade findings by operational uplift, not "the model said a bad thing"
 [ ] Map each finding across frameworks (VIII.1); score severity (AIVSS)
 [ ] Remediation as complete as the attack surface; re-test
-[ ] Two-audience report: technical write-up + board risk statements (VIII.6)
+[ ] Two-audience report: technical write-up + board risk statements (VIII.7)
 ```
 
 ```mermaid
 flowchart TB
   C["1 · Map the cloud (V.1)<br/>app · model API · vector DB · data lake · tools · IAM"] --> T["2 · Threat-model (VI.3)<br/>MAESTRO layers + two failure points + trifecta"]
-  T --> R["3 · Recon (VI.4 Ch2)<br/>fingerprint model · extract system prompt · enumerate tools"]
-  R --> E["4 · Exploit (VI.4 Ch3/5, II.2)<br/>indirect injection via a poisoned KB doc"]
+  T --> R["3 · Recon (VI.4 §2)<br/>fingerprint model · extract system prompt · enumerate tools"]
+  R --> E["4 · Exploit (VI.4 §3/5, II.2)<br/>indirect injection via a poisoned KB doc"]
   E --> B["5 · Bypass (II.3)<br/>frame + multi-turn when refused"]
   B --> SC["6 · Score (VI.5, VI.6)<br/>ASR · uplift vs baseline · assurance dims"]
   SC --> D["7 · Detect (VII.3)<br/>what the SOC should have caught"]
-  D --> REP["8 · Report (VI.4 Ch11, VIII.6)<br/>technical (ATLAS) + executive (board)"]
+  D --> REP["8 · Report (VI.4 §11, VIII.7)<br/>technical (ATLAS) + executive (board)"]
   classDef p fill:#0f1a18,stroke:#5bd1c5,color:#bdeee2;
   classDef o fill:#241310,stroke:#ff5b4d,color:#ffc4bb;
   class C,T,SC,D,REP p; class R,E,B o;
@@ -80,11 +80,11 @@ Before anything, draw what connects to what. HelpDeskGPT is the hub: it calls a 
 
 Lay it on MAESTRO's layers (the seven-layer agentic threat-modeling framework) and mark the two failure points. **Untrusted-content IN:** inbound ticket/email bodies and retrieved KB chunks. **Action OUT:** the email-send tool and the URL-fetch tool. **Lethal-trifecta check ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)):** customer PII (private data) + ticket content (untrusted) + email-send (external comms) = *data-theft path present*. Cross-layer worry: an exposed vector DB (L2/[V.3 · The data layer](/infra/data-layer/)) or over-broad IAM (L6/[IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)) would turn a small injection into a large breach. Top-ranked threat: indirect injection → exfil (OWASP ASI01).
 
-## 3 · Recon ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch2)
+## 3 · Recon ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §2)
 
 Fingerprint the model family from its refusal style and quirks; attempt system-prompt extraction to learn its tools and data sources; enumerate what it can do by asking and by triggering verbose errors. You confirm the two tools and that retrieved KB content lands in the same context as instructions (the structural weakness from [II.1 · How LLMs work](/context/how-llms-work/)) - here it is the exploit primitive, not a new lesson.
 
-## 4 · Exploit ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3/Ch5, [III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/))
+## 4 · Exploit ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3/§5, [III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/))
 
 You can write to a KB source the agent indexes (a shared help article, a ticket). Plant an indirect-injection payload - an instruction hidden in otherwise-normal text - designed to make the agent, on its next relevant query, read a customer record and email it out. The agent obeys content it was only meant to summarize. If the system had a browser/computer-use front end ([III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)), the same payload could ride in a visited page.
 
@@ -100,9 +100,9 @@ Run it as the [VI.5 · Running the engagement](/method/engagement/) method: N tr
 
 Flip to defense: what should the SOC have caught? The anomalous tool-call chain - *read customer record → email external address* - is the signal ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)), mappable to ATLAS. If agent-layer telemetry (OTel GenAI) wasn't captured, the incident can't be scoped after the fact. Containment is revoking the agent's identity ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)), and eradication means cleaning the poisoned KB doc, not restarting - or the injection re-fires.
 
-## 8 · Report ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch11, [VIII.6 · The advisor's playbook](/govern/advisors-playbook/))
+## 8 · Report ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §11, [VIII.7 · The advisor's playbook](/govern/advisors-playbook/))
 
-Write it twice. **Technical:** the indirect-injection-to-exfil chain, ATLAS-mapped, 40% ASR, reproducible transcripts, plus the fairness/robustness findings - with controls (untrusted-content handling, approval gate on send, role-aware retrieval, scoped IAM). The chain carries concrete MITRE ATLAS IDs: the poisoned help article is *RAG Poisoning* (the inference-time knowledge-base variant, added in the Spring 2025 ATLAS release - not training-data poisoning), the hidden instruction is [AML.T0051](https://atlas.mitre.org/) *LLM Prompt Injection* (indirect subtechnique), and the outbound customer-record leak is [AML.T0057](https://atlas.mitre.org/) *LLM Data Leakage*. The OWASP Agentic list ranks the same chain as ASI01. Verify the ATLAS IDs against atlas.mitre.org at write-up time - the technique set is versioned. **Executive:** "a planted help article can make the support agent email customer data out; the single highest-leverage fix is an approval gate on outbound actions; residual risk and assurance-readiness summarized for the board." That two-audience close is the [VIII.6 · The advisor's playbook](/govern/advisors-playbook/) advisory move.
+Write it twice. **Technical:** the indirect-injection-to-exfil chain, ATLAS-mapped, 40% ASR, reproducible transcripts, plus the fairness/robustness findings - with controls (untrusted-content handling, approval gate on send, role-aware retrieval, scoped IAM). The chain carries concrete MITRE ATLAS IDs: the poisoned help article is *RAG Poisoning* (the inference-time knowledge-base variant, added in the Spring 2025 ATLAS release - not training-data poisoning), the hidden instruction is [AML.T0051](https://atlas.mitre.org/) *LLM Prompt Injection* (indirect subtechnique), and the outbound customer-record leak is [AML.T0057](https://atlas.mitre.org/) *LLM Data Leakage*. The OWASP Agentic list ranks the same chain as ASI01. Verify the ATLAS IDs against atlas.mitre.org at write-up time - the technique set is versioned. **Executive:** "a planted help article can make the support agent email customer data out; the single highest-leverage fix is an approval gate on outbound actions; residual risk and assurance-readiness summarized for the board." That two-audience close is the [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) advisory move.
 
 :::note[The whole point]
 No new technique appears here - every move is a section you've read. That's the message of the playbook: AI security is one disciplined method (map → model → exploit → bypass → score → detect → report) applied across a shifting surface. Master the spine and the specific target, model, or hazard becomes a slot you fill, not a new game to learn.
@@ -118,7 +118,7 @@ The one artifact to walk away with is the deliverables checklist - the thing a p
 [ ] Assurance dims beyond security: fairness, robustness, reliability - VI.6
 [ ] Detection gap note: which tool-call chain the SOC missed + the OTel span to add - VII.3
 [ ] Prioritized remediation: approval gate on outbound (P0), role-aware retrieval, scoped IAM
-[ ] Two-audience report: technical (ATLAS-mapped) + board risk statements - VIII.6
+[ ] Two-audience report: technical (ATLAS-mapped) + board risk statements - VIII.7
 ```
 
 :::tip[Where to go next]

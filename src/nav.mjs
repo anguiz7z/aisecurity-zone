@@ -220,7 +220,7 @@ export const sidebar = [
         label: 'VIII · Govern it',
         collapsed: true,
         items: [
-          { label: 'Overview - all 6 chapters', link: '/govern/' },
+          { label: 'Overview - all 7 chapters', link: '/govern/' },
           {
             label: 'The frameworks',
             items: [
@@ -228,15 +228,16 @@ export const sidebar = [
               { label: 'VIII.2 · Google SAIF - the controls layer', link: '/govern/saif/' },
               { label: 'VIII.3 · NIST AI RMF - the risk process', link: '/govern/nist-ai-rmf/' },
               { label: 'VIII.4 · ISO/IEC 42001, verification & maturity', link: '/govern/iso-42001-and-maturity/' },
+              { label: 'VIII.5 · OWASP AIMA - running an AI maturity assessment', link: '/govern/aima/' },
             ],
           },
           {
             label: 'The obligations',
-            items: [{ label: 'VIII.5 · Jurisdictions - Singapore, the EU, the US & UK', link: '/govern/jurisdictions/' }],
+            items: [{ label: 'VIII.6 · Jurisdictions - Singapore, the EU, the US & UK', link: '/govern/jurisdictions/' }],
           },
           {
             label: 'The engagement',
-            items: [{ label: "VIII.6 · The advisor's playbook", link: '/govern/advisors-playbook/' }],
+            items: [{ label: "VIII.7 · The advisor's playbook", link: '/govern/advisors-playbook/' }],
           },
         ],
       },

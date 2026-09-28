@@ -171,7 +171,7 @@ The least technical feed has the best precision. Card and expense records show A
 | Retention and retire-by date | Turns discovery into a lifecycle instead of a snapshot |
 
 :::caution[Blocking without a substitute makes discovery harder]
-Block a popular tool without providing an approved equivalent and usage moves to personal devices and personal accounts, where none of the five feeds can see it. The block improves the dashboard and worsens the exposure. Pair every block with a sanctioned alternative and an in-line explanation, and measure sanctioned-versus-unsanctioned adoption rather than block counts ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+Block a popular tool without providing an approved equivalent and usage moves to personal devices and personal accounts, where none of the five feeds can see it. The block improves the dashboard and worsens the exposure. Pair every block with a sanctioned alternative and an in-line explanation, and measure sanctioned-versus-unsanctioned adoption rather than block counts ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 :::
 
 :::tip[For the organization]

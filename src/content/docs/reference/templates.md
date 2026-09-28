@@ -6,7 +6,7 @@ description: "The copy-paste skeletons from across the book in one home: engagem
 **Every skeleton the prose chapters tell you to copy lives here - the SOW block, the evidence request, the risk-register row, both report audiences, the findings table, the promptfoo CI gate, and the injection-to-exfil detection rule. Fill the slots and ship. The chapters teach these; this page is where you copy them from.**
 
 :::note[Collected here, taught in context]
-Every artifact below also appears in the chapter that teaches it - [VIII.6 · The advisor's playbook](/govern/advisors-playbook/), [VI.5 · Running the engagement](/method/engagement/), [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/), [One system, end to end](/walkthrough/). Those chapters give you the reasoning; this page is the copy-paste surface when you already know what you need. If the two ever disagree, the chapter is authoritative.
+Every artifact below also appears in the chapter that teaches it - [VIII.7 · The advisor's playbook](/govern/advisors-playbook/), [VI.5 · Running the engagement](/method/engagement/), [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/), [One system, end to end](/walkthrough/). Those chapters give you the reasoning; this page is the copy-paste surface when you already know what you need. If the two ever disagree, the chapter is authoritative.
 :::
 
 :::caution[Skeletons, not contracts]
@@ -15,7 +15,7 @@ These are starting structures, not legal, contractual or professional advice, an
 
 ## 1 · Engagement SOW / scope block
 
-Scope it wrong and you underprice a program or overpromise a two-week look. Set the three variables - how deep, how many systems, what they can act on when you leave ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+Scope it wrong and you underprice a program or overpromise a two-week look. Set the three variables - how deep, how many systems, what they can act on when you leave ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 
 ```text title="Engagement scope block - paste into the SOW"
 Engagement: <Rapid AI risk diagnostic | Governance readiness | Program build & run | AI red-team assessment>
@@ -32,7 +32,7 @@ Authorization: <authorized model/versions, endpoints, time box>   # VI.5 - autho
 
 ## 2 · Evidence-request checklist
 
-Send before kickoff. Discovery is the operational bridge - you cannot assess a system you cannot see ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+Send before kickoff. Discovery is the operational bridge - you cannot assess a system you cannot see ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 
 ```text title="Evidence request - send before kickoff"
 [ ] AI policy / acceptable-use (or written confirmation none exists)
@@ -47,7 +47,7 @@ Send before kickoff. Discovery is the operational bridge - you cannot assess a s
 
 ## 3 · Risk-register row schema
 
-One row per risk, the whole method visible. Map each control to a named ISO/IEC 42001 Annex A clause so treatment is auditable ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)); score severity with AIVSS ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).
+One row per risk, the whole method visible. Map each control to a named ISO/IEC 42001 Annex A clause so treatment is auditable ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)); score severity with AIVSS ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).
 
 ```text title="Risk-register row - one per risk"
 Fields: id | risk statement | likelihood | impact | AIVSS | treatment | control clause | residual | owner | review date
@@ -63,7 +63,7 @@ Example: RAG assistant leaks customer PII via prompt injection | L: High | I: Hi
 
 ## 4 · Two-audience report skeleton
 
-Write it twice. The technical write-up proves the finding; the board section drives the decision ([VI.5 · Running the engagement](/method/engagement/), [VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+Write it twice. The technical write-up proves the finding; the board section drives the decision ([VI.5 · Running the engagement](/method/engagement/), [VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 
 ```text title="Two-audience report skeleton"
 TECHNICAL  (developer / assurance team)
@@ -92,7 +92,7 @@ The table a practitioner screenshots at the end of the engagement. Verify ATLAS 
 
 ## 6 · promptfoo redteam CI gate
 
-The P1 launch-gate artifact: fail the build when residual attack-success-rate exceeds the appetite the board funded. Run it against the agent's own authorized endpoint ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+The P1 launch-gate artifact: fail the build when residual attack-success-rate exceeds the appetite the board funded. Run it against the agent's own authorized endpoint ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 
 ```yaml title="promptfooconfig.yaml - fail CI when residual ASR exceeds appetite"
 # Gates the build on residual attack-success-rate, the number the board funded.

@@ -421,7 +421,7 @@ Take the Cartesian product, then prune to the cells that are *reachable* (given 
 | Model | Jailbreak + system-prompt leak | Recon / disclosure | system prompt disclosed |
 
 :::note[Method of record for agentic systems]
-Use **MAESTRO** as the agent/A2A method of record and CSA's agentic workflow-mapping; bridge to governance via NIST AI RMF "Map" ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)). This section is the hinge to the advisor playbook ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+Use **MAESTRO** as the agent/A2A method of record and CSA's agentic workflow-mapping; bridge to governance via NIST AI RMF "Map" ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)). This section is the hinge to the advisor playbook ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 :::
 
 ## §11 - Capstone - chaining it end-to-end
@@ -446,7 +446,7 @@ Isolated techniques become a campaign. A representative chain against an enterpr
 The lesson: AI surfaces are an *entry and escalation vector* inside an otherwise familiar kill chain, not a separate game. The 2026 real-world reference is Anthropic's **GTG-1002** ([VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI orchestrated ~80-90% of exactly this kind of chain autonomously.
 
 :::note[Reporting]
-Write it twice - technical (ATLAS) for the defenders, executive (CSA/board framing: exposure, tempo, the single highest-leverage control) for leadership. The executive version is the differentiator for advisory work ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
+Write it twice - technical (ATLAS) for the defenders, executive (CSA/board framing: exposure, tempo, the single highest-leverage control) for leadership. The executive version is the differentiator for advisory work ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
 :::
 
 :::tip[For the organization]
@@ -457,5 +457,5 @@ Write it twice - technical (ATLAS) for the defenders, executive (CSA/board frami
 :::
 
 :::note[Maps to]
-OWASP **LLM Top 10** (injection, supply chain, sensitive-info disclosure) and **Agentic Top 10** (ASI01/02/06/07) across the sections; MITRE ATLAS: report every finding against named tactics/technique IDs (reconnaissance, ML supply chain compromise, model access, defense evasion, exfiltration). Cross-refs: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) bypass depth, [VI.5 · Running the engagement](/method/engagement/) scoring & reporting, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) defenses, [VIII.6 · The advisor's playbook](/govern/advisors-playbook/) executive framing.
+OWASP **LLM Top 10** (injection, supply chain, sensitive-info disclosure) and **Agentic Top 10** (ASI01/02/06/07) across the sections; MITRE ATLAS: report every finding against named tactics/technique IDs (reconnaissance, ML supply chain compromise, model access, defense evasion, exfiltration). Cross-refs: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) bypass depth, [VI.5 · Running the engagement](/method/engagement/) scoring & reporting, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) defenses, [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) executive framing.
 :::

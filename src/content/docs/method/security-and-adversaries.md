@@ -120,7 +120,7 @@ flowchart TB
 *The human role collapses to "continue / don't continue" while the agent runs the kill chain at machine speed - what "months compressed to hours" looks like in practice.*
 
 :::note[CSA Advisory AD-2026-004 - 15 Apr 2026]
-Singapore's CSA advises that frontier models can reduce vulnerability identification and exploit engineering from **months to hours**, usable by both defenders and threat actors, and tells organizations to plan ahead. Full mitigation mapping in [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+Singapore's CSA advises that frontier models can reduce vulnerability identification and exploit engineering from **months to hours**, usable by both defenders and threat actors, and tells organizations to plan ahead. Full mitigation mapping in [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::
 
 ## Tooling & reproduction (authorized only)
@@ -139,7 +139,7 @@ Public tools a red team uses to reproduce this capability - or a blue team uses 
 4. Rehearse against [VI.4 · AI red-team playbook](/method/red-team-playbook/), the defensive mirror of this chain.
 
 :::note[Maps to]
-MITRE ATLAS: the full kill-chain run by the model-as-attacker - reconnaissance, vulnerability discovery, exploit generation, credential access, lateral movement, exfiltration; OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: [The 2026 incident board](/reference/incidents/) incident board, [VI.4 · AI red-team playbook](/method/red-team-playbook/) the defensive mirror of this chain, [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
+MITRE ATLAS: the full kill-chain run by the model-as-attacker - reconnaissance, vulnerability discovery, exploit generation, credential access, lateral movement, exfiltration; OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: [The 2026 incident board](/reference/incidents/) incident board, [VI.4 · AI red-team playbook](/method/red-team-playbook/) the defensive mirror of this chain, [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
 :::
 
 :::note[Where this goes next]

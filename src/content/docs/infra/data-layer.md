@@ -98,7 +98,7 @@ Enforce this server-side in the retrieval service: the LLM must never be trusted
 
 ## Data lakes, warehouses & cloud connections
 
-Lakes and warehouses feed both training and RAG, and the dominant risk is **over-broad access**. When an agent or ingestion pipeline connects to a lake with broad cloud credentials, an injection or a confused-deputy ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) turns that standing access into exfiltration - the agent's data reach *is* its blast radius. Scope cloud IAM tightly, issue short-lived least-privilege credentials per data source, and mask or redact PII *before* ingestion, not after retrieval. This is the same control surface as [I.5 · The model artifact & its supply chain](/model/supply-chain/) (cloud misconfig) and [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) (CSA AD-2026-004: cloud config, least privilege).
+Lakes and warehouses feed both training and RAG, and the dominant risk is **over-broad access**. When an agent or ingestion pipeline connects to a lake with broad cloud credentials, an injection or a confused-deputy ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) turns that standing access into exfiltration - the agent's data reach *is* its blast radius. Scope cloud IAM tightly, issue short-lived least-privilege credentials per data source, and mask or redact PII *before* ingestion, not after retrieval. This is the same control surface as [I.5 · The model artifact & its supply chain](/model/supply-chain/) (cloud misconfig) and [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) (CSA AD-2026-004: cloud config, least privilege).
 
 ## Ingestion is the poisoning door
 
