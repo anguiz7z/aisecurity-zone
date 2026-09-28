@@ -11,6 +11,7 @@ Singapore runs a secure-by-design, risk-based, largely voluntary regime, deliber
 - "Voluntary" does not mean optional: Singapore's guidance is voluntary, yet organizations stay legally accountable for their agents' actions, and EU AI Act high-risk duties are binding.
 - Build once and map outward is how the regime fits together - CSA owns security, IMDA/PDPC own governance, MAS owns financial-sector expectations, and all of them reference ATLAS, OWASP, NIST, and ISO.
 - For an agentic deployment, the move that matters is assessing against the IMDA MGF for Agentic AI's four dimensions, then building EU-facing systems to the stricter EU high-risk bar where it applies.
+- Financial institutions carry the one hard requirement: since 1 July 2026, MAS has required key FIs to run AI-assisted red teaming on critical internet-facing systems, while its AI risk-management guidelines are still in consultation.
 :::
 
 ```mermaid
@@ -96,6 +97,30 @@ The throughline ("define boundaries → bound impact → keep a human accountabl
 Related Singapore work to know: CSA's earlier "Securing Agentic AI" discussion paper, and the global-first **AI Agents Sandbox** that CSA, GovTech and IMDA launched with Google (Aug 2025) to study computer-use agents in real settings - its 20 May 2026 findings push risk-tiered action approval (pre-approval for high-risk/irreversible actions, post-hoc review for reversible ones) and distributing safeguards across platform, organization, and end-user. The MGF is the most directly relevant instrument here: it's the agentic-specific governance an accredited tester will be expected to assess against, it pairs naturally with Project Moonshot and AI Verify for the technical testing ([VI.5 · Running the engagement](/method/engagement/), [VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/)), and it continues to take case-study submissions. Two adjacent 2026 developments to track: PM Lawrence Wong's Feb 2026 Budget announcement of a **National AI Council** and national AI Missions, and MAS's AI risk-management guidelines for financial institutions (which already name agentic AI).
 :::
 
+## Beyond CSA and IMDA: MAS, PDPC and accredited testing
+
+The instruments above apply across sectors. Three more bodies now set expectations that an assessment in Singapore has to account for, and only one of them has made anything mandatory.
+
+**Financial institutions (MAS).** The hard requirement is on the security side. Since 1 July 2026, MAS has required key FIs to run AI-assisted red teaming on critical internet-facing systems, using advanced models to find the attack paths that could let criminals disrupt critical services or reach sensitive customer data ([MAS, 28 Jul 2026](https://www.mas.gov.sg/news/speeches/2026/md-remarks-for-mas-ar-2025-2026)). The method is [VI.4 · AI red-team playbook](/method/red-team-playbook/), aimed at the institution's own perimeter. Around it:
+
+- **Governance is still guidance.** MAS's Guidelines on AI Risk Management were still at consultation stage in September 2026 ([MAS, 11 Sep 2026](https://www.mas.gov.sg/news/speeches/2026/building-the-financial-system-of-the-future---trusted-connected-and-resilient-by-md-for-gff-2026)). Until they are final, the working reference is the risk-management toolkit from Project MindForge ([MAS, 20 Mar 2026](https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-ai-risk-management-toolkit-for-the-financial-sector)), which MAS says the guidelines will work in tandem with.
+- **Runtime safeguards for agents.** SAFR (Safeguards for Agentic Finance at Runtime) is an industry white paper developed under MAS's BuildFin.ai programme ([MAS, 3 Jul 2026](https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-safeguards-for-ai-agents-in-finance)). It sets out establishing an agent's identity and authority, evaluating its actions against controls before execution, and keeping a clear audit record: the pattern in [III.5 · Consent & containment](/loop/consent-and-containment/). It is a proposal, not a requirement.
+- **A sector taskforce.** MAS and the Association of Banks in Singapore set up the AI-Driven Cyber and Technology Risk Taskforce (ACT) in response to the cyber risks of frontier models ([MAS, 28 Jul 2026](https://www.mas.gov.sg/news/media-releases/2026/mas-and-abs-establish-taskforce-to-strengthen-cyber-and-technology-resilience)).
+
+**Personal data (PDPC).** PDPC issued its Advisory Guidelines on Use of Personal Data in Generative AI on 20 July 2026 ([PDPC](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai)). They are advisory and not legally binding, but they are how PDPC reads the PDPA for generative AI, and three parts land on security and assurance work:
+
+- **Roles.** Duties are assigned to Model Providers, System Providers and System Deployers, with dataset suppliers alongside. Place every party in the system in one of these roles before you assign findings.
+- **Security.** System Providers acting as data intermediaries are expected to periodically review whether they need more security for risks such as prompt injection, which PDPC notes is made worse by unclear boundaries between control and user data planes. Evidence from injection testing ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) is how that review shows up in an assessment.
+- **Training data.** Before relying on the Publicly Available Exception for data behind a digital barrier, such as a paywall or a registration wall, an organization must assess that the data really is public, and a borderline call has to be written up in a DPIA or other record that PDPC can ask to see. Using user data for large-scale training or fine-tuning needs an AI-specific notification; a general notice is not enough.
+
+**Accredited testing (AI Verify Foundation).** The AI Tester Accreditation Programme is expected to open in 3Q 2026 ([AI Verify Foundation](https://aiverifyfoundation.sg/ai-assurance/tester-accreditation/)). It accredits third-party testing firms, checking their technical competence against guidance such as IMDA's Starter Kit for testing LLM-based applications, for 12 months at a time. It is explicitly not a guarantee or certification that a tested system is safe: it tells a buyer that the tester is competent within a documented scope.
+
+**Also new in 2026:**
+
+- IMDA's discussion paper [Legal Responsibility for AI Agents](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/agents-legal-responsibility.pdf) (May 2026) reports that most of a working group of more than 20 lawyers considered that many agent-caused harms could be handled through contract and the tort of negligence, though the law may need adapting. It flags hard practical problems for claimants and the open question of who bears losses nobody could foresee. The practical move: tighten the liability terms in agent-vendor contracts, and keep the action logs that would show what an agent did.
+- CSA and IMDA issued a [joint advisory](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-008/) on the safe and secure use of generative AI tools by individuals (28 Jul 2026), a usable baseline for staff awareness training.
+- Singapore has not mandated labels for AI-generated content. Asked about rules like the EU AI Act's Article 50, MDDI pointed to IMDA's two Codes of Practice for Online Safety for designated services, and said it will track watermarking and provenance standards and "assess if they should be mandated" ([MDDI, 5 Aug 2026](https://www.mddi.gov.sg/newsroom/mddi-s-response-to-pq-on-mandatory-labelling-for-ai-generated-and-digitally-manipulated-content-to-align-with-code-of-practice-for-online-safety-and-genai-transparency-guidelines/)).
+
 ## EU AI Act - the structure, not just the timeline
 
 The Act stacks two independent axes: **who you are in the value chain** (which decides *what* you owe) and **which risk tier your system sits in** (which decides *how much*).
@@ -151,5 +176,7 @@ Base text: **Regulation (EU) 2024/1689** (the AI Act). Amending text: **Regulati
 :::tip[For the organization (Singapore)]
 - Adopt CSA Guidelines + Companion Guide as baseline; use the Agentic Addendum's workflow-mapping for any autonomous system.
 - Treat AD-2026-004 as a board-level tempo mandate: tighten patch SLAs, enforce MFA + least privilege now, add machine-speed anomaly detection.
-- EU markets → gap-assess EU AI Act high-risk early; financial institution → align to MAS explicitly.
+- EU markets → gap-assess EU AI Act high-risk early.
+- Financial institution → for key FIs, AI-assisted red teaming of critical internet-facing systems has been required since 1 Jul 2026; use the MindForge toolkit until MAS's AI risk-management guidelines are final.
+- Personal data in generative AI → follow PDPC's July 2026 guidelines: document scraping decisions for data behind digital barriers, and give AI-specific notice before training on user data.
 :::
