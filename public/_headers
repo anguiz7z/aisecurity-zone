@@ -1,0 +1,15 @@
+# Security headers for every static response (Cloudflare Workers static assets
+# reads this file from the assets root, the same way it reads _redirects).
+#
+# Deliberately NOT set here:
+# - a script-src / style-src CSP: Starlight, Pagefind and Mermaid use inline
+#   scripts and styles, so a strict CSP needs its own tested pass;
+# - Strict-Transport-Security: browsers cache it for max-age, so it is an
+#   owner decision (Cloudflare dashboard or one line here).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Cross-Origin-Opener-Policy: same-origin

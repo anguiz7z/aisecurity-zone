@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { CHAPTERS } from '../src/nav.mjs';
+import { slug as githubSlug } from 'github-slugger';
 
 const ROOT = 'src/content/docs';
 const GENERATED = path.join(ROOT, 'reference', 'by-id.md');
@@ -21,8 +22,10 @@ const walk = (d, o = []) => {
 };
 const slugOf = (f) =>
   path.relative(ROOT, f).replace(/\\/g, '/').replace(/\.mdx?$/, '').replace(/(^|\/)index$/, '');
-const anchor = (s) =>
-  s.toLowerCase().replace(/[`*_]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Starlight slugs headings with github-slugger, which keeps every hyphen and
+// space ("A - B" becomes "a---b"). A home-made slug that collapsed them sent
+// ten by-id links to an OWASP MCP Top 10 anchor that did not exist.
+const anchor = (s) => githubSlug(s.replace(/[`*]/g, ''));
 
 const FAMILIES = [
   { key: 'llm', label: 'OWASP Top 10 for LLM Applications', re: /\b(?:LLM0[1-9]|LLM10)\b/g },
@@ -119,7 +122,6 @@ for (const f of files) {
 const HARDCODED_NAMES = {
   'AML.T0051.000': 'LLM Prompt Injection: direct',
   'AML.T0051.001': 'LLM Prompt Injection: indirect',
-  'AML.T0054.001': 'LLM Jailbreak: multi-turn',
   'AML.T0080': 'AI Agent Context Poisoning',
   'AML.T0129': 'Triggers in Multimodal Inputs',
 };

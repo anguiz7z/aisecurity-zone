@@ -21,7 +21,7 @@ description: "Threat taxonomies, control frameworks, governance systems, and cer
 | **IBM** (securing GenAI) | Controls | Secure data/model/usage/infra; CoSAI co-chair |
 | **ISO/IEC 42001** (+27001) | Certifiable standard | Auditable AI management system; procurement |
 
-The two most-asked-about frameworks now have full working maps of their own: **[Google SAIF (IV.2)](/govern/saif/)** for the controls layer, and **[NIST AI RMF (IV.3)](/govern/nist-ai-rmf/)** for the risk process. SAIF's six elements and four-component risk map (Data, Infrastructure, Model, Application) were donated to the **Coalition for Secure AI** under OASIS in Sep 2025 as the CoSAI Risk Map (40+ members incl. Anthropic, IBM, Google, Microsoft, OpenAI, NVIDIA). **Shortcut:** threat-model with ATLAS+OWASP, control with SAIF/CoSAI or IBM, govern with NIST AI RMF or ISO 42001 - crosswalk once.
+The two most-asked-about frameworks now have full working maps of their own: **[Google SAIF (VIII.2)](/govern/saif/)** for the controls layer, and **[NIST AI RMF (VIII.3)](/govern/nist-ai-rmf/)** for the risk process. SAIF's six elements and four-component risk map (Data, Infrastructure, Model, Application) were donated to the **Coalition for Secure AI** under OASIS in Sep 2025 as the CoSAI Risk Map (40+ members incl. Anthropic, IBM, Google, Microsoft, OpenAI, NVIDIA). **Shortcut:** threat-model with ATLAS+OWASP, control with SAIF/CoSAI or IBM, govern with NIST AI RMF or ISO 42001 - crosswalk once.
 
 ## How the frameworks stack (four altitudes, not four competitors)
 
