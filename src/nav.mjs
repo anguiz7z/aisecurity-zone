@@ -5,7 +5,7 @@
 //
 // Organised by SYSTEM LAYER, not by offense/defense. Five layers (the model, the
 // context window, the agent loop, the protocol layer, the infrastructure) then
-// three things you do with them (the method, the program, governance). Each layer
+// three things you do with them (assessment, program, governance). Each layer
 // repeats the same three groups, so the attack and the control for one layer sit
 // together instead of in different halves of the book. That is what fixed the old
 // asymmetry where Offense had 22 chapters and Defense had 3: the defensive
@@ -166,7 +166,7 @@ export const sidebar = [
     collapsed: false,
     items: [
       {
-        label: 'VI · The method',
+        label: 'VI · The Security Assessment',
         collapsed: true,
         items: [
           { label: 'Overview - all 6 chapters', link: '/method/' },
@@ -192,7 +192,7 @@ export const sidebar = [
         ],
       },
       {
-        label: 'VII · The program',
+        label: 'VII · The Security Program',
         collapsed: true,
         items: [
           { label: 'Overview - all 5 chapters', link: '/program/' },
@@ -217,7 +217,7 @@ export const sidebar = [
         ],
       },
       {
-        label: 'VIII · Govern it',
+        label: 'VIII · The Security Governance',
         collapsed: true,
         items: [
           { label: 'Overview - all 7 chapters', link: '/govern/' },

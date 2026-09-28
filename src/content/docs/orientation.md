@@ -5,7 +5,7 @@ description: "Read it as a path: one architecture, three protocol layers, and th
 
 **This playbook is one path through AI security - read in order, it takes you from how a model works to how to defend and advise on one.**
 
-Read it as a path. The book is organized by system layer, and each layer is covered the same three ways - how it works, how it's attacked, how you defend it - so the attack and its control sit on the same shelf instead of in different halves of the book. Parts I to V walk the stack from the model outward to the infrastructure; Parts VI to VIII turn that into method, program, and governance. Use the [glossary](/reference/glossary/) and [reference library](/reference/reference-library/) as lookups once you've been through once.
+Read it as a path. The book is organized by system layer, and each layer is covered the same three ways - how it works, how it's attacked, how you defend it - so the attack and its control sit on the same shelf instead of in different halves of the book. Parts I to V walk the stack from the model outward to the infrastructure; Parts VI to VIII turn that into practice: the security assessment, the security program, and security governance. Use the [glossary](/reference/glossary/) and [reference library](/reference/reference-library/) as lookups once you've been through once.
 
 Hold one architecture in your head, because nearly every vulnerability here is a **trust-boundary error** - data from one zone treated as instructions in another. The agentic stack is three layers: the **model API** (the reasoning endpoint that can call functions), **MCP** (the agent's vertical reach into tools and data), and **A2A** (horizontal collaboration between agents).
 

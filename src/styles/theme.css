@@ -354,6 +354,10 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
   border-radius: 5px; padding: .12rem .45rem;
 }
 .pb-chapno__f + .pb-chapno__f::before { content: '· '; color: var(--sl-color-gray-4); }
+/* Keeps the longest chip, "VIII · The Security Governance · overview", on one
+   line on a 360px phone; at .12em it overran by 3px. After the base rule, which
+   would otherwise win. */
+@media (max-width: 50rem) { .pb-chapno { letter-spacing: .1em; } }
 .pb-chapno__f a { color: inherit; text-decoration: none; }
 .pb-chapno__f a:hover, .pb-chapno__f a:focus-visible { color: var(--sl-color-text-accent); text-decoration: underline; text-underline-offset: 2px; }
 
