@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The book is organized by system layer (the model, the context window, the agent loop, the protocol layer, the infrastructure), then by what you do with each layer (the method, the program, governance) - see `src/nav.mjs` for the current map. A new chapter needs an agreed home before it's worth writing.
+        The book is organized by system layer (the model, the context window, the agent loop, the protocol layer, the infrastructure), then by what you do with each layer (assessment, program, governance) - see `src/nav.mjs` for the current map. A new chapter needs an agreed home before it's worth writing.
   - type: input
     id: title
     attributes:

@@ -30,7 +30,7 @@ changed made the derived state inconsistent.
 1. **Read [`src/content/docs/reference/about.md`](src/content/docs/reference/about.md)** for the book's organizing idea and house style.
 2. **Find the right chapter.** The book is organized by system layer (the model,
    the context window, the agent loop, the protocol layer, the infrastructure),
-   then by what you do with that layer (the method, the program, governance) -
+   then by what you do with that layer (assessment, program, governance) -
    see [`src/nav.mjs`](src/nav.mjs) for the full map. If you are not sure where
    something belongs, open an issue and ask before writing 2,000 words in the
    wrong place.

@@ -32,7 +32,7 @@ Before modeling a specific system ([VI.3 · Threat modeling for AI systems](/met
 - **Capability** - can they only send inputs, plant content the system will *ingest*, tamper with *training data*, or supply a *model/dependency*?
 - **Knowledge / access** - **black-box** (query only - the common case for a hosted model) vs **white-box** (weights and gradients - an open-weight model or an insider). More access buys stronger, more reliable attacks.
 
-Name those three and the attack *class* follows: **evasion** and **prompt injection** at inference, **poisoning** and **backdoors** at training, and **extraction / model inversion / membership inference** against privacy. Part II is these classes in depth - this is the vocabulary they assume.
+Name those three and the attack *class* follows: **evasion** and **prompt injection** at inference, **poisoning** and **backdoors** at training, and **extraction / model inversion / membership inference** against privacy. Parts I and II are these classes in depth - this is the vocabulary they assume.
 :::
 
 :::tip[For the organization]

@@ -27,6 +27,11 @@ const overview = meta?.part
   : undefined;
 const partHref = overview && overview.slug !== Astro.props.slug ? overview.link : null;
 const partText = meta?.partLabel ? `${meta.part} · ${meta.partLabel}` : 'Reference';
+// On a chapter the id already says which Part it is in, so the chip shows the
+// Part's name alone. "VIII.5 · VIII · The Security Governance · govern" pushed
+// the kind onto a second line on a 375px phone. The search facet keeps the full
+// label, so a chapter and its overview page share one filter value.
+const partShown = meta?.num && meta?.partLabel ? meta.partLabel : partText;
 ---
 
 {
@@ -39,8 +44,8 @@ const partText = meta?.partLabel ? `${meta.part} · ${meta.partLabel}` : 'Refere
               {meta.num}
             </span>
           )}
-          <span class="pb-chapno__f" data-pagefind-filter="Part">
-            {partHref ? <a href={partHref}>{partText}</a> : partText}
+          <span class="pb-chapno__f" data-pagefind-filter={`Part:${partText}`}>
+            {partHref ? <a href={partHref}>{partShown}</a> : partShown}
           </span>
           {/* Reference pages would otherwise read "REFERENCE · REFERENCE" - the
               part and the kind are the same fact there. */}
