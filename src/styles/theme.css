@@ -109,7 +109,7 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
   .sl-markdown-content pre.mermaid[data-mermaid] + p:has(> em:only-child) { font-size: 0.8rem; }
 }
 
-/* ================= Landing page (splash) =================
+/* ================= Landing page =================
    Structure, not rebrand: same warm near-black, same amber. What changed is
    the order and the density - the first screen
    now carries a usable artifact instead of a book cover, and routing is by job.
@@ -119,21 +119,22 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
 :root, :root[data-theme='dark'] { --pb-edge: var(--sl-color-gray-4); --pb-badge-fg: var(--sl-color-accent); }
 :root[data-theme='light'] { --pb-edge: var(--sl-color-gray-3); --pb-badge-fg: var(--sl-color-accent-high); }
 
-/* Starlight's splash template still renders an empty title panel above the hero:
-   48px of nothing at the top of the most valuable screen on the site. */
+/* PageTitle renders nothing on the home page (the hero carries the H1), which
+   would leave an empty title panel above the hero. Drop it. */
 main:has(.pb-hero) > .content-panel:first-of-type { display: none; }
 main:has(.pb-hero) > .content-panel { border-top: 0; }
 
-.pb-hero { text-align: center; max-width: 52rem; margin: 0 auto; padding: 0.25rem 0 0; }
+/* Left-aligned, like every other page in the column beside the sidebar. */
+.pb-hero { padding: 0.25rem 0 0; }
 .pb-hero__eyebrow { font-family: var(--sl-font-mono); font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sl-color-gray-3); margin: 0; }
-.pb-hero__title { font-family: var(--sl-font); font-weight: 600; font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.05; letter-spacing: -0.022em; margin: 0.45rem 0 0; color: var(--sl-color-white); }
+.pb-hero__title { font-family: var(--sl-font); font-weight: 600; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; letter-spacing: -0.022em; margin: 0.45rem 0 0; color: var(--sl-color-white); }
 .pb-accent { color: var(--sl-color-text-accent); }
-.pb-hero__tagline { font-size: clamp(1rem, 1.9vw, 1.2rem); color: var(--sl-color-gray-2); max-width: 40rem; margin: 0.7rem auto 0; line-height: 1.5; }
+.pb-hero__tagline { font-size: clamp(1rem, 1.9vw, 1.2rem); color: var(--sl-color-gray-2); max-width: 40rem; margin: 0.6rem 0 0; line-height: 1.5; }
 
 /* Search is the primary action on a lookup system - not "start reading". */
 .pb-search {
   display: flex; align-items: center; gap: 0.6rem; width: 100%; max-width: 34rem;
-  margin: 1.4rem auto 0; padding: 0.7rem 0.9rem; min-height: 48px;
+  margin: 1.2rem 0 0; padding: 0.7rem 0.9rem; min-height: 48px;
   background: var(--sl-color-gray-6); border: 1px solid var(--pb-edge);
   border-radius: 12px; cursor: pointer; text-align: left; color: var(--sl-color-gray-3);
   transition: border-color 0.15s, color 0.15s;
@@ -147,7 +148,7 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
 @media (max-width: 50rem) { .pb-search__kbd { display: none; } }
 
 /* Credibility as generated facts, not adjectives. */
-.pb-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem 0.9rem; margin: 0.9rem 0 0; font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
+.pb-stats { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.35rem 0.9rem; margin: 0.9rem 0 0; font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
 .pb-stats span { display: inline-flex; align-items: center; }
 .pb-stats span + span::before { content: '·'; margin-right: 0.9rem; color: var(--sl-color-gray-4); }
 .pb-stats a { color: var(--sl-color-gray-2); text-decoration: underline; text-underline-offset: 2px; }
@@ -170,43 +171,25 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
 .pb-leg__fix span { display: block; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-badge-fg); }
 
 /* Route by intent: three doors, the same three Orientation uses, each opening
-   onto the specific jobs behind it. Three choices before eight. */
-.pb-doors { display: grid; gap: 0.7rem; grid-template-columns: 1fr; }
-@media (min-width: 50rem) { .pb-doors { grid-template-columns: repeat(3, 1fr); gap: 0.8rem; } }
+   onto the specific jobs behind it. Stacked, because the home page now shares
+   the row with the sidebar; each door's jobs sit in two columns when there is
+   room, so a door reads as one short block rather than a tall narrow card. */
+.pb-doors { display: grid; gap: 0.7rem; }
 .pb-door {
-  display: flex; flex-direction: column; padding: 0.9rem 0.95rem 0.35rem;
+  padding: 0.85rem 1rem 0.35rem;
   background: var(--sl-color-gray-6); border: 1px solid var(--pb-edge);
-  border-top: 3px solid var(--sl-color-accent); border-radius: 10px;
+  border-left: 3px solid var(--sl-color-accent); border-radius: 10px;
+  scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem);
 }
-.pb-door__title { font-family: var(--sl-font); font-size: 1.15rem; font-weight: 600; line-height: 1.25; color: var(--sl-color-white); margin: 0; }
-.pb-door__purpose { font-size: 0.9rem; line-height: 1.45; color: var(--sl-color-gray-2); margin: 0.3rem 0 0.75rem; }
-/* margin-top:auto pins each list to the card bottom, so the three lists align. */
-.pb-door__links { list-style: none; margin: auto 0 0; padding: 0; border-top: 1px solid var(--sl-color-hairline-light); }
-.pb-door__links li + li { border-top: 1px solid var(--sl-color-hairline-light); }
-.pb-door__links a { display: grid; grid-template-columns: 3.3rem 1fr; gap: 0.55rem; align-items: baseline; padding: 0.55rem 0; text-decoration: none; }
+.pb-door__title { font-family: var(--sl-font); font-size: 1.1rem; font-weight: 600; line-height: 1.25; color: var(--sl-color-white); margin: 0; }
+.pb-door__purpose { font-size: 0.9rem; line-height: 1.45; color: var(--sl-color-gray-2); margin: 0.2rem 0 0.6rem; }
+.pb-door__links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 1.5rem; }
+@media (min-width: 40rem) { .pb-door__links { grid-template-columns: 1fr 1fr; } }
+.pb-door__links li { border-top: 1px solid var(--sl-color-hairline-light); }
+.pb-door__links a { display: grid; grid-template-columns: 3.3rem 1fr; gap: 0.55rem; align-items: baseline; padding: 0.5rem 0; text-decoration: none; }
 .pb-door__ref { font-family: var(--sl-font-mono); font-size: 0.7rem; font-weight: 600; color: var(--pb-badge-fg); }
 .pb-door__job { font-size: 0.92rem; line-height: 1.35; color: var(--sl-color-gray-1); }
 .pb-door__links a:hover .pb-door__job, .pb-door__links a:focus-visible .pb-door__job { color: var(--sl-color-text-accent); }
-/* Land a jumped-to door below the sticky header, not under it. */
-.pb-door { scroll-margin-top: calc(var(--sl-nav-height, 3.5rem) + 1rem); }
-
-/* Phones only: the doors sit ~2 screens down under the triage cards, so the hero
-   carries a one-tap jump to each. Hidden on wider screens, where the doors
-   already start at the fold. */
-.pb-intents { display: none; }
-@media (max-width: 50rem) {
-  .pb-intents { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 1rem 0 0; }
-  .pb-intents a {
-    padding: .45rem .8rem; border: 1px solid var(--pb-edge); border-radius: 999px;
-    background: var(--sl-color-gray-6); color: var(--sl-color-white);
-    font-size: .88rem; font-weight: 600; text-decoration: none;
-  }
-  .pb-intents a:hover, .pb-intents a:focus-visible { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
-}
-
-/* The two halves of the book, labelled the way the sidebar labels them. */
-.pb-subhead { font-family: var(--sl-font-mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pb-badge-fg); margin: 1.1rem 0 0.45rem; }
-.pb-subhead:first-of-type { margin-top: 0.2rem; }
 
 /* The book's own structure - kept, but compressed to a map instead of eating two screens. */
 .pb-parts { list-style: none; margin: 0; padding: 0; border: 1px solid var(--sl-color-hairline); border-radius: 10px; overflow: hidden; }
@@ -227,8 +210,8 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
 .pb-fresh a { color: var(--sl-color-text-accent); text-decoration: none; }
 .pb-fresh a:hover { text-decoration: underline; }
 .pb-fresh__dot { width: 7px; height: 7px; border-radius: 50%; background: #5bd1c5; flex: none; }
-/* In the hero it sits under the stat strip, so it centres with it. */
-.pb-hero .pb-fresh { justify-content: center; margin-top: 0.55rem; }
+/* In the hero it sits directly under the stat strip. */
+.pb-hero .pb-fresh { margin-top: 0.55rem; }
 :root[data-theme='light'] .pb-fresh__dot { background: #0d857c; }
 
 /* Kept for reuse; the ghost border was ~1.1:1 against the canvas - now 3:1+. */
