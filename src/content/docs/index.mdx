@@ -22,85 +22,78 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
   <p class="pb-hero__tagline">How AI systems actually get attacked - and what actually stops it. Written for the people who have to test one, defend one, or sign one off.</p>
   <SearchLauncher />
   <Stats variant="strip" />
+  <Stats variant="fresh" />
 </div>
 
 <div class="pb-block not-content">
-  <h2 class="pb-section-label">The 90-second triage</h2>
-  <p class="pb-lede">An AI system is exploitable for data theft when it has all three at once. <b>Break any one leg and the path closes.</b></p>
+  <h2 class="pb-section-label">Start with one idea</h2>
+  <p class="pb-lede">A language model reads its instructions and your data in the <b>same channel</b>, with nothing that enforces the line between them. So nearly every vulnerability in this book is a <b>trust-boundary error</b>: text from an untrusted zone treated as a command in a trusted one.</p>
+  <p class="pb-lede">The 90-second check follows from it. A system is exploitable for data theft when it has all three of these at once. <b>Break any one leg and the path closes.</b></p>
   <div class="pb-tri">
     <div class="pb-leg">
       <span class="pb-leg__n">1</span>
       <h3 class="pb-leg__t">Private data</h3>
       <p class="pb-leg__q">Can it reach data you would not publish?</p>
-      <p class="pb-leg__fix"><span>Break it</span> scope access on-behalf-of the user, just in time</p>
+      <p class="pb-leg__fix"><span>Close it</span> scope access on-behalf-of the user, just in time</p>
     </div>
     <div class="pb-leg">
       <span class="pb-leg__n">2</span>
       <h3 class="pb-leg__t">Untrusted content</h3>
       <p class="pb-leg__q">Does it read text an attacker can influence?</p>
-      <p class="pb-leg__fix"><span>Break it</span> quarantine or spotlight untrusted input</p>
+      <p class="pb-leg__fix"><span>Close it</span> quarantine or spotlight untrusted input</p>
     </div>
     <div class="pb-leg">
       <span class="pb-leg__n">3</span>
       <h3 class="pb-leg__t">External comms</h3>
       <p class="pb-leg__q">Can it send data out - mail, webhook, API?</p>
-      <p class="pb-leg__fix"><span>Break it</span> allowlist egress; gate irreversible actions</p>
+      <p class="pb-leg__fix"><span>Close it</span> allowlist egress; gate irreversible actions</p>
     </div>
   </div>
   <p class="pb-more"><a href="/reference/cheat-sheet/">The rest of the one-page cheat sheet</a> - the trust-boundary principle, the agentic stack, where the controls live. Made to be screenshotted.</p>
 </div>
 
 <div class="pb-block not-content">
-  <h2 class="pb-section-label">What do you have to do?</h2>
-  <p class="pb-lede">Nobody arrives here to read a book. Pick the job; each one lands on the chapter that does it.</p>
-  <div class="pb-jobs">
-    <a class="pb-job" href="/protocol/mcp-runbook/">
-      <span class="pb-job__ref">IV.3</span>
-      <span class="pb-job__task">Assess an MCP server or client</span>
-      <span class="pb-job__gets">Seven phases, run at a terminal · real commands · one finding per phase</span>
-    </a>
-    <a class="pb-job" href="/method/engagement/">
-      <span class="pb-job__ref">VI.5</span>
-      <span class="pb-job__task">Scope and run a red-team engagement</span>
-      <span class="pb-job__gets">Rules of engagement · the six-phase spine · attack-success-rate that survives review</span>
-    </a>
-    <a class="pb-job" href="/program/agent-lifecycle/">
-      <span class="pb-job__ref">VII.2</span>
-      <span class="pb-job__task">Ship an agent without shipping a breach</span>
-      <span class="pb-job__gets">Stage-by-stage controls, clickable · what to look for, build, and secure at each one</span>
-    </a>
-    <a class="pb-job" href="/program/detection-and-ir/">
-      <span class="pb-job__ref">VII.3</span>
-      <span class="pb-job__task">Work out what broke, and respond</span>
-      <span class="pb-job__gets">What to log, what the signal looks like, and how to do forensics on a tool-call trace</span>
-    </a>
-    <a class="pb-job" href="/reference/templates/">
-      <span class="pb-job__ref">Copy</span>
-      <span class="pb-job__task">Write the risk register, or the board slide</span>
-      <span class="pb-job__gets">SOW block · evidence request · risk-register row · the two-audience report · a CI gate</span>
-    </a>
-    <a class="pb-job" href="/govern/jurisdictions/">
-      <span class="pb-job__ref">VIII.5</span>
-      <span class="pb-job__task">Answer "are we ready for the EU AI Act?"</span>
-      <span class="pb-job__gets">The obligations, the dates that bite, and the Singapore cross-map</span>
-    </a>
-    <a class="pb-job" href="/reference/cheat-sheet/">
-      <span class="pb-job__ref">Card</span>
-      <span class="pb-job__task">Explain the risk to someone in five minutes</span>
-      <span class="pb-job__gets">One page: the principle, the trifecta, the stack, the controls that matter</span>
-    </a>
-    <a class="pb-job" href="/orientation/">
-      <span class="pb-job__ref">Start</span>
-      <span class="pb-job__task">Learn this properly, from zero</span>
-      <span class="pb-job__gets">Orientation, then the reading path - no prior AI background assumed</span>
-    </a>
+  <h2 class="pb-section-label">What are you here to do?</h2>
+  <p class="pb-lede">Three doors. Pick the one that matches the job; each opens onto the chapters that do it.</p>
+  <div class="pb-doors">
+    <div class="pb-door">
+      <h3 class="pb-door__title">Break it</h3>
+      <p class="pb-door__purpose">Assess an AI system you are authorized to test, from recon to the report.</p>
+      <ul class="pb-door__links">
+        <li><a href="/attack-index/"><span class="pb-door__ref">Index</span><span class="pb-door__job">Every technique, organized by objective</span></a></li>
+        <li><a href="/protocol/mcp-runbook/"><span class="pb-door__ref">IV.3</span><span class="pb-door__job">Assess an MCP server or client</span></a></li>
+        <li><a href="/method/engagement/"><span class="pb-door__ref">VI.5</span><span class="pb-door__job">Scope and run an engagement</span></a></li>
+      </ul>
+    </div>
+    <div class="pb-door">
+      <h3 class="pb-door__title">Build & defend it</h3>
+      <p class="pb-door__purpose">Ship AI features and agents without shipping a breach, then catch what gets through.</p>
+      <ul class="pb-door__links">
+        <li><a href="/program/agent-lifecycle/"><span class="pb-door__ref">VII.2</span><span class="pb-door__job">Ship an agent, stage by stage</span></a></li>
+        <li><a href="/context/guardrails/"><span class="pb-door__ref">II.5</span><span class="pb-door__job">Guardrails that hold, and how to prove it</span></a></li>
+        <li><a href="/program/detection-and-ir/"><span class="pb-door__ref">VII.3</span><span class="pb-door__job">Detect it, respond, and investigate</span></a></li>
+      </ul>
+    </div>
+    <div class="pb-door">
+      <h3 class="pb-door__title">Govern & advise</h3>
+      <p class="pb-door__purpose">Answer the board, the auditor, and the regulator with something defensible.</p>
+      <ul class="pb-door__links">
+        <li><a href="/govern/jurisdictions/"><span class="pb-door__ref">VIII.5</span><span class="pb-door__job">The EU AI Act and Singapore - the dates that bite</span></a></li>
+        <li><a href="/reference/mapping-and-severity/"><span class="pb-door__ref">Score</span><span class="pb-door__job">Map a finding to the frameworks and score it</span></a></li>
+        <li><a href="/reference/templates/"><span class="pb-door__ref">Copy</span><span class="pb-door__job">The risk-register row and the board slide</span></a></li>
+      </ul>
+    </div>
   </div>
+  <p class="pb-more">New to AI security? <a href="/orientation/">Start from zero with the Orientation</a> - no prior background assumed - or <a href="/walkthrough/">follow one system end to end</a>.</p>
 </div>
 
 <div class="pb-block not-content">
-  <h2 class="pb-section-label">Or take the whole path</h2>
-  <Stats variant="parts" />
-  <Stats variant="fresh" />
+  <h2 class="pb-section-label">Or browse the whole book</h2>
+  <p class="pb-lede">Two halves: the system, layer by layer, then the practice that tests, builds, and governs it. The attack and its defense sit together inside each layer.</p>
+  <p class="pb-subhead">The system, layer by layer</p>
+  <Stats variant="parts" only={['I', 'II', 'III', 'IV', 'V']} />
+  <p class="pb-subhead">The practice: test · build · govern</p>
+  <Stats variant="parts" only={['VI', 'VII', 'VIII']} />
 </div>
 
 <div class="pb-block">

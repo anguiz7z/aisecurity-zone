@@ -38,10 +38,13 @@ const changelog = docs.find((d) => d.slug === 'reference/changelog');
 const latest = changelog?.body.match(/^##\s+(.+?)\s*$/m)?.[1] ?? '';
 
 export interface Props {
-  /** 'strip' = the hero stat line. 'parts' = the four-part map rows. */
+  /** 'strip' = the hero stat line. 'parts' = the part map rows. 'fresh' = the "currently tracking" line. */
   variant?: 'strip' | 'parts' | 'fresh';
+  /** For 'parts': which Part numerals to list, so the map can be split into the
+   *  book's two halves the way the sidebar is. Default: all eight. */
+  only?: string[];
 }
-const { variant = 'strip' } = Astro.props;
+const { variant = 'strip', only } = Astro.props;
 
 // Only the blurb is editorial. Name, count and destination come from nav.mjs, so
 // adding a chapter updates this row without anyone remembering to.
@@ -56,7 +59,7 @@ const BLURB = {
   VIII: "Govern it: SAIF, NIST AI RMF, ISO 42001, jurisdictions, the advisor's playbook",
 };
 
-const parts = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].map((n) => {
+const parts = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].filter((n) => !only || only.includes(n)).map((n) => {
   const inPart = Object.values(CHAPTERS).filter((c) => c.part === n);
   return {
     n,
