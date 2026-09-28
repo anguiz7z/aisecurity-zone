@@ -1,13 +1,10 @@
 ---
 title: Training data - extraction and poisoning
 description: "Extraction and memorization, web-scale data poisoning, and the upstream defenses for the training corpus."
+authorizedUse: true
 ---
 
 **Models memorize, so the training corpus is reachable two ways: pull secrets *out* (extraction) or push poison *in* (data poisoning) - and both are cheap and practical at the scale modern LLMs are trained on.** That is why this is foundational rather than exotic.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 ## Extraction & memorization
 

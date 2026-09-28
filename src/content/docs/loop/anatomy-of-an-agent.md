@@ -1,13 +1,10 @@
 ---
 title: "Anatomy of an agent - model, tools, memory, loop"
 description: "The four moving parts of an agent and where security lives in each: the model that decides, the tools that act, the memory that persists, and the loop that repeats."
+authorizedUse: true
 ---
 
 **An agent is four moving parts - a model that decides, tools that act, memory that persists, and a loop that repeats - and nearly every agentic security failure is one of those four parts treating attacker-controlled text as if the operator had written it.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 Anthropic's working definition is the one worth adopting: agents are "systems where LLMs dynamically direct their own processes and tool usage," as distinct from workflows, "systems where LLMs and tools are orchestrated through predefined code paths" ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic, 19 Dec 2024). The implementation is thinner than the marketing suggests: models using tools based on environmental feedback, in a loop. That thinness is the point. There is no planner module to harden and no orchestration engine to patch. There are four parts, and the security of the system is the security of each part plus the seams between them.
 

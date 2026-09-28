@@ -1,13 +1,10 @@
 ---
 title: "Prompt injection & the LLM attack surface"
 description: "The OWASP Top 10 for LLM Applications, prompt injection, jailbreaks and backdoors, the lethal trifecta, and unbounded consumption."
+authorizedUse: true
 ---
 
 **LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2025) - where prompt injection sits at LLM01 because there is no known complete defense.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[What matters here]
 - Alignment is a behavioral layer, not a security boundary: universal jailbreaks and backdoors (Sleeper Agents) survive standard safety training.
@@ -15,7 +12,7 @@ Defensive and educational material, for authorized testing and sanctioned engage
 - Instructions hidden in content the model ingests (indirect prompt injection) are the security-critical case, far more than a user typing "ignore your instructions."
 :::
 
-:::note[Updated to the 2026 edition]
+:::note[Re-tag a 2025 mapping before reusing it]
 This table is the **2026** OWASP LLM Top 10, published **4 August 2026** (per the [OWASP GenAI Security Project repository](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10); the resource page dates it 3 Aug). The methodology moved to an incident-data-weighted community vote. The one change that will trip up a mapping: 2025's **`LLM07` System Prompt Leakage was renamed *and* renumbered to `LLM08:2026` Hidden Context Exposure** (broadened beyond just the system prompt), while `LLM07:2026` is now **Misinformation**. So a control still tagged "LLM07" from a 2025 crosswalk now points at the wrong risk - re-tag before handing a client a mapping.
 :::
 

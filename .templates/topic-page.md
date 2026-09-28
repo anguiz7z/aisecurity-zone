@@ -1,6 +1,7 @@
 ---
 title: "Page title"
 description: "One-sentence search snippet, ~150-160 chars."
+# authorizedUse: true   # set on pages that teach offensive technique - renders the standard notice under the title
 ---
 
 **One bold sentence: what this page is and why it matters.** (The hook - never a copy of the description above.)
@@ -29,6 +30,7 @@ OWASP LLM / Agentic Top 10 · MITRE ATLAS · NIST AI RMF · EU AI Act / Singapor
 
 <!--
 House rules: American spelling; spaced hyphens " - " (never em-dashes); curly quotes in display copy.
-Asides: :::note (context / key takeaways) · :::tip (try it / actionable) · :::caution (footgun) · :::danger (authorized-use / high-harm).
+Asides: :::note (context / key takeaways) · :::tip (try it / actionable) · :::caution (footgun) · :::danger (a page-specific high-harm warning only).
+Authorized-use notice: do not paste a box - set `authorizedUse: true` in the frontmatter and the standard notice renders under the title.
 Keep every [I.x]/[II.x]/[III.x]/[IV.x] cross-reference and link intact.
 -->

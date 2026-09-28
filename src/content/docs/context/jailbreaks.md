@@ -2,15 +2,12 @@
 title: "Jailbreaks & guardrail bypasses"
 description: "A red-team field guide to jailbreak and guardrail-bypass families, organized by mechanism, each paired with research and defense."
 tableOfContents: { maxHeadingLevel: 2 }
+authorizedUse: true
 ---
 
 **Safety guardrails are a first filter, not a wall - this is the working taxonomy of how every bypass family defeats them, paired with the research and the defense for each.**
 
 Alignment is a *behavioral* layer, not a security boundary ([I.2 · Shaping a model](/model/shaping-a-model/), [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)): it raises the cost of unsophisticated attacks but falls to a motivated adversary ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)). What follows is the working taxonomy of how those bypasses operate (the field's comprehensive assessments catalog dozens of distinct techniques) ([JailbreakRadar](https://aclanthology.org/2025.acl-long.1045/)), organized by mechanism - for red-teaming and defending AI systems. Examples are deliberately *illustrative patterns*, not tuned payloads; each is paired with the research and the defense, because knowing the family and its countermeasure is what makes you effective on either side.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[Short version]
 - A guardrail that passed once will not hold: adaptive attacks tuned to your specific defense push attack-success-rate (ASR) toward 100%, so a static benchmark score tells you almost nothing.

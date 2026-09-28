@@ -100,6 +100,7 @@ export default defineConfig({
         SocialIcons: './src/components/SocialIcons.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         PageTitle: './src/components/PageTitle.astro',
+        Footer: './src/components/Footer.astro',
       },
       head: [
         // The mermaid renderer used to live here as an inline module importing

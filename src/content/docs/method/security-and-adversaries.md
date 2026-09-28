@@ -1,6 +1,7 @@
 ---
 title: "Security, safety & who is actually attacking you"
 description: "Safety is unintended harm; security is an adversary - and three structural properties break traditional appsec."
+authorizedUse: true
 ---
 
 **Safety is about a system failing on its own; security is about an adversary - and three structural properties of AI break the appsec playbook you already know.**
@@ -56,10 +57,6 @@ That is the landscape as it stands. The rest of this chapter is the part of it t
 **This is the frontier model as the attacker - the moment cyber-offense stopped being something AI advised on and became something AI executes end-to-end, at machine speed.**
 
 The fastest-moving territory in the playbook. The proof point is GTG-1002 (below): a campaign in which an AI, not a human operator, drove most of the intrusion - capability crossing from advice into autonomous **execution**.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 ```python title="GTG-1002-shape orchestration harness (authorized red-team only, non-functional skeleton)"
 # Documented shape: a coding agent decomposes a goal into steps and drives

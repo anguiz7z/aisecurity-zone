@@ -1,13 +1,10 @@
 ---
 title: "Consent & containment - sandboxes, approvals, blast radius"
 description: "Sizing what a hijacked agent can reach: the containment ladder, the two isolation layers, and when an approval dialog is an authorization control rather than theater."
+authorizedUse: true
 ---
 
 **You will not make an agent unhijackable, so the control that decides your outcome is the one that bounds what a hijacked agent can reach - containment sized before you ship, not consent collected after the fact.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 Everything in Part III has pointed here. The model cannot separate instruction from data ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), refusal training does not hold under narrative framing ([III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)), and command-string guards do not survive contact with a shell ([III.2 · Coding agents & Codex security](/loop/coding-agents/)). What remains is the boundary the agent runs inside and the gates it must pass to leave. Vendor documentation now says the quiet part out loud: "Sandbox isolation reduces the impact of a breach, but it does not eliminate risk" ([Choose a sandbox environment](https://code.claude.com/docs/en/sandbox-environments), Anthropic, fetched 29 Jul 2026).
 

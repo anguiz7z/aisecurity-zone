@@ -1,13 +1,10 @@
 ---
 title: "Coding agents & Codex security"
 description: "Why coding agents are the highest-stakes agents in the enterprise, their threat surface, and the Codex sandbox/approval model as a defense template."
+authorizedUse: true
 ---
 
 **Coding agents are the highest-stakes agents most enterprises run: they live inside the developer's environment with the keys to the codebase, the shell, and the supply chain - so a single injected instruction can ship malicious code, not just say something wrong.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 Coding agents - OpenAI **Codex**, Anthropic **Claude Code**, GitHub Copilot's agent mode, Cursor - are the highest-stakes agents most enterprises run, because they operate in the developer's environment: reading the whole codebase, running shell commands, editing files, installing dependencies, and calling MCP (Model Context Protocol) servers. Output becomes action inside the software supply chain itself. Codex usage scaled rapidly through early 2026, when OpenAI also launched **Codex Security**, an application-security agent that finds and fixes vulnerabilities.
 
@@ -86,7 +83,7 @@ The defenses above are the right shape. Four disclosures across the first half o
 
 The two questions that would have caught half of this in a vendor assessment: does the approval dialog display canonicalized, post-resolution targets rather than user-supplied strings, and which sandbox parameters can the model influence? Both generalize past symlinks to any path, URL, or command the agent paraphrases before asking. And when a vendor answers "how do you stop the agent running dangerous commands" with a denylist, treat it as unmitigated - ask instead whether commands go through a shell at all, and whether the containment is a sandbox or a string check.
 
-:::note[August 2026 - both vendors closed a piece of this, and one opened a new question]
+:::note[What the vendor fixes confirm - and the question to ask next]
 [Codex CLI v0.149.0](https://www.havoptic.com/tools/openai-codex) (20 Aug 2026) made sandbox restrictions **fail closed** for denied or unreadable paths on Linux and Windows - directly the DuneSlide failure class above, independently fixed in a different product. [Claude Code's week-32 release](https://code.claude.com/docs/en/whats-new/2026-w32) (3-7 Aug 2026) closed the approval-dialog-display gap from a different angle: a Bash command can no longer hide part of itself from the permission check, and tab or invisible-Unicode padding no longer hides part of a command from the dialog a human reads before approving. The same release also fixed **PreToolUse auto-allow hooks bypassing tool restrictions inside internal side tasks** (summaries, compaction) - a gap where an allow-rule could over-apply outside the interaction the human thought they were approving.
 
 The new question worth asking a vendor now: on **14 August 2026, "auto mode" became the default permission mode for new Claude Code sessions** on Pro/Max/Team plans (existing org- or user-set defaults are preserved). A default that removes a prompt is a default that removes a chance to catch a GhostApproval-class failure before it executes - ask what auto mode actually authorizes without asking, not just whether it exists.

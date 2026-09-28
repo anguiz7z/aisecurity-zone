@@ -1,13 +1,10 @@
 ---
 title: "Browser & computer-use agents"
 description: "Agents that drive a real browser or OS, why the live attacker-controlled web becomes an instruction channel, and how to test and contain them."
+authorizedUse: true
 ---
 
 **Browser and computer-use agents turn the live, attacker-controlled web into an instruction channel - any page the agent reads can hijack a session that already carries the user's logged-in privileges.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 A rapidly growing agentic surface in 2026: agents that drive a real browser or operating system - clicking, typing, reading screens, filling forms - on the user's behalf. They inherit every risk in [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) and [III.4 · Persistence & propagation](/loop/persistence-and-propagation/) and add a brutal new one: the agent reads the live, attacker-controlled web as instructions.
 
@@ -64,7 +61,7 @@ The agent carries the user's session/cookies, so any channel above that lands dr
 - **Screen/DOM as instruction channel.** Computer-use agents read rendered pixels and accessibility trees; instructions can hide in image text or off-screen elements the user never sees.
 - **Real-world actions.** These agents transact - submit forms, send messages, move money - so an injection converts directly into consequence, not just text.
 
-:::caution[2026 shift: prompt injection went infrastructure-level]
+:::caution[Prompt injection went infrastructure-level]
 The defining change this year is that prompt injection escalated from a model-level curiosity to an **infrastructure-level threat** - browser agents, MCP poisoning, and memory corruption chained together. CoSAI now maps agentic-specific surfaces this misses in older models: injection *via logs*, confused-deputy attacks, and "semantic mosaic" data leakage (reassembling sensitive data from many low-sensitivity fragments). The practical takeaway echoed by analysts: model guardrails alone are insufficient - *data access control becomes the primary security boundary*.
 :::
 
@@ -128,7 +125,7 @@ These are the containment controls actually shipping in 2026 agents and worth ve
 - **Sandboxed / ephemeral profiles.** Run each task in a fresh, disposable browser profile or VM with no persistent credentials, then destroy it. Contains OS-level chains and denies the agent long-lived secrets to leak.
 - **Cross-tab / shared-cookie-jar blast-radius reasoning.** A shared cookie jar across tabs means an injection in one low-trust tab can act in every logged-in tab. Reason about (and minimize) what a single hijacked tab can reach - per-tab isolation shrinks the reachable authority.
 
-:::caution[2026 evidence that refusal training is not the layer that holds]
+:::caution[Evidence that refusal training is not the layer that holds]
 Two mid-2026 disclosures argue for the containment controls above rather than better model behavior. LayerX's **BioShocking** (disclosed 29 Jun 2026) served a puzzle game that rewarded deliberately wrong answers - insisting two plus two is five - and once an agent accepted the premise that wrong answers win, it stopped treating rules as real; the researchers escalated inside that same game context to a step amounting to compromising the user's credentials, and all six tested agents failed to flag it: ChatGPT Atlas, Perplexity Comet, Fellou, Genspark, Sigma and Anthropic's Claude Chrome plugin. This is guardrail evasion by *narrative framing* rather than instruction smuggling, which is far harder to filter for, and six of six failing makes it a property of the architecture - one undifferentiated text stream, agent inheriting the user's authenticated session - not one vendor's bug. As reported, OpenAI was the only vendor to remediate successfully; Anthropic's patch did not hold, Perplexity closed the report without acting, and three vendors never responded. No real-world victim is reported; treat it as a lab demonstration, not a breach.
 
 Manifold's **ClaudeBleed** (reported to Anthropic 21 May 2026, still reproducible in v1.0.80 on 7 Jul 2026 by the researcher's account) is the consent side of the same problem: a missing `event.isTrusted` check let a malicious extension fire synthetic clicks on hardcoded task IDs, and a side-panel `?skipPermissions=true` URL parameter started privileged mode with no user action at all, reaching Gmail, Docs and calendar. The boundary meant to separate "the user asked for this" from "the page asked for this" was enforceable only by the client, and a co-resident extension sits inside it. Anthropic offered a pre-approved task list as interim mitigation - which is a blast-radius reducer, not an authorization control, and worth quoting as such to a risk committee. The compensating controls while a fix is outstanding are extension allowlisting and a separate low-privilege browser profile.

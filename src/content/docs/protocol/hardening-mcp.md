@@ -1,13 +1,10 @@
 ---
 title: "Hardening MCP - gateways, allowlists, runtime defense"
 description: "The defensive half of MCP: what the 2026-07-28 spec makes normative, the gateway pattern, deterministic authorization at the server, and what to log so an incident is reconstructable."
+authorizedUse: true
 ---
 
 **MCP hardening is not a product you buy: it is nine specific attacks the specification now names, a gateway that makes authorization deterministic instead of model-mediated, and a log that lets you answer "what did it do" without asking the agent.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) is the attack surface. This is what you do about it. [IV.3 · MCP assessment runbook](/protocol/mcp-runbook/) is how you prove any of it holds.
 
