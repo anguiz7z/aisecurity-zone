@@ -1,13 +1,10 @@
 ---
 title: "Adversarial machine learning"
 description: "Five families of adversarial ML, model-file deserialization RCE, and the defenses for the model artifact."
+authorizedUse: true
 ---
 
 **Adversarial machine learning is the decade of attack research that still governs any classifier in an estate - fraud, malware, vision, biometrics - and underlies the embedding, multimodal, and infrastructure attacks that follow.** Five families, each with a worked example.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[In short]
 - Hiding a model behind a "black-box" API buys little: adversarial examples transfer across models, and extraction turns your black-box into the attacker's white-box.

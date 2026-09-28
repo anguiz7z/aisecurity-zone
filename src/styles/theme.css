@@ -280,7 +280,7 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
     --sl-color-accent-low: #f0e6d2; --sl-color-accent: #8f5a12;
     --pb-edge: #b9b5aa; --pb-badge-fg: #6b4410;
   }
-  header, .sidebar-pane, .right-sidebar, .pagination-links, mobile-starlight-toc, .pb-byline, .lifecycle-explorer, .pb-cred { display: none !important; }
+  header, .sidebar-pane, .right-sidebar, .pagination-links, mobile-starlight-toc, .pb-byline, .lifecycle-explorer, .pb-cred, .pb-related { display: none !important; }
   main { padding: 0 !important; }
   body { background: #fff !important; color: #24241f !important; }
   .sl-markdown-content table { display: table; width: 100%; white-space: normal; }
@@ -355,6 +355,35 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
   border-radius: 5px; padding: .12rem .45rem;
 }
 .pb-chapno__f + .pb-chapno__f::before { content: '· '; color: var(--sl-color-gray-4); }
+
+/* --- The authorized-use notice, under the H1 on offensive-technique pages ---
+   One quiet, consistent line instead of the same red box pasted into every
+   chapter. Still unmissable: it is the first thing under the title. */
+.pb-authz {
+  margin: .75rem 0 0; padding: .45rem .75rem; max-width: 46rem;
+  border-left: 3px solid var(--sl-color-red); background: var(--sl-color-red-low);
+  border-radius: 0 6px 6px 0; font-size: .84rem; line-height: 1.45; color: var(--sl-color-gray-2);
+}
+.pb-authz__k {
+  font-family: var(--sl-font-mono); font-size: .66rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--sl-color-red-high); margin-right: .5rem;
+}
+
+/* --- Related chapters, at the foot of every numbered chapter ---
+   Generated from the cross-reference graph: the six strongest links each way,
+   the rest behind "+N more". */
+.pb-related { display: grid; gap: .9rem; margin: 2.5rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--sl-color-hairline-light); }
+.pb-related__row { display: grid; gap: .4rem; }
+.pb-related__k { margin: 0; font-family: var(--sl-font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sl-color-gray-3); }
+.pb-related__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.pb-related__list a {
+  display: inline-flex; align-items: baseline; gap: .45rem; padding: .3rem .6rem;
+  border: 1px solid var(--pb-edge); border-radius: 7px; background: var(--sl-color-gray-6);
+  color: var(--sl-color-gray-1); font-size: .85rem; line-height: 1.3; text-decoration: none;
+}
+.pb-related__list a:hover, .pb-related__list a:focus-visible { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
+.pb-related__n { font-family: var(--sl-font-mono); font-size: .7rem; font-weight: 600; color: var(--pb-badge-fg); }
+.pb-related__more summary { cursor: pointer; width: fit-content; font-family: var(--sl-font-mono); font-size: .72rem; color: var(--sl-color-text-accent); margin: .1rem 0 .4rem; }
 
 /* --- Sidebar: the numeral as a dim gutter, so the chapter NAME carries the weight --- */
 .sidebar-content a[data-n] { display: flex; align-items: baseline; gap: .5em; }

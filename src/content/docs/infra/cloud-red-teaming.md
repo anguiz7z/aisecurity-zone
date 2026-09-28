@@ -1,15 +1,12 @@
 ---
 title: "Cloud security & red-teaming - AWS, Azure, GCP"
 description: "Testing the cloud substrate under every AI system: IAM privilege escalation, metadata credential theft, exposed storage, and lateral movement."
+authorizedUse: true
 ---
 
 **Every AI system runs on AWS, Azure, or GCP, so a cloud weakness is an AI weakness - and a cloud pentest asks not "what can a user of the app do" but "what can an attacker who has compromised one credential, instance, or service reach from there?"**
 
 [V.1 · Where AI runs](/infra/cloud/) taught you what the cloud *is*; this is how you *test* it. That assumed-breach question is a different scope from a web-app test, and it's where the findings that matter live: IAM (identity and access management) privilege escalation, metadata credential theft, exposed storage, and lateral movement across services.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[Context first]
 - The common mistake is scoping a cloud test like a web-app test; the real question is reachability from one compromised credential, not what an app user can do.

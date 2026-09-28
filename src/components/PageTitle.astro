@@ -15,6 +15,11 @@ import { CHAPTERS } from '../nav.mjs';
 
 const isHome = Astro.url.pathname === '/';
 const meta = CHAPTERS[Astro.props.slug];
+// 3. On pages that teach offensive technique (frontmatter `authorizedUse: true`),
+//    print the standard authorized-use notice under the H1. One sentence, one
+//    place, every such page - it used to be the same danger box pasted into each
+//    chapter by hand. Kept out of the search index so it does not match 20+ pages.
+const authorizedUse = Astro.props.entry?.data?.authorizedUse === true;
 ---
 
 {
@@ -42,6 +47,12 @@ const meta = CHAPTERS[Astro.props.slug];
       <Default {...Astro.props}>
         <slot />
       </Default>
+      {authorizedUse && (
+        <p class="pb-authz not-content" data-pagefind-ignore>
+          <span class="pb-authz__k">Authorized use only</span>
+          Defensive and educational material, for authorized testing and sanctioned engagements. Run techniques only against systems you own or are explicitly permitted to assess.
+        </p>
+      )}
     </>
   )
 }

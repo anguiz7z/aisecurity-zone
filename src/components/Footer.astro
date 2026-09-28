@@ -1,0 +1,10 @@
+---
+// Override Starlight's Footer to put the chapter's related-chapters block (see
+// also / referenced by) between the content and the previous/next pagination.
+// Renders nothing on pages that are not numbered chapters.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import RelatedChapters from './RelatedChapters.astro';
+---
+
+<RelatedChapters slug={Astro.props.slug} />
+<Default {...Astro.props}><slot /></Default>

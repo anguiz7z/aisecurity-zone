@@ -1,0 +1,71 @@
+---
+// "See also" and "Referenced by" at the foot of every numbered chapter, read off
+// the book's own cross-reference graph. Ranked by how often the two chapters
+// actually cite each other, so the strongest connections come first; the long
+// tail sits behind "+N more" rather than burying the page in chips.
+import { CHAPTERS } from '../nav.mjs';
+import { xrefGraph } from '../lib/xref-graph';
+
+interface Props {
+  slug: string;
+}
+type Chapter = { slug: string; link: string; num: string | null; title: string };
+
+const { slug } = Astro.props;
+const all = CHAPTERS as Record<string, Chapter>;
+const meta = all[slug];
+const SHOW = 6;
+const order = Object.keys(all);
+
+let rows: { label: string; list: Chapter[] }[] = [];
+if (meta?.num) {
+  const { out, inc } = await xrefGraph();
+  const rank = (w?: Map<string, number>) =>
+    [...(w ?? new Map<string, number>())]
+      .sort((a, b) => b[1] - a[1] || order.indexOf(a[0]) - order.indexOf(b[0]))
+      .map(([s]) => all[s]);
+  rows = [
+    { label: 'See also', list: rank(out.get(slug)) },
+    { label: 'Referenced by', list: rank(inc.get(slug)) },
+  ].filter((r) => r.list.length > 0);
+}
+// Chips carry the short name: "Persistence & propagation", not the full subtitle.
+const short = (t: string) => t.split(' - ')[0];
+---
+
+{
+  rows.length > 0 && (
+    <nav class="pb-related not-content" aria-label="Related chapters" data-pagefind-ignore>
+      {rows.map(({ label, list }) => (
+        <div class="pb-related__row">
+          <p class="pb-related__k">{label}</p>
+          <ul class="pb-related__list">
+            {list.slice(0, SHOW).map((c) => (
+              <li>
+                <a href={c.link}>
+                  <span class="pb-related__n">{c.num}</span>
+                  {short(c.title)}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {list.length > SHOW && (
+            <details class="pb-related__more">
+              <summary>+{list.length - SHOW} more</summary>
+              <ul class="pb-related__list">
+                {list.slice(SHOW).map((c) => (
+                  <li>
+                    <a href={c.link}>
+                      <span class="pb-related__n">{c.num}</span>
+                      {short(c.title)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </div>
+      ))}
+    </nav>
+  )
+}

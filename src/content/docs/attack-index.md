@@ -2,13 +2,10 @@
 title: "Attack index - by task"
 description: "Every attack in the playbook, re-sliced the way a red-teamer works: by objective, from reconnaissance to exfiltration - each linking to the chapter that shows how to test for it, with its OWASP and MITRE ATLAS mapping."
 tableOfContents: false
+authorizedUse: true
 ---
 
 **The offensive path through the book, on one page.** The chapters are filed by system layer so each defense sits beside the attack it answers. This index re-slices the same material the way an engagement actually runs - by what you are trying to do - so a tester can move recon, to initial access, to impact without hopping between five parts. It is a lens, not new content: every row points to the chapter that carries the payloads, the commands, and the defense.
-
-:::danger[Authorized use only]
-This page catalogs offensive techniques for authorized testing and sanctioned engagements. Run them only against systems you own or are explicitly permitted to assess.
-:::
 
 :::note[How to read it]
 Grouped by attacker objective, roughly in kill-chain order. **Maps to** gives the OWASP LLM / Agentic (ASI) id and, where the book names one, the MITRE ATLAS technique - look either up in [Index by risk ID](/reference/by-id/). The end-to-end methodology that threads these into a campaign is [VI.4 · AI red-team playbook](/method/red-team-playbook/); scope and scoring are [VI.5 · Running the engagement](/method/engagement/).

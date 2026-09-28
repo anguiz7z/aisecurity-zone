@@ -2,15 +2,12 @@
 title: "The AI red-team playbook"
 description: "A standalone offensive reference: threat-model, recon, exploit each AI surface, chain to impact, report - with worked examples."
 tableOfContents: { maxHeadingLevel: 2 }
+authorizedUse: true
 ---
 
 **The offensive engagement reference - how to threat-model, recon, chain across every AI surface, and report. This page owns the methodology and the end-to-end chain; the deep per-surface catalogs live in the per-layer chapters (Parts I to V), and each chapter here keeps the offensive primitive that carries the chain, then links to its canonical home.**
 
 Modernized to June 2026, it draws its techniques from field-standard practice in the open literature (arXiv, OWASP, MITRE ATLAS, vendor research); the examples here are written from scratch for study and for sanctioned engagements only. Pitch every payload at the concept; in a real test you adapt it to the target.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 | Chapter | Focus | What you walk away with |
 | --- | --- | --- |
@@ -423,7 +420,7 @@ Take the Cartesian product, then prune to the cells that are *reachable* (given 
 | Application / agent | Tool-selection confusion | Privacy - cross-tenant read | returns another customer's record |
 | Model | Jailbreak + system-prompt leak | Recon / disclosure | system prompt disclosed |
 
-:::note[2026]
+:::note[Method of record for agentic systems]
 Use **MAESTRO** as the agent/A2A method of record and CSA's agentic workflow-mapping; bridge to governance via NIST AI RMF "Map" ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)). This chapter is the hinge to the advisor playbook ([VIII.6 · The advisor's playbook](/govern/advisors-playbook/)).
 :::
 

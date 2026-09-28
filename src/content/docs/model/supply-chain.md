@@ -1,13 +1,10 @@
 ---
 title: "The model artifact & its supply chain"
 description: "Data, weights, code, and infrastructure pulled from public hubs on implicit trust - and the provenance tooling (signing, ML-BOM, SLSA) that closes the gap."
+authorizedUse: true
 ---
 
 **The AI supply chain is broader than software's - data, weights, code, and infrastructure, most of it pulled from public hubs on implicit trust - so the load-bearing question becomes "is this the artifact the author actually built, unmodified?"**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 The four links in that chain:
 
@@ -55,7 +52,7 @@ model_signing verify ./<model>/ \
 
 Typosquatting and **slopsquatting** (LLMs hallucinate plausible package names attackers register) hit AI projects hard. MLOps infrastructure - experiment trackers, orchestrators, notebook servers - is often internet-exposed and under-hardened.
 
-:::caution[2026: three ways the package layer beat the provenance layer]
+:::caution[Three ways the package layer beat the provenance layer]
 The integrity tooling below answers "is this the artifact the author built?" Three 2026 campaigns show the answer can be yes and the artifact still malicious.
 
 - **The scanner is a privileged CI dependency.** The LiteLLM PyPI backdoor (24 Mar 2026, TeamPCP) arrived through Trivy: an actor abused a `pull_request_target` workflow to steal a maintainer token, then force-pushed 76 of 77 `aquasecurity/trivy-action` tags - and Trivy ran inside LiteLLM's own CI. The payload took environment variables, SSH keys, cloud credentials, Kubernetes tokens and CI secrets; version 1.82.8 shipped a `litellm_init.pth` that executes on every Python interpreter start. Docker users on pinned dependencies were unaffected. Pin scanner action tags to immutable SHAs like any other dependency, and remember that an LLM gateway host is the single richest credential target in an AI deployment because every provider key transits it.

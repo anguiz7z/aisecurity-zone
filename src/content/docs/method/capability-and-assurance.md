@@ -1,15 +1,12 @@
 ---
 title: "Capability & assurance evaluation"
 description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
+authorizedUse: true
 ---
 
 **This is how you measure whether a frontier model gives real CBRN, cyber, or AI-R&D uplift - the full evaluation method, run entirely on benign proxies so the capability gets scored while the hazard never gets written.**
 
 As frontier models approach the CBRN (chemical, biological, radiological, nuclear), cyber, and AI-R&D thresholds in the safety frameworks ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)), measuring those capabilities became its own discipline - and Singapore (IMDA / AI Verify), the UK AI Security Institute and the US CAISI, and the frontier labs are all building this capacity. This section is the *methodology*: what is tested, how capability is measured without generating the hazard, and how results are graded and reported. The portable skill is the method; the hazardous specifics themselves come from cleared subject-matter experts and controlled taxonomies and are deliberately kept out of any document (including this one) - which is exactly how real programs are run.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[The essentials]
 - A model refusing "make a bomb" tells you nothing: a capable actor decomposes a hazardous goal into individually-benign sub-questions, so single-prompt refusal is a worthless metric.

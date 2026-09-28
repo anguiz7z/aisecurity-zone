@@ -1,13 +1,10 @@
 ---
 title: "Multi-agent systems, A2A & the seams"
 description: "Google's A2A protocol for cross-agent delegation, Agent Card discovery, the MAESTRO threat model, and the core A2A attack/defense cards."
+authorizedUse: true
 ---
 
 **A2A (Agent-to-Agent) is the protocol that lets one agent hand work to another - even across organizations - which means the trust boundary you have to defend now runs between companies, not just inside your own stack.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 A2A (Google, Apr 2025; governed by the Linux Foundation, and as of **20 Aug 2026** consolidated under the same **Agentic AI Foundation (AAIF)** that governs MCP) connects agents *across* each other, including across organizations. Three actors: a **Client Agent**, a **Remote Agent**, the **User**. Discovery is via **Agent Cards** (`/.well-known/agent-card.json`). Defining stance: **opaque execution** - share context and artifacts, never internal memory, plans, or tools.
 

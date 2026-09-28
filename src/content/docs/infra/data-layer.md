@@ -1,13 +1,10 @@
 ---
 title: "The data layer - stores & retrieval entitlement"
 description: "Vector databases, data lakes, and cloud connections - the most sensitive, least-hardened part of the stack, and its two recurring failure points."
+authorizedUse: true
 ---
 
 **The data layer holds the most sensitive data in the whole AI system and is, as of 2026, the least-hardened part of the stack.**
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[Start here]
 - Dismissing the vector database as "just an index" is where teams go wrong; it stores partially reversible embeddings plus sensitive metadata, often unauthenticated and internet-reachable.

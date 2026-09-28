@@ -1,15 +1,12 @@
 ---
 title: "Persistence & propagation - memory poisoning, worms"
 description: "Where model APIs, MCP, and A2A converge, the OWASP Top 10 for Agentic Applications, and worm-class self-propagating prompts like Morris II."
+authorizedUse: true
 ---
 
 **When model APIs, MCP, and A2A combine into one running agent, the dangerous failures stop living inside any single layer and start living at the seams - which is also where indirect prompt injection learns to replicate.**
 
 In production an agent uses the model API to reason ([IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/)), MCP (Model Context Protocol) to reach tools ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)), and A2A (Agent-to-Agent) to delegate to peers that themselves use MCP ([IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/)). The interesting failures are at the seams - an injected instruction ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) crossing a protocol boundary, or a capability chain no single layer owns.
-
-:::danger[Authorized use only]
-Defensive and educational material, for authorized testing and sanctioned engagements only.
-:::
 
 :::note[The gist]
 - Defending each protocol layer on its own misses the point: the dangerous failures live at the seams, where an injected instruction crosses a trust boundary inside the model's context and no single layer owns the chain.
