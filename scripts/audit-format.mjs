@@ -93,7 +93,10 @@ for (const f of walk(ROOT)) {
   // --- code blocks ---
   const fences = [...src.matchAll(/^```(\w*)/gm)];
   if (fences.length % 2 !== 0) add('unbalanced-fence', name, `${fences.length} fences, expected an even number`);
-  for (const m of src.matchAll(/^```[a-z]*\n([\s\S]*?)^```/gm)) {
+  // The opening fence may carry a title (```bash title="..."); without allowing
+  // for it, a titled block's closing fence was read as an opening one and the
+  // prose between two blocks was measured as "code".
+  for (const m of src.matchAll(/^```[a-z]*[^\n]*\n([\s\S]*?)^```/gm)) {
     const longest = Math.max(0, ...m[1].split('\n').map((l) => l.length));
     if (longest > 110)
       add('long-code-line', name, `${longest} chars - wraps awkwardly in a 50rem column`);
@@ -101,7 +104,9 @@ for (const f of walk(ROOT)) {
 
   // --- prose ---
   if (fm) {
-    const body = src.slice(fm[0].length).trimStart();
+    // MDX comments ({/* ... */}) are notes for editors, not page content, so they
+    // cannot be the opening line a reader sees.
+    const body = src.slice(fm[0].length).replace(/\{\/\*[\s\S]*?\*\/\}/g, '').trimStart();
     const firstLine = body.split('\n').find((l) => l.trim() && !l.startsWith(':::') && !l.startsWith('import'));
     if (firstLine && !/^\*\*/.test(firstLine.trim()) && !firstLine.startsWith('<'))
       add('no-bold-thesis', name, 'page does not open with a bold one-sentence thesis');

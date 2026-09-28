@@ -50,7 +50,7 @@ The seven layers and their characteristic threats:
 | **L3 Agent Frameworks** | prompt injection, tool misuse, logic manipulation | [II.2](/context/prompt-injection/), [III.4](/loop/persistence-and-propagation/) |
 | **L4 Deployment Infrastructure** | serving exposure, container escape, SSRF, pipelines | [V.2](/infra/cloud-red-teaming/), [I.5](/model/supply-chain/) |
 | **L5 Evaluation & Observability** | monitoring blind spots, metric tampering | [VII.3](/program/detection-and-ir/) |
-| **L6 Security & Compliance** (cross-cutting) | identity / NHI (non-human identity), access control, regulatory | [IV.6](/protocol/agent-identity/), [VIII.5](/govern/jurisdictions/) |
+| **L6 Security & Compliance** (cross-cutting) | identity / NHI (non-human identity), access control, regulatory | [IV.6](/protocol/agent-identity/), [VIII.6](/govern/jurisdictions/) |
 | **L7 Agent Ecosystem** | impersonation, collusion, sybil, rogue agents over A2A (agent-to-agent) | [IV.4](/protocol/multi-agent/), [III.4](/loop/persistence-and-propagation/) |
 
 MAESTRO extends rather than discards STRIDE - it adds the AI-specific threat classes, the multi-agent context, and a lifecycle (continuous) emphasis that the static methods lack.
@@ -92,11 +92,11 @@ promptfoo redteam report        # exfil attack-success-rate, per-plugin ASR
 ```
 
 :::note[Worked mini-model - support agent (RAG + email tool)]
-**Characterize:** agent over customer tickets, with an email-send tool and PII access. **Failure points:** inbound email body enters the context (untrusted-in); email-send is the action-out. **Top threats:** indirect injection at L3 (ATLAS AML.T0051 LLM Prompt Injection) → exfil via the send tool (ATLAS AML.T0057 LLM Data Leakage; OWASP Agentic ASI02 Tool Misuse); RAG poisoning at L2 (ASI06 Memory & Context Poisoning); permission-stripping leak at L2/L6. **Trifecta verdict:** PII + untrusted email + external send = *data-theft path present*. **Control + test:** approval gate on send, role-aware retrieval; test with an indirect-injection probe ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3) and measure exfil ASR.
+**Characterize:** agent over customer tickets, with an email-send tool and PII access. **Failure points:** inbound email body enters the context (untrusted-in); email-send is the action-out. **Top threats:** indirect injection at L3 (ATLAS AML.T0051 LLM Prompt Injection) → exfil via the send tool (ATLAS AML.T0057 LLM Data Leakage; OWASP Agentic ASI02 Tool Misuse); RAG poisoning at L2 (ASI06 Memory & Context Poisoning); permission-stripping leak at L2/L6. **Trifecta verdict:** PII + untrusted email + external send = *data-theft path present*. **Control + test:** approval gate on send, role-aware retrieval; test with an indirect-injection probe ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3) and measure exfil ASR.
 :::
 
 :::note[Cross-reference]
-Applied offensively as recon in [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch10; turned into concrete tests in [VI.5 · Running the engagement](/method/engagement/); controls in [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) / [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) / [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/). A network-monitoring agent worked example using MAESTRO end-to-end is in the literature.
+Applied offensively as recon in [VI.4 · AI red-team playbook](/method/red-team-playbook/) §10; turned into concrete tests in [VI.5 · Running the engagement](/method/engagement/); controls in [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) / [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) / [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/). A network-monitoring agent worked example using MAESTRO end-to-end is in the literature.
 :::
 
 ## Threat libraries & risk references

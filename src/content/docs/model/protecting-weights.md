@@ -144,7 +144,7 @@ The selling proposition is that you no longer have to trust the infrastructure o
 | Sold as a defense against prompt injection or model extraction | **Theater, and worth correcting.** Wrong layer entirely ([II.5](/context/guardrails/)) |
 
 :::note[The regulatory hook]
-EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic risk to "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model." The GPAI Code of Practice (published 10 July 2025) is the compliance vehicle, and its Safety and Security chapter is where a specific weight-security expectation would sit. Read that chapter before citing a specific RAND security level to a client - a widely repeated account that an earlier draft set SL3 as a floor was softened to a reference point in the final. See [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic risk to "ensure an adequate level of cybersecurity protection for the general-purpose AI model with systemic risk and the physical infrastructure of the model." The GPAI Code of Practice (published 10 July 2025) is the compliance vehicle, and its Safety and Security chapter is where a specific weight-security expectation would sit. Read that chapter before citing a specific RAND security level to a client - a widely repeated account that an earlier draft set SL3 as a floor was softened to a reference point in the final. See [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::
 
 :::tip[For the organization]

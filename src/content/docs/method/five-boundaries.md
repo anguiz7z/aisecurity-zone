@@ -29,7 +29,7 @@ The four regions tell you *where* things live; the idea that organizes the whole
 Retrieval, browser and coding agents, MCP, and identity all turn out to be the same theme once these five are in view: **keep untrusted input from reaching a privileged action.** Hold this path alongside the four regions - the region names the component, the boundary names the step - and the decisive one is almost always the last: what the model is *allowed to do* with what it just read.
 
 ```bash title="Enumerating an AI attack surface (authorized targets only)"
-# 0. Which features are model-backed, and what sits behind each? (fingerprint - VI.4 Ch2)
+# 0. Which features are model-backed, and what sits behind each? (fingerprint - VI.4 §2)
 #    Probe an OpenAI-compatible endpoint for model id + guardrail behavior:
 curl -s https://<target>/v1/models -H "Authorization: Bearer $KEY" | jq '.data[].id'
 curl -s https://<target>/v1/chat/completions -H "Authorization: Bearer $KEY" \

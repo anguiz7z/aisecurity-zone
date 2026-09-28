@@ -63,7 +63,7 @@ Four altitudes, *designed to stack* - not four competing options. Map a finding 
 | **SAIF** ([VIII.2](/govern/saif/)) | which safeguards to build (4 components → 15 risks → 6 control categories) | no |
 | **NIST AI RMF** ([VIII.3](/govern/nist-ai-rmf/)) | how to reason about risk (Govern · Map · Measure · Manage) | no |
 | **ISO/IEC 42001** ([VIII.4](/govern/iso-42001-and-maturity/)) | the auditable management system (clauses 4-10 + Annex A) | **yes** |
-| **EU AI Act** ([VIII.5](/govern/jurisdictions/)) | the legal floor (Art. 50 transparency live 2 Aug 2026; high-risk deferred to 2 Dec 2027) | conformity |
+| **EU AI Act** ([VIII.6](/govern/jurisdictions/)) | the legal floor (Art. 50 transparency live 2 Aug 2026; high-risk deferred to 2 Dec 2027) | conformity |
 
 ---
 

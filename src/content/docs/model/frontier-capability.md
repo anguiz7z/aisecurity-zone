@@ -86,5 +86,5 @@ These are largely *voluntary self-governance*, and independent analysis flags re
 :::
 
 :::note[Maps to]
-Capability-threshold governance, not OWASP: Anthropic **RSP**, OpenAI **Preparedness Framework**, Google DeepMind **FSF** (the three if-then frameworks this page covers); NIST **AI RMF** Govern (pre-committed deploy/hold policy) and Measure (dangerous-capability evals). Cross-refs: [VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/) the threat being governed, [VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/) the eval methodology behind the thresholds, [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) governance crosswalk.
+Capability-threshold governance, not OWASP: Anthropic **RSP**, OpenAI **Preparedness Framework**, Google DeepMind **FSF** (the three if-then frameworks this page covers); NIST **AI RMF** Govern (pre-committed deploy/hold policy) and Measure (dangerous-capability evals). Cross-refs: [VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/) the threat being governed, [VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/) the eval methodology behind the thresholds, [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) governance crosswalk.
 :::

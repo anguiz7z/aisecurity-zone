@@ -133,7 +133,7 @@ The table below is the book's own condensed version. For the full lookup, OWASP 
 | **Ungoverned shadow AI / no inventory** | - | Governance → Risk & Product Governance | GV-1.6 (inventory); GV-1.7 (decommission) | 4.3/4.4 scope; 9.2 internal audit | Art. 49/71 registration *(high-risk)* |
 
 :::note[Why it pays off]
-One finding lights up all five frameworks at once. Write it once, then report it as a "MS-2.7 Measure gap" to the NIST-aligned engineering org, an "Annex A control not evidenced" to the ISO 42001 auditor, a "SAIF PIJ control missing" to the platform team, and an "Art. 15 robustness exposure" to legal. One assessment, four audiences - which is the whole argument for treating the frameworks as a stack, not a menu. See the deep pages for [SAIF](/govern/saif/) and [NIST AI RMF](/govern/nist-ai-rmf/), and the EU AI Act timeline in [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+One finding lights up all five frameworks at once. Write it once, then report it as a "MS-2.7 Measure gap" to the NIST-aligned engineering org, an "Annex A control not evidenced" to the ISO 42001 auditor, a "SAIF PIJ control missing" to the platform team, and an "Art. 15 robustness exposure" to legal. One assessment, four audiences - which is the whole argument for treating the frameworks as a stack, not a menu. See the deep pages for [SAIF](/govern/saif/) and [NIST AI RMF](/govern/nist-ai-rmf/), and the EU AI Act timeline in [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::
 
 :::tip[The crosswalk drill - one finding, five languages]

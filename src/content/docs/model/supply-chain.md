@@ -62,7 +62,7 @@ The integrity tooling below answers "is this the artifact the author built?" Thr
 
 ## Infrastructure & deployment
 
-Beneath the model: inference/serving endpoints, vector databases, container/Kubernetes orchestration, cloud configuration. Misconfigurations that look benign turn dangerous once AI workloads sit on them (exposed serving APIs, over-permissive IAM, unsecured vector stores). This is where most real-world breaches actually live, and it maps directly to the CSA advisory ([VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)).
+Beneath the model: inference/serving endpoints, vector databases, container/Kubernetes orchestration, cloud configuration. Misconfigurations that look benign turn dangerous once AI workloads sit on them (exposed serving APIs, over-permissive IAM, unsecured vector stores). This is where most real-world breaches actually live, and it maps directly to the CSA advisory ([VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)).
 
 ## The findings that recur (your checklist)
 
