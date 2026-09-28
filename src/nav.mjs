@@ -171,7 +171,7 @@ export const sidebar = [
         items: [
           { label: 'Overview - all 6 chapters', link: '/method/' },
           {
-            label: 'Frame the work',
+            label: 'Frame the Scope of Work',
             items: [
               { label: 'VI.1 · Security, safety & who is actually attacking you', link: '/method/security-and-adversaries/' },
               { label: 'VI.2 · The five boundaries', link: '/method/five-boundaries/' },
@@ -179,14 +179,14 @@ export const sidebar = [
             ],
           },
           {
-            label: 'Run the work',
+            label: 'Execute the work',
             items: [
               { label: 'VI.4 · The AI red-team playbook', link: '/method/red-team-playbook/' },
               { label: 'VI.5 · Running the engagement', link: '/method/engagement/' },
             ],
           },
           {
-            label: 'Score the work',
+            label: 'Assess the risks',
             items: [{ label: 'VI.6 · Capability & assurance evaluation', link: '/method/capability-and-assurance/' }],
           },
         ],
@@ -267,9 +267,9 @@ const KIND_BY_GROUP = {
   'How it works': 'concept',
   'How it breaks': 'attack',
   'How you defend it': 'defense',
-  'Frame the work': 'concept',
-  'Run the work': 'runbook',
-  'Score the work': 'runbook',
+  'Frame the Scope of Work': 'concept',
+  'Execute the work': 'runbook',
+  'Assess the risks': 'runbook',
   'Build it': 'runbook',
   'Run it': 'defense',
   'Retire it': 'defense',
