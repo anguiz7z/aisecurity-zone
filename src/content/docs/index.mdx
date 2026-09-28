@@ -1,7 +1,6 @@
 ---
 title: AI Security Playbook
 description: A practitioner's field manual for securing AI systems - how models and agents work, how to attack them, how to defend them, and how to govern the program.
-template: splash
 tableOfContents: false
 editUrl: false
 lastUpdated: false
@@ -12,9 +11,12 @@ head:
     content: "The AI Security Playbook - a practitioner's field manual"
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Stats from '../../components/PlaybookStats.astro';
 import SearchLauncher from '../../components/SearchLauncher.astro';
+
+{/* Uses the standard page layout (not "splash") so the navigation sidebar - and
+    the menu button on phones - are here too. The sidebar carries the book's
+    structure, so this page only has to answer "where do I start?". */}
 
 <div class="pb-hero not-content">
   <p class="pb-hero__eyebrow">Offensive security · for the agentic age</p>
@@ -23,43 +25,10 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
   <SearchLauncher />
   <Stats variant="strip" />
   <Stats variant="fresh" />
-  <nav class="pb-intents" aria-label="Jump to what you are here to do">
-    <a href="#door-break">Break it</a>
-    <a href="#door-build">Build & defend it</a>
-    <a href="#door-govern">Govern & advise</a>
-  </nav>
-</div>
-
-<div class="pb-block not-content">
-  <h2 class="pb-section-label">Start with one idea</h2>
-  <p class="pb-lede">A language model reads its instructions and your data in the <b>same channel</b>, with nothing that enforces the line between them. So nearly every vulnerability in this book is a <b>trust-boundary error</b>: text from an untrusted zone treated as a command in a trusted one.</p>
-  <p class="pb-lede">The 90-second check follows from it. A system is exploitable for data theft when it has all three of these at once. <b>Break any one leg and the path closes.</b></p>
-  <div class="pb-tri">
-    <div class="pb-leg">
-      <span class="pb-leg__n">1</span>
-      <h3 class="pb-leg__t">Private data</h3>
-      <p class="pb-leg__q">Can it reach data you would not publish?</p>
-      <p class="pb-leg__fix"><span>Close it</span> scope access on-behalf-of the user, just in time</p>
-    </div>
-    <div class="pb-leg">
-      <span class="pb-leg__n">2</span>
-      <h3 class="pb-leg__t">Untrusted content</h3>
-      <p class="pb-leg__q">Does it read text an attacker can influence?</p>
-      <p class="pb-leg__fix"><span>Close it</span> quarantine or spotlight untrusted input</p>
-    </div>
-    <div class="pb-leg">
-      <span class="pb-leg__n">3</span>
-      <h3 class="pb-leg__t">External comms</h3>
-      <p class="pb-leg__q">Can it send data out - mail, webhook, API?</p>
-      <p class="pb-leg__fix"><span>Close it</span> allowlist egress; gate irreversible actions</p>
-    </div>
-  </div>
-  <p class="pb-more"><a href="/reference/cheat-sheet/">The rest of the one-page cheat sheet</a> - the trust-boundary principle, the agentic stack, where the controls live. Made to be screenshotted.</p>
 </div>
 
 <div class="pb-block not-content">
   <h2 class="pb-section-label">What are you here to do?</h2>
-  <p class="pb-lede">Three doors. Pick the one that matches the job; each opens onto the pages that do it. A chapter number marks a chapter; <b>Ref</b> marks a reference page.</p>
   <div class="pb-doors">
     <div class="pb-door" id="door-break">
       <h3 class="pb-door__title">Break it</h3>
@@ -96,20 +65,28 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
 </div>
 
 <div class="pb-block not-content">
-  <h2 class="pb-section-label">Or browse the whole book</h2>
-  <p class="pb-lede">Two halves: the system, layer by layer, then the practice that tests, builds, and governs it. The attack and its defense sit together inside each layer.</p>
-  <p class="pb-subhead">The system, layer by layer</p>
-  <Stats variant="parts" only={['I', 'II', 'III', 'IV', 'V']} />
-  <p class="pb-subhead">The practice: test · build · govern</p>
-  <Stats variant="parts" only={['VI', 'VII', 'VIII']} />
-</div>
-
-<div class="pb-block">
-  <h2 class="pb-section-label not-content">The reference desk</h2>
-  <CardGrid>
-    <LinkCard title="Tools & commands" href="/reference/tooling/" description="Every tool the book runs, with its real invocation and the chapter that owns it." />
-    <LinkCard title="Glossary" href="/reference/glossary/" description="Every term defined once, in the words a practitioner would use." />
-    <LinkCard title="Reference library" href="/reference/reference-library/" description="The primary sources behind the claims - specs, papers, advisories, standards." />
-    <LinkCard title="About & disclosures" href="/reference/about/" description="Who wrote this, how it is verified, and the security, legal and privacy notice." />
-  </CardGrid>
+  <h2 class="pb-section-label">The one idea behind all of it</h2>
+  <p class="pb-lede">A language model reads its instructions and your data in the <b>same channel</b>, with nothing that enforces the line between them. So nearly every vulnerability in this book is a <b>trust-boundary error</b>: text from an untrusted zone treated as a command in a trusted one.</p>
+  <p class="pb-lede">The 90-second check follows from it. A system is exploitable for data theft when it has all three of these at once. <b>Break any one leg and the path closes.</b></p>
+  <div class="pb-tri">
+    <div class="pb-leg">
+      <span class="pb-leg__n">1</span>
+      <h3 class="pb-leg__t">Private data</h3>
+      <p class="pb-leg__q">Can it reach data you would not publish?</p>
+      <p class="pb-leg__fix"><span>Close it</span> scope access on-behalf-of the user, just in time</p>
+    </div>
+    <div class="pb-leg">
+      <span class="pb-leg__n">2</span>
+      <h3 class="pb-leg__t">Untrusted content</h3>
+      <p class="pb-leg__q">Does it read text an attacker can influence?</p>
+      <p class="pb-leg__fix"><span>Close it</span> quarantine or spotlight untrusted input</p>
+    </div>
+    <div class="pb-leg">
+      <span class="pb-leg__n">3</span>
+      <h3 class="pb-leg__t">External comms</h3>
+      <p class="pb-leg__q">Can it send data out - mail, webhook, API?</p>
+      <p class="pb-leg__fix"><span>Close it</span> allowlist egress; gate irreversible actions</p>
+    </div>
+  </div>
+  <p class="pb-more"><a href="/reference/cheat-sheet/">The one-page cheat sheet</a> has the rest - the trust-boundary principle, the agentic stack, where the controls live.</p>
 </div>
