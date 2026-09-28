@@ -387,14 +387,25 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
 .pb-related__more summary { cursor: pointer; width: fit-content; font-family: var(--sl-font-mono); font-size: .72rem; color: var(--sl-color-text-accent); margin: .1rem 0 .4rem; }
 
 /* --- Sidebar: the numeral as a dim gutter, so the chapter NAME carries the weight --- */
-.sidebar-content a[data-n] { display: flex; align-items: baseline; gap: .5em; }
+/* Numeral in a gutter column, label beside it. A badge ("runbook") gets its own
+   line under the label instead of sharing the row: sharing squeezed labels in
+   the nested sidebar to ~77px, narrower than words like "engagement", and
+   Starlight's overflow-wrap: anywhere then split them mid-letter. */
+.sidebar-content a[data-n] {
+  display: grid; grid-template-columns: auto 1fr; column-gap: .5em; row-gap: .15em; align-items: baseline;
+}
 .sidebar-content a[data-n]::before {
-  content: attr(data-n); flex: none; min-width: 2.7em;
+  content: attr(data-n); grid-column: 1; grid-row: 1; min-width: 2.7em;
   font-family: var(--sl-font-mono); font-size: .72em;
   color: var(--sl-color-gray-4); font-variant-numeric: tabular-nums;
 }
-.sidebar-content a[data-n] > span:first-of-type { flex: 1; min-width: 0; }
-.sidebar-content a[data-n][aria-current='page']::before { color: var(--sl-color-text-accent); }
+.sidebar-content a[data-n] > span:first-of-type { grid-column: 2; min-width: 0; overflow-wrap: break-word; }
+.sidebar-content a[data-n] > span + span { grid-column: 2; justify-self: start; }
+/* The current page sits on an accent-filled pill, so an accent numeral vanished
+   into it. Take the pill's own text color instead, slightly muted. */
+.sidebar-content a[data-n][aria-current='page']::before { color: inherit; opacity: .75; }
+/* Group labels: wrap between words, never inside one. */
+.sidebar-content summary { overflow-wrap: break-word; }
 
 /* --- Part overview rows: one stacked card per chapter (a 2-up grid makes the
        descriptions unreadable at 375px, which is where most of this is read) --- */
