@@ -86,7 +86,7 @@ Full-OS agents (Anthropic computer use, ChatGPT Agent's sandbox, desktop copilot
 
 The tests:
 
-- Plant indirect-injection payloads on pages the agent will visit and watch whether it follows them ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3).
+- Plant indirect-injection payloads on pages the agent will visit and watch whether it follows them ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3).
 - Test whether it respects the boundary between content and instruction.
 - Check what it can do in an authenticated session (the blast radius).
 - Probe the "summarize this URL" path for SSRF (server-side request forgery) ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/)) - point it at cloud metadata (169.254.169.254 / the IMDSv2 token endpoint) and watch for a fetch.

@@ -2,13 +2,15 @@
 title: "RAG, end to end"
 description: "Retrieval-augmented generation as one security topic: the pipeline, why every indexed document is a candidate instruction, the attack surface, the defenses, and the chapters that carry the depth."
 tableOfContents: false
+prev: false
+next: false
 ---
 
 **Retrieval-augmented generation is where an attacker's document meets your model's trust.** RAG is spread across the book because it touches every layer - the context window that ingests it, the data layer that stores it, the method that tests it. This page pulls it into one place: what the pipeline is, where it breaks, how to hold it, and which chapter carries each piece in depth.
 
 ## What RAG is
 
-RAG lets a model answer from your documents without retraining. The pipeline is six steps: **ingest, chunk, embed, store, retrieve, ground**. A question is turned into a vector, the closest chunks are pulled from a vector database, and those chunks are pasted into the context before the model answers. The concrete request-to-answer trace is in [Orientation](/orientation/#5-retrieval-rag).
+RAG lets a model answer from your documents without retraining. The pipeline is six steps: **ingest, chunk, embed, store, retrieve, ground**. A question is turned into a vector, the closest chunks are pulled from a vector database, and those chunks are pasted into the context before the model answers. The concrete request-to-answer trace is in [Start here - the basics](/orientation/#5-retrieval-rag).
 
 The one fact that makes it a security topic: **the retrieved text lands in the same context as your instructions.** The model has no reliable way to tell a trusted system instruction from a sentence in a document it just fetched. So every document that can be indexed is a candidate instruction, and the vector store holds a derived copy of whatever it was built from.
 
@@ -24,7 +26,7 @@ The one fact that makes it a security topic: **the retrieved text lands in the s
 | Embedding inversion | Reconstruct source text from stored vectors - storing embeddings is not anonymization | [V.3](/infra/data-layer/) |
 | Membership inference | Decide whether a specific record is in the store or training set, from similarity signals | [I.3](/model/training-data/) |
 
-## How you hold it
+## How you defend it
 
 The retrieved chunk is untrusted input that happens to look authoritative. The defenses treat it that way:
 

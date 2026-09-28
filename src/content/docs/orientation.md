@@ -1,5 +1,5 @@
 ---
-title: "Orientation & how to use this playbook"
+title: "Start here - the basics"
 description: "Read it as a path: one architecture, three protocol layers, and the trust-boundary error behind every vulnerability."
 ---
 
@@ -18,7 +18,7 @@ Hold one architecture in your head, because nearly every vulnerability here is a
 | **Build & defend it** - secure SDLC + agents | **[VII.1](/program/build-lifecycle/)** - the secure AI SDLC | **[VII.2](/program/agent-lifecycle/)** the Agent DLC, then **[IV.1](/protocol/model-apis/)**-**[III.4](/loop/persistence-and-propagation/)** for how the pieces you just wired up get attacked |
 | **Govern & advise** - GRC / advisory | **[VIII.1](/govern/frameworks/)** - frameworks & standards | **[VIII.6](/govern/advisors-playbook/)** - the advisor's playbook |
 | **Learn it from zero** - new to AI security | **[I.1](/model/how-a-model-works/)** - how a model works | keep going **[II.1](/context/how-llms-work/)** - **[VII.2](/program/agent-lifecycle/)** in order |
-| **Just need an answer fast** | **[Cheat sheet](/reference/cheat-sheet/)** - the whole book on one page | **[Tooling roster](/reference/tooling/)** for a command, **[templates](/reference/templates/)** for a deliverable |
+| **Just need an answer fast** | **[Cheat sheet](/reference/cheat-sheet/)** - the whole book on one page | **[Tools & commands](/reference/tooling/)** for a command, **[templates](/reference/templates/)** for a deliverable |
 
 
 :::note[Reading tracks]

@@ -12,20 +12,24 @@
 // material was never missing, it was filed away from the thing it defends.
 
 export const sidebar = [
-  { label: 'Start here', link: '/' },
+  // The reading path first, as one contiguous run: a newcomer who keeps pressing
+  // "Next" goes Home -> the basics -> one system end to end -> Part I.
+  { label: 'Home', link: '/' },
+  { label: 'Start here - the basics', link: '/orientation/' },
+  { label: 'One system, end to end', link: '/walkthrough/' },
   {
+    // Lenses over the whole book. Each of these pages opts out of prev/next in
+    // its frontmatter, so they never interrupt the reading path above.
     label: 'Find what you need',
     collapsed: false,
     items: [
       { label: 'Attack index - by task', link: '/attack-index/' },
+      { label: 'RAG, end to end', link: '/rag/' },
       { label: 'By risk ID', link: '/reference/by-id/', badge: { text: 'LLM01 · ASI06', variant: 'note' } },
       { label: 'Cheat sheet', link: '/reference/cheat-sheet/' },
       { label: 'Map & score a finding', link: '/reference/mapping-and-severity/' },
     ],
   },
-  { label: 'Orientation & how to use this', link: '/orientation/' },
-  { label: 'One system, end to end', link: '/walkthrough/' },
-  { label: 'RAG, end to end', link: '/rag/' },
   {
     // Part 1 of the book: the system, five layers from the model outward. Named
     // as a section so the reader sees the two organizing halves, not eight peers.
@@ -52,7 +56,7 @@ export const sidebar = [
             ],
           },
           {
-            label: 'How you hold it',
+            label: 'How you defend it',
             items: [
               { label: 'I.5 · The model artifact & its supply chain', link: '/model/supply-chain/' },
               { label: 'I.6 · Protecting weights in use - TEEs & attestation', link: '/model/protecting-weights/' },
@@ -79,7 +83,7 @@ export const sidebar = [
             ],
           },
           {
-            label: 'How you hold it',
+            label: 'How you defend it',
             items: [{ label: 'II.5 · Guardrails - what holds, and how to prove it', link: '/context/guardrails/' }],
           },
         ],
@@ -102,7 +106,7 @@ export const sidebar = [
             ],
           },
           {
-            label: 'How you hold it',
+            label: 'How you defend it',
             items: [{ label: 'III.5 · Consent & containment - sandboxes, approvals, blast radius', link: '/loop/consent-and-containment/' }],
           },
         ],
@@ -127,7 +131,7 @@ export const sidebar = [
             ],
           },
           {
-            label: 'How you hold it',
+            label: 'How you defend it',
             items: [
               { label: 'IV.5 · Hardening MCP - gateways, allowlists, runtime defense', link: '/protocol/hardening-mcp/' },
               { label: 'IV.6 · Agent identity & access (NHI)', link: '/protocol/agent-identity/' },
@@ -149,7 +153,7 @@ export const sidebar = [
             items: [{ label: 'V.2 · Cloud security & red-teaming - AWS, Azure, GCP', link: '/infra/cloud-red-teaming/' }],
           },
           {
-            label: 'How you hold it',
+            label: 'How you defend it',
             items: [{ label: 'V.3 · The data layer - stores & retrieval entitlement', link: '/infra/data-layer/' }],
           },
         ],
@@ -203,7 +207,7 @@ export const sidebar = [
             label: 'Run it',
             items: [
               { label: 'VII.3 · Detection, IR & forensics for AI', link: '/program/detection-and-ir/' },
-              { label: 'VII.4 · Finding the AI you do not know about', link: '/program/shadow-ai/' },
+              { label: 'VII.4 · Shadow AI - finding the AI you do not know about', link: '/program/shadow-ai/' },
             ],
           },
           {
@@ -242,7 +246,7 @@ export const sidebar = [
     label: 'Reference',
     items: [
       { label: 'The 2026 incident board', link: '/reference/incidents/' },
-      { label: 'Tooling roster', link: '/reference/tooling/' },
+      { label: 'Tools & commands', link: '/reference/tooling/' },
       { label: 'Templates & checklists', link: '/reference/templates/' },
       { label: 'Glossary', link: '/reference/glossary/' },
       { label: 'Reference library', link: '/reference/reference-library/' },
@@ -262,7 +266,7 @@ export const sidebar = [
 const KIND_BY_GROUP = {
   'How it works': 'concept',
   'How it breaks': 'attack',
-  'How you hold it': 'defense',
+  'How you defend it': 'defense',
   'Frame the work': 'concept',
   'Run the work': 'runbook',
   'Score the work': 'runbook',

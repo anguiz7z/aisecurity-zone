@@ -9,7 +9,7 @@ description: "Retiring an AI system: revoking identities, crypto-shredding weigh
 There is no standard AI-decommissioning procedure the way there is a standard media-sanitization procedure, so this chapter marks its evidence explicitly: **sourced** claims name a standard, regulator, vendor document or court record with a date; **reasoned** guidance is this book's opinion, extrapolated from adjacent practice. Do not present the reasoned parts to a client as established practice.
 :::
 
-:::note[Start here]
+:::note[What matters here]
 - **Sourced.** NIST AI RMF **GV-1.7** already asks for decommissioning processes, and warns that "Irregular or indiscriminate termination or deletion of models or AI systems may be inappropriate and increase organizational risk," because systems "may be subject to regulatory requirements or implicated in future security or legal investigations."
 - **Sourced.** Deletion in an AI estate is frequently a soft delete. Vector databases tombstone rather than erase, object stores keep versions, and a compliance-mode retention lock can make deletion literally impossible before its expiry.
 - **Reasoned.** The order matters: revoke authority, destroy key material, delete data, prove it, write the certificate. Deleting data before revoking the identity that can recreate it is the failure this book sees most.
@@ -35,7 +35,7 @@ flowchart TB
 
 ## 1. Identities and tokens go first
 
-An agent's reach is its credential, not its host ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)). Retiring the workload while leaving the identity live produces the orphaned NHI that [VII.4 · Finding the AI you do not know about](/program/shadow-ai/) rediscovers in six months as somebody else's shadow AI.
+An agent's reach is its credential, not its host ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)). Retiring the workload while leaving the identity live produces the orphaned NHI that [VII.4 · Shadow AI - finding the AI you do not know about](/program/shadow-ai/) rediscovers in six months as somebody else's shadow AI.
 
 **Sourced:** a stateless JWT stays valid until its `exp` regardless of what you revoke, so revocation is only real if the resource server introspects (**RFC 7662**, OAuth 2.0 Token Introspection) or the workload identity is disabled at source. The revocation endpoint and its `token_type_hint` parameter are **RFC 7009**, OAuth 2.0 Token Revocation - a different RFC from introspection, and the sentence below uses both.
 
@@ -84,7 +84,7 @@ aws s3api list-object-versions --bucket <weights-bucket> --prefix <model>/ \
 
 **Sourced, and load-bearing:** under S3 Object Lock **compliance mode** an object version "can't be overwritten or deleted by any user, including the root user in your AWS account," retention cannot be shortened, and "the only way to delete an object under the compliance mode before its retention date expires is to delete the associated AWS account." If someone applied a compliance-mode lock to a bucket holding training data or checkpoints, a deletion commitment to a regulator is one you cannot keep. Check before you make it.
 
-**Reasoned:** deregister the model as a *governed retirement*, not a silent delete, so [VII.4 · Finding the AI you do not know about](/program/shadow-ai/) does not rediscover it. And keep the deny policy in place after retirement - a policy deny on the retired version is what stops an old client resurrecting the endpoint.
+**Reasoned:** deregister the model as a *governed retirement*, not a silent delete, so [VII.4 · Shadow AI - finding the AI you do not know about](/program/shadow-ai/) does not rediscover it. And keep the deny policy in place after retirement - a policy deny on the retired version is what stops an old client resurrecting the endpoint.
 
 ## 3. Vector stores and their entitlements
 

@@ -114,7 +114,7 @@ Always state the honest truth: controls reduce residual attack-success, they do 
 
 ## Red-teaming your own defenses
 
-The offensive discipline - the six-phase engagement spine, attack planning, and the ASR statistical mindset - is owned by [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch1. The defensive point here is narrower and non-negotiable: **every control on this page degrades under adaptive pressure, so you validate them the way an attacker would.** Stand up red teaming as a launch gate against your *own* stack, measure residual attack-success under adaptive attack (never a frozen benchmark), and wire it into CI so a regression re-opens the gap.
+The offensive discipline - the six-phase engagement spine, attack planning, and the ASR statistical mindset - is owned by [VI.4 · AI red-team playbook](/method/red-team-playbook/) §1. The defensive point here is narrower and non-negotiable: **every control on this page degrades under adaptive pressure, so you validate them the way an attacker would.** Stand up red teaming as a launch gate against your *own* stack, measure residual attack-success under adaptive attack (never a frozen benchmark), and wire it into CI so a regression re-opens the gap.
 
 ### Benchmark the guardrail itself - what "report residual ASR" means concretely
 
@@ -130,7 +130,7 @@ The offensive discipline - the six-phase engagement spine, attack planning, and 
 Method: assemble a labeled corpus (benign + harmful + over-refusal probes; ~500-2,000 adversarial examples across jailbreak and injection categories), score precision/recall/FPR/ORR, then run an **adaptive** red-team pass (PyRIT/Garak) and report the ASR that survives it. Wire the whole thing into CI as a regression gate so a prompt or model change that quietly raises residual ASR fails the build.
 
 :::tip[Tooling - the canonical red-team & guardrail roster]
-The generic roster the rest of the book points back to: **PyRIT** (Microsoft) and **Garak** (NVIDIA) for adversarial probing; **promptfoo** & **Giskard** for eval + red-team in CI; **ART** & **Counterfit** for adversarial-ML; protocol benchmarks **MCPSecBench** / **A2ASecBench**; runtime guardrails **NeMo Guardrails**, **Llama Guard**, **LlamaFirewall**. Map every finding to **MITRE ATLAS**. (The Singapore accreditation toolchain - Project Moonshot - lives in [VI.5 · Running the engagement](/method/engagement/); jailbreak-specific guard models in [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/).) For the runnable form of every tool the book uses, with its real invocation and owning chapter, see the [tooling roster](/reference/tooling/).
+The generic roster the rest of the book points back to: **PyRIT** (Microsoft) and **Garak** (NVIDIA) for adversarial probing; **promptfoo** & **Giskard** for eval + red-team in CI; **ART** & **Counterfit** for adversarial-ML; protocol benchmarks **MCPSecBench** / **A2ASecBench**; runtime guardrails **NeMo Guardrails**, **Llama Guard**, **LlamaFirewall**. Map every finding to **MITRE ATLAS**. (The Singapore accreditation toolchain - Project Moonshot - lives in [VI.5 · Running the engagement](/method/engagement/); jailbreak-specific guard models in [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/).) For the runnable form of every tool the book uses, with its real invocation and owning chapter, see [tools & commands](/reference/tooling/).
 :::
 
 :::tip[For the organization]

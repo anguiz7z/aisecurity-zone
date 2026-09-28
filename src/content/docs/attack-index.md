@@ -3,6 +3,8 @@ title: "Attack index - by task"
 description: "Every attack in the playbook, re-sliced the way a red-teamer works: by objective, from reconnaissance to exfiltration - each linking to the chapter that shows how to test for it, with its OWASP and MITRE ATLAS mapping."
 tableOfContents: false
 authorizedUse: true
+prev: false
+next: false
 ---
 
 **The offensive path through the book, on one page.** The chapters are filed by system layer so each defense sits beside the attack it answers. This index re-slices the same material the way an engagement actually runs - by what you are trying to do - so a tester can move recon, to initial access, to impact without hopping between five parts. It is a lens, not new content: every row points to the chapter that carries the payloads, the commands, and the defense.

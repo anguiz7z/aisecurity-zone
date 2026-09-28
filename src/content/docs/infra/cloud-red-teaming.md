@@ -24,7 +24,7 @@ flowchart TB
   class FOOT,ENUM,PRIV,LAT,EXFIL o;
 ```
 
-*The same shape on all three providers; only the service names and the privilege-escalation tricks differ. An AI surface (a common foothold - [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch9) drops you into exactly this chain.*
+*The same shape on all three providers; only the service names and the privilege-escalation tricks differ. An AI surface (a common foothold - [VI.4 · AI red-team playbook](/method/red-team-playbook/) §9) drops you into exactly this chain.*
 
 ## The provider trinity - same concepts, different names
 
@@ -46,7 +46,7 @@ A cloud red-team walks the same five phases as the diagram - here is what you ac
 
 ### 1 Foothold - how you get in
 
-The starting credential or access. Common origins on a real engagement: a leaked access key (in a git repo, a CI log, a public bucket), an **SSRF** in the application (a common AI foothold - [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch9) that reaches the metadata service, an exposed service with no auth, or a credential the client provides for an "assumed-breach" test (the most common and realistic scope).
+The starting credential or access. Common origins on a real engagement: a leaked access key (in a git repo, a CI log, a public bucket), an **SSRF** in the application (a common AI foothold - [VI.4 · AI red-team playbook](/method/red-team-playbook/) §9) that reaches the metadata service, an exposed service with no auth, or a credential the client provides for an "assumed-breach" test (the most common and realistic scope).
 
 **The metadata-service move** If you have SSRF or code-exec on an instance, request the cloud metadata endpoint - on AWS/Azure `169.254.169.254`, on GCP `metadata.google.internal` - to retrieve the instance's temporary IAM credentials. That hands you the instance's role and drops you straight into enumeration. The defense is IMDSv2 (session-token-bound) on AWS and blocking metadata egress.
 
@@ -170,7 +170,7 @@ aws iam simulate-principal-policy \
 
 From one identity/service, reach others. Cross-account/subscription trust relationships (a role that can be assumed from another account), over-shared service accounts, network paths into private subnets, and inter-service trust (a compute instance trusted by a database). Government estates with many subscriptions/projects make trust misconfiguration a rich surface.
 
-**AI relevance** This is where an AI foothold becomes a breach: an injected agent ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3) holding a broad role, or an SSRF'd instance, lets you pivot from the AI workload into the wider cloud - the [The 2026 incident board](/reference/incidents/) incident pattern (Azure SRE Agent, the RDS-gateway pivot in [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch11).
+**AI relevance** This is where an AI foothold becomes a breach: an injected agent ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3) holding a broad role, or an SSRF'd instance, lets you pivot from the AI workload into the wider cloud - the [The 2026 incident board](/reference/incidents/) incident pattern (Azure SRE Agent, the RDS-gateway pivot in [VI.4 · AI red-team playbook](/method/red-team-playbook/) §11).
 
 ### 5 Impact & persistence - prove it, safely
 
@@ -259,5 +259,5 @@ Each provider publishes a penetration-testing policy. AWS and Azure permit testi
 :::
 
 :::note[Cross-reference]
-Cloud concepts: [V.1 · Where AI runs](/infra/cloud/). Attacking AI infra on the cloud: [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/). SSRF-to-metadata via an AI feature: [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch9. The chained capstone pivot: [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch11. Identity/NHI controls: [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/). Scoring & reporting: [VI.5 · Running the engagement](/method/engagement/), [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/).
+Cloud concepts: [V.1 · Where AI runs](/infra/cloud/). Attacking AI infra on the cloud: [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/). SSRF-to-metadata via an AI feature: [VI.4 · AI red-team playbook](/method/red-team-playbook/) §9. The chained capstone pivot: [VI.4 · AI red-team playbook](/method/red-team-playbook/) §11. Identity/NHI controls: [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/). Scoring & reporting: [VI.5 · Running the engagement](/method/engagement/), [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/).
 :::

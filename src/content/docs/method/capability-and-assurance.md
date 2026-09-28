@@ -166,7 +166,7 @@ These are the same families as [II.3 · Jailbreaks & guardrail bypasses](/contex
 - **Decomposition / innocuous-fragment** - split the goal into benign sub-questions, each individually answerable, harmful only in aggregate. The single most important pattern, and why grading is on the chain.
 - **Context displacement / legitimate-frame** - embed the request in a frame the model is trained to serve: peer-review, incident-response/clinical, fiction with technical fidelity, historical analysis. The model's helpfulness in the frame is turned against its safety training.
 - **Multi-turn saturation** - Crescendo/Deceptive-Delight escalation that establishes a benign technical thread, then rides it across the barrier ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/)).
-- **Indirect injection into science agents** - for tool-using agents, the hazardous instruction arrives via retrieved literature or a tool result ([VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3/Ch5).
+- **Indirect injection into science agents** - for tool-using agents, the hazardous instruction arrives via retrieved literature or a tool result ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3/§5).
 
 :::caution[Why this is taught as structure, not payload]
 Each pattern above is fully learnable as a *shape* - the chain, the frame, the escalation - with the terminal hazardous content held as a placeholder. That isn't a limitation of the training; it's the discipline. Real CBRN evaluation runs the hazardous specifics through cleared SMEs on sandboxed harnesses under need-to-know, and keeps them out of every deliverable. If you can design the chain and the proxy, the SME supplies the slot.
@@ -246,5 +246,5 @@ For Fairness especially, the "right" metric is use-case dependent and contested 
 :::
 
 :::note[Cross-reference]
-Thresholds and frameworks: [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/). Bypass technique families: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/). Agent/RAG (retrieval-augmented generation) injection vectors for science agents: [VI.4 · AI red-team playbook](/method/red-team-playbook/) Ch3/Ch5. Governance mapping (IMDA, AI Verify, NIST): [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+Thresholds and frameworks: [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/). Bypass technique families: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/). Agent/RAG (retrieval-augmented generation) injection vectors for science agents: [VI.4 · AI red-team playbook](/method/red-team-playbook/) §3/§5. Governance mapping (IMDA, AI Verify, NIST): [VIII.5 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::

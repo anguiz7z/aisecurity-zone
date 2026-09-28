@@ -5,7 +5,7 @@ description: "Confidential computing for AI: what a GPU TEE actually closes, why
 
 **Confidential computing closes exactly one gap - plaintext weights and prompts sitting in GPU memory where a privileged host could read them - and everything it appears to promise beyond that is either attestation doing the work or marketing.**
 
-:::note[Start here]
+:::note[The short version]
 - The gap is narrow and real. Encryption at rest and TLS in transit leave the *in-use* state uncovered: while a model serves, its weights and the user's prompt sit decrypted in GPU memory.
 - **Attestation is the control, not the encryption.** Build a key service that refuses to release the weight-decryption key unless a hardware-signed quote proves *both* the CPU trust domain and the GPU are genuine and in the expected state. No valid quote, no key, no plaintext weights.
 - **Three sub-$1,000 memory interposers have now broken attestation.** Two of them forged quotes that passed the vendors' own verification libraries; the third bypassed AMD SEV-SNP attestation by replaying launch measurements. Intel and AMD both classify interposers as outside their threat models. That does not make confidential computing useless. It means what you bought is a strong control against software and remote-operator access, resting on the provider's *physical* security.
