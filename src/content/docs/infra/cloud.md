@@ -1,6 +1,7 @@
 ---
 title: Where AI runs - the cloud, from scratch
 description: "A working cloud course for the AI security tester - rent capability, gated by identity."
+lastReviewed: 2026-09-27
 ---
 
 **In the cloud you rent capability instead of owning machines, and every action is an API call gated by an identity - which is exactly why cloud security and AI security are one conversation.**

@@ -2,6 +2,7 @@
 title: "Cloud security & red-teaming - AWS, Azure, GCP"
 description: "Testing the cloud substrate under every AI system: IAM privilege escalation, metadata credential theft, exposed storage, and lateral movement."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Every AI system runs on AWS, Azure, or GCP, so a cloud weakness is an AI weakness - and a cloud pentest asks not "what can a user of the app do" but "what can an attacker who has compromised one credential, instance, or service reach from there?"**

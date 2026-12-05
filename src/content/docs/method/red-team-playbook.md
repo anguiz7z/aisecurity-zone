@@ -3,6 +3,7 @@ title: "The AI red-team playbook"
 description: "A standalone offensive reference: threat-model, recon, exploit each AI surface, chain to impact, report - with worked examples."
 tableOfContents: { maxHeadingLevel: 2 }
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **The offensive engagement reference - how to threat-model, recon, chain across every AI surface, and report. This page owns the methodology and the end-to-end chain; the deep per-surface catalogs live in the per-layer chapters (Parts I to V), and each section here keeps the offensive primitive that carries the chain, then links to its canonical home.**

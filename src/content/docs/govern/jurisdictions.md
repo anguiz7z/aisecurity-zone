@@ -1,6 +1,7 @@
 ---
 title: "Jurisdictions - Singapore, the EU, the US & UK"
 description: "Singapore's secure-by-design, risk-based regime and the EU AI Act - the local instruments an accredited tester assesses against, mapped outward."
+lastReviewed: 2026-09-28
 ---
 
 **Singapore's secure-by-design, voluntary-but-accountable regime and the EU AI Act's binding high-risk duties are the two instruments an accredited tester assesses against - this page maps both, and shows how to build once and label many.**

@@ -4,6 +4,7 @@ description: "The playbook distilled: the trust-boundary principle, the lethal t
 tableOfContents: false
 prev: false
 next: false
+lastReviewed: 2026-09-28
 ---
 
 **The whole playbook on one page - the reusable scaffolding you'll keep coming back to. Made to be screenshotted.**

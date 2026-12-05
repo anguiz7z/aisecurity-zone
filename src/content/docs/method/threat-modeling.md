@@ -1,6 +1,7 @@
 ---
 title: "Threat modeling for AI systems"
 description: "Why STRIDE breaks on AI, what MAESTRO adds, the AI-specific lenses, and a practical modern workflow."
+lastReviewed: 2026-09-28
 ---
 
 **Traditional threat modeling assumes static systems and fixed attacker goals; AI breaks both, which is why agentic methods like MAESTRO exist.**

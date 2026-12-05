@@ -2,6 +2,7 @@
 title: "Persistence & propagation - memory poisoning, worms"
 description: "Where model APIs, MCP, and A2A converge, the OWASP Top 10 for Agentic Applications, and worm-class self-propagating prompts like Morris II."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **When model APIs, MCP, and A2A combine into one running agent, the dangerous failures stop living inside any single layer and start living at the seams - which is also where indirect prompt injection learns to replicate.**

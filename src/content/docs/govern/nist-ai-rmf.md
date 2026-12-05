@@ -1,6 +1,7 @@
 ---
 title: "NIST AI RMF - the risk process"
 description: "The NIST AI Risk Management Framework in depth: the four functions (Govern, Map, Measure, Manage), the seven trustworthiness characteristics, and the Generative AI Profile - and how to run it as a process."
+lastReviewed: 2026-09-27
 ---
 
 **Where [SAIF](/govern/saif/) tells you which safeguards to build, NIST AI RMF tells you how to reason about and act on risk - the process that decides which safeguards you need, whether a gap blocks a launch, and how you prove you are managing it over time. This is the full working map of the framework and its Generative AI Profile.**

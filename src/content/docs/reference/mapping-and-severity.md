@@ -3,6 +3,7 @@ title: "Mapping & scoring a finding"
 description: "The write-up workflow: name a finding, tag it in OWASP and MITRE ATLAS, cross-map to every other framework in one step, and score its severity with AIVSS and attack-success-rate."
 prev: false
 next: false
+lastReviewed: 2026-09-28
 ---
 
 **A finding is only as useful as the language you report it in - this is the one-pass workflow that turns "the agent emailed a customer record out" into an OWASP id, a MITRE ATLAS technique, a cross-framework control reference, and a defensible severity score.**

@@ -1,6 +1,7 @@
 ---
 title: "Start here - the basics"
 description: "Read it as a path: one architecture, three protocol layers, and the trust-boundary error behind every vulnerability."
+lastReviewed: 2026-09-28
 ---
 
 **This playbook is one path through AI security - read in order, it takes you from how a model works to how to defend and advise on one.**

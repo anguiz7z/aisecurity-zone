@@ -1,6 +1,7 @@
 ---
 title: "The advisor's playbook"
 description: "Turning the playbook into a method - assess, explain, recommend - plus running an AI risk assessment and standing up a governance program."
+lastReviewed: 2026-09-27
 ---
 
 **This is the consulting layer of the playbook: how to turn everything else into work a client will pay for - assess what they have, explain it to a board, recommend what to fix first, then stand up the program that keeps it fixed.**

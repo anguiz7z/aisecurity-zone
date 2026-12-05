@@ -3,6 +3,7 @@ title: "Jailbreaks & guardrail bypasses"
 description: "A red-team field guide to jailbreak and guardrail-bypass families, organized by mechanism, each paired with research and defense."
 tableOfContents: { maxHeadingLevel: 2 }
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Safety guardrails are a first filter, not a wall - this is the working taxonomy of how every bypass family defeats them, paired with the research and the defense for each.**

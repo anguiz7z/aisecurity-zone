@@ -1,6 +1,7 @@
 ---
 title: Guardrails - what holds, and how to prove it
 description: "Defense-in-depth along the request lifecycle, guardrails by type, the client-facing mitigation matrix, red-teaming your own defenses, and MLSecOps."
+lastReviewed: 2026-09-28
 ---
 
 **No single AI-security control holds under adaptive pressure - this page is the defense-in-depth model and the client-facing mitigation matrix that turn that fact into a layered, defensible posture.**

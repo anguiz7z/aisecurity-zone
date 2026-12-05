@@ -1,6 +1,7 @@
 ---
 title: How LLMs work - tokens, attention, context
 description: "How a large language model actually works - tokens, embeddings, attention, the context window, and temperature - and why instructions and data share one channel."
+lastReviewed: 2026-07-28
 ---
 
 **An LLM does one thing - predict the next token - and the five mechanics behind that are what make prompt injection unavoidable.**

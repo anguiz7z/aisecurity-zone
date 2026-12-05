@@ -1,6 +1,7 @@
 ---
 title: "Retirement & decommissioning"
 description: "Retiring an AI system: revoking identities, crypto-shredding weights, proving a vector store forgot, and keeping exactly the evidence you are still obliged to keep."
+lastReviewed: 2026-09-28
 ---
 
 **Retiring an AI system is not deleting an endpoint - it is revoking an identity, destroying key material, proving a vector store actually forgot, and keeping exactly the evidence you are still legally obliged to keep and nothing more.**

@@ -1,6 +1,7 @@
 ---
 title: "Templates & checklists"
 description: "The copy-paste skeletons from across the book in one home: engagement scope, evidence request, risk-register row, two-audience report, findings table, the promptfoo CI gate, and the injection-to-exfil detection rule."
+lastReviewed: 2026-09-28
 ---
 
 **Every skeleton the prose chapters tell you to copy lives here - the SOW block, the evidence request, the risk-register row, both report audiences, the findings table, the promptfoo CI gate, and the injection-to-exfil detection rule. Fill the slots and ship. The chapters teach these; this page is where you copy them from.**

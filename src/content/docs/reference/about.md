@@ -1,6 +1,7 @@
 ---
 title: "About this document"
 description: "A living reference for securing modern AI systems - models, cloud, retrieval, agents, protocols, and the governance forming around them."
+lastReviewed: 2026-08-26
 ---
 
 **One reference for securing the whole modern AI stack - models, cloud, retrieval, agents, the protocols that connect them, and the governance forming around them - organized around a single idea: the decisive boundary is the path from untrusted content in to privileged action out.**

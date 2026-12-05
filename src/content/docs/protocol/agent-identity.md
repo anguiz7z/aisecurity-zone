@@ -1,6 +1,7 @@
 ---
 title: "Agent identity & access (NHI)"
 description: "The non-human-identity problem: treating each agent as a managed, least-privilege identity across the provision-to-deprovision lifecycle."
+lastReviewed: 2026-09-27
 ---
 
 **An agent is a non-human identity that acts with real authority, so its permissions are its blast radius - this page treats each agent as a managed, least-privilege identity across the whole provision-to-deprovision lifecycle.**

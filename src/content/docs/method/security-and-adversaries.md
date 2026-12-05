@@ -2,6 +2,7 @@
 title: "Security, safety & who is actually attacking you"
 description: "Safety is unintended harm; security is an adversary - and three structural properties break traditional appsec."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Safety is about a system failing on its own; security is about an adversary - and three structural properties of AI break the appsec playbook you already know.**

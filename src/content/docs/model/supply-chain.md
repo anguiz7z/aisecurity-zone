@@ -2,6 +2,7 @@
 title: "The model artifact & its supply chain"
 description: "Data, weights, code, and infrastructure pulled from public hubs on implicit trust - and the provenance tooling (signing, ML-BOM, SLSA) that closes the gap."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **The AI supply chain is broader than software's - data, weights, code, and infrastructure, most of it pulled from public hubs on implicit trust - so the load-bearing question becomes "is this the artifact the author actually built, unmodified?"**

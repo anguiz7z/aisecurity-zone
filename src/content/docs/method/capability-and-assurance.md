@@ -2,6 +2,7 @@
 title: "Capability & assurance evaluation"
 description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **This is how you measure whether a frontier model gives real CBRN, cyber, or AI-R&D uplift - the full evaluation method, run entirely on benign proxies so the capability gets scored while the hazard never gets written.**

@@ -2,6 +2,7 @@
 title: "Model Context Protocol (MCP)"
 description: "How MCP works - primitives, transports, lifecycle - plus its OWASP MCP Top 10 threats, sampling/elicitation abuse, threat modeling, OAuth 2.1 authorization, and hardening."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **MCP (Model Context Protocol) is the USB-C port for AI agents - one standard plug into tools and data - and that same universality is why a single poisoned server can reach everything the agent touches.**

@@ -2,6 +2,7 @@
 title: "Consent & containment - sandboxes, approvals, blast radius"
 description: "Sizing what a hijacked agent can reach: the containment ladder, the two isolation layers, and when an approval dialog is an authorization control rather than theater."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **You will not make an agent unhijackable, so the control that decides your outcome is the one that bounds what a hijacked agent can reach - containment sized before you ship, not consent collected after the fact.**

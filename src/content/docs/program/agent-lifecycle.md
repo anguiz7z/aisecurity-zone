@@ -1,6 +1,7 @@
 ---
 title: "The Agent Development Lifecycle (Agent DLC)"
 description: "Agents need their own lifecycle - evaluation-first, not code-first. Nine build stages, what to secure at each, and how to harden agentic systems with MCP."
+lastReviewed: 2026-09-27
 ---
 
 **An agent tested twice on identical data can behave differently each run, so the SDLC's "deploy once staging passes" breaks - agentic systems need an evaluation-first lifecycle of their own.**

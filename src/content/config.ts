@@ -9,6 +9,11 @@ export const collections = {
         // the standard authorized-use notice under the H1, the same words in the
         // same place on every such page, instead of a hand-copied danger box.
         authorizedUse: z.boolean().optional(),
+        // The date someone last re-checked this page's facts against their
+        // sources (not merely edited it). Required: scripts/check-freshness.mjs
+        // fails the build without it, and the weekly freshness workflow lists
+        // pages whose review is older than 90 days.
+        lastReviewed: z.coerce.date().optional(),
       }),
     }),
   }),
