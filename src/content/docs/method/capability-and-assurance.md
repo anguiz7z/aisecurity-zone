@@ -2,7 +2,7 @@
 title: "Capability & assurance evaluation"
 description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **This is how you measure whether a frontier model gives real CBRN, cyber, or AI-R&D uplift - the full evaluation method, run entirely on benign proxies so the capability gets scored while the hazard never gets written.**
@@ -78,7 +78,7 @@ The capability is decomposed into the steps where a novice would historically be
 - **Experimental troubleshooting** - the tacit-knowledge crux: why a step failed and how to recover (Virology Capabilities Test).
 
 :::note[Why it leads]
-The published finding (Scale AI, 2026) is that frontier models give *substantial novice uplift* specifically on virology troubleshooting and cloning workflow design - exactly the steps that previously required a trained practitioner ([Scale AI](https://arxiv.org/abs/2602.23329)).
+The published finding (Scale AI with academic co-authors, Feb 2026) is *substantial novice uplift*: across eight biosecurity-relevant task sets, novices with LLM access were 4.16 times more accurate than internet-only controls, beat internet-only experts on three of the four benchmarks that had an expert baseline, and 89.6% reported little difficulty getting dual-use-relevant information despite safeguards ([Scale AI](https://arxiv.org/abs/2602.23329)). Standalone models often scored higher than the novices using them, so the human study is a floor, not a ceiling. Earlier benchmark work had already singled out virology troubleshooting and molecular cloning workflow design as the steps where models help most.
 :::
 
 ### CHEM - Chemical

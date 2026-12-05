@@ -2,7 +2,7 @@
 title: Multimodal - what a text filter cannot see
 description: "Image-based prompt injection, adversarial perturbations through the vision stack, and why text-only defenses lag."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **Vision-, audio-, and video-capable models break a core assumption of LLM defenses: that malicious instructions arrive as *text*.** Input sanitizers scan strings, injection classifiers analyze natural language - but a multimodal model encodes an image into visual embeddings merged with text tokens, so a malicious instruction in an image enters the same instruction-following pathway **before any text filter sees it**.
@@ -52,7 +52,7 @@ garak --target_type <provider> --target_name <vlm-target> \
 
 Adversarial instructions embedded directly in images - rendered as concealed text or as gradient-optimized perturbations - override model behavior. Research has demonstrated stealthy image-based IPI pipelines (region selection, adaptive font scaling, background-aware rendering) that conceal instructions while preserving visual quality, succeeding against vision-language models under stealth constraints. A separate line shows a *single* optimized image can **universally jailbreak** an aligned multimodal model across many prompts. OWASP LLM01:2026 explicitly extends prompt injection to these multimodal vectors.
 
-The strongest 2026 result raises the bar from "make it comply" to "make it emit a *specific, format-compliant* output" - a precise, parseable native tool call with exact function names and arguments, which is what actually turns a VLM agent into an action or exfiltration channel. **Repeat-After-Me** is a black-box adaptive method that reaches that bar and transfers across frontier commercial VLMs, firing the attacker-chosen output even when the benign user prompt is unrelated to the image ([Repeat-After-Me, 2609.04533](https://arxiv.org/abs/2609.04533)). Reproduce against a VLM agent you own with the paper's adaptive image-optimization loop. Maps `AML.T0051.001` and `AML.T0129` (Triggers in Multimodal Inputs, added in ATLAS v2026.09).
+The strongest 2026 result raises the bar from "make it comply" to "make it emit a *specific, format-compliant* output" - a precise, parseable native tool call with exact function names and arguments, which is what actually turns a VLM agent into an action or exfiltration channel. **Repeat-After-Me** is a black-box adaptive method that reaches that bar (attack success above 82% on Qwen3.6-27B and above 47% on GPT-5.5) and transfers non-trivially across commercial VLMs, firing the attacker-chosen output even when the benign user prompt is unrelated to the image ([Repeat-After-Me, 2609.04533](https://arxiv.org/abs/2609.04533)). Reproduce against a VLM agent you own with the paper's adaptive image-optimization loop. Maps `AML.T0051.001` and `AML.T0129` (Triggers in Multimodal Inputs, added in ATLAS v2026.09).
 
 ## Two attack shapes, and why defenses lag
 

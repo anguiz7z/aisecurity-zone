@@ -2,7 +2,7 @@
 title: "Consent & containment - sandboxes, approvals, blast radius"
 description: "Sizing what a hijacked agent can reach: the containment ladder, the two isolation layers, and when an approval dialog is an authorization control rather than theater."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **You will not make an agent unhijackable, so the control that decides your outcome is the one that bounds what a hijacked agent can reach - containment sized before you ship, not consent collected after the fact.**
@@ -82,8 +82,8 @@ All three products default to containing *writes* while leaving *reads* broad. T
 
 | Escape | Mechanism | The rule |
 | --- | --- | --- |
-| **[CVE-2026-25725](https://github.com/anthropics/claude-code/security/advisories/GHSA-ff64-7w26-62rf)** (7.7, 6 Feb 2026, fixed 2.1.2) | The sandbox protected `.claude/settings.local.json` but not `.claude/settings.json` when absent at startup. Sandboxed code created it, injected a `SessionStart` hook, which ran with host privileges | The sandbox's own policy files are part of the sandbox. A gap that exists only for absent files is still a gap |
-| **[CVE-2026-55607](https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv)** (7.7, 25 Jun 2026, 2.1.38 to 2.1.163) | Worktrees named `.git`, traversal outside the sandbox context, and git fsmonitor execution on an attacker path let a symlink chain overwrite `~/.zshenv` | Convenience carve-outs are attack surface. The worktree write allowance exists so `git commit` works; it became the escape |
+| **[CVE-2026-25725](https://github.com/anthropics/claude-code/security/advisories/GHSA-ff64-7w26-62rf)** (CVSS 4.0 7.7, 6 Feb 2026, fixed 2.1.2) | The sandbox protected `.claude/settings.local.json` but not `.claude/settings.json` when absent at startup. Sandboxed code created it, injected a `SessionStart` hook, which ran with host privileges | The sandbox's own policy files are part of the sandbox. A gap that exists only for absent files is still a gap |
+| **[CVE-2026-55607](https://github.com/anthropics/claude-code/security/advisories/GHSA-7835-87q9-rgvv)** (CVSS 4.0 7.7, published 29 Jun 2026, 2.1.38 to 2.1.163) | Worktrees named `.git`, traversal outside the sandbox context, and git fsmonitor execution on an attacker path let a symlink chain overwrite `~/.zshenv` | Convenience carve-outs are attack surface. The worktree write allowance exists so `git commit` works; it became the escape |
 | **[CVE-2026-50549](https://nvd.nist.gov/vuln/detail/CVE-2026-50549)** (CWE-59, Critical, Cursor < 3.0) | The agent terminal sandbox fell back to the original path and wrote **without approval** when canonicalization failed; an in-workspace symlink forces that failure | Containment must fail closed. A path check that gives up and proceeds is not a check |
 
 :::note[One CVE, two vendor names]
