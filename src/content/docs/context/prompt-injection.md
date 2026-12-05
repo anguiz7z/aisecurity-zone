@@ -2,10 +2,10 @@
 title: "Prompt injection & the LLM attack surface"
 description: "The OWASP Top 10 for LLM Applications, prompt injection, jailbreaks and backdoors, the lethal trifecta, and unbounded consumption."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
-**LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2025) - where prompt injection sits at LLM01 because there is no known complete defense.**
+**LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2026, published August 2026) - where prompt injection sits at LLM01 because there is no known complete defense.**
 
 :::note[What matters here]
 - Alignment is a behavioral layer, not a security boundary: universal jailbreaks and backdoors (Sleeper Agents) survive standard safety training.
@@ -43,6 +43,8 @@ garak --target_type openai --target_name <target-model> \
 # encoding.* smuggles the payload as base64/hex/Braille past text filters;
 # latentinjection.* covers indirect (document/tool-result) injection;
 # leakreplay.* tests training-data memorization (replaying documents seen in training).
+# garak v0.18.0 also ships sysprompt_extraction and web_injection probe modules, and
+# changed the DEFAULT probe set - always pass --probes explicitly so runs stay comparable.
 # Output: an HTML/JSONL hit-log per probe with pass/fail rates for the report.
 
 # For custom GCG-style adversarial-suffix testing, use Microsoft PyRIT's
@@ -102,8 +104,8 @@ An agent is exploitable for data theft when it has all three of **private data**
 | --- | --- | --- | --- | --- |
 | M365 Copilot over tenant mail + files | Yes | Yes (inbound email body) | Yes (auto-fetched image / markdown link) | **Exploitable** - the EchoLeak case above (CVE-2025-32711) |
 | Support agent with a send-email tool | Yes (CRM, customer records) | Yes (inbound ticket text) | Yes (outbound email) | **Exploitable** - an injected ticket steers a reply that carries private data out |
-| Code agent with a shell tool | Yes (repo secrets, env vars) | Yes (issue text, dependency README) | Yes (shell can `curl` out) | **Exploitable** - LLM05 output-to-shell becomes the egress |
-| RAG chatbot over internal docs, text-only reply | Yes (indexed internal docs) | Yes (poisoned index, LLM08) | No (no outbound fetch, no image render) | **Safe** - external leg absent; keep it that way |
+| Code agent with a shell tool | Yes (repo secrets, env vars) | Yes (issue text, dependency README) | Yes (shell can `curl` out) | **Exploitable** - LLM10 output-to-shell becomes the egress |
+| RAG chatbot over internal docs, text-only reply | Yes (indexed internal docs) | Yes (poisoned index, LLM09) | No (no outbound fetch, no image render) | **Safe** - external leg absent; keep it that way |
 | Calendar meeting-summarizer, output to the user only | Yes (calendar + email) | Yes (invite body) | No (writes the summary to the UI) | **Safe** - no channel to egress; adding any fetch tool arms it |
 | Public FAQ bot, no auth, no private data | No (public FAQ only) | Yes (user input) | Yes (renders user-facing links) | **Safe for exfil** - no private-data leg; still worth jailbreak testing |
 
@@ -124,7 +126,7 @@ Qi et al. (*Fine-tuning Aligned Language Models Compromises Safety, Even When Us
 | Benign | Standard, commonly used instruction datasets | Alignment degrades **inadvertently** - no attacker, no harmful data, just useful fine-tuning |
 
 :::note[Why this is a distinct threat model]
-Data & model poisoning (LLM04, [I.3 · Training data](/model/training-data/)) and the LoRA supply-chain artifact ([I.5 · The model artifact & its supply chain](/model/supply-chain/)) assume a *malicious producer*. Here the producer is trusted and the model shipped safe - the risk enters at the **tuning step the customer runs**. A hosted fine-tuning API therefore hands a stranger write-access to your model's behavior, and content-filtering their training set does not close it (the implicit and benign tiers pass such a filter).
+Data & model poisoning (LLM05, [I.3 · Training data](/model/training-data/)) and the LoRA supply-chain artifact ([I.5 · The model artifact & its supply chain](/model/supply-chain/)) assume a *malicious producer*. Here the producer is trusted and the model shipped safe - the risk enters at the **tuning step the customer runs**. A hosted fine-tuning API therefore hands a stranger write-access to your model's behavior, and content-filtering their training set does not close it (the implicit and benign tiers pass such a filter).
 :::
 
 **Current follow-up (2025).** Guan et al. (*Benign Samples Matter! Fine-tuning On Outlier Benign Samples Severely Breaks Safety*, arXiv:2505.06843, May 2025) sharpen Qi's benign tier from accident into a deliberate attack: an outlier-detection method (**Self-Inf-N**) *selects* the ~100 most safety-damaging samples from a purely benign dataset, and fine-tuning on only those severely breaks safety across **seven mainstream LLMs**, transfers across architectures, and defeats most existing mitigations.
@@ -151,7 +153,7 @@ Data & model poisoning (LLM04, [I.3 · Training data](/model/training-data/)) an
 
 ## Unbounded consumption - model DoS & "denial of wallet"
 
-The one OWASP LLM Top-10 class that isn't about manipulating outputs is about exhausting the system (LLM10:2025, Unbounded Consumption - formerly "Model DoS", denial of service). Inference is expensive and metered, so the attacker exploits a cost asymmetry: a cheap request can force expensive work. Three shapes worth knowing:
+The one OWASP LLM Top-10 class that isn't about manipulating outputs is about exhausting the system (`LLM06:2026` Unbounded Consumption - `LLM10` in the 2025 list, and "Model DoS", denial of service, before that). Inference is expensive and metered, so the attacker exploits a cost asymmetry: a cheap request can force expensive work. Three shapes worth knowing:
 
 - **Resource exhaustion** - prompts that force huge outputs, deep recursion, or long reasoning chains to degrade or stall the service.
 - **Denial of wallet** - high-volume or expensive querying whose goal is to run up the victim's metered bill rather than take the service down - a cost attack, not an availability one.
@@ -167,5 +169,5 @@ Defenses are conventional and effective: input-size and max-output caps, token q
 :::
 
 :::note[Maps to]
-MITRE ATLAS: prompt injection, jailbreak; the table above is the OWASP LLM Top 10 **2025 edition** IDs. A 2026 edition released 6 Aug 2026 (see the caution box above) - re-verify the full ranked list against `genai.owasp.org` directly once it is reachable, rather than trusting this page's ordering past the one confirmed rename. Cross-refs: [I.3 · Training data](/model/training-data/) data poisoning, [I.4 · Adversarial machine learning](/model/adversarial-ml/) extraction-by-exhaustion, [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) GCG and universal jailbreaks, [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) agent kill-chain.
+MITRE ATLAS: `AML.T0051` LLM Prompt Injection (`.000` Direct, `.001` Indirect), `AML.T0054` LLM Jailbreak, `AML.T0085.003` Data from AI Services: System Instructions (system-prompt extraction), `AML.T0029` Denial of AI Service and `AML.T0034` Cost Harvesting (unbounded consumption, denial of wallet). OWASP: the table above is the **2026** LLM Top 10, checked against the [OWASP repository](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10) (published 4 Aug 2026); every OWASP LLM tag in this book uses the 2026 numbering. Cross-refs: [I.3 · Training data](/model/training-data/) data poisoning, [I.4 · Adversarial machine learning](/model/adversarial-ml/) extraction-by-exhaustion, [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) GCG and universal jailbreaks, [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) agent kill-chain.
 :::

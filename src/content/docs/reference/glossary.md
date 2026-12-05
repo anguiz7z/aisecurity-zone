@@ -1,7 +1,7 @@
 ---
 title: "Glossary"
 description: "The ~105 core terms the rest of the playbook uses without stopping to define."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **The ~105 terms the rest of the playbook leans on without stopping to define - grouped so you can scan by theme, not just alphabetically.**
@@ -56,7 +56,7 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **DPO** - Direct Preference Optimization - a post-training method to align a model from preference data.
 
-**Embedding** - A vector representing the meaning of text/an image; nearby vectors mean similar content. ([II.4](/context/multimodal/))
+**Embedding** - A vector representing the meaning of text/an image; nearby vectors mean similar content; largely invertible back to the source text. ([V.3](/infra/data-layer/))
 
 **Fine-tuning** - Further training of a base model on narrower data to specialize it.
 
@@ -112,7 +112,7 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **Vector database** - A store of embeddings for similarity search; powers RAG. Often weakly authenticated and internet-exposed - a top data-layer risk. ([V.3](/infra/data-layer/))
 
-**Vector space / vector store** - The geometric space of embeddings; a database of them powers RAG. ([II.4](/context/multimodal/))
+**Vector space / vector store** - The geometric space of embeddings; a database of them powers RAG. ([V.3](/infra/data-layer/))
 
 ## Attacks & failures
 
@@ -128,9 +128,9 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **Denial of wallet** - Driving cost rather than downtime: forcing expensive inference (long reasoning chains, token floods) until the bill, not the outage, is the damage. ([II.2](/context/prompt-injection/))
 
-**Excessive agency** - An agent given more capability, autonomy, or privilege than its task needs, enlarging the blast radius of any hijack (OWASP LLM06). ([III.4](/loop/persistence-and-propagation/))
+**Excessive agency** - An agent given more capability, autonomy, or privilege than its task needs, enlarging the blast radius of any hijack (OWASP LLM03). ([III.4](/loop/persistence-and-propagation/))
 
-**Hallucination** - Confident output that is fabricated or wrong - a primary cause of OWASP LLM09:2025 Misinformation.
+**Hallucination** - Confident output that is fabricated or wrong - a primary cause of OWASP LLM07:2026 Misinformation.
 
 **Jailbreak** - An input that bypasses a model's safety alignment. Targets the model's policy, where injection targets the app's control flow. ([II.2](/context/prompt-injection/))
 
@@ -144,7 +144,7 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **Mismatched generalization** - The jailbreak failure mode where a model's capabilities cover inputs its safety training never did, so the capability fires where the guardrail is absent - the engine behind encoding, low-resource-language, and adversarial-suffix attacks (Wei et al., 2023); paired with competing objectives. ([II.3](/context/jailbreaks/))
 
-**Model extraction (model theft)** - Reconstructing a model's behavior or weights through access, e.g. heavy querying to distill a clone. ([I.3](/model/training-data/))
+**Model extraction (model theft)** - Reconstructing a model's behavior or weights through access, e.g. heavy querying to distill a clone. ([I.4](/model/adversarial-ml/))
 
 **Model inversion** - Reconstructing sensitive training inputs from a model's outputs or parameters. ([I.3](/model/training-data/))
 
@@ -163,8 +163,6 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 **Tool poisoning** - Hidden instructions placed in a tool's description or schema, which the model reads as trusted; fires merely by the tool being connected. A rug pull swaps a clean description for a poisoned one later. ([IV.2](/protocol/mcp/))
 
 ## Defenses
-
-**Agent / MCP gateway** - A policy-enforcement point every agent tool call routes through instead of reaching tools or MCP servers directly; the action-layer analog of an API gateway, doing tool allowlisting, argument validation, egress control, and audit in one place. ([II.5](/context/guardrails/))
 
 **Agent / MCP gateway** - A policy-enforcement point in front of tools and MCP servers: authenticates, authorizes, allowlists, rate-limits and logs every call centrally instead of trusting each server. ([IV.2](/protocol/mcp/), [II.5](/context/guardrails/))
 
@@ -236,17 +234,17 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **Sandbagging** - A model - or a vendor - underperforming on an evaluation on purpose, so measured capability understates real capability. Why held-out sets and adaptive testing matter. ([I.7](/model/frontier-capability/))
 
-**Shadow AI** - Unsanctioned AI tools, copilots, and model endpoints in use across an organization without security's knowledge; the discovery problem that precedes every other AI control. ([VII.3](/program/detection-and-ir/))
+**Shadow AI** - Unsanctioned AI tools, copilots, and model endpoints in use across an organization without security's knowledge; the discovery problem that precedes every other AI control. ([VII.4](/program/shadow-ai/))
 
 **SSDF** - NIST's Secure Software Development Framework (SP 800-218), with **SP 800-218A** the generative-AI profile that adds AI-specific tasks. The spine of the secure AI SDLC. ([VII.1](/program/build-lifecycle/))
 
 **TEVV** - Test, Evaluation, Verification & Validation - the assurance discipline that red teaming is one subset of; the umbrella for how model behavior is measured before and after deployment. ([VI.4](/method/red-team-playbook/))
 
+**Uplift** - The marginal increase in a user's ability to cause harm with the model, beyond what conventional tools already give them. The metric CBRN and cyber capability evaluations actually grade. ([VI.6](/method/capability-and-assurance/))
+
 :::tip[Words that get misread]
 **Server** is a protocol role, not a host (an MCP server can run on your laptop). **Agent** is the loop around the model, not the model. **Guardrail** is a control to be measured, not a boundary. **System prompt** steers behavior; it does not enforce it. **Tool** is requested by the model and run by the host. And **safety** (unintended harm by design) is not **security** (harm from an adversary) - this playbook is about security.
 :::
-
-**Uplift** - The marginal increase in a user's ability to cause harm with the model, beyond what conventional tools already give them. The metric CBRN and cyber capability evaluations actually grade. ([VI.6](/method/capability-and-assurance/))
 
 :::note[From here]
 With these in hand, Part I reframes them through a security lens, and every later part builds on this vocabulary. If a term later trips you, it's defined here.

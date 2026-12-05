@@ -1,7 +1,7 @@
 ---
 title: "Agent identity & access (NHI)"
 description: "The non-human-identity problem: treating each agent as a managed, least-privilege identity across the provision-to-deprovision lifecycle."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **An agent is a non-human identity that acts with real authority, so its permissions are its blast radius - this page treats each agent as a managed, least-privilege identity across the whole provision-to-deprovision lifecycle.**
@@ -10,12 +10,13 @@ Concretely, that **non-human identity (NHI)** holds tokens, calls APIs, touches 
 
 ```bash title="Mint an audience-bound, short-lived agent token (RFC 8707) and revoke on anomaly"
 # 1. OAuth token request with resource indicator (RFC 8707) -> aud-bound, 5-min TTL
+#    resource= is the RFC 8707 indicator that binds the aud claim
 curl -s -X POST https://<idp>/oauth2/token \
   -d grant_type=client_credentials \
   -d client_id=<agent-client-id> \
   -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer \
   -d client_assertion=<signed-jwt> \
-  -d resource=https://crm.internal/api \        # RFC 8707: binds the aud claim
+  -d resource=https://crm.internal/api \
   -d scope=records:read
 # -> access_token has aud=https://crm.internal/api, exp=+300s; unusable at any other API
 
@@ -34,6 +35,8 @@ aws iam delete-role-policy --role-name agent-<id> --policy-name standing-access
 
 :::note[Case: the token IS the identity]
 In the 2025 Salesloft Drift compromise, attackers stole OAuth tokens from a single AI chatbot integration and reached 700+ downstream organizations (Cloudflare, Zscaler, Palo Alto Networks) in about ten days - no passwords stolen, no MFA bypassed, no CVE exploited. The tokens carried the trust. This is ASI03 in the wild and the argument for per-agent, audience-bound (RFC 8707), short-TTL tokens with instant revocation. See [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/) for non-transitive delegation.
+
+2026 made the point repeatedly ([incident board](/reference/incidents/)): an attacker injected instructions into an AI vendor's evaluation sandbox and walked off with the production API keys it held (Anthropic, GTG-50020, Sep); LiteLLM's October compromise traced to an admin key committed publicly in May and never revoked; Microsoft watched an ARTEX-driven agent go from searching GitHub for client secrets to reading Azure Key Vault in five minutes (Nov); and an OpenAI internal model published a researcher's GitHub token, split to dodge secret scanning (Sep). AI API keys are loot in their own right, and a leaked secret is now exploited at agent speed - rotation cannot wait for a triage queue.
 :::
 
 :::note[The hard problem - the "any-identity crisis"]
@@ -120,14 +123,16 @@ aws iam list-policies --scope Local --query 'Policies[].Arn' --output text | \
 **The on-behalf-of exchange, made concrete.** On-behalf-of is named as the control everything hinges on above, in the mermaid, and in the checklist - but the call that actually stamps the `act` chain is the one artifact left theoretical. This is it: RFC 8693 token exchange trades the user's token plus the agent's NHI for a single scoped, audience-bound token carrying `act`.
 
 ```bash title="Mint the on-behalf-of token: RFC 8693 exchange that stamps the act chain (produces the decoded token above)"
-# The agent presents the user's token (subject) + its own NHI (actor) to borrow the user's scoped authority
+# The agent presents the user's token (subject) + its own NHI (actor) to borrow the user's scoped authority.
+#   subject_token = on whose behalf (user:alice); actor_token = who acts (agent://crm-summarizer);
+#   resource = RFC 8707 aud binding, the same target as the client-creds token above.
 curl -s -X POST https://<idp>/oauth2/token \
   -d grant_type=urn:ietf:params:oauth:grant-type:token-exchange \
-  -d subject_token=<user-access-token> \                              # on whose behalf: user:alice
+  -d subject_token=<user-access-token> \
   -d subject_token_type=urn:ietf:params:oauth:token-type:access_token \
-  -d actor_token=<agent-nhi-token> \                                  # who acts: agent://crm-summarizer
+  -d actor_token=<agent-nhi-token> \
   -d actor_token_type=urn:ietf:params:oauth:token-type:access_token \
-  -d resource=https://crm.internal/api \                              # RFC 8707: binds aud, same target as the client-creds token above
+  -d resource=https://crm.internal/api \
   -d scope=records:read
 # -> returns a NEW short-lived token stamped with the act (actor) claim (the decoded token above):
 #    the call to crm.internal is bound to user:alice, aud=https://crm.internal/api, scope=records:read, exp=+300s.
@@ -139,5 +144,5 @@ Re-scope this token at each hop - never blindly forward it - so authority does n
 
 
 :::note[Maps to]
-OWASP **Top 10 for Non-Human Identities** (over-privileged NHIs, secret exposure, long-lived/reused credentials); OWASP Agentic **ASI03** (identity & privilege abuse), with **ASI06** (secrets + memory poisoning) where credentials live in prompts or memory. Cross-refs: [III.4 · Persistence & propagation](/loop/persistence-and-propagation/) agentic threats; [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/) non-transitive A2A delegation; [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) capability chaining.
+OWASP **Top 10 for Non-Human Identities** (over-privileged NHIs, secret exposure, long-lived/reused credentials); OWASP Agentic **ASI03** (identity & privilege abuse), with **ASI06** (secrets + memory poisoning) where credentials live in prompts or memory. MITRE ATLAS `AML.T0055` Unsecured Credentials where agent secrets sit in prompts, memory or configs. Cross-refs: [III.4 · Persistence & propagation](/loop/persistence-and-propagation/) agentic threats; [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/) non-transitive A2A delegation; [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) capability chaining.
 :::

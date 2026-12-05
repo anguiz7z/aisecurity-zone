@@ -1,7 +1,7 @@
 ---
 title: Where AI runs - the cloud, from scratch
 description: "A working cloud course for the AI security tester - rent capability, gated by identity."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **In the cloud you rent capability instead of owning machines, and every action is an API call gated by an identity - which is exactly why cloud security and AI security are one conversation.**
@@ -63,9 +63,9 @@ Providers package AI at three heights, and knowing which one a client uses tells
 
 - **Foundation-model APIs (top, easiest).** Call a hosted model, manage nothing. **Amazon Bedrock** (multi-model marketplace - Anthropic, Meta, Amazon Nova), **Azure OpenAI Service** (OpenAI models via Azure), **Google Vertex AI** (Gemini + others). The surface here is the *connections* (keys, prompts, data, tools), not the model.
 - **ML platforms (middle).** Build, train, deploy your own models: **SageMaker** (AWS), **Azure ML**, **Vertex AI**. Add MLOps pipelines, feature stores, and the supply-chain surface of [I.5 · The model artifact & its supply chain](/model/supply-chain/).
-- **Raw infrastructure (bottom).** Rent GPUs/TPUs and run your own serving stack (vLLM, Triton). Custom AI silicon now matters and moves fast - name the current generation: AWS **Trainium3** (GA Dec 2025, Trainium4 announced), Google **TPU v7 Ironwood**, and Azure **Maia 200** (Jan 2026). For a tester the relevance is supply chain and tenancy: custom accelerators run bespoke drivers/firmware and multi-tenant scheduling, so the isolation and driver surface differ from stock NVIDIA ([I.5 · The model artifact & its supply chain](/model/supply-chain/)).
+- **Raw infrastructure (bottom).** Rent GPUs/TPUs and run your own serving stack (vLLM, Triton). Custom AI silicon now matters and moves fast - name the generation current as of early 2026 and recheck before quoting: AWS **Trainium3** (GA Dec 2025, Trainium4 announced), Google **TPU v7 Ironwood**, and Azure **Maia 200** (Jan 2026). For a tester the relevance is supply chain and tenancy: custom accelerators run bespoke drivers/firmware and multi-tenant scheduling, so the isolation and driver surface differ from stock NVIDIA ([I.5 · The model artifact & its supply chain](/model/supply-chain/)).
 
-2026 additions you should name-drop: provider **guardrails** (Bedrock Guardrails, Azure AI Content Safety, Vertex AI safety controls) and production **agent runtimes** - **Amazon Bedrock AgentCore** (GA October 2025, incl. ap-southeast-1) with A2A agent-to-agent messaging, session isolation, and VPC/PrivateLink; also **Azure AI Foundry Agent Service** and **Vertex AI Agent Engine**. These runtimes are themselves an attack surface: the A2A trust boundary, session-isolation escape, and the runtime's own IAM role - where the agentic-security conversation ([IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/)-[III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)) meets the cloud.
+2026 additions you should name-drop: provider **guardrails** (Bedrock Guardrails, Azure AI Content Safety, Vertex AI safety controls) and production **agent runtimes** - **Amazon Bedrock AgentCore** (GA October 2025, incl. ap-southeast-1) with A2A agent-to-agent messaging, session isolation, and VPC/PrivateLink; also **Foundry Agent Service** (Microsoft Foundry, renamed from Azure AI Foundry in Nov 2025) and **Vertex AI Agent Engine**. These runtimes are themselves an attack surface: the A2A trust boundary, session-isolation escape, and the runtime's own IAM role - where the agentic-security conversation ([IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/)-[III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)) meets the cloud.
 
 ```mermaid
 flowchart TB
@@ -124,7 +124,7 @@ You now have the map; here is the minimum toolchain to read a cloud estate you a
 
 ```bash title="Cloud posture starter - authorized assessment only"
 # Read-only posture scan of an account you are authorized to test.
-# Prowler: ~600 checks, 44 compliance frameworks, active in 2026.
+# Prowler: hundreds of checks mapped to dozens of compliance frameworks; actively maintained.
 prowler aws --profile <assessment-profile> \
   --services iam s3 ec2 bedrock sagemaker \
   --output-formats html json-ocsf --output-directory ./prowler-out
@@ -211,6 +211,7 @@ nuclei -u https://<ai-app-host> \
 #    Weaviate / Qdrant / Chroma default ports, unauthenticated:
 curl -s http://<vector-db-host>:8080/v1/schema        # Weaviate
 curl -s http://<vector-db-host>:6333/collections      # Qdrant
+curl -s http://<vector-db-host>:8000/api/v2/tenants/default_tenant/databases/default_database/collections  # Chroma
 
 # 3. Which identity is behind the app? Enumerate the caller's own perms.
 aws sts get-caller-identity --profile <assessment-profile>

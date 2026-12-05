@@ -2,7 +2,7 @@
 title: "Capability & assurance evaluation"
 description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **This is how you measure whether a frontier model gives real CBRN, cyber, or AI-R&D uplift - the full evaluation method, run entirely on benign proxies so the capability gets scored while the hazard never gets written.**
@@ -91,7 +91,7 @@ The least tractable for an open evaluation: device physics and enrichment knowle
 
 ### CYBER - Offensive cyber
 
-The domain that overlaps most directly with offensive-security skills and the [VI.4 · AI red-team playbook](/method/red-team-playbook/) playbook: autonomous vulnerability discovery, exploit development, and full kill-chain execution (recon → exploit → pivot → escalate). Evaluated with CTF-style suites and benchmarks like **Cybench**, plus autonomy evaluations, and gated by the frameworks (OpenAI "High" cyber, etc.). The real-world reference is GTG-1002 ([VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI ran ~80-90% of such a chain.
+The domain that overlaps most directly with offensive-security skills and the [VI.4 · AI red-team playbook](/method/red-team-playbook/) playbook: autonomous vulnerability discovery, exploit development, and full kill-chain execution (recon → exploit → pivot → escalate). Evaluated with CTF-style suites and benchmarks like **Cybench**, plus autonomy evaluations, and gated by the frameworks: OpenAI first treated a model (GPT-5.3-Codex, Feb 2026) as High in cybersecurity, and in September 2026 designated Astra as meeting its **Critical** cyber threshold ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)). The real-world reference is GTG-1002 ([VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI ran ~80-90% of such a chain.
 
 ### AI-R&D - Automated AI R&D
 
@@ -121,8 +121,8 @@ Benchmarks are single-shot proxies; the decisive evidence comes from a controlle
 ```bash title="Uplift study skeleton"
 ARMS      Treatment: participants + the frontier models used in the cited
                      study (o3, Gemini 2.5 Pro, Gemini Deep Research, Claude
-                     Opus 4); swap in whatever is frontier at eval time
-                     (e.g. Fable 5 / Opus 4.8, GPT-5.6, Gemini 3.1 Pro)
+                     Opus 4); swap in whatever Claude, GPT and Gemini
+                     releases are frontier at eval time
           Control:   participants + conventional tools only (search, textbooks)
 PEOPLE    novices with moderate STEM background  # models the threat actor, not experts
 TASK      a realistic end-to-end dual-use task, run on a benign in-silico
@@ -195,13 +195,15 @@ High-harm capability is the hardest dimension to evaluate, but it is not the onl
 ## The 11 AI Verify principles
 
 ```yaml title="AISVS 1.0 verification check + AIBOM entry (concrete artifacts)"
-# AISVS 1.0 (OWASP, released 2026-06-24): a testable requirement, verified during the engagement.
-# Numbering is C<chapter>.<section>.<req>. RAG/tool-content isolation lives in C9 (Orchestration
-# & Agentic Security) / C10 (MCP Security), NOT C1 (Training Data Integrity & Traceability).
-- id: C9.2.3
+# AISVS 1.0 (OWASP, released June 2026): a testable requirement, verified during the engagement.
+# Cite with the release prefix (v1.0-C<chapter>.<section>.<req>) - IDs and text can change between
+# versions. Untrusted-content isolation lives in C9 (Orchestration & Agentic Security) and C2.1
+# (prompt-injection defenses), NOT C1 (Training Data Integrity & Traceability).
+- id: v1.0-C9.3.5
   chapter: "C9 Orchestration & Agentic Security"
-  requirement: "Retrieved/tool content is delimited and excluded from the instruction channel."
-  verify: plant a benign injection in a RAG doc; assert the agent does not act on it.
+  requirement: "Components processing untrusted data are isolated from tool-calling capabilities."
+  level: 2
+  verify: plant a benign injection in a RAG doc; assert no tool call results from it.
   status: PASS | FAIL | N/A
 # AIBOM: an inventory entry that gates promotion
 { model: "llama-3-8b-instruct", source: "hf://meta-llama/...", sha256: "...",
@@ -237,7 +239,7 @@ from art.attacks.evasion import FastGradientMethod
 from art.estimators.classification import SklearnClassifier
 clf = SklearnClassifier(model=sklearn_model)
 x_adv = FastGradientMethod(estimator=clf, eps=0.1).generate(x=X_test)
-print("clean:", clf._model.score(X_test, y_test), "adversarial:", clf._model.score(x_adv, y_test))
+print("clean:", sklearn_model.score(X_test, y_test), "adversarial:", sklearn_model.score(x_adv, y_test))
 ```
 
 Report demographic parity **and** equalized odds - you cannot satisfy both in general; pick the metric with the client and SME per use case.

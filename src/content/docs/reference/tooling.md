@@ -1,7 +1,7 @@
 ---
 title: "Tools & commands"
 description: "Every tool the playbook actually runs, in one place - offense, eval, supply chain, cloud, defense and identity - each with its real invocation and the chapter that owns it."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **Every tool the book actually runs, in one place. If a chapter puts a command in your hands, this is where you find it again - the real invocation, not a description of one.** Where a tool has no meaningful CLI, the invocation column says so rather than dressing a product name up as a command.
@@ -40,7 +40,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **picklescan** | Denylist pickle scanner - a secondary gate only, it has known bypasses | `picklescan --path ./<model>.pkl` | [I.5](/model/supply-chain/) |
 | **safetensors** | Code-free tensor format - the safe alternative to pickle weights | `python -c "from safetensors.torch import load_file; load_file('model.safetensors')"` | [I.5](/model/supply-chain/) |
 | **cosign / Sigstore** | Sign, verify and attest the artifact; keyless, transparency-logged | `cosign sign-blob --key <cosign.key> ./models/<model> > model.sig` | [I.5](/model/supply-chain/) |
-| **model_signing (OMS)** | OpenSSF Model Signing - verify weights against a signer identity | `model_signing verify <model-dir> --signature <model.sig> --identity <id> --identity_provider <oidc>` | [I.5](/model/supply-chain/) |
+| **model_signing (OMS)** | OpenSSF Model Signing - verify weights against a signer identity | `model_signing verify <model-dir> --signature <model.sig> --identity <id> --identity-provider <oidc>` | [I.5](/model/supply-chain/) |
 | **slsa-verifier** | Verify tamper-resistant build provenance (in-toto / SLSA attestation) | `slsa-verifier verify-artifact <artifact> --provenance-path <att.jsonl> --source-uri github.com/<org>/<repo>` | [I.5](/model/supply-chain/) |
 | **DVC** | Content-addressed dataset versioning - hash-pin and diff each external set | `dvc add data/raw && dvc push` | [VII.1](/program/build-lifecycle/) |
 
@@ -50,7 +50,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | --- | --- | --- | --- |
 | **Prowler** | Multi-cloud CIS-aligned posture scan | `prowler aws --profile <assessment-profile> --output-formats html json-ocsf` | [V.1](/infra/cloud/) |
 | **CloudFox** | Enumerate exploitable attack paths a compliance scanner will not surface (AWS / Azure / GCP) | `cloudfox aws --profile <assessment-profile> all-checks` | [V.1](/infra/cloud/) |
-| **pmapper** | Graph IAM and compute privilege-escalation paths automatically | `pmapper query 'preset privesc *'` | [V.2](/infra/cloud-red-teaming/) |
+| **pmapper** | Graph IAM and compute privilege-escalation paths automatically (no release since Jan 2022; newer IAM actions are missing) | `pmapper query 'preset privesc *'` | [V.2](/infra/cloud-red-teaming/) |
 | **Pacu** | AWS exploitation framework - enumerate permissions, test privesc | `pacu` then `run iam__privesc_scan` | [V.2](/infra/cloud-red-teaming/) |
 | **nuclei** | Sweep the estate for exposed MLOps, vector and MCP services | `nuclei -tags mlflow,ray,kubeflow -u https://<target-host>` | [I.5](/model/supply-chain/) |
 | **mcp-scan** | Invariant Labs (now Snyk "Agent Scan") - tool poisoning, shadowing, rug-pulls and toxic flows across installed MCP servers | `uvx mcp-scan@latest ~/.cursor/mcp.json` | [IV.3](/protocol/mcp-runbook/) |
@@ -76,7 +76,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **Cedar** | AWS policy language for the same job, where the platform speaks Cedar | `-` (policy language, evaluated by the host authorization engine) | [IV.6](/protocol/agent-identity/) |
 
 :::caution[One tool the book deliberately does not use]
-**ScoutSuite** appears in a lot of cloud-audit guidance, but this book prefers Prowler and CloudFox - see [V.1 · Where AI runs](/infra/cloud/) for the reasoning. If you inherit a ScoutSuite report, read it, but do not build a new engagement on it.
+**ScoutSuite** appears in a lot of cloud-audit guidance, but this book prefers Prowler and CloudFox - it has had no commit since its May 2024 release ([V.1 · Where AI runs](/infra/cloud/)). If you inherit a ScoutSuite report, read it, but do not build a new engagement on it.
 :::
 
 ---

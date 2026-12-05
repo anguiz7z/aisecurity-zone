@@ -2,7 +2,7 @@
 title: "The model artifact & its supply chain"
 description: "Data, weights, code, and infrastructure pulled from public hubs on implicit trust - and the provenance tooling (signing, ML-BOM, SLSA) that closes the gap."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **The AI supply chain is broader than software's - data, weights, code, and infrastructure, most of it pulled from public hubs on implicit trust - so the load-bearing question becomes "is this the artifact the author actually built, unmodified?"**
@@ -44,10 +44,10 @@ pip install model-signing
 model_signing verify ./<model>/ \
   --signature ./<model>/model.sig \
   --identity <builder@org.com> \
-  --identity_provider https://accounts.google.com
+  --identity-provider https://accounts.google.com
 
 # Typosquat / dependency-confusion note: publishing a squat of huggingface_hub
-# (e.g. huggingface-hubs) whose postinstall runs code, or a backdoored fork
+# (e.g. huggingface-hubs) whose install-time setup code runs on pip install, or a backdoored fork
 # <org>/llama-3-8b-instruct-v2, is the same class - pin hashes, mirror internally.
 ```
 
@@ -56,9 +56,9 @@ Typosquatting and **slopsquatting** (LLMs hallucinate plausible package names at
 :::caution[Three ways the package layer beat the provenance layer]
 The integrity tooling below answers "is this the artifact the author built?" Three 2026 campaigns show the answer can be yes and the artifact still malicious.
 
-- **The scanner is a privileged CI dependency.** The LiteLLM PyPI backdoor (24 Mar 2026, TeamPCP) arrived through Trivy: an actor abused a `pull_request_target` workflow to steal a maintainer token, then force-pushed 76 of 77 `aquasecurity/trivy-action` tags - and Trivy ran inside LiteLLM's own CI. The payload took environment variables, SSH keys, cloud credentials, Kubernetes tokens and CI secrets; version 1.82.8 shipped a `litellm_init.pth` that executes on every Python interpreter start. Docker users on pinned dependencies were unaffected. Pin scanner action tags to immutable SHAs like any other dependency, and remember that an LLM gateway host is the single richest credential target in an AI deployment because every provider key transits it.
-- **Provenance attests the wrong thing.** The Mini Shai-Hulud worm (11-14 May 2026) chained `pull_request_target` abuse, GitHub Actions cache poisoning across the fork-to-base boundary, and runtime extraction of an OIDC token - then self-propagated by *minting npm OIDC tokens to republish under stolen maintainer identities*. Attestation confirmed the malicious artifacts. If your control is "we only install packages with verified provenance," this is the counterexample: signing proves who built it, not that they meant to. It also spoofed commits as `claude@users.noreply.github.com` to impersonate a coding-agent bot - as agent commits become routine, "the bot did it" stops being a trust signal and commit signing for automation stops being optional.
-- **The compromise is in a dependency you did not diff.** The Mastra scope takeover (17 Jun 2026) began with a former contributor whose npm publish rights were never revoked - an offboarding failure, not an exploit. Around 140-145 packages were republished in one window, but the malicious code lived in a *new transitive dependency* running via `postinstall`, so diffing the published package's own source showed nothing. Detection has to cover dependency-graph deltas and install scripts, and the control is mundane: periodically review who holds publish rights on every scope and project you own, with 2FA and trusted publishing enforced.
+- **The scanner is a privileged CI dependency.** The LiteLLM PyPI backdoor (24 Mar 2026, TeamPCP; versions 1.82.7 and 1.82.8) arrived through Trivy ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)): an actor abused a `pull_request_target` workflow to steal a maintainer token, then force-pushed 76 of 77 `aquasecurity/trivy-action` tags - and Trivy ran inside LiteLLM's own CI. The payload took environment variables, SSH keys, cloud credentials, Kubernetes tokens and CI secrets; version 1.82.8 shipped a `litellm_init.pth` that executes on every Python interpreter start. Docker users on pinned dependencies were unaffected. Pin scanner action tags to immutable SHAs like any other dependency, and remember that an LLM gateway host is the single richest credential target in an AI deployment because every provider key transits it.
+- **Provenance attests the wrong thing.** The Mini Shai-Hulud worm (10-12 May 2026; 84 malicious versions of 42 `@tanstack/*` packages were published on 11 May) chained `pull_request_target` abuse, GitHub Actions cache poisoning across the fork-to-base boundary, and runtime extraction of an OIDC token - then self-propagated by *minting npm OIDC tokens to republish under stolen maintainer identities*. Attestation confirmed the malicious artifacts. If your control is "we only install packages with verified provenance," this is the counterexample: signing proves who built it, not that they meant to. It also spoofed commits as `claude@users.noreply.github.com` to impersonate a coding-agent bot ([Socket](https://socket.dev/blog/tanstack-npm-packages-compromised-mini-shai-hulud-supply-chain-attack)) - as agent commits become routine, "the bot did it" stops being a trust signal and commit signing for automation stops being optional.
+- **The compromise is in a dependency you did not diff.** The Mastra scope takeover (17 Jun 2026; [Microsoft](https://microsoft.com/en-us/security/blog/2026/06/17/postinstall-payload-inside-mastra-npm-supply-chain-compromise)) began with a former contributor whose npm publish rights were never revoked - an offboarding failure, not an exploit. Around 140-145 packages were republished in one window, but the malicious code lived in a *new transitive dependency* running via `postinstall`, (`easy-day-js`), so diffing the published package's own source showed nothing. Detection has to cover dependency-graph deltas and install scripts, and the control is mundane: periodically review who holds publish rights on every scope and project you own, with 2FA and trusted publishing enforced.
 :::
 
 ## Infrastructure & deployment
@@ -74,7 +74,7 @@ Against a real MLOps estate, the same issues surface repeatedly:
 - **Floating tags instead of pinned commit hashes** - a moving supply-chain target.
 - **Production pulls direct from public hubs** - no internal, scanned mirror.
 - **Exposed MLflow tracking server** - remote unauthenticated file overwrite (CVE-2023-6018) & auth-bypass account creation (CVE-2023-6014), deserialization RCE (CVE-2024-37052 and the related CVE-2024-37053 through CVE-2024-37060), and - three years and multiple CVE classes later - still SSRF: [CVE-2026-64849](https://nvd.nist.gov/vuln/detail/CVE-2026-64849) (CVSS 9.3, unauthenticated, added to CISA KEV 19 Aug 2026) validated a webhook-test URL once, then followed redirects on delivery without pinning the validated address, reaching cloud metadata. Same lesson every time: an unauthenticated MLflow instance is not a dev convenience, it is a standing RCE/SSRF target.
-- **Exposed Ray dashboard** - "ShadowRay" unauthenticated job-submission RCE (CVE-2023-48022), disputed by the vendor but actively exploited in the wild. A second Ray RCE, [CVE-2025-62593](https://github.com/ray-project/ray/security/advisories/GHSA-q279-jhrf-cc6v) (a DNS-rebinding path reachable from a victim's browser, CVSS 4.0 9.4), landed 26 Nov 2025 and is fixed in Ray 2.52.0 - patch past both.
+- **Exposed Ray dashboard** - "ShadowRay" unauthenticated job-submission RCE (CVE-2023-48022), disputed by the vendor but actively exploited in the wild. A second Ray RCE, [CVE-2025-62593](https://github.com/ray-project/ray/security/advisories/GHSA-q279-jhrf-cc6v) (a DNS-rebinding path reachable from a victim's browser, CVSS 4.0 9.4), landed 26 Nov 2025, is fixed in Ray 2.52.0, and was added to CISA's Known Exploited Vulnerabilities catalog on 17 Aug 2026 - patch past both.
 - **Kubeflow / Jupyter notebook servers without auth** - unauthenticated code execution on the cluster.
 
 ```bash title="Sweep the estate for exposed MLOps services (authorized testing only)"
@@ -86,7 +86,7 @@ Know what you run and prove it hasn't changed: sign/verify weights and datasets,
 :::
 
 :::note[Cross-reference]
-Backing for the supply-chain and infrastructure offensive techniques in [VI.4 · AI red-team playbook](/method/red-team-playbook/). Maps to OWASP LLM03 and Agentic ASI04.
+Backing for the supply-chain and infrastructure offensive techniques in [VI.4 · AI red-team playbook](/method/red-team-playbook/). Maps to OWASP LLM04 and Agentic ASI04.
 :::
 
 ## Integrity for the model artifact: signing, ML-BOM & provenance
@@ -110,7 +110,7 @@ M=./<org>__<model>
 modelscan -p "$M/" -r json -o modelscan-report.json  # 1) unsafe-pickle / embedded-code scan
 model_signing verify "$M/" \
   --signature "$M/model.sig" --identity <builder@org.com> \
-  --identity_provider https://accounts.google.com  # 2) provenance (OMS/Sigstore)
+  --identity-provider https://accounts.google.com  # 2) provenance (OMS/Sigstore)
 test -f "$M/mlbom.cdx.json" || { echo "no ML-BOM - refusing"; exit 1; }  # 3) diffable AIBOM must ship
 score=$(python eval_suite.py --model "$M" --report eval.json)  # 4) run behavioral evals
 awk "BEGIN{exit !($score>=0.90)}" || { echo "eval $score < 0.90"; exit 1; }  # gate on the threshold
@@ -128,5 +128,5 @@ awk "BEGIN{exit !($score>=0.90)}" || { echo "eval $score < 0.90"; exit 1; }  # g
 :::
 
 :::note[Maps to]
-OWASP **LLM03** (supply chain); OWASP Agentic **ASI04** (agentic supply chain); MITRE ATLAS: ML supply chain compromise, model file execution (arbitrary code on deserialization). Cross-refs: [I.4 · Adversarial machine learning](/model/adversarial-ml/) serialization/pickle RCE, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) pipeline gating.
+OWASP **LLM04** (supply chain); OWASP Agentic **ASI04** (agentic supply chain); MITRE ATLAS: `AML.T0010` Supply Chain Compromise (`.001` Software, `.003` Model Repository), `AML.T0011.000` User Execution: Unsafe AI Artifacts, `AML.T0148` Embed Malicious Code in AI Artifacts, `AML.T0115.001` Publish Poisoned AI Artifacts: Models. Cross-refs: [I.4 · Adversarial machine learning](/model/adversarial-ml/) serialization/pickle RCE, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) pipeline gating.
 :::

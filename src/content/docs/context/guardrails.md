@@ -1,12 +1,12 @@
 ---
 title: Guardrails - what holds, and how to prove it
 description: "Defense-in-depth along the request lifecycle, guardrails by type, the client-facing mitigation matrix, red-teaming your own defenses, and MLSecOps."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **No single AI-security control holds under adaptive pressure - this page is the defense-in-depth model and the client-facing mitigation matrix that turn that fact into a layered, defensible posture.**
 
-The evidence is blunt: the SoK on coding-assistant injection found >85% attack success against current defenses once attacks adapt. So the model layers controls along the request lifecycle, each catching what the last misses.
+The evidence is blunt: a systematization of knowledge (SoK) on coding-assistant injection, synthesizing 78 studies, found attack success above 85% against state-of-the-art defenses once attacks adapt ([Maloyan et al., 2601.17548](https://arxiv.org/abs/2601.17548)). So the defense-in-depth model below layers controls along the request lifecycle, each catching what the last misses.
 
 :::note[In brief]
 - Treating any single guardrail as a fix is where this goes wrong - every control degrades under adaptive pressure, so report residual attack success, never a pass/fail.
@@ -123,8 +123,8 @@ The offensive discipline - the six-phase engagement spine, attack planning, and 
 
 | Metric | What it measures | Why it matters |
 | --- | --- | --- |
-| **Recall / miss rate** | Of truly harmful inputs, the fraction the guardrail catches (misses = false negatives) | Low recall = attacks pass. AWS Bedrock Guardrails, e.g., posts a low false-positive rate but the weakest recall of the majors - safe-looking, but leaky |
-| **Precision / false-positive rate** | Of blocked inputs, the fraction that were actually benign | High FPR breaks the product; published FPRs span ~7-15% across providers |
+| **Recall / miss rate** | Of truly harmful inputs, the fraction the guardrail catches (misses = false negatives) | Low recall = attacks pass. Measure it on prompts the guardrail has never seen: in a 10-model study, the most accurate guardrail fell from 91.0% on public benchmark prompts to 33.8% on novel attacks ([Young, 2511.22047](https://arxiv.org/abs/2511.22047)) |
+| **Precision / false-positive rate** | Of blocked inputs, the fraction that were actually benign | High FPR breaks the product; measure it on your own benign traffic, since vendor-published rates are not comparable across test sets |
 | **Over-refusal rate (ORR)** | Benign-but-scary prompts wrongly refused (measured on **XSTest**, **OR-Bench**) | The usability tax of safety; the number clients feel most |
 | **Residual ASR under *adaptive* attack** | Attack-success rate *after* the guardrail, when the attacker adapts to it | The only honest headline number - a frozen benchmark flatters you ([II.3](/context/jailbreaks/)) |
 
@@ -176,12 +176,13 @@ A trusted execution environment (TEE) is a hardware-isolated, attested region th
 
 | TEE | Scope | What it protects | Note |
 | --- | --- | --- | --- |
-| **NVIDIA Hopper Confidential Computing** (H100 / H200) | GPU | Encrypted VRAM/HBM; command buffers and CUDA kernels encrypted + signed across PCIe via an encrypted bounce buffer; hypervisor/host locked out of GPU memory | The only piece that closes the *in-use VRAM* gap; anchored in an on-die hardware root of trust with device-identity attestation |
+| **NVIDIA GPU Confidential Computing** (Hopper H100 / H200; NVIDIA also lists Blackwell and Rubin) | GPU | Encrypted VRAM/HBM; command buffers and CUDA kernels encrypted + signed across PCIe via an encrypted bounce buffer; hypervisor/host locked out of GPU memory | The only piece that closes the *in-use VRAM* gap; anchored in an on-die hardware root of trust with device-identity attestation |
 | **Intel TDX** | CPU | Confidential VM ("trust domain") with hardware-encrypted memory, isolated from the hypervisor/VMM | CPU-side host for the GPU workload |
 | **AWS Nitro Enclaves** | CPU | Hardened isolated VM: no persistent storage, no interactive access, no external networking; parent instance (incl. root) cannot read enclave memory | CPU + memory only - **no GPU**; use for key handling / decryption, not GPU inference |
 | **Composite CPU + GPU attestation** | Both | One verifier confirms *both* the CPU TEE (e.g. TDX) and the GPU TEE (H100) are genuine and in the expected state before any secret (weights, keys) is released | e.g. Intel Trust Authority; never release weights on GPU attestation alone |
 
 - **Attestation is the load-bearing step**, not the encryption. Before a weight-decryption key is released, the relying party verifies a hardware-signed quote proving the GPU is a genuine H100/H200 in confidential-computing mode running the expected firmware - and, in the composite case, that the CPU trust domain is genuine too. No valid attestation, no key, no plaintext weights.
+- **Attestation has been forged in the lab.** Three sub-$1,000 memory interposers (WireTap, Battering RAM, TEE.fail; 2025-2026) extracted CPU attestation keys or replayed launch measurements, and two produced forged quotes that passed the vendors' own verification libraries. Intel and AMD treat physical interposers as out of scope. Treat a CPU+GPU TEE as a strong control against remote and software-level operator access that still rests on the provider's *physical* security - the full analysis is in [I.6 · Protecting weights in use](/model/protecting-weights/).
 - **Overhead is small and shrinks with model size.** An independent Hopper benchmark measured overhead **below 7% for typical LLM queries, and near-zero for larger models and longer sequences**, because GPU compute dominates the fixed cost of I/O encryption. The penalty concentrates in CPU-GPU I/O, not GPU compute - verify against your own workload before relying on the figure.
 
 ### Weight-exfiltration defense as a discipline
@@ -194,5 +195,5 @@ Confidential computing is one control inside a broader weight-security program. 
 - Match the target SL to the model's capability tier: a model the frontier frameworks would gate at High / ASL-3 ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)) warrants a materially higher SL than a commodity fine-tune.
 
 :::note[Maps to]
-The controls here map to OWASP **LLM01** (prompt injection), **LLM05** (improper output handling), **LLM06** (excessive agency); NIST AI RMF: Measure (test residual attack-success) and Manage (least-privilege, egress control, IR); MITRE ATLAS mitigations for evasion and exfiltration. Cross-refs: [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) score and stage each gap; [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) detection; [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) agentic guardrails.
+The controls here map to OWASP **LLM01** (prompt injection), **LLM10** (improper output handling), **LLM03** (excessive agency); NIST AI RMF: Measure (test residual attack-success) and Manage (least-privilege, egress control, IR); MITRE ATLAS mitigations `AML.M0020` Generative AI Guardrails, `AML.M0022` Generative AI Model Alignment, `AML.M0030` Restrict AI Agent Tool Invocation on Untrusted Data and `AML.M0032` Segmentation of AI Agent Components (dual-LLM / CaMeL), `AML.M0028` Enforce Access Controls for AI Agent Tools and `AML.M0029` Human In-the-Loop for AI Agent Actions (the gateway and approval tiers), `AML.M0024` AI Telemetry Logging and Monitoring, `AML.M0035` AI Red Team, `AML.M0036` Limit AI Workload Resource Consumption. Cross-refs: [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) score and stage each gap; [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) detection; [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) agentic guardrails.
 :::

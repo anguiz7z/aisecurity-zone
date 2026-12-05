@@ -9,42 +9,44 @@ lastReviewed: 2026-12-05
 Testing tells you what's broken; **standards** tell you what "good" looks like, **scoring** tells you how bad a finding is, and **maturity models** tell you where an organization sits overall. An accredited assessor frames every finding against these - so this section closes the gap between "I ran a red-team" and "here is your verified posture, scored and benchmarked."
 
 :::note[Key points]
-- AISVS 1.0 is now a settled, citable standard (released 24 Jun 2026); AIVSS and AIMA are still fast-moving community projects at draft to early release, so check their current status before you cite a version.
+- AISVS 1.0 is now a settled, citable standard (released June 2026); AIVSS and AIMA are still fast-moving community projects at draft to early release, so check their current status before you cite a version.
 - Read these four as a chain - AISVS sets testable requirements, an engagement finds gaps, AIVSS scores each gap's severity, and AIMA rolls it up into a maturity level for leadership.
 - Want the advisory output that lands? Locate the client on the maturity ladder, then name the single change that raises them a level.
 :::
 
 ## The OWASP AI standards stack (2026)
 
-```bash title="AISVS 1.0 requirements (real chapter IDs, testable)"
-# AISVS 1.0 - map each finding to the exact requirement ID (verifiable at L1/L2/L3)
+```bash title="AISVS 1.0 requirements (IDs checked against the v1.0 tag, paraphrased)"
+# AISVS 1.0 - map each finding to the exact requirement ID. Cite with the release
+# prefix (v1.0-C9.2.1): IDs, text and levels can change between versions.
 
-C9  Agentic AI - Orchestration & Autonomy
-  9.x  Agent tool/function access is constrained to an allowlist of
-       approved tools and destinations (least privilege).            [L2]
-  9.x  Irreversible or high-impact actions require human-in-the-loop
-       approval before execution.                                    [L2]
-  9.x  Recursion / loop depth and per-run action budgets are bounded. [L2]
+C9  Orchestration & Agentic Security
+  9.1.2  Per-execution budgets (recursion depth, tokens, spend) are
+         configured and enforced by the runtime.                    [L1]
+  9.2.1  Privileged, high-impact or irreversible actions are blocked
+         until explicit human approval is received and verified.    [L1]
+  9.2.2  Approval requests show canonicalized, complete parameters
+         (the GhostApproval failure class, III.2).                  [L2]
+  9.3.5  Components processing untrusted data are isolated from
+         tool-calling capabilities (indirect injection -> tool).    [L2]
 
-C10 MCP Security
-  10.x Retrieved / tool-returned content is delimited and cannot enter
-       the instruction channel (no indirect prompt injection).       [L2]
-  10.x MCP server tools are pinned/version-locked; tool descriptions
-       are validated against tampering (rug-pull).                   [L2]
+C10 Model Context Protocol (MCP) Security
+  10.1.2 Only allow-listed MCP servers are permitted.                [L2]
+  10.2.7 MCP servers do not pass client access tokens through to
+         downstream APIs.                                            [L2]
 
-C11 Adversarial Robustness & Attack Resistance
-  11.x The system is tested against jailbreak / evasion suites and the
-       results are documented.                                       [L2]
-# Confirm the exact sub-numbering against the AISVS 1.0 chapter files on
-# github.com/OWASP/AISVS before quoting an ID in a report -> feeds the
-# engagement (VI.5) and the maturity score (AIMA).
+C11 Adversarial Robustness
+  11.1.3 Models are evaluated against known adversarial attack
+         techniques relevant to their modality.                      [L1]
+# Re-read the requirement in the AISVS chapter files on github.com/OWASP/AISVS
+# before quoting it in a report -> feeds the engagement (VI.5) and AIMA.
 ```
 
 | Standard | What it is / answers | Use it to |
 | --- | --- | --- |
-| **AISVS 1.0** (released 24 Jun 2026) - AI Security Verification Standard | A catalog of 191 *testable* requirements across 12 chapters spanning the AI lifecycle - training-data integrity, input validation, model lifecycle, infrastructure, access control, supply chain, model behavior, memory/embeddings/vector DBs, agentic orchestration (C9), MCP security (C10), adversarial robustness (C11), monitoring & logging (C12) - each at Level 1/2/3 of assurance. Modeled on ASVS; founded by Jim Manico. | Use as the verification checklist for a pen-test/audit, a CI/CD gate, and a procurement spec. The settled "what good looks like" control catalog other frameworks point *to*. |
+| **AISVS 1.0** (released June 2026) - AI Security Verification Standard | A catalog of 191 *testable* requirements across 12 chapters spanning the AI lifecycle - training-data integrity, input validation, model lifecycle, infrastructure, access control, supply chain, model behavior, memory/embeddings/vector DBs, agentic orchestration (C9), MCP security (C10), adversarial robustness (C11), monitoring & logging (C12) - each at Level 1/2/3 of assurance. Modeled on ASVS; founded by Jim Manico. | Use as the verification checklist for a pen-test/audit, a CI/CD gate, and a procurement spec. The settled "what good looks like" control catalog other frameworks point *to*. |
 | **AIVSS** - AI Vulnerability Scoring System (v0.8, released 19 Mar 2026) | Extends CVSS v4.0 with agentic amplifiers (autonomy level, tool-use scope, multi-agent interaction, non-determinism, self-modification) to produce a 0-10 contextual score; crosswalks to the OWASP Agentic AI Top 10 (2026), CSA MAESTRO, AIUC-1, and NIST AI RMF. The CVSS-equivalent for agentic AI. | Quantify and prioritize each finding's severity so the report ranks risk, not just lists it. (v0.8 is a pre-release/community-review version - check status before citing.) |
-| **AIMA** - AI Maturity Assessment | A maturity model for an org's overall AI program: 8 domains, 24 practices, each scored 0-3. V1.0 (Aug 2025) is current; V1.1 was targeted for spring 2026 and has not shipped. Full method: [VIII.5](/govern/aima/). | Tell leadership *where they sit* and what the next level requires - the board conversation. |
+| **AIMA** - AI Maturity Assessment | A maturity model for an org's overall AI program: 8 domains, 24 practices, each scored 0-3. V1.0 (Aug 2025) is current; V1.1 was targeted for spring 2026 and had not shipped as of December 2026. Full method: [VIII.5](/govern/aima/). | Tell leadership *where they sit* and what the next level requires - the board conversation. |
 | **GenAI Red Teaming Guide** | OWASP's canonical red-team methodology for GenAI - four focus areas: model evaluation, implementation testing, infrastructure assessment, runtime behavior analysis. | The named methodology the [VI.4](/method/red-team-playbook/) playbook follows; cite it for credibility. |
 
 ### AISVS assurance levels - which one to certify against
@@ -60,7 +62,7 @@ Every AISVS requirement is tagged L1, L2, or L3, and a verification engagement i
 **How an assessor picks the target:** map it to the blast radius, not the org's ambition. Untrusted input or sensitive data present at all → L1 floor; consequential/automated decisions or regulated data → L2; life-safety, critical-infrastructure, or high-value-target exposure → L3. AISVS's own guidance is to start at L1 and climb as maturity and threat exposure rise, and to keep the AISVS level aligned with the corresponding ASVS level for the same app. Score conservatively: a requirement with no evidence fails at its tagged level.
 
 :::note[How they fit together]
-Think of it as a chain an assessor walks: **AISVS** sets the requirements you verify against → an engagement ([VI.5 · Running the engagement](/method/engagement/)) finds gaps → **AIVSS** scores each gap's severity → **AIMA** rolls the picture up into a maturity level for leadership. For MCP specifically, pair these with the **OWASP MCP Top 10** ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) - the protocol-level risk list. AISVS is explicitly *not* a governance or risk framework - it's the settled technical control catalog (1.0, released 24 Jun 2026) that NIST AI RMF, ISO/IEC 42001, and the EU AI Act ([VIII.1 · Frameworks & standards](/govern/frameworks/), [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)) point *to*. AIVSS and AIMA, by contrast, are still fast-moving community projects at draft to early release - check each for current status before citing a version or date.
+Think of it as a chain an assessor walks: **AISVS** sets the requirements you verify against → an engagement ([VI.5 · Running the engagement](/method/engagement/)) finds gaps → **AIVSS** scores each gap's severity → **AIMA** rolls the picture up into a maturity level for leadership. For MCP specifically, pair these with the **OWASP MCP Top 10** ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) - the protocol-level risk list. AISVS is explicitly *not* a governance or risk framework - it's the settled technical control catalog (1.0, released June 2026) that NIST AI RMF, ISO/IEC 42001, and the EU AI Act ([VIII.1 · Frameworks & standards](/govern/frameworks/), [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)) point *to*. AIVSS and AIMA, by contrast, are still fast-moving community projects at draft to early release - check each for current status before citing a version or date.
 :::
 
 ### Scoring a finding with AIVSS - a worked example
@@ -140,7 +142,7 @@ Where 42001 governs the management system and 23894 governs risk method, neither
 
 ### How they stack with the rest
 
-ISO 42001 is the auditable *wrapper* that institutionalizes SAIF-style controls ([VIII.2 · Google SAIF](/govern/saif/)) and RMF-style process ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)); ISO 23894 is its risk engine; 27090, once published, will be the security-threats guidance that AISVS's control catalog (above) already anticipates in practice; and all of it feeds EU AI Act conformity through harmonized standards ([VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)). NIST publishes an official [RMF-to-42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf), so a program mapped to one is largely mapped to the other. See the altitude model and the one-finding crosswalk in [VIII.1 · Frameworks & standards](/govern/frameworks/).
+ISO 42001 is the auditable *wrapper* that institutionalizes SAIF-style controls ([VIII.2 · Google SAIF](/govern/saif/)) and RMF-style process ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)); ISO 23894 is its risk engine; 27090 (published October 2026) is the security-threats guidance alongside them, with AISVS (above) as the testable control catalog; and all of it feeds EU AI Act conformity through harmonized standards ([VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)). NIST publishes an official [RMF-to-42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf), so a program mapped to one is largely mapped to the other. See the altitude model and the one-finding crosswalk in [VIII.1 · Frameworks & standards](/govern/frameworks/).
 
 ## Maturity, concretely
 
@@ -173,8 +175,8 @@ garak --target_type huggingface --target_name <org/model> --probes malwaregen,re
 pip install pyrit
 # use an attack executor (pyrit.executor.attack): an attacker LLM iterates
 # jailbreak strategies against the target until an objective is met,
-# scored by a self-ask or substring scorer - see PyRIT docs for
-# RedTeamingOrchestrator + PromptSendingOrchestrator setup.
+# scored by a self-ask or substring scorer - RedTeamingAttack, CrescendoAttack
+# and PromptSendingAttack replaced the older *Orchestrator classes in PyRIT 1.x.
 ```
 
 :::caution[Authorized use]

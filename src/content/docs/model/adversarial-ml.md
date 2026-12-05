@@ -2,7 +2,7 @@
 title: "Adversarial machine learning"
 description: "Five families of adversarial ML, model-file deserialization RCE, and the defenses for the model artifact."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **Adversarial machine learning is the decade of attack research that still governs any classifier in an estate - fraud, malware, vision, biometrics - and underlies the embedding, multimodal, and infrastructure attacks that follow.** Five families, each with a worked example.
@@ -104,7 +104,7 @@ A model file is a payload wrapped in a format people load without thinking. Scan
 | **`.safetensors`** | No | Preferred - tensor data only, no opcode path. Convert to this whenever you can. |
 | **`.bin` / `.pt` / `.ckpt` (pickle)** | Yes | pickle RCE on load; pin `weights_only=True` (PyTorch >= 2.6 default) or convert to safetensors; modelscan + fickling before promotion. |
 | **`.h5` (Keras/HDF5)** | Yes | *Lambda* layers run arbitrary Python on load; modelscan flags them; reject Lambda layers or re-export weights-only. |
-| **GGUF** | No | Weights + metadata only, no callback path by design; still verify provenance and use a current loader - the risk here is parser bugs, not opcode execution. |
+| **GGUF** | Not by design - but its metadata carries a Jinja **chat template** the loader renders | No pickle opcodes, but the embedded chat template is code-like: llama-cpp-python rendered it unsandboxed, giving RCE from a crafted `.gguf` ([CVE-2024-34359](https://nvd.nist.gov/vuln/detail/CVE-2024-34359), CVSS 9.6), and a poisoned template can silently rewrite prompts without touching the weights (ATLAS case study `AML.CS0064`). Use a current loader, inspect or pin the template, and verify provenance. |
 | **joblib** | Yes | `joblib.load` is pickle underneath - same RCE; scan and sandbox, prefer a non-pickle format. |
 
 ```bash title="Grep for unsafe loaders, and scan before load (authorized use)"
@@ -151,5 +151,5 @@ python -c "from safetensors.torch import save_file; import torch; \
 - **PyTorch / HF** - weights-only unpickler (default v2.6+); safetensors - safe model format
 
 :::note[Maps to]
-OWASP **LLM04** (Data & Model Poisoning); **LLM03** (Supply Chain); MITRE ATLAS: evasion, model extraction / theft, model inversion, ML attack staging, ML supply chain. Cross-refs: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) text-domain analogue, [I.5 · The model artifact & its supply chain](/model/supply-chain/) supply chain.
+OWASP **LLM05** (Data & Model Poisoning); **LLM04** (Supply Chain); MITRE ATLAS: `AML.T0015` Evade AI Model and `AML.T0043` Craft Adversarial Data (evasion), `AML.T0005.001` Replicate Behavior from Model Outputs (extraction), `AML.T0137.000` Infer Membership and `AML.T0137.002` Invert AI Model (privacy), `AML.T0147` Poison AI Model (backdoors), `AML.T0011.000` Unsafe AI Artifacts and `AML.T0148` Embed Malicious Code in AI Artifacts (model-file RCE), `AML.T0010` Supply Chain Compromise. Cross-refs: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) text-domain analogue, [I.5 · The model artifact & its supply chain](/model/supply-chain/) supply chain.
 :::

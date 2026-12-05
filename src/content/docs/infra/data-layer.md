@@ -2,7 +2,7 @@
 title: "The data layer - stores & retrieval entitlement"
 description: "Vector databases, data lakes, and cloud connections - the most sensitive, least-hardened part of the stack, and its two recurring failure points."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **The data layer holds the most sensitive data in the whole AI system and is, as of 2026, the least-hardened part of the stack.**
@@ -13,7 +13,7 @@ lastReviewed: 2026-09-28
 - Everything else (auth, encryption, scoped credentials) depends on inventory - you cannot defend forgotten vector DBs and prompt logs you never filed a ticket for.
 :::
 
-RAG and enterprise AI don't reason in a vacuum - they pull from a **data layer**: object storage and data lakes/warehouses (S3, Snowflake, Databricks, BigQuery), SaaS sources (Confluence, SharePoint, wikis), and the **vector databases** that index it all for retrieval. It's also where [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) (RAG) and [II.4 · Multimodal - what a text filter cannot see](/context/multimodal/) (embeddings) physically live.
+RAG and enterprise AI don't reason in a vacuum - they pull from a **data layer**: object storage and data lakes/warehouses (S3, Snowflake, Databricks, BigQuery), SaaS sources (Confluence, SharePoint, wikis), and the **vector databases** that index it all for retrieval. It's also where RAG injection ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) and embedding leakage physically live.
 
 ```mermaid
 flowchart TB
@@ -67,8 +67,8 @@ curl -s http://<vdb-host>:6333/collections/<collection>/points/search \
 # Do NOT exfiltrate. Prove read/write reachability, screenshot, and stop.
 ```
 
-- **Weak defaults, direct exposure.** Unlike mature relational databases where auth is enforced out of the box, many vector DBs (Weaviate, Milvus, ChromaDB, Qdrant) treat authentication as optional and expose plain REST/gRPC APIs. Deployed on a public IP with no firewall, a single instance becomes trivially discoverable, and one misconfiguration exposes everything indexed in it. Real exposure classes are concrete: ChromaDB ships with no auth token by default (still true in current releases), and Milvus deployments frequently ship with the RBAC `authorizationEnabled` flag off. Orca's 2026 research found numerous such instances live on the internet, several leaking PII, credentials, and medical data.
-- **Embeddings are sensitive data.** Vectors are stored with metadata (user IDs, topic tags like "medical") and are partially reversible ([II.4 · Multimodal - what a text filter cannot see](/context/multimodal/)) - an embedding is as dangerous as the raw text it came from, yet often sits in plaintext, unencrypted.
+- **Weak defaults, direct exposure.** Unlike mature relational databases where auth is enforced out of the box, many vector DBs (Weaviate, Milvus, ChromaDB, Qdrant) treat authentication as optional and expose plain REST/gRPC APIs. Deployed on a public IP with no firewall, a single instance becomes trivially discoverable, and one misconfiguration exposes everything indexed in it. Real exposure classes are concrete: ChromaDB ships with no auth token by default (still true in current releases), and Milvus deployments frequently ship with the RBAC `authorizationEnabled` flag off. Orca's 2026 research found numerous such instances live on the internet, several leaking PII, credentials, and medical data. Exposure can be worse than a read: **ChromaToast** ([CVE-2026-45829](https://nvd.nist.gov/vuln/detail/CVE-2026-45829), CVSS 10.0, May 2026; ATLAS case study `AML.CS0078`) let an unauthenticated request to ChromaDB's collections endpoint name a malicious model repository with `trust_remote_code` set, giving code execution on the server from version 1.0.0 onward.
+- **Embeddings are sensitive data.** Vectors are stored with metadata (user IDs, topic tags like "medical") and are largely reversible - vec2text recovered 92% of 32-token inputs exactly from their embeddings ([Morris et al., 2310.06816](https://arxiv.org/abs/2310.06816)) - so an embedding is nearly as dangerous as the raw text it came from, yet often sits in plaintext, unencrypted.
 - **Permission stripping.** When a document is converted to vectors, it *loses its source access controls* - Confluence/SharePoint content is stripped of its permissions the moment it enters the index. Without **role-aware retrieval**, the RAG system happily surfaces documents the asking user was never entitled to see.
 - **Unauthenticated write = persistent trusted context.** The data-layer finding here is narrow: anything an attacker can *write* into the corpus becomes trusted context for every future answer, and many stores accept unauthenticated writes. The injection mechanics and payload craft are [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)'s - here the finding is simply that the store lets you in. And attackers are hunting this surface: Orca's 2026 vector-DB research documented exposed instances actively leaking sensitive data, with at least one case enabling cross-platform lateral movement.
 
@@ -119,5 +119,5 @@ A credible 2026 prediction: the first major breach attributed directly to AI *da
 :::
 
 :::note[Maps to]
-OWASP **LLM08** (vector & embedding weaknesses) and **LLM02** (sensitive info disclosure); Google SAIF **Data** risk area; CSA AD-2026-004 (cloud config, least privilege). Cross-refs: [I.3 · Training data](/model/training-data/) poisoning, [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) RAG, [II.4 · Multimodal - what a text filter cannot see](/context/multimodal/) embeddings, [I.5 · The model artifact & its supply chain](/model/supply-chain/) infra.
+OWASP **LLM09** (vector & embedding weaknesses) and **LLM02** (sensitive info disclosure); MITRE ATLAS `AML.T0070` RAG Poisoning and `AML.T0085.000` Data from AI Services: RAG Databases; Google SAIF **Data** risk area; CSA AD-2026-004 (cloud config, least privilege). Cross-refs: [I.3 · Training data](/model/training-data/) poisoning, [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) RAG, [I.5 · The model artifact & its supply chain](/model/supply-chain/) infra.
 :::

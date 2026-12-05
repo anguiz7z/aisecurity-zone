@@ -1,7 +1,7 @@
 ---
 title: "How a model works"
 description: "Training vs inference, and what a \"model\" really is - the thing every later attack targets."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **A model is a file of numbers produced by training and run by inference - and almost every later attack targets one of those two phases.**

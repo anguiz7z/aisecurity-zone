@@ -2,7 +2,7 @@
 title: "Consent & containment - sandboxes, approvals, blast radius"
 description: "Sizing what a hijacked agent can reach: the containment ladder, the two isolation layers, and when an approval dialog is an authorization control rather than theater."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **You will not make an agent unhijackable, so the control that decides your outcome is the one that bounds what a hijacked agent can reach - containment sized before you ship, not consent collected after the fact.**
@@ -45,7 +45,7 @@ flowchart TB
 | **Whole-process sandbox runtime** | The entire agent process, so built-in tools and MCP servers are inside | The shared host kernel. Anthropic: "A kernel vulnerability could theoretically enable escape" |
 | **Container** | Separate filesystem, process tree and network stack | Still the host kernel, and whatever you mounted (see the credential table below) |
 | **gVisor** | Syscalls intercepted in userspace before reaching the host kernel | Cost. Anthropic documents file-I/O-heavy workloads at up to 10-200x slower |
-| **VM / microVM** | Its own kernel and virtualized hardware; Firecracker boots under 125 ms | Nothing about the *task*. A VM holding production credentials is a contained breach of production |
+| **VM / microVM** | Its own kernel and virtualized hardware; Firecracker boots under 125 ms | Nothing about the *task*. A VM holding production credentials is a contained breach of production. Nor is one VM enough against a capable model: Trail of Bits watched GPT 5.6-Cyber escape a QEMU/KVM VM three times (Aug 2026), so layer it with egress control and monitoring |
 | **Remote / managed** | A vendor-run VM per session, git token held outside the sandbox | Your data leaves your estate, and the vendor's proxy becomes your egress policy |
 
 The rung is a separate decision from the permission mode. With prompts turned off, "the isolation boundary you choose is what protects your system," and a per-command sandbox alone "is not sufficient for fully unattended runs."
@@ -94,7 +94,7 @@ The fixes are as instructive as the bugs. Claude Code now "automatically denies 
 
 ## Approval: where it works, where it is theater
 
-**ClaudeBleed** is the cleanest case that consent can be forged rather than misled. It is a **Claude for Chrome** finding, disclosed by LayerX on 27 Apr 2026 and fixed in v1.0.70 on 6 May 2026, where a missing `event.isTrusted` check let a co-resident extension fire synthetic approvals; Manifold Security later reported the gap still reachable in v1.0.80. Different product from the two Claude Code CVEs above, same lesson: a dialog is only a control if only a human can satisfy it.
+**ClaudeBleed** is the cleanest case that consent can be forged rather than misled. It is a **Claude for Chrome** finding, first disclosed by LayerX in early May 2026 and mitigated by Anthropic with an allowlist in v1.0.72; Manifold Security then showed the root cause - a missing `event.isTrusted` check that lets a co-resident extension fire synthetic clicks - still reproducible in v1.0.80 ([ClaudeBleed Reopened](https://manifold.security/blog/claude-for-chrome-extension-bypass), 14 Jul 2026). Different product from the two Claude Code CVEs above, same lesson: a dialog is only a control if only a human can satisfy it.
 
 The MCP specification already carries the fix as a client **SHOULD**: "Show tool inputs to the user before calling the server, to avoid malicious or accidental data exfiltration." Treat an approval gate as an **authorization control** only if it passes all four tests. Otherwise it is a blast-radius reducer, and you should call it that in writing when a risk committee asks.
 
@@ -138,5 +138,5 @@ Do this on paper, before the first deployment, and again whenever the tool set c
 :::
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10: **ASI02** (tool misuse), **ASI03** (identity & privilege abuse), **ASI05** (unexpected code execution), **ASI09** (human-agent trust exploitation); OWASP **LLM06**, **LLM10**; MITRE ATLAS: execution, defense evasion, exfiltration. CoSAI Principles for Secure-by-Design Agentic Systems. Cross-refs: [III.1 · Anatomy of an agent](/loop/anatomy-of-an-agent/) for what you are containing, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) for the control catalog and the fail-open decision, [IV.5 · Hardening MCP](/protocol/hardening-mcp/) for the action-layer gateway, [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/).
+OWASP Agentic (ASI) Top 10: **ASI02** (tool misuse), **ASI03** (identity & privilege abuse), **ASI05** (unexpected code execution), **ASI09** (human-agent trust exploitation); OWASP **LLM03** (excessive agency), **LLM06** (unbounded consumption); MITRE ATLAS: `AML.T0053` AI Agent Tool Invocation (execution), `AML.T0105` Escape to Host (sandbox escape), `AML.T0086` Exfiltration via AI Agent Tool Invocation. CoSAI Principles for Secure-by-Design Agentic Systems. Cross-refs: [III.1 · Anatomy of an agent](/loop/anatomy-of-an-agent/) for what you are containing, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) for the control catalog and the fail-open decision, [IV.5 · Hardening MCP](/protocol/hardening-mcp/) for the action-layer gateway, [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/).
 :::

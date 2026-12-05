@@ -1,7 +1,7 @@
 ---
 title: "NIST AI RMF - the risk process"
 description: "The NIST AI Risk Management Framework in depth: the four functions (Govern, Map, Measure, Manage), the seven trustworthiness characteristics, and the Generative AI Profile - and how to run it as a process."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **Where [SAIF](/govern/saif/) tells you which safeguards to build, NIST AI RMF tells you how to reason about and act on risk - the process that decides which safeguards you need, whether a gap blocks a launch, and how you prove you are managing it over time. This is the full working map of the framework and its Generative AI Profile.**
@@ -100,7 +100,7 @@ Enumerating the Core gives **4 functions, 19 categories, and 72 subcategories** 
 
 The [Playbook](https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook) is the companion that turns the Core's outcomes into action. It offers "suggested actions for achieving the outcomes laid out in the AI RMF Core," keyed to each subcategory with three things: **Suggested Actions**, **Transparency & Documentation** questions, and **References**.
 
-Crucially, NIST states the Playbook is "neither a checklist nor set of steps to be followed in its entirety" - you select the actions that fit your context and risk tolerance. It ships in PDF, CSV, Excel, and JSON and is updated roughly twice a year. Related companions include the **Roadmap**, **Crosswalks** (to ISO 42001, SP 800-53, EU AI Act, and more), and **Profiles**.
+Crucially, NIST states the Playbook is "neither a checklist nor set of steps to be followed in its entirety" - you select the actions that fit your context and risk tolerance. It ships in PDF, CSV, Excel, and JSON and is updated roughly twice a year. Related companions include the **Roadmap**, **Crosswalks** (to ISO 42001, SP 800-53, EU AI Act, and more), and **Profiles**. For the security function specifically, NIST also has two newer AI-security tracks running alongside the RMF: a **Cybersecurity Framework Profile for AI** (the "Cyber AI Profile", NIST IR 8596, first public draft December 2025) and **SP 800-53 control overlays for securing AI systems** (COSAiS, announced with a concept paper in August 2025). Both are still moving, so check their status on [csrc.nist.gov](https://csrc.nist.gov/) before you cite either.
 
 ## The Generative AI Profile (AI 600-1)
 

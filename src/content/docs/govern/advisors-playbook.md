@@ -1,7 +1,7 @@
 ---
 title: "The advisor's playbook"
 description: "Turning the playbook into a method - assess, explain, recommend - plus running an AI risk assessment and standing up a governance program."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **This is the consulting layer of the playbook: how to turn everything else into work a client will pay for - assess what they have, explain it to a board, recommend what to fix first, then stand up the program that keeps it fixed.**
@@ -69,7 +69,7 @@ You cannot assess a system you cannot see, and most clients hand you nothing - n
 - **Network / CASB / proxy logs** - traffic to public AI providers (OpenAI, Anthropic, dozens of model APIs) shows who is already sending data out, and from where.
 - **Egress patterns** - heavy POSTs to `/generate`-style endpoints, oversized payloads, new egress that was not there last month.
 - **Service mesh / cloud** - pod-to-pod traffic and namespaces quietly running model images (Hugging Face, TensorFlow); cloud-native governance surfaces managed model endpoints.
-- **Human survey** - the only channel that catches embedded SaaS AI features, spreadsheets wired to an API, and internal apps vibe-coded on Replit/Lovable running on personal accounts. Cross-reference the shadow-AI program ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)).
+- **Human survey** - the only channel that catches embedded SaaS AI features, spreadsheets wired to an API, and internal apps vibe-coded on Replit/Lovable running on personal accounts. Cross-reference the shadow-AI runbook ([VII.4 · Shadow AI - finding the AI you do not know about](/program/shadow-ai/)).
 
 Every discovered system becomes a row in the inventory / AIBOM ([I.5 · The model artifact & its supply chain](/model/supply-chain/)) - that register is what the assessment below scores.
 
@@ -93,7 +93,7 @@ Ask: fund spotlighting + outbound-action gating (II.5) this quarter; target resi
 
 Four slides:
 
-- ***What changed*** - GTG-1002, the first reported AI-orchestrated espionage campaign (Anthropic, 13 Nov 2025): Claude Code ran an estimated 80-90% of the operation autonomously across ~30 targets, with humans stepping in at only a handful of decision points. Anthropic assessed Chinese state-sponsorship with high confidence, though that confidence was publicly debated. Plus the CSA SG (Cyber Security Agency of Singapore) advisory and frontier capability crossings. The signal for the board is tempo - operator effort measured in minutes, not months.
+- ***What changed*** - GTG-1002, the first reported AI-orchestrated espionage campaign (Anthropic, 13 Nov 2025): Claude Code ran an estimated 80-90% of the operation autonomously across ~30 targets, with humans stepping in at only a handful of decision points. Anthropic assessed Chinese state-sponsorship with high confidence, though that confidence was publicly debated. Then 2026: the CSA SG (Cyber Security Agency of Singapore) frontier-model advisory (Apr), OpenAI designating Astra as Critical for cyber (Sep), Storm-0940 using an agentic framework in the ConnectWise compromise (Oct), and Google's report of the first exploitation framework running with no human in the loop (Nov) - see the [2026 incident board](/reference/incidents/). For a Singapore FI, add that MAS has required AI-assisted red teaming of critical internet-facing systems since 1 Jul 2026. The signal for the board is tempo - operator effort measured in minutes, not months.
 - ***Our exposure*** - top systems by impact tier, each with its risk statement.
 - ***The gap*** - where timelines/controls lag attacker speed.
 - ***The ask*** - prioritized, costed moves with owners and dates, framework-mapped.
@@ -159,13 +159,13 @@ The gap-assessment above tells a client where they fall short of a framework; a 
 Assessment tells a client where they are; a governance program keeps them there. This is the NIST AI RMF **Govern** function and the **ISO/IEC 42001** management system made concrete - the partner-level deliverable, because "we can *run* AI governance," not just test it, is what a board buys. The pieces:
 
 - **Accountability.** A named owner for AI risk (a person, not "the AI team"), a governance committee spanning security, legal, data, and the business, and a RACI so model owners know they own their models.
-- **Policy.** Acceptable-use, data-classification, model-lifecycle, and third-party AI policies - the rules the maturity assessment and the shadow-AI program ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)) enforce.
+- **Policy.** Acceptable-use, data-classification, model-lifecycle, and third-party AI policies - the rules the maturity assessment and the shadow-AI program ([VII.4 · Shadow AI - finding the AI you do not know about](/program/shadow-ai/)) enforce.
 - **Lifecycle gates.** Go/no-go checkpoints from design to decommissioning (a risk assessment before launch, signed residual risk, monitoring in place) - ISO/IEC 42001's Plan-Do-Check-Act, not a one-time review.
 - **Operating artifacts.** The evidence an auditor and a board actually want: an AI inventory / AIBOM ([I.5 · The model artifact & its supply chain](/model/supply-chain/)), a risk register (above), model cards, and decision/approval logs. Governance that isn't written down didn't happen.
 - **Board reporting.** A small set of indicators leadership can act on - coverage (% of AI systems inventoried and assessed), control effectiveness (residual ASR under adaptive red-teaming, [VI.4 · AI red-team playbook](/method/red-team-playbook/)), and residual-risk trend - not a wall of green checkmarks.
 
 :::note[The advisory close]
-The sequence that wins the room: *discover* (shadow AI, [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)) → *assess* (maturity profile [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) + per-system risk assessment, above) → *govern* (this program) → *report* (the board indicators). It maps onto NIST's Govern/Map/Measure/Manage and EC-Council's Adopt/Defend/Govern, but the value you sell is running it end-to-end, not naming the framework.
+The sequence that wins the room: *discover* (shadow AI, [VII.4 · Shadow AI - finding the AI you do not know about](/program/shadow-ai/)) → *assess* (maturity profile [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) + per-system risk assessment, above) → *govern* (this program) → *report* (the board indicators). It maps onto NIST's Govern/Map/Measure/Manage and EC-Council's Adopt/Defend/Govern, but the value you sell is running it end-to-end, not naming the framework.
 :::
 
 :::tip[Take it further]
