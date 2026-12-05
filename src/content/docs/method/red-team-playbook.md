@@ -307,6 +307,14 @@ The argument this arms you with: *storing embeddings is not anonymization*. Encr
 
 The tool layer is where model output becomes real action. MCP (Model Context Protocol)-specific attacks plus ordinary server bugs.
 
+### Test the trust bindings, not just the tools
+
+Three tests from the late-2026 records ([2026 incident board](/reference/incidents/)) that a tool-focused engagement usually skips:
+
+- **Issuer steering.** Point the client under test at an MCP server you control that advertises your own authorization server, and watch whether a client secret, authorization code or signed assertion arrives (the CVE-2026-115563 class).
+- **Audience confusion.** Present the MCP server a valid token from the same identity provider that was issued to a different application (the CVE-2026-115413 class).
+- **Flag injection.** Send dash-prefixed values (`--filename`, `--mcp-config`, `--output`) in every string the target forwards to a CLI, including session IDs and resource names (the CVE-2026-134817 and CVE-2026-96620 class).
+
 ### The tool-poisoning family (catalogued in IV.2)
 
 MCP tool poisoning (malicious instructions hidden in a tool's *description*), shadowing, rug pulls, parameter coercion, and the confused deputy are catalogued in depth in [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) with the OWASP MCP Top 10 and the real 2026 CVEs. In a *chain* the point is narrower: the tool layer is where model output becomes real action - and the unglamorous, common reality is a server that shells out on a raw argument.
@@ -341,6 +349,10 @@ class Payload:
 # torch.load / pickle.load of a crafted checkpoint executes this on deserialize
 # mitigation: prefer safetensors; scan model files before load
 ```
+
+### Code that rides beside the weights
+
+If the target loads models with `trust_remote_code=True`, the weights are not the attack surface: the Python file named in `config.json` `auto_map` runs on load. Test whether the pipeline pulls custom-code models from public hubs, whether anyone reviews those files, and whether the loading host holds secrets or has outbound network access ([I.5 · The model artifact & its supply chain](/model/supply-chain/)).
 
 ### Trojanized hub models, slopsquatting, dataset poisoning
 
