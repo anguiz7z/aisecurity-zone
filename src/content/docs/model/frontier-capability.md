@@ -1,6 +1,7 @@
 ---
 title: "Frontier capability & the if-then frameworks"
 description: "How the field tries to govern frontier capability at the source: the labs' if-then frameworks, capability-gated deployment, and dangerous-capability evals."
+lastReviewed: 2026-12-05
 ---
 
 **These if-then frameworks are where the labs decide whether a model is too capable to ship - read them as both the brake on frontier risk and a forecast of the offensive capability your defenses will soon face.**
@@ -9,7 +10,7 @@ If [VI.1 · Security, safety & who is actually attacking you](/method/security-a
 
 :::note[Worth knowing]
 - People read these as binding regulation; in practice they are largely *voluntary* self-governance - see the critical read below.
-- Underneath the differences, every framework runs the same loop: test models for dangerous capabilities during development; if one nears a threshold, apply heightened safeguards and secure the weights (the mechanism - confidential computing / TEEs - is in [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)); if no sufficient mitigation exists, hold deployment.
+- Underneath the differences, every framework runs the same loop: test models for dangerous capabilities during development; if one nears a threshold, apply heightened safeguards and secure the weights (the mechanism - confidential computing / TEEs - is in [I.6 · Protecting weights in use](/model/protecting-weights/)); if no sufficient mitigation exists, hold deployment.
 - Treat a vendor's safety framework and latest system/model card as procurement evidence, and watch threshold crossings (e.g. High cyber capability) as a forecast of the offensive capability your defenses will face.
 :::
 
@@ -18,7 +19,7 @@ If [VI.1 · Security, safety & who is actually attacking you](/method/security-a
 | Lab | Framework | Threshold concept |
 | --- | --- | --- |
 | Anthropic | **Responsible Scaling Policy** (v3.4, current; the v3.0 rewrite of Feb 2026 replaced the hard pre-training pledge with Frontier Safety Roadmaps & Risk Reports; v3.3 refined the chem/bio capability threshold; ASL-3 activated May 2025) | AI Safety Levels (ASL) / Capability Thresholds |
-| OpenAI | **Preparedness Framework** (v2; Apr 2025) | Tracked categories at **High** / Critical (Bio & Chem, Cybersecurity, AI Self-improvement) |
+| OpenAI | **Preparedness Framework** (v2; 15 Apr 2025, still current) | Tracked categories at **High** / Critical (Bio & Chem, Cybersecurity, AI Self-improvement), plus Research Categories watched below that bar (e.g. Long-range Autonomy, Sandbagging) |
 | Google DeepMind | **Frontier Safety Framework** (v3.1; Apr 2026) | Critical Capability Levels (CCLs) |
 
 They share the same bones: *test models for dangerous capabilities during development; if a model approaches a threshold, apply deployment mitigations and secure the model weights against theft; if no sufficient mitigation exists, hold deployment (or, for some, development)*. They center on the same misuse domains - **CBRN (chemical, biological, radiological, nuclear) / bio-chemical**, **cyber**, and **AI self-improvement / R&D** - but they are not identical: DeepMind's FSF v3 (Sep 2025) added a **harmful-manipulation** Critical Capability Level and an explicit **misalignment** track (models resisting oversight or shutdown); v3.1 (Apr 2026) then added **Tracked Capability Levels** (TCLs) for earlier warning below the Critical threshold, so misalignment is no longer just an afterthought.
@@ -67,6 +68,7 @@ print(release_decision(evals))  # ('DEPLOY', 'activate classifiers + ...')
 
 - Anthropic **activated ASL-3 safeguards in May 2025** (input/output classifiers reducing chem/bio misuse) and treats recent models as High on biology; the RSP v3.0 rewrite ([Feb 2026](https://www.anthropic.com/news/responsible-scaling-policy-v3)) replaced the earlier hard pre-training commitment with Frontier Safety Roadmaps and recurring Risk Reports plus external review, and subsequent minor updates (v3.1, v3.3, then v3.4, 8 Jul 2026) refined the chemical/biological (v3.3) and AI-R&D (v3.4) thresholds; [v3.4 is current](https://www.anthropic.com/responsible-scaling-policy).
 - OpenAI's **GPT-5.3-Codex (Feb 2026)** was the first launch treated as **High capability in Cybersecurity**, activating the associated safeguards - a concrete threshold crossing in offensive-security capability (per its [system card](https://openai.com/index/gpt-5-3-codex-system-card/); ties back to [III.2 · Coding agents & Codex security](/loop/coding-agents/)).
+- OpenAI then went one level up: on [1 Sep 2026](https://openai.com/index/path-to-astra/) it stated that **Astra meets the Critical cybersecurity threshold**, the first model it has designated at that level, and [launched GPT-6 Astra](https://openai.com/index/gpt-6-astra/) behind layered safeguards rather than holding it. So the "Critical means hold" branch in the sketch above is a conservative house policy, not what PF v2 requires - under PF v2 a lab can ship at Critical if it judges its safeguards sufficient, which makes the safeguards the thing to audit.
 - Evaluation methods: dangerous-capability evals and *uplift* studies, domain benchmarks (e.g. CVE-Bench for cyber), internal red teams, and third-party evaluators including **METR** and the UK/US AI Safety Institutes.
 
 :::caution[The eval harness is production attack surface - Hugging Face, July 2026]

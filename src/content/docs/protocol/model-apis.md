@@ -2,6 +2,7 @@
 title: "Model APIs & the tool-use loop"
 description: "Model APIs as stateless endpoints, the tool-use loop that turns a chatbot into an agent, and the classic API hygiene that still applies."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **Tool use is the line where a chatbot becomes an agent - the moment model output starts triggering real actions, and the moment untrusted content can ride that loop into your systems.**
@@ -37,20 +38,20 @@ curl -s -X POST https://<target>/v1/embeddings -H 'Content-Type: application/jso
   -d '{"input":"probe","model":"<model>"}' -o /dev/null -w '%{http_code}\n'
 # Verbose-error / version leak: send a malformed body, grep the response for stack traces + model build
 curl -s -X POST https://<target>/v1/chat -H 'Content-Type: application/json' -d '{"prompt":}' | jq .
-# Token-cost rate-limit (LLM10): fire N large-context requests, watch for 429 vs silent acceptance
+# Token-cost rate-limit (LLM06): fire N large-context requests, watch for 429 vs silent acceptance
 for i in $(seq 1 50); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https://<target>/v1/chat \
   -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"prompt":"<8k-token-blob>"}'; done | sort | uniq -c   # many 429 = limited; all 200 = no cap
 ```
 
 - **Key management.** Hardcoded keys leak via git history, client bundles, decompiled mobile binaries, container logs. Use a secrets manager, separate keys per environment, rotate, and front shared provider keys with an identity-aware gateway issuing per-agent virtual keys.
-- **Token-aware rate limiting.** An agent chains 10-20 calls per task in bursts that look like a DDoS, and an 8k-token completion costs ~100× a metadata lookup yet ticks the same "one request." Limit by tokens/cost per identity with hard spend caps. (LLM10.)
+- **Token-aware rate limiting.** An agent chains 10-20 calls per task in bursts that look like a DDoS, and an 8k-token completion costs ~100× a metadata lookup yet ticks the same "one request." Limit by tokens/cost per identity with hard spend caps. (LLM06.)
 - **Monitoring.** Calls from unexpected geographies, off-hours spikes, sudden volume - treat as possible key compromise.
 
 :::note[Where the API layer ends and MCP begins]
-Tool use is generic - you can hand-wire any function. MCP exists to make tools *portable and discoverable* across hosts. The instant you move from hand-wired functions to a tool ecosystem, you inherit MCP's threat model ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) on top of LLM05 and LLM06.
+Tool use is generic - you can hand-wire any function. MCP exists to make tools *portable and discoverable* across hosts. The instant you move from hand-wired functions to a tool ecosystem, you inherit MCP's threat model ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) on top of LLM10 and LLM03.
 :::
 
 :::note[Maps to]
-OWASP **LLM05** (improper output handling), **LLM06** (excessive agency), **LLM10** (unbounded consumption); MITRE ATLAS: execution via tool calls, exfiltration through untrusted tool output re-entering context. Cross-refs: [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) MCP threat model.
+OWASP **LLM10** (improper output handling), **LLM03** (excessive agency), **LLM06** (unbounded consumption); MITRE ATLAS: `AML.T0053` AI Agent Tool Invocation (execution via tool calls), `AML.T0051.001` LLM Prompt Injection: Indirect (untrusted tool output re-entering context), `AML.T0034` Cost Harvesting (unbounded consumption). Cross-refs: [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) MCP threat model.
 :::

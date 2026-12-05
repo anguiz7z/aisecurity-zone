@@ -61,14 +61,24 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Why not just copy HackTricks' license
+## Contributions
 
-HackTricks (the explicit model for this project's contribution structure) uses
-plain **CC BY-NC 4.0** with no ShareAlike clause. This project adds ShareAlike on
-purpose, for the reason above - it is a live decision, not an oversight, and it
-is worth revisiting if it turns out to slow contribution down more than it
-protects the content.
+Contributions are accepted on an **inbound = outbound** basis: a contribution to
+the book content is licensed under CC BY-NC-SA 4.0, and a contribution to the site
+code or tooling is licensed under MIT, the same terms as the material it changes.
+Contributors keep the copyright in their own work.
 
-**This is the maintainer's decision to make, not a settled fact.** If you are
-reading this as the site owner and have not explicitly confirmed this choice,
-treat it as a placeholder default rather than a final answer.
+Every commit must carry a `Signed-off-by` line certifying the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/) - that you
+wrote the contribution or otherwise have the right to submit it under these terms.
+See [CONTRIBUTING.md](CONTRIBUTING.md#sign-off-developer-certificate-of-origin).
+
+A separate commercial license from the author covers only the text the author
+wrote. Contributed text is available under CC BY-NC-SA 4.0 alone unless its
+contributor agrees otherwise.
+
+## Why ShareAlike, unlike HackTricks
+
+HackTricks (the model for this project's contribution structure) uses plain
+**CC BY-NC 4.0** with no ShareAlike clause. This project adds ShareAlike on
+purpose, for the reason above: it keeps community-improved chapters open.

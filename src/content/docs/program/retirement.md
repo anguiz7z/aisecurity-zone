@@ -1,6 +1,7 @@
 ---
 title: "Retirement & decommissioning"
 description: "Retiring an AI system: revoking identities, crypto-shredding weights, proving a vector store forgot, and keeping exactly the evidence you are still obliged to keep."
+lastReviewed: 2026-12-05
 ---
 
 **Retiring an AI system is not deleting an endpoint - it is revoking an identity, destroying key material, proving a vector store actually forgot, and keeping exactly the evidence you are still legally obliged to keep and nothing more.**
@@ -90,7 +91,7 @@ aws s3api list-object-versions --bucket <weights-bucket> --prefix <model>/ \
 
 **Sourced:** Qdrant "implements deletions as soft deletes using a bitmask, so the index is not rebuilt after each deletion"; "the point is immediately inaccessible via the API"; and "The Vacuum Optimizer handles physical cleanup in the background," at segment level, once a configurable threshold is passed - the documentation's example configuration uses `deleted_threshold: 0.2`, i.e. 20% deleted. **Not verified as the system default**; read your own config reference. **Milvus follows the same shape - logical delete, physical removal at compaction - so confirm the thresholds against your own Milvus version's documentation.**
 
-**Sourced, and this is why it matters legally:** Singapore's PDPC, in the *Advisory Guidelines on Key Concepts in the PDPA* (revised 27 July 2017), Chapter 18, sets out what the Commission considers under the section 25 Retention Limitation Obligation - including **"How much effort and resources the organisation would need to expend in order to use or access the personal data again,"** and whether the organization "has made a reasonable attempt to destroy, dispose of or delete the personal data in a permanent and complete manner." Paragraph 18.12 gives the tombstone argument directly, citing deleted personal data in an un-emptied recycling bin as data still retained. "Marked deleted, still on disk, recoverable by an operator, physically removed whenever the optimizer next runs" is a weak answer to that test. Note these are the 2017 revision, pre-dating the 2020 PDPA amendments - say so in a client deliverable.
+**Sourced, and this is why it matters legally:** Singapore's PDPC, in the *Advisory Guidelines on Key Concepts in the PDPA* (revised 27 July 2017), Chapter 18, sets out what the Commission considers under the section 25 Retention Limitation Obligation - including **"How much effort and resources the organisation would need to expend in order to use or access the personal data again,"** and whether the organization "has made a reasonable attempt to destroy, dispose of or delete the personal data in a permanent and complete manner." Paragraph 18.12 gives the tombstone argument directly, citing deleted personal data in an un-emptied recycling bin as data still retained. "Marked deleted, still on disk, recoverable by an operator, physically removed whenever the optimizer next runs" is a weak answer to that test. Note these are the 2017 revision, pre-dating the 2020 PDPA amendments; check pdpc.gov.sg for a later revision before quoting paragraph numbers, and say which revision you cite in a client deliverable.
 
 ```bash title="Retire a vector store and prove it forgot"
 # 1) Delete by the tenant/ACL metadata you stamped at ingest (V.3), not by vector id.
@@ -110,7 +111,7 @@ curl -s -X DELETE http://<vdb-host>:6333/collections/<collection>
 #    live grant on whatever replaces this store.
 ```
 
-**Reasoned:** treat the embeddings as source data, because they are partially reversible ([V.3 · The data layer](/infra/data-layer/)). "We deleted the documents but kept the index for reuse" is not a deletion.
+**Reasoned:** treat the embeddings as source data, because they are largely reversible ([V.3 · The data layer](/infra/data-layer/)). "We deleted the documents but kept the index for reuse" is not a deletion.
 
 ## 4. Prompt and trace logs are a retention problem
 
@@ -123,7 +124,7 @@ curl -s -X DELETE http://<vdb-host>:6333/collections/<collection>
 | Obligation | What it requires | Basis |
 | --- | --- | --- |
 | EU AI Act **Art 18** | Technical documentation, QMS docs, notified-body decisions and the EU declaration of conformity, kept **10 years** | Sourced |
-| EU AI Act **Art 19** | Automatically generated logs, "at least six months, unless provided otherwise"; financial-institution carve-out; applies 2 Aug 2026 | Sourced |
+| EU AI Act **Art 19** | Automatically generated logs, "at least six months, unless provided otherwise"; financial-institution carve-out; a high-risk provider duty, so it follows the high-risk dates the Digital Omnibus deferred to 2 Dec 2027 (Annex III) and 2 Aug 2028 (Annex I) ([VIII.6](/govern/jurisdictions/)) | Sourced |
 | GDPR **Art 17(3)** | Erasure yields to legal obligations and to legal claims | Sourced |
 | PDPA **s.25** (Singapore) | Cease retention or anonymize once the purpose is served | Sourced |
 | NIST AI RMF **GV-1.7** | Decommissioning must address retention, future investigations, dependencies, migration | Sourced |

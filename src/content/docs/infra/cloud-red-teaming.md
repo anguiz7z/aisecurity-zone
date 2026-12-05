@@ -2,6 +2,7 @@
 title: "Cloud security & red-teaming - AWS, Azure, GCP"
 description: "Testing the cloud substrate under every AI system: IAM privilege escalation, metadata credential theft, exposed storage, and lateral movement."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **Every AI system runs on AWS, Azure, or GCP, so a cloud weakness is an AI weakness - and a cloud pentest asks not "what can a user of the app do" but "what can an attacker who has compromised one credential, instance, or service reach from there?"**
@@ -85,7 +86,7 @@ pacu   # then, inside the session:
 #   set_keys ; run iam__enum_permissions ; run iam__privesc_scan
 ```
 
-Automate posture review with the standard auditing tools: **ScoutSuite** (multi-cloud, 400+ rules, HTML report) and **Prowler** (multi-cloud - AWS/Azure/GCP, CIS-benchmark aligned) flag IAM misconfigs, public storage, weak network rules by severity. For offensive situational awareness, **CloudFox** surfaces the exploitable attack paths across AWS/Azure/GCP that a compliance scanner won't. Run these first for breadth, then go manual for the chained findings scanners miss.
+Automate posture review with **Prowler** (multi-cloud - AWS/Azure/GCP and more, CIS-benchmark aligned, actively maintained), which flags IAM misconfigs, public storage, weak network rules by severity. For offensive situational awareness, **CloudFox** surfaces the exploitable attack paths across AWS/Azure/GCP that a compliance scanner won't. ScoutSuite still appears in older guidance, but it has had no commit since its 5.14.0 release in May 2024. Run the scanners first for breadth, then go manual for the chained findings scanners miss.
 
 **Exposed-storage checks** Take the candidate bucket/account names from the resource enumeration above and test each for anonymous read - the checklist's #2 finding is a handful of read-only probes. List and note reachability; do not download.
 
@@ -131,7 +132,7 @@ gcloud auth print-access-token \
 # Then run any gcloud call with --impersonate-service-account=<sa> to act as it.
 ```
 
-**Azure privesc - Managed Identity + role-assignment abuse** The IMDS at `169.254.169.254` hands any process on a VM an OAuth bearer token for its assigned **Managed Identity** - no session-token step, unlike AWS IMDSv2. If that identity (or any principal you reach) holds `Microsoft.Authorization/roleAssignments/write`, you can grant yourself Owner at the same scope - the canonical Azure escalation. Other one-shot paths: a Key Vault access policy that leaks privileged secrets, or `Microsoft.Compute/virtualMachines/runCommand` to execute as a VM's identity.
+**Azure privesc - Managed Identity + role-assignment abuse** The IMDS at `169.254.169.254` hands any process on a VM an OAuth bearer token for its assigned **Managed Identity** - no session-token step, unlike AWS IMDSv2. The only gate is a required `Metadata: true` header, which stops an SSRF that cannot set headers but not code execution or a header-controllable SSRF. If that identity (or any principal you reach) holds `Microsoft.Authorization/roleAssignments/write`, you can grant yourself Owner at the same scope - the canonical Azure escalation. Other one-shot paths: a Key Vault access policy that leaks privileged secrets, or `Microsoft.Compute/virtualMachines/runCommand` to execute as a VM's identity.
 
 ```bash title="Azure Managed-Identity token grab + role-assignment escalation (authorized testing only)"
 # Grab an ARM token from IMDS (single unauthenticated request):
@@ -143,7 +144,7 @@ az role assignment create --assignee <your-object-id> \
 # Prove reachability, then STOP and note remediation (least-privilege, no self-grant).
 ```
 
-**Map it, don't guess** Use **pmapper** (Principal Mapper) to build a graph of users/roles and have it compute the escalation paths automatically; **Pacu** (AWS exploitation framework) enumerates permissions and tests the paths. On Azure, **MicroBurst** enumerates Entra ID and resources. The skill is reading the graph: "this service account can launch compute and pass a role → it can run as that role → that role is admin."
+**Map it, don't guess** Use **pmapper** (Principal Mapper; no release since January 2022, so newer IAM actions are missing from its rules) to build a graph of users/roles and have it compute the escalation paths automatically; **Pacu** (AWS exploitation framework) enumerates permissions and tests the paths. On Azure, **MicroBurst** enumerates Entra ID and resources. The skill is reading the graph: "this service account can launch compute and pass a role → it can run as that role → that role is admin."
 
 ```bash title="One concrete AWS privesc chain - iam:CreatePolicyVersion (authorized testing only)"
 # Precondition (from pmapper/enum): current identity can set a new default
@@ -170,7 +171,7 @@ aws iam simulate-principal-policy \
 
 From one identity/service, reach others. Cross-account/subscription trust relationships (a role that can be assumed from another account), over-shared service accounts, network paths into private subnets, and inter-service trust (a compute instance trusted by a database). Government estates with many subscriptions/projects make trust misconfiguration a rich surface.
 
-**AI relevance** This is where an AI foothold becomes a breach: an injected agent ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3) holding a broad role, or an SSRF'd instance, lets you pivot from the AI workload into the wider cloud - the [The 2026 incident board](/reference/incidents/) incident pattern (Azure SRE Agent, the RDS-gateway pivot in [VI.4 · AI red-team playbook](/method/red-team-playbook/) §11).
+**AI relevance** This is where an AI foothold becomes a breach: an injected agent ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3) holding a broad role, or an SSRF'd instance, lets you pivot from the AI workload into the wider cloud - the pattern on the [2026 incident board](/reference/incidents/) (Azure SRE Agent, the RDS-gateway pivot in [VI.4 · AI red-team playbook](/method/red-team-playbook/) §11).
 
 ### 5 Impact & persistence - prove it, safely
 
@@ -182,7 +183,7 @@ Demonstrate the consequence without causing harm: reach (don't exfiltrate) the "
 
 Most AI training and serving runs on managed Kubernetes (EKS / GKE / AKS), so a pod compromise (RCE or SSRF in a model server, notebook, or agent container) is a common foothold. Two moves matter.
 
-**The pod-to-node IMDS hop** From inside a pod you can often reach the *node's* metadata service and steal the worker node's instance credentials - which are far broader than the pod's own. On EKS the request travels pod veth -> node bridge -> IMDS, which is **2 network hops**, so the control is setting the node's IMDSv2 `http-put-response-hop-limit` to **1** (plus IMDSv2-only), which times out the pod's request. GKE blocks this with a concealment/metadata proxy; AKS relies on the same host-firewall pattern. Test it exactly like the metadata move above, from a pod shell.
+**The pod-to-node IMDS hop** From inside a pod you can often reach the *node's* metadata service and steal the worker node's instance credentials - which are far broader than the pod's own. On EKS the request travels pod veth -> node bridge -> IMDS, which is **2 network hops**, so the control is setting the node's IMDSv2 `http-put-response-hop-limit` to **1** (plus IMDSv2-only), which times out the pod's request. On GKE, the GKE metadata server that comes with Workload Identity Federation intercepts pod metadata requests and withholds node credentials (the older metadata concealment feature is deprecated); on AKS, pods reach IMDS unless a network policy blocks `169.254.169.254`, so check for one. Test it exactly like the metadata move above, from a pod shell.
 
 **Service-account token abuse and the modern credential binding** Every pod is issued a Kubernetes service-account token (mounted at `/var/run/secrets/kubernetes.io/serviceaccount/token`); a compromised pod hands it to the attacker, who can then query the K8s API for whatever RBAC that SA holds. The cloud-credential binding is the higher-value target:
 
@@ -249,13 +250,17 @@ Each provider publishes a penetration-testing policy. AWS and Azure permit testi
 
 ## The toolchain
 
-**Audit/recon:** ScoutSuite (multi-cloud), Prowler (AWS/Azure/GCP, CIS), CloudMapper (network diagrams). **Offensive situational awareness:** CloudFox (exploitable attack paths across AWS/Azure/GCP). **IAM analysis:** pmapper (escalation graphs), Cloudsplaining (IAM policy risk). **Exploitation:** Pacu (AWS), MicroBurst / ROADtools (Azure/Entra), and **Stratus Red Team** for reproducing named GCP/AWS/Azure privesc techniques (e.g. SA impersonation) in a lab. **Kubernetes:** kubectl + `kubectl auth can-i --list` for RBAC, kube-hunter / Peirates for in-cluster escalation and the pod-to-node hop. **Native CLIs** (aws/az/gcloud) for manual enumeration. Pattern: scanners for breadth → graph the IAM → manual chaining for the findings that matter → re-scan after remediation to prove the fix. Map every finding to CIS benchmarks + AIVSS severity ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)) and report in the two-audience format ([VI.5 · Running the engagement](/method/engagement/)).
+**Audit/recon:** Prowler (AWS/Azure/GCP, CIS). ScoutSuite and CloudMapper are unmaintained (CloudMapper's network diagrams explicitly so); read their old reports but do not build on them. **Offensive situational awareness:** CloudFox (exploitable attack paths across AWS/Azure/GCP). **IAM analysis:** pmapper (escalation graphs, unmaintained since 2022), Cloudsplaining (IAM policy risk). **Exploitation:** Pacu (AWS), MicroBurst / ROADtools (Azure/Entra), and **Stratus Red Team** for reproducing named GCP/AWS/Azure privesc techniques (e.g. SA impersonation) in a lab. **Kubernetes:** kubectl + `kubectl auth can-i --list` for RBAC, Peirates for in-cluster escalation and the pod-to-node hop, and Trivy for cluster misconfiguration scanning (Aqua's replacement for kube-hunter, which is no longer developed). **Native CLIs** (aws/az/gcloud) for manual enumeration. Pattern: scanners for breadth → graph the IAM → manual chaining for the findings that matter → re-scan after remediation to prove the fix. Map every finding to CIS benchmarks + AIVSS severity ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)) and report in the two-audience format ([VI.5 · Running the engagement](/method/engagement/)).
 
 :::tip[For the organization]
 - Pen-test the AI cloud estate on the same cadence and rigor as any other cloud - it is not a separate, gentler problem.
 - Enforce least-privilege IAM with no self-escalation chains; this is the highest-impact control and the first one to audit.
 - Block IMDS/metadata SSRF (IMDSv2, blocked metadata egress) and scope every agent and serving credential to short-lived, single-purpose roles.
 - Treat exposed serving endpoints, vector DBs, and MLOps consoles as crown-jewels - inventory them, authenticate them, and put them behind the firewall.
+:::
+
+:::note[Maps to]
+MITRE ATLAS: `AML.T0012` Valid Accounts and `AML.T0055` Unsecured Credentials (foothold and metadata theft), `AML.T0049` Exploit Public-Facing Application (SSRF), `AML.T0034` Cost Harvesting (LLMjacking), `AML.T0040` AI Model Inference API Access, `AML.T0007` Discover AI Artifacts and `AML.T0035` AI Artifact Collection (custom models and knowledge bases), `AML.T0025` Exfiltration via Cyber Means. OWASP **LLM06** (Unbounded Consumption) for LLMjacking.
 :::
 
 :::note[Cross-reference]

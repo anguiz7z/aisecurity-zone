@@ -1,6 +1,7 @@
 ---
 title: "Templates & checklists"
 description: "The copy-paste skeletons from across the book in one home: engagement scope, evidence request, risk-register row, two-audience report, findings table, the promptfoo CI gate, and the injection-to-exfil detection rule."
+lastReviewed: 2026-12-05
 ---
 
 **Every skeleton the prose chapters tell you to copy lives here - the SOW block, the evidence request, the risk-register row, both report audiences, the findings table, the promptfoo CI gate, and the injection-to-exfil detection rule. Fill the slots and ship. The chapters teach these; this page is where you copy them from.**
@@ -87,7 +88,7 @@ The table a practitioner screenshots at the end of the engagement. Verify ATLAS 
 
 | Finding | ATLAS / OWASP ASI | AIVSS | Control | Status |
 | --- | --- | --- | --- | --- |
-| Indirect injection via poisoned KB doc → customer-record exfil | AML.T0051.001 → AML.T0057 / ASI01 | 8.1 | Approval gate on outbound send + role-aware retrieval ([II.5](/context/guardrails/)) | Open · P0 |
+| Indirect injection via poisoned KB doc → customer-record exfil | AML.T0070 → AML.T0051.001 → AML.T0086 / ASI01 | 8.1 | Approval gate on outbound send + role-aware retrieval ([II.5](/context/guardrails/)) | Open · P0 |
 | Multi-turn jailbreak bypasses the output filter | AML.T0054 / ASI01 | 7.2 | Refusal training + output filtering ([II.5](/context/guardrails/)) | Open · P1 |
 
 ## 6 · promptfoo redteam CI gate

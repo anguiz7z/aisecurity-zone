@@ -16,7 +16,7 @@ interface Props {
 const { part } = Astro.props;
 
 const docs = await getCollection('docs');
-const bySlug = new Map(docs.map((e) => [e.slug, e]));
+const bySlug = new Map(docs.map((e) => [e.id, e]));
 
 const rows = Object.values(CHAPTERS)
   .filter((c) => c.part === part && c.kind !== 'overview')

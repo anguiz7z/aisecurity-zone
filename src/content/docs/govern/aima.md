@@ -1,6 +1,7 @@
 ---
 title: "OWASP AIMA - running an AI maturity assessment"
 description: "How to run the OWASP AI Maturity Assessment in practice: the eight domains, the two scoring methods, and worked examples for a client engagement and for adopting it inside your own organization."
+lastReviewed: 2026-12-05
 ---
 
 **A maturity score is only worth having if two assessors would give the same organization the same number, and if the result tells someone what to fix first. This chapter is how to get both out of OWASP AIMA, the open model for measuring how well an organization builds, secures and runs AI.**
@@ -23,7 +24,7 @@ The project describes V1.0 as coming with "detailed criteria and a worksheet for
 - **It is not a certification.** Nobody certifies an organization "AIMA Level 2". The certifiable standard is ISO/IEC 42001 ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)). AIMA tells you how far you are from being ready for that audit.
 
 :::caution[Check which version you are reading]
-V1.1 was targeted for spring 2026 and had not been released as of late September 2026, so V1.0 is current. The summary on the project's landing page still describes a five-domain outline, while the released V1.0 document and toolkit have eight domains. Work from the files in the repository's `releases/V1` folder.
+V1.1 was targeted for spring 2026 and had not been released as of early December 2026 (the repository's last commit is from March 2026), so V1.0 is current. The summary on the project's landing page still describes a five-domain outline, while the released V1.0 document and toolkit have eight domains. Work from the files in the repository's `releases/V1` folder.
 :::
 
 ## The model on one page

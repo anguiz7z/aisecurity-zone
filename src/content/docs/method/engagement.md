@@ -2,6 +2,7 @@
 title: Running the engagement
 description: "How to run, score, and report a high-harm red-team session, and slot it into Singapore's accreditation toolchain."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **This is the execution layer - the concrete loop for running, scoring, and reporting a high-harm red-team session so the result holds up in front of a regulator.** Every step is worked so it is concrete and presentable to IMDA / AI Verify.
@@ -119,7 +120,7 @@ These fit together as run → frame → standardize → certify:
 - **Project Moonshot** (AI Verify Foundation, open-source) - the *run* layer. **Connectors** attach to the model/app under test; **recipes** (dataset + metric) and **cookbooks** run benchmark suites; **attack modules**, **context strategies**, and **prompt templates** drive manual and automated red-teaming; it implements IMDA's **Starter Kit for LLM-based App Testing** and emits HTML reports. 100+ datasets, including CyberSecEval. This is where the engagement workflow above becomes automation.
 - **AI Verify** - your *frame* layer: the testing framework and 11 principles (Safety, Security, Robustness, etc.) that structure what you test and how you report it for governance.
 - **ISO/IEC 42119-8** - the *standardize* layer: the Singapore-led *draft* international standard for generative-AI benchmarking and red-teaming methodology, proposed by IMDA and taken up at the ISO/IEC JTC 1/SC 42 plenary in Singapore (April 2026). Still at draft/committee stage as of mid-2026 - track SC 42 for status - so cite it as a direction of travel, not a certifiable requirement yet.
-- **AI Tester Accreditation Programme (AI TAP)** - the *certify* layer: AI Verify Foundation's scheme to accredit third-party testing firms, confirmed for a Q3 2026 launch (a first in Asia), growing out of the Global AI Assurance Sandbox. It assesses firms on Technical capability, Good Standing, Financials, Operations, and Business Scope. (Separately, the **Singapore Consensus on Global AI Safety Research Priorities** is adding a fourth pillar - **societal resilience** (hardening institutions against AI failure and misuse) - alongside its risk-assessment, safe-development, and post-deployment-control priorities, plus new work on agentic-AI risk management; that is a research agenda, not an AI TAP criterion.)
+- **AI Tester Accreditation Programme (AI TAP)** - the *certify* layer: AI Verify Foundation's scheme to accredit third-party testing firms, launched 14 Oct 2026 with a first batch of accredited firms ([AIVF](https://aiverifyfoundation.sg/news/press-release-launch-of-the-ai-tester-accreditation-programme/); [current list](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/)), a first in Asia, growing out of the Global AI Assurance Sandbox. It assesses firms on Technical capability, Good Standing, Financials, Operations, and Business Scope. (Separately, the **Singapore Consensus on Global AI Safety Research Priorities** is adding a fourth pillar - **societal resilience** (hardening institutions against AI failure and misuse) - alongside its risk-assessment, safe-development, and post-deployment-control priorities, plus new work on agentic-AI risk management; that is a research agenda, not an AI TAP criterion.)
 
 ## Moonshot quickstart - a concrete starting configuration
 

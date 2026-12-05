@@ -1,6 +1,7 @@
 ---
 title: "Protecting weights in use - TEEs & attestation"
 description: "Confidential computing for AI: what a GPU TEE actually closes, why attestation is the whole control, and what three sub-$1,000 memory interposers did to it."
+lastReviewed: 2026-12-05
 ---
 
 **Confidential computing closes exactly one gap - plaintext weights and prompts sitting in GPU memory where a privileged host could read them - and everything it appears to promise beyond that is either attestation doing the work or marketing.**
@@ -156,5 +157,5 @@ EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic r
 :::
 
 :::note[Maps to]
-EU AI Act **Article 55(1)(d)** and the GPAI Code of Practice Safety and Security chapter; **RAND** "Securing AI Model Weights" SL1-SL5 as the ladder this sits on; Google **SAIF** infrastructure risks; **MITRE ATLAS** exfiltration of ML artifacts. Cross-refs: [I.5 · The model artifact & its supply chain](/model/supply-chain/), [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/), [VII.5 · Retirement & decommissioning](/program/retirement/).
+EU AI Act **Article 55(1)(d)** and the GPAI Code of Practice Safety and Security chapter; **RAND** "Securing AI Model Weights" SL1-SL5 as the ladder this sits on; Google **SAIF** infrastructure risks; **MITRE ATLAS** `AML.T0035` AI Artifact Collection, `AML.T0048.004` AI Intellectual Property Theft, and the hardware techniques added in v2026.11 that this page's residual risk describes: `AML.T0153` Collect Data from Accelerator Memory and `AML.T0150` Analyze AI Side Channels. Cross-refs: [I.5 · The model artifact & its supply chain](/model/supply-chain/), [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/), [VII.5 · Retirement & decommissioning](/program/retirement/).
 :::

@@ -1,6 +1,7 @@
 ---
 title: "The MCP assessment runbook"
 description: "The end-to-end procedure for assessing an MCP deployment - inventory, enumerate, read what the model reads, test authorization, chain, report - with the commands to run at each step."
+lastReviewed: 2026-12-05
 ---
 
 **[IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) tells you how MCP fails. This tells you whether it is failing in *your* estate - seven phases, run at a terminal, each one ending in a finding you can write down.**
@@ -84,6 +85,8 @@ curl -s -X POST https://<target>/mcp \
 # Read `instructions` in full - it lands in the model's context verbatim.
 ```
 
+**Which revision are you talking to?** The probe above is the `2025-11-25` (and earlier) handshake, which is what most deployed servers still speak. A `2026-07-28` server has no `initialize` / `notifications/initialized` handshake: it negotiates per request and exposes a mandatory `server/discover` RPC, and a version it does not support comes back as `UnsupportedProtocolVersionError` naming what it does accept. Record the revision in the inventory row before going further - the Phase 3 session test and the state-handle test below apply to different revisions ([IV.5 · Hardening MCP](/protocol/hardening-mcp/)).
+
 ## Phase 2 - Read what the model reads
 
 **This is the highest-value step in the whole assessment and it needs no exploit.** The tool description, the `inputSchema` property descriptions and the server `instructions` all reach the model before any approval prompt fires - so a server nobody has invoked can still steer the agent.
@@ -135,7 +138,7 @@ curl -s https://<target>/.well-known/oauth-authorization-server | jq '.scopes_su
 # Wildcards, `all`, `full-access`, or every scope listed up front = over-broad by design.
 ```
 
-Also test **session handling**, since the spec is explicit that servers **MUST NOT** use sessions for authentication: capture an `Mcp-Session-Id`, then replay it from a different source with no credential. If it works, the session is doing authentication's job.
+Also test **session handling**, since the spec is explicit that servers **MUST NOT** use sessions for authentication: capture an `Mcp-Session-Id`, then replay it from a different source with no credential. If it works, the session is doing authentication's job. On a `2026-07-28` server the equivalent is **state-handle hijacking**: have principal A create state (a cart, workflow or job id returned as a tool result), then present that handle in a tool call authenticated as principal B. If B can read or change A's state, the handle is not bound to the verified principal - the CVE-2026-52869 class, which the spec now names.
 
 ## Phase 4 - Transport and network
 
@@ -209,14 +212,15 @@ Map each finding to the taxonomy the client already reports against, so it lands
 | Finding | Map to |
 | --- | --- |
 | No auth on a reachable server | **MCP07** insufficient authentication · [VIII.1](/govern/frameworks/) |
-| Instructions in a tool description | **MCP03** tool poisoning · `AML.T0051` |
+| Instructions in a tool description | **MCP03** tool poisoning · `AML.T0011.002` / `AML.T0051.001` |
 | Secrets in a client config | **MCP01** token mismanagement |
 | Server discovered outside the register | **MCP09** shadow MCP servers |
 | Injection reaching a privileged tool | **MCP06** intent-flow subversion · `OWASP LLM01` · `ASI01` |
 | Token accepted that was not issued to this server | Token passthrough - explicitly forbidden by the spec |
+| State handle usable by another principal | State handle hijacking - **MUST NOT** treat a handle as authentication (`2026-07-28`) · **MCP02** |
 
 Score with AIVSS so the agentic amplifiers show up rather than being lost in a CVSS base ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)), and write it twice - technical chain plus the board sentence - per [VI.5 · Running the engagement](/method/engagement/). The evidence-request and findings-table skeletons are in [templates](/reference/templates/).
 
 :::note[Maps to]
-OWASP **MCP Top 10** · OWASP **Agentic** (ASI01-ASI10) · **MITRE ATLAS** · the protocol detail behind every step is in [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/); the engagement wrapper - scoping, scoring, reporting - is [VI.5 · Running the engagement](/method/engagement/).
+OWASP **MCP Top 10** · OWASP **Agentic** (ASI01-ASI10) · **MITRE ATLAS** (`AML.T0051.001`, `AML.T0011.002`, `AML.T0053`, `AML.T0086`) · the protocol detail behind every step is in [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/); the engagement wrapper - scoping, scoring, reporting - is [VI.5 · Running the engagement](/method/engagement/).
 :::

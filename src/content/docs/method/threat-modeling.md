@@ -1,6 +1,7 @@
 ---
 title: "Threat modeling for AI systems"
 description: "Why STRIDE breaks on AI, what MAESTRO adds, the AI-specific lenses, and a practical modern workflow."
+lastReviewed: 2026-12-05
 ---
 
 **Traditional threat modeling assumes static systems and fixed attacker goals; AI breaks both, which is why agentic methods like MAESTRO exist.**
@@ -46,7 +47,7 @@ The seven layers and their characteristic threats:
 | Layer | Characteristic threats | Cross-refs |
 | --- | --- | --- |
 | **L1 Foundation Models** | adversarial examples, extraction, jailbreaks | [I.4](/model/adversarial-ml/), [II.3](/context/jailbreaks/) |
-| **L2 Data Operations** | poisoning, backdoors, RAG and vector-store exposure, embedding inversion | [I.3](/model/training-data/), [II.4](/context/multimodal/), [V.3](/infra/data-layer/) |
+| **L2 Data Operations** | poisoning, backdoors, RAG and vector-store exposure, embedding inversion | [I.3](/model/training-data/), [V.3](/infra/data-layer/) |
 | **L3 Agent Frameworks** | prompt injection, tool misuse, logic manipulation | [II.2](/context/prompt-injection/), [III.4](/loop/persistence-and-propagation/) |
 | **L4 Deployment Infrastructure** | serving exposure, container escape, SSRF, pipelines | [V.2](/infra/cloud-red-teaming/), [I.5](/model/supply-chain/) |
 | **L5 Evaluation & Observability** | monitoring blind spots, metric tampering | [VII.3](/program/detection-and-ir/) |
@@ -92,7 +93,7 @@ promptfoo redteam report        # exfil attack-success-rate, per-plugin ASR
 ```
 
 :::note[Worked mini-model - support agent (RAG + email tool)]
-**Characterize:** agent over customer tickets, with an email-send tool and PII access. **Failure points:** inbound email body enters the context (untrusted-in); email-send is the action-out. **Top threats:** indirect injection at L3 (ATLAS AML.T0051 LLM Prompt Injection) → exfil via the send tool (ATLAS AML.T0057 LLM Data Leakage; OWASP Agentic ASI02 Tool Misuse); RAG poisoning at L2 (ASI06 Memory & Context Poisoning); permission-stripping leak at L2/L6. **Trifecta verdict:** PII + untrusted email + external send = *data-theft path present*. **Control + test:** approval gate on send, role-aware retrieval; test with an indirect-injection probe ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3) and measure exfil ASR.
+**Characterize:** agent over customer tickets, with an email-send tool and PII access. **Failure points:** inbound email body enters the context (untrusted-in); email-send is the action-out. **Top threats:** indirect injection at L3 (ATLAS AML.T0051 LLM Prompt Injection) → exfil via the send tool (ATLAS AML.T0086 Exfiltration via AI Agent Tool Invocation; OWASP Agentic ASI02 Tool Misuse); RAG poisoning at L2 (ATLAS AML.T0070 RAG Poisoning; ASI06 Memory & Context Poisoning); permission-stripping leak at L2/L6. **Trifecta verdict:** PII + untrusted email + external send = *data-theft path present*. **Control + test:** approval gate on send, role-aware retrieval; test with an indirect-injection probe ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3) and measure exfil ASR.
 :::
 
 :::note[Cross-reference]
@@ -103,10 +104,10 @@ Applied offensively as recon in [VI.4 · AI red-team playbook](/method/red-team-
 
 A threat model is only as complete as the catalog behind it, and no single taxonomy is sufficient - cross-reference several so coverage isn't bounded by one author's lens:
 
-- **[MITRE ATLAS](https://atlas.mitre.org/)** - adversary tactics/techniques for AI, ATT&CK-style (the operational kill-chain; [VIII.1 · Frameworks & standards](/govern/frameworks/)); agentic techniques added across the 2026 releases - "Publish Poisoned AI Agent Tool" and "Escape to Host" both landed in **v5.4.0** (6 Feb 2026) (v2026.07 later folded the first into `AML.T0115.002`, Publish Poisoned AI Artifacts: AI Agent Tools), and **v2026.06** (30 Jun 2026) added "Steal Web Session Cookie", "Use Alternate Authentication Material: Web Session Cookie" and "AI Service Web Interface".
-- **[OWASP Top 10 for LLM Apps (2025)](https://genai.owasp.org/llm-top-10/)** - the priority risk checklist for LLM systems ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), extended by the **[OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/)** (ASI01 Agent Goal Hijack ... ASI10 Rogue Agents, released Dec 2025 - the successor to the Feb-2025 "Agentic Threats" draft) and the NHI list for agents.
+- **[MITRE ATLAS](https://atlas.mitre.org/)** - adversary tactics/techniques for AI, ATT&CK-style (the operational kill-chain; [VIII.1 · Frameworks & standards](/govern/frameworks/)); agentic techniques added across the 2026 releases - "Publish Poisoned AI Agent Tool" and "Escape to Host" both landed in **v5.4.0** (5 Feb 2026) (v2026.07 later folded the first into `AML.T0115.002`, Publish Poisoned AI Artifacts: AI Agent Tools), and **v2026.06** (30 Jun 2026) added "Steal Web Session Cookie", "Use Alternate Authentication Material: Web Session Cookie" and "AI Service Web Interface". **v2026.10** (28 Oct) split training-data inference out into `AML.T0137`, and **v2026.11** (27 Nov) added an AI-hardware cluster (side channels `AML.T0150`, induced faults `AML.T0151`, hardware trojans `AML.T0152`, accelerator-memory collection `AML.T0153`) and renamed several techniques, so check names against the [current release](https://github.com/mitre-atlas/atlas-data) before quoting them.
+- **[OWASP Top 10 for LLM Apps (2026)](https://genai.owasp.org/llm-top-10/)** - the priority risk checklist for LLM systems ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), extended by the **[OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/)** (ASI01 Agent Goal Hijack ... ASI10 Rogue Agents, released Dec 2025 - the successor to the Feb-2025 "Agentic Threats" draft) and the NHI list for agents.
 - **[BIML Architectural Risk Analysis](https://berryvilleiml.com/results/)** - the Berryville Institute's design-level risk catalogs (the BIML-78 for generic ML, and an LLM ARA / "23 black-box risks", IEEE Computer, Apr 2024). Its premise is useful: many ML risks are *design-level* and don't require an adversary to be real.
-- **[MIT AI Risk Repository](https://airisk.mit.edu/)** - a living database of 1,700+ risks classified by cause and domain; good for breadth and governance conversations.
+- **[MIT AI Risk Repository](https://airisk.mit.edu/)** - a living database of well over a thousand risks classified by cause and domain; good for breadth and governance conversations.
 - **[AI Incident Database](https://incidentdatabase.ai/)** - real-world AI failures and harms; grounds a threat model in what has actually gone wrong.
 - **[AVID](https://avidml.org/)** - the AI Vulnerability Database, cataloguing model/data/infrastructure/governance weaknesses with referenceable IDs.
 

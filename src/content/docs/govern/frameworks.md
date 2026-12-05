@@ -1,6 +1,7 @@
 ---
 title: "Frameworks & standards - four altitudes"
 description: "Threat taxonomies, control frameworks, governance systems, and certifiable standards - and how to cross-walk one control across all of them."
+lastReviewed: 2026-12-05
 ---
 
 **The AI-security frameworks are not interchangeable, and using the wrong type for the conversation is the fastest way to lose a room - this page sorts them by type and shows how to cross-walk one control across all of them.**
@@ -48,7 +49,7 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 
 ## Using MITRE ATLAS as a kill-chain
 
-[MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) is the ATT&CK-style knowledge base for attacks on ML/AI - a living matrix of **16 tactics, 120 techniques, 88 sub-techniques, 40 mitigations and 73 case studies** as of the v2026.09 release (14 Sep 2026 changelog) (calendar-versioned **v2026.07**; confirmed against the release changelog, not estimated), expanded substantially through 2025-2026 on a **monthly release cadence**, adding generative-AI and agent techniques (RAG Poisoning, LLM Prompt Crafting, agent backdoors, tool-call hijacking). Where OWASP's LLM Top 10 ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) is a priority checklist and NIST AI RMF (above) is governance, ATLAS is the *operational* layer: it lets a red team structure an engagement and map every finding to a technique ID. It mirrors ATT&CK and extends it with AI-native tactics such as **AI Model Access** and **AI Attack Staging**. The table below is the full 16-tactic kill chain:
+[MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) is the ATT&CK-style knowledge base for attacks on ML/AI - a living matrix of **16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations and 85 case studies** as of the **v2026.11** release (27 Nov 2026; counts taken from the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md), not estimated), expanded substantially through 2025-2026 on a **monthly release cadence**, adding generative-AI and agent techniques (RAG Poisoning, LLM Prompt Crafting, agent backdoors, tool-call hijacking). Where OWASP's LLM Top 10 ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) is a priority checklist and NIST AI RMF (above) is governance, ATLAS is the *operational* layer: it lets a red team structure an engagement and map every finding to a technique ID. It mirrors ATT&CK and extends it with AI-native tactics such as **AI Model Access** and **AI Attack Adaptation** (named "AI Attack Staging" until v2026.08). The table below is the full 16-tactic kill chain:
 
 | Tactic | AI-specific example |
 | --- | --- |
@@ -64,7 +65,7 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 | Discovery | Probe model behavior, system prompt, and connected tools |
 | Lateral Movement | Pivot agent-to-agent or tool-to-tool across a connected AI system ([III.4](/loop/persistence-and-propagation/)) |
 | Collection | Aggregate sensitive outputs, training data, or context |
-| AI Attack Staging | Build adversarial examples / proxy models offline before firing |
+| AI Attack Adaptation | Build adversarial examples / proxy models offline before firing |
 | Command and Control | Drive a compromised agent or backdoored model via a covert channel |
 | Exfiltration | Extract model IP (extraction, [I.4](/model/adversarial-ml/)) or stolen data via outputs |
 | Impact | Evade, degrade, deny, or erode trust in the model's decisions |
@@ -83,10 +84,10 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 | Defense Evasion (AML.TA0007) |  |  |  |
 | Credential Access (AML.TA0013) |  |  |  |
 | Discovery (AML.TA0008) |  |  |  |
-| Lateral Movement (AML.TA0014) |  |  |  |
+| Lateral Movement (AML.TA0015) |  |  |  |
 | Collection (AML.TA0009) |  |  |  |
-| AI Attack Staging (AML.TA0001) |  |  |  |
-| Command and Control (AML.TA0015) |  |  |  |
+| AI Attack Adaptation (AML.TA0001) |  |  |  |
+| Command and Control (AML.TA0014) |  |  |  |
 | Exfiltration (AML.TA0010) |  |  |  |
 | Impact (AML.TA0011) |  |  |  |
 
@@ -123,13 +124,13 @@ The table below is the book's own condensed version. For the full lookup, OWASP 
 
 | Finding (real-world issue) | OWASP | SAIF risk → control | NIST AI RMF | ISO/IEC 42001 | EU AI Act hook |
 | --- | --- | --- | --- | --- | --- |
-| **Prompt injection** ([II.2](/context/prompt-injection/)) | LLM01 · ASI01/02 | PIJ → Input Validation; Adversarial Training | MS-2.7 (security); MG-1.3 | 8.1 operation; Annex A life cycle | Art. 15 robustness *(high-risk → 2 Dec 2027; Annex III deferred by Digital Omnibus, adopted 29 June 2026)* |
+| **Prompt injection** ([II.2](/context/prompt-injection/)) | LLM01 · ASI01/02 | PIJ → Input Validation; Adversarial Training | MS-2.7 (security); MG-1.3 | 8.1 operation; Annex A life cycle | Art. 15 robustness *(high-risk → 2 Dec 2027; Annex III deferred by the Digital Omnibus, in force 27 Jul 2026)* |
 | **Training-data poisoning** ([I.3](/model/training-data/)) | LLM05 | DP → Training Data Sanitization; Integrity Mgmt | MP-2.3; MS-2.7 | 6.1.2 risk assessment; Annex A data | Art. 10 data governance *(high-risk)* |
 | **Sensitive-data disclosure** | LLM02 | SDD → Privacy-Enhancing Tech; Output Validation | MS-2.10 (privacy); MP-5.1 | 6.1.4 impact assessment; Annex A data | GDPR interplay; "strict necessity" for bias data |
 | **Model exfiltration / IP theft** ([I.6](/model/protecting-weights/)) | - (MITRE exfil) | MXF → Model & Data Access Controls | MP-4.1 (IP); MG-3.1 | Annex A third-party & resources | Art. 55(1)(d) GPAI cybersecurity (systemic risk) |
 | **Rogue agent action** ([III.4](/loop/persistence-and-propagation/)) | LLM03 · ASI10 | RA → Agent Permissions; Agent Observability | GV-3.2 (oversight); MG-2.4 (kill switch) | 5.3 roles; Annex A use of AI | Art. 14 human oversight *(high-risk)* |
 | **Hallucination / false output** | LLM07 | IMO → Output Validation & Sanitization | MS-2.5 (valid & reliable); MS-2.9 | 8.2/8.3 operation; Annex A life cycle | Art. 15 accuracy & robustness (high-risk) |
-| **Undisclosed synthetic content / deepfake** | - | User Transparency & Controls | GV-1.2; MS-2.8 | Annex A info for interested parties | **Art. 50(2)/(4)** - transparency date 2 Aug 2026 holds; Digital Omnibus adds a 4-month grace on the 50(2) marking duty for systems on-market pre-2 Aug 2026 (effective 2 Dec 2026) |
+| **Undisclosed synthetic content / deepfake** | - | User Transparency & Controls | GV-1.2; MS-2.8 | Annex A info for interested parties | **Art. 50(2)/(4)** - transparency date 2 Aug 2026 holds; Digital Omnibus adds a 4-month grace on the 50(2) marking duty for systems on-market pre-2 Aug 2026 (ended 2 Dec 2026) |
 | **Ungoverned shadow AI / no inventory** | - | Governance → Risk & Product Governance | GV-1.6 (inventory); GV-1.7 (decommission) | 4.3/4.4 scope; 9.2 internal audit | Art. 49/71 registration *(high-risk)* |
 
 :::note[Why it pays off]

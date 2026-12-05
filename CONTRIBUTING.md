@@ -159,13 +159,46 @@ doesn't say what the text claims. Do not treat a green CI run as equivalent to
   fastest kind of PR to review - cite what's wrong, cite the correct fact, keep
   the diff minimal.
 
-## Code of conduct, briefly
+## Keeping content current
 
-Be direct about disagreements over content and courteous about everything else.
-This is a security reference; disagreements about whether a claim is
-sufficiently sourced are normal and expected, not personal. Assume good faith,
-and expect the same "show me the source" standard to be applied to your own
-contributions that this document asks you to apply to others.
+Every page carries a `lastReviewed: YYYY-MM-DD` field in its frontmatter. When
+you re-check a page's facts against their sources (not just fix a typo), update
+that date in the same pull request. A scheduled workflow
+(`.github/workflows/freshness.yml`) opens an issue each week listing pages not
+reviewed in 90 days and external links that stopped resolving - picking one of
+those is a good first contribution.
+
+## No secrets, no personal data
+
+- Never commit credentials, tokens, API keys, `.env` files, or real customer or
+  engagement data. Use obviously fake placeholders (`sk-EXAMPLE...`,
+  `user@example.com`) in examples.
+- Incident write-ups name organizations and products, not individual employees,
+  unless the person is publicly and directly responsible.
+- Do not commit personal notes, AI-assistant context files (`CLAUDE.md`,
+  `AGENTS.md` and similar), or local paths. `.gitignore` blocks the common ones,
+  and CI runs a secret scan on every pull request.
+
+## Sign-off (Developer Certificate of Origin)
+
+Every commit must be signed off, certifying the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/): that you
+wrote the change or otherwise have the right to submit it under this project's
+licenses.
+
+```bash
+git commit -s -m "Add incident: ..."   # adds: Signed-off-by: Your Name <you@example.com>
+```
+
+Forgot? `git commit --amend -s` for the last commit, or
+`git rebase --signoff main` for all of them. CI checks this on every pull
+request. Tip: if you don't want your personal email public, use your GitHub
+`noreply` address (Settings, Emails).
+
+## Code of conduct
+
+See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). In short: be direct about
+disagreements over content and courteous about everything else.
 
 ## License
 

@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/relabel-xrefs.mjs --check && node scripts/check-chapter-refs.mjs && node scripts/check-selflinks.mjs && node scripts/build-index.mjs",
+    "prebuild": "node scripts/check-freshness.mjs && node scripts/relabel-xrefs.mjs --check && node scripts/check-chapter-refs.mjs && node scripts/check-selflinks.mjs && node scripts/build-index.mjs",
     "dev": "node scripts/build-index.mjs && astro dev",
     "relabel": "node scripts/relabel-xrefs.mjs --write",
     "audit": "node scripts/audit-format.mjs",
@@ -15,18 +15,20 @@
     "verify": "npm run check:dashes && npm run build && npm run check:links",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:freshness": "node scripts/check-freshness.mjs --report"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.2.1",
-    "@astrojs/starlight": "^0.28.0",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.7",
+    "@astrojs/starlight": "^0.43.2",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "astro": "^4.16.0",
-    "mermaid": "^11.16.0",
-    "sharp": "^0.33.5"
+    "astro": "^7.3.8",
+    "mermaid": "^12.4.1",
+    "sharp": "^0.35.6"
   },
-  "overrides": {
-    "@astrojs/sitemap": "3.2.1"
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

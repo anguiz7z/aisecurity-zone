@@ -9,7 +9,7 @@ const site = Astro.site?.href ?? 'https://aisecurity.zone/';
 const canonical = new URL(Astro.url.pathname, site).href;
 const isHome = Astro.url.pathname === '/';
 
-const data = Astro.props.entry?.data ?? {};
+const data = Astro.locals.starlightRoute.entry?.data ?? {};
 const title = data.title ?? 'The AI Security Playbook';
 const description =
   data.description ??
@@ -59,7 +59,7 @@ if (!isHome) {
 const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 ---
 
-<Default {...Astro.props}><slot /></Default>
+<Default><slot /></Default>
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
