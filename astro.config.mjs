@@ -81,7 +81,8 @@ export default defineConfig({
       ],
       // "Edit this page" opens the page's source on GitHub; the edit becomes a
       // pull request that a maintainer reviews before anything is published.
-      // src/components/EditLink.astro adds a "Report an error" link beside it.
+      // src/components/PageActions.astro adds "Report an error" beside it, boxed in
+      // the right sidebar on wide screens and in the page footer on narrow ones.
       editLink: { baseUrl: 'https://github.com/anguiz7z/aisecurity-zone/edit/main/' },
       pagefind: true,
       expressiveCode: {
@@ -107,6 +108,8 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
         Footer: './src/components/Footer.astro',
         EditLink: './src/components/EditLink.astro',
+        PageSidebar: './src/components/PageSidebar.astro',
+        TwoColumnContent: './src/components/TwoColumnContent.astro',
       },
       head: [
         // The mermaid renderer used to live here as an inline module importing
