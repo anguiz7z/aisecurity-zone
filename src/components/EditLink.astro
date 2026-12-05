@@ -1,50 +1,10 @@
 ---
-// Override Starlight's EditLink to add "Report an error" beside "Edit this page".
-// The report link opens the Correction issue form with the page's URL already
-// filled in (GitHub issue forms prefill a field from a query parameter named
-// after the field's id - `page` in .github/ISSUE_TEMPLATE/correction.yml), so a
-// reader who spots a wrong fact can flag it without forking or knowing git.
-// Pages that set `editUrl: false` (generated pages) show neither link.
-import Default from '@astrojs/starlight/components/EditLink.astro';
-import { Icon } from '@astrojs/starlight/components';
-
-const { editUrl, entry } = Astro.locals.starlightRoute;
-const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
-const reportUrl = editUrl
-  ? 'https://github.com/anguiz7z/aisecurity-zone/issues/new?' +
-    new URLSearchParams({
-      template: 'correction.yml',
-      title: `[Correction] ${entry.data.title}`,
-      page: pageUrl,
-    }).toString()
-  : undefined;
+// Override Starlight's EditLink (rendered in the page footer). It shows "Edit
+// this page" and "Report an error" as plain links for phones and tablets; on
+// wide screens it hides itself, because the same two actions are boxed in the
+// right sidebar (src/components/PageSidebar.astro). Both come from
+// src/components/PageActions.astro.
+import PageActions from './PageActions.astro';
 ---
 
-{
-  editUrl && (
-    <div class="sl-flex edit-links print:hidden">
-      <Default />
-      <a href={reportUrl} class="sl-flex">
-        <Icon name="warning" size="1.2em" />
-        Report an error
-      </a>
-    </div>
-  )
-}
-
-<style>
-  .edit-links {
-    gap: 0.75rem 1.5rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .edit-links > a {
-    gap: 0.5rem;
-    align-items: center;
-    text-decoration: none;
-    color: var(--sl-color-gray-3);
-  }
-  .edit-links > a:hover {
-    color: var(--sl-color-white);
-  }
-</style>
+<PageActions variant="inline" />
