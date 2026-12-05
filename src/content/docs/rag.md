@@ -4,6 +4,7 @@ description: "Retrieval-augmented generation as one security topic: the pipeline
 tableOfContents: false
 prev: false
 next: false
+lastReviewed: 2026-12-05
 ---
 
 **Retrieval-augmented generation is where an attacker's document meets your model's trust.** RAG is spread across the book because it touches every layer - the context window that ingests it, the data layer that stores it, the method that tests it. This page pulls it into one place: what the pipeline is, where it breaks, how to hold it, and which chapter carries each piece in depth.
@@ -45,5 +46,5 @@ The retrieved chunk is untrusted input that happens to look authoritative. The d
 - [Attack index](/attack-index/) - the RAG rows in the wider offensive path.
 
 :::note[Maps to]
-OWASP **LLM01** (Prompt Injection, via retrieved content), **LLM02** (Sensitive Information Disclosure), **LLM05** (Data & Model Poisoning), **LLM09** (Vector & Embedding Weaknesses); OWASP Agentic **ASI06** (Memory & Context Poisoning) where retrieval feeds agent memory; MITRE ATLAS **`AML.T0051.001`** (LLM Prompt Injection: Indirect). Look any up in [Index by risk ID](/reference/by-id/).
+OWASP **LLM01** (Prompt Injection, via retrieved content), **LLM02** (Sensitive Information Disclosure), **LLM05** (Data & Model Poisoning), **LLM09** (Vector & Embedding Weaknesses); OWASP Agentic **ASI06** (Memory & Context Poisoning) where retrieval feeds agent memory; MITRE ATLAS **`AML.T0051.001`** (LLM Prompt Injection: Indirect), **`AML.T0070`** (RAG Poisoning), **`AML.T0071`** (False RAG Entry Injection), **`AML.T0066`** (Retrieval Content Crafting), **`AML.T0064`** (Gather RAG-Indexed Targets) and **`AML.T0085.000`** (Data from AI Services: RAG Databases) for cross-tenant retrieval. Look any up in [Index by risk ID](/reference/by-id/).
 :::

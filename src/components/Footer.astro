@@ -6,5 +6,5 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 import RelatedChapters from './RelatedChapters.astro';
 ---
 
-<RelatedChapters slug={Astro.props.slug} />
-<Default {...Astro.props}><slot /></Default>
+<RelatedChapters slug={Astro.locals.starlightRoute.id} />
+<Default><slot /></Default>

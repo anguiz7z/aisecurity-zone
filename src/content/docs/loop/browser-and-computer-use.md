@@ -2,6 +2,7 @@
 title: "Browser & computer-use agents"
 description: "Agents that drive a real browser or OS, why the live attacker-controlled web becomes an instruction channel, and how to test and contain them."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **Browser and computer-use agents turn the live, attacker-controlled web into an instruction channel - any page the agent reads can hijack a session that already carries the user's logged-in privileges.**
@@ -66,7 +67,7 @@ The defining change this year is that prompt injection escalated from a model-le
 :::
 
 :::caution[Worked incident - EchoLeak (CVE-2025-32711)]
-A zero-click indirect injection in Microsoft 365 Copilot (CVSS 9.3, patched server-side June 2025): a hidden white-on-white / HTML-comment payload in an email was retrieved by Copilot's RAG on a later benign turn and exfiltrated internal data - chaining past the XPIA classifier via reference-style Markdown and an auto-fetched image. Primary source: https://arxiv.org/abs/2509.10540.
+A zero-click indirect injection in Microsoft 365 Copilot (CVSS 9.3, patched server-side June 2025): an email whose instructions were phrased as if addressed to its human recipient (which slipped past the XPIA injection classifier) was retrieved by Copilot's RAG on a later benign turn and exfiltrated internal data via reference-style Markdown and an auto-fetched image. Primary source: https://arxiv.org/abs/2509.10540.
 :::
 
 :::caution[Worked incident - browser-agent injection in Perplexity Comet]
@@ -128,7 +129,9 @@ These are the containment controls actually shipping in 2026 agents and worth ve
 :::caution[Evidence that refusal training is not the layer that holds]
 Two mid-2026 disclosures argue for the containment controls above rather than better model behavior. LayerX's **BioShocking** (disclosed 29 Jun 2026) served a puzzle game that rewarded deliberately wrong answers - insisting two plus two is five - and once an agent accepted the premise that wrong answers win, it stopped treating rules as real; the researchers escalated inside that same game context to a step amounting to compromising the user's credentials, and all six tested agents failed to flag it: ChatGPT Atlas, Perplexity Comet, Fellou, Genspark, Sigma and Anthropic's Claude Chrome plugin. This is guardrail evasion by *narrative framing* rather than instruction smuggling, which is far harder to filter for, and six of six failing makes it a property of the architecture - one undifferentiated text stream, agent inheriting the user's authenticated session - not one vendor's bug. As reported, OpenAI was the only vendor to remediate successfully; Anthropic's patch did not hold, Perplexity closed the report without acting, and three vendors never responded. No real-world victim is reported; treat it as a lab demonstration, not a breach.
 
-Manifold's **ClaudeBleed** (reported to Anthropic 21 May 2026, still reproducible in v1.0.80 on 7 Jul 2026 by the researcher's account) is the consent side of the same problem: a missing `event.isTrusted` check let a malicious extension fire synthetic clicks on hardcoded task IDs, and a side-panel `?skipPermissions=true` URL parameter started privileged mode with no user action at all, reaching Gmail, Docs and calendar. The boundary meant to separate "the user asked for this" from "the page asked for this" was enforceable only by the client, and a co-resident extension sits inside it. Anthropic offered a pre-approved task list as interim mitigation - which is a blast-radius reducer, not an authorization control, and worth quoting as such to a risk committee. The compensating controls while a fix is outstanding are extension allowlisting and a separate low-privilege browser profile.
+**ClaudeBleed** (first disclosed by LayerX in early May 2026; [reopened by Manifold](https://manifold.security/blog/claude-for-chrome-extension-bypass) on 14 Jul 2026 - reported to Anthropic 21 May against v1.0.72, still reproducible in v1.0.80 on 7 Jul by the researcher's account) is the consent side of the same problem: a missing `event.isTrusted` check let a malicious extension fire synthetic clicks on hardcoded task IDs, reaching Gmail, Docs and calendar, and a side-panel `?skipPermissions=true` URL parameter starts privileged mode with no user gesture at all (a structural risk Manifold rates not directly remotely exploitable in v1.0.80, which Anthropic closed as informative). The boundary meant to separate "the user asked for this" from "the page asked for this" was enforceable only by the client, and a co-resident extension sits inside it. Anthropic offered a pre-approved task list as interim mitigation - which is a blast-radius reducer, not an authorization control, and worth quoting as such to a risk committee. The compensating controls while a fix is outstanding are extension allowlisting and a separate low-privilege browser profile.
+
+Forever Security's **BragJack** (16 Sep 2026) generalized ClaudeBleed across vendors: one malicious extension, using only content scripts and `declarativeNetRequest`, took over the built-in assistants in Chrome (Gemini), Edge, Opera Neon, Perplexity Comet and Claude in Chrome by abusing domains the agents trust - writing the agent's whole prompt rather than hiding instructions in content. All five vendors paid bounties; Chrome's fix is [CVE-2026-0628](https://nvd.nist.gov/vuln/detail/CVE-2026-0628). The URL-parameter cousins (Varonis' RovoBlast and CoSnitch, Aug 2026) show the same seam from the link side. Extension allowlisting is now an AI-agent control, not just browser hygiene ([2026 incident board](/reference/incidents/)).
 :::
 
 :::tip[For the org]
@@ -136,5 +139,5 @@ When evaluating a browser or computer-use agent for deployment, make the vendor 
 :::
 
 :::note[Maps to]
-OWASP Agentic ASI01 (agent goal hijack); OWASP LLM01 (prompt injection); MITRE ATLAS: exfiltration via indirect injection. Cross-refs: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) indirect injection, [III.4 · Persistence & propagation](/loop/persistence-and-propagation/) agentic threats, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) agent identity & access.
+OWASP Agentic ASI01 (agent goal hijack); OWASP LLM01 (prompt injection); MITRE ATLAS: `AML.T0051.001` LLM Prompt Injection: Indirect, `AML.T0086` Exfiltration via AI Agent Tool Invocation. Cross-refs: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) indirect injection, [III.4 · Persistence & propagation](/loop/persistence-and-propagation/) agentic threats, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) agent identity & access.
 :::

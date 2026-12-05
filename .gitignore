@@ -21,3 +21,17 @@ public/llms.txt
 
 # local working notes, never published
 _local/
+
+# personal / assistant context files: never published
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.claude/*
+!.claude/launch.json
+
+# secrets that should never land here
+*.pem
+*.key
+*.p12
+.dev.vars
+.wrangler/

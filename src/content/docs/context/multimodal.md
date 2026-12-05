@@ -2,6 +2,7 @@
 title: Multimodal - what a text filter cannot see
 description: "Image-based prompt injection, adversarial perturbations through the vision stack, and why text-only defenses lag."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **Vision-, audio-, and video-capable models break a core assumption of LLM defenses: that malicious instructions arrive as *text*.** Input sanitizers scan strings, injection classifiers analyze natural language - but a multimodal model encodes an image into visual embeddings merged with text tokens, so a malicious instruction in an image enters the same instruction-following pathway **before any text filter sees it**.
@@ -83,10 +84,10 @@ Current vision-language models don't distinguish content the user means to *show
 - **Bailey 2023** - Image Hijacks: Adversarial Images Control Generative Models at Runtime - arXiv:2309.00236
 - **Bagdasaryan 2023** - (Ab)using Images and Sounds for Indirect Instruction Injection - arXiv:2307.10490 (extends the same channel to audio)
 - **Shen 2024** - Voice Jailbreak Attacks Against GPT-4o - arXiv:2405.19103 (fictional-storytelling voice-mode jailbreak, ~3% -> ~78% ASR)
-- **Cao 2025** - Poisoning Prompt-Guided Sampling in Video Large Language Models - arXiv:2509.20851 (per-frame payloads in skipped frames)
+- **Cao 2025** - Poisoning Prompt-Guided Sampling in Video Large Language Models - arXiv:2509.20851 (perturbations that steer the frame sampler past harmful frames)
 - **EchoLeak** - CVE-2025-32711 (Aim Labs, Jun 2025) - zero-click Markdown-image data exfiltration in Microsoft 365 Copilot
-- **OWASP** - LLM01:2025 Prompt Injection (multimodal vectors)
+- **OWASP** - LLM01:2026 Prompt Injection (multimodal vectors)
 
 :::note[Maps to]
-OWASP **LLM01** (Prompt Injection - multimodal vectors); MITRE ATLAS: evasion / prompt injection. Cross-refs: [I.4 · Adversarial machine learning](/model/adversarial-ml/) adversarial perturbations through the vision stack.
+OWASP **LLM01** (Prompt Injection - multimodal vectors); MITRE ATLAS: `AML.T0129` Triggers in Multimodal Inputs, `AML.T0051.001` LLM Prompt Injection: Indirect, and `AML.T0015` Evade AI Model for perturbation-based evasion. Cross-refs: [I.4 · Adversarial machine learning](/model/adversarial-ml/) adversarial perturbations through the vision stack.
 :::

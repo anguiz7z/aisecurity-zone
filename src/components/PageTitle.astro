@@ -14,18 +14,24 @@ import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { CHAPTERS } from '../nav.mjs';
 
 const isHome = Astro.url.pathname === '/';
-const meta = CHAPTERS[Astro.props.slug];
+const meta = CHAPTERS[Astro.locals.starlightRoute.id];
 // 3. On pages that teach offensive technique (frontmatter `authorizedUse: true`),
 //    print the standard authorized-use notice under the H1. One sentence, one
 //    place, every such page - it used to be the same danger box pasted into each
 //    chapter by hand. Kept out of the search index so it does not match 20+ pages.
-const authorizedUse = Astro.props.entry?.data?.authorizedUse === true;
+const authorizedUse = Astro.locals.starlightRoute.entry?.data?.authorizedUse === true;
+// 4. Print when the page's facts were last re-checked, so a reader can judge
+//    how far to trust a dated claim. Comes from frontmatter `lastReviewed`.
+const reviewed: Date | undefined = Astro.locals.starlightRoute.entry?.data?.lastReviewed;
+const reviewedText = reviewed
+  ? reviewed.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  : null;
 // The Part name in the chip links up to that Part's overview, so the address
 // bar doubles as a breadcrumb. Not on the overview page itself.
 const overview = meta?.part
   ? Object.values(CHAPTERS).find((c) => c.part === meta.part && c.kind === 'overview')
   : undefined;
-const partHref = overview && overview.slug !== Astro.props.slug ? overview.link : null;
+const partHref = overview && overview.slug !== Astro.locals.starlightRoute.id ? overview.link : null;
 const partText = meta?.partLabel ? `${meta.part} · ${meta.partLabel}` : 'Reference';
 // On a chapter the id already says which Part it is in, so the chip shows the
 // Part's name alone. "VIII.5 · VIII · The Security Governance · govern" pushed
@@ -56,9 +62,14 @@ const partShown = meta?.num && meta?.partLabel ? meta.partLabel : partText;
           )}
         </p>
       )}
-      <Default {...Astro.props}>
+      <Default>
         <slot />
       </Default>
+      {reviewedText && (
+        <p class="pb-reviewed not-content" data-pagefind-ignore>
+          Last reviewed <time datetime={reviewed!.toISOString().slice(0, 10)}>{reviewedText}</time>
+        </p>
+      )}
       {authorizedUse && (
         <p class="pb-authz not-content" data-pagefind-ignore>
           <span class="pb-authz__k">Authorized use only</span>

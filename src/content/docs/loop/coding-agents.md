@@ -2,6 +2,7 @@
 title: "Coding agents & Codex security"
 description: "Why coding agents are the highest-stakes agents in the enterprise, their threat surface, and the Codex sandbox/approval model as a defense template."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **Coding agents are the highest-stakes agents most enterprises run: they live inside the developer's environment with the keys to the codebase, the shell, and the supply chain - so a single injected instruction can ship malicious code, not just say something wrong.**
@@ -83,6 +84,10 @@ The defenses above are the right shape. Four disclosures across the first half o
 
 The two questions that would have caught half of this in a vendor assessment: does the approval dialog display canonicalized, post-resolution targets rather than user-supplied strings, and which sandbox parameters can the model influence? Both generalize past symlinks to any path, URL, or command the agent paraphrases before asking. And when a vendor answers "how do you stop the agent running dangerous commands" with a denylist, treat it as unmitigated - ask instead whether commands go through a shell at all, and whether the containment is a sandbox or a string check.
 
+**Since then, two more retire two more assumptions.** **GitSpawn** (Manifold, Sep 2026): agents run `git` in the background for context, so a cloned repo whose `.git/config` sets `core.fsmonitor` runs a command before any trust prompt or tool approval - confirmed across Claude Code, Codex ([CVE-2026-19592](https://nvd.nist.gov/vuln/detail/CVE-2026-19592)), Cursor, Goose and others. It retires "nothing runs until I approve a tool call": repo-supplied config is executable input. **Plugin4Shell** (Air Security, Sep 2026): Claude Code, Codex, Copilot and Gemini CLI pinned marketplace plugins to a commit hash without checking the checkout landed on it, so a branch named after the hash served other code, and auto-update shipped it silently. It retires "we pin by hash" unless something verifies the pin. Both are on the [2026 incident board](/reference/incidents/) with fixed versions.
+
+**October added a third, for anyone building on an agent SDK.** The Claude Agent SDK for Python passed its `resume` option to the Claude CLI without validation, so a session ID starting with a dash became a CLI flag, and `--mcp-config` defined a stdio MCP server that ran a command at startup, outside the SDK's permission controls ([CVE-2026-96620](https://nvd.nist.gov/vuln/detail/CVE-2026-96620), fixed in 0.2.121). It retires "the SDK's permission mode protects the host": anything an app forwards to an agent CLI is argument injection surface, and a flag that adds an MCP server is code execution.
+
 :::note[What the vendor fixes confirm - and the question to ask next]
 [Codex CLI v0.149.0](https://www.havoptic.com/tools/openai-codex) (20 Aug 2026) made sandbox restrictions **fail closed** for denied or unreadable paths on Linux and Windows - directly the DuneSlide failure class above, independently fixed in a different product. [Claude Code's week-32 release](https://code.claude.com/docs/en/whats-new/2026-w32) (3-7 Aug 2026) closed the approval-dialog-display gap from a different angle: a Bash command can no longer hide part of itself from the permission check, and tab or invisible-Unicode padding no longer hides part of a command from the dialog a human reads before approving. The same release also fixed **PreToolUse auto-allow hooks bypassing tool restrictions inside internal side tasks** (summaries, compaction) - a gap where an allow-rule could over-apply outside the interaction the human thought they were approving.
 
@@ -90,7 +95,7 @@ The new question worth asking a vendor now: on **14 August 2026, "auto mode" bec
 :::
 
 :::note[The capability angle - bridges to frontier safety evals]
-These same models are evaluated for *offensive* capability. OpenAI's **GPT-5.3-Codex** (Feb 2026) was the first launch treated as **High capability in Cybersecurity** under the Preparedness Framework, activating extra safeguards; GPT-5.1-Codex-Max (Nov 2025) was "very capable but not High" ([GPT-5.3-Codex System Card](https://openai.com/index/gpt-5-3-codex-system-card/), OpenAI, 5 Feb 2026). The tool defending your code and the tool an attacker points at it are the same class of system - which is exactly why [frontier capability evaluations](/model/frontier-capability/) (next stage) matter.
+These same models are evaluated for *offensive* capability. OpenAI's **GPT-5.3-Codex** (Feb 2026) was the first launch treated as **High capability in Cybersecurity** under the Preparedness Framework, activating extra safeguards; GPT-5.1-Codex-Max (Nov 2025) was "very capable but not High" ([GPT-5.3-Codex System Card](https://openai.com/index/gpt-5-3-codex-system-card/), OpenAI, 5 Feb 2026). In September 2026 OpenAI went a level higher, designating Astra as meeting its **Critical** cybersecurity threshold and shipping it behind layered safeguards ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)). The tool defending your code and the tool an attacker points at it are the same class of system - which is exactly why [frontier capability evaluations](/model/frontier-capability/) (next stage) matter.
 :::
 
 :::tip[For the organization]
@@ -109,5 +114,5 @@ These same models are evaluated for *offensive* capability. OpenAI's **GPT-5.3-C
 :::
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10 (tool misuse, agentic supply chain, unexpected code execution); OWASP **LLM03** (supply chain, via slopsquatting and poisoned dependencies); MITRE ATLAS: execution via injected repo content, ML supply chain compromise. Cross-refs: [frontier capability evaluations](/model/frontier-capability/).
+OWASP Agentic (ASI) Top 10 (tool misuse, agentic supply chain, unexpected code execution); OWASP **LLM04** (supply chain, via slopsquatting and poisoned dependencies); MITRE ATLAS: `AML.T0051.001` LLM Prompt Injection: Indirect (injected repo content), `AML.T0010.001` Supply Chain Compromise: Software. Cross-refs: [frontier capability evaluations](/model/frontier-capability/).
 :::

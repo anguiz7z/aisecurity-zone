@@ -28,6 +28,9 @@ If you could not verify something, say so - don't silently drop the caveat.
 - [ ] American spelling throughout (except accurately-quoted source titles).
 - [ ] Every new claim has a source I personally opened, linked inline.
 - [ ] This is scoped to one thing - not a bundle of unrelated changes.
+- [ ] Every commit is signed off (`git commit -s`).
+- [ ] No credentials, personal data, or local notes are included.
+- [ ] If I re-verified a page's facts, I updated its `lastReviewed` date.
 
 ## Anything you're unsure about
 

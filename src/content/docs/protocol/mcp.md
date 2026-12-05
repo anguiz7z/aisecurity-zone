@@ -2,6 +2,7 @@
 title: "Model Context Protocol (MCP)"
 description: "How MCP works - primitives, transports, lifecycle - plus its OWASP MCP Top 10 threats, sampling/elicitation abuse, threat modeling, OAuth 2.1 authorization, and hardening."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **MCP (Model Context Protocol) is the USB-C port for AI agents - one standard plug into tools and data - and that same universality is why a single poisoned server can reach everything the agent touches.**
@@ -21,7 +22,7 @@ Introduced by Anthropic in Nov 2024, now under the Linux Foundation, MCP is the 
 | OAuth-enabled remote servers carrying at least one authorization flaw | **119 of 119** | arXiv 2605.22333, May 2026 |
 | Servers still negotiating the **2025-03-26** protocol version | 11,189 of 12,520 (89.4%) | Censys, 28 Apr 2026 |
 
-These are the numbers to take to a funding conversation: two in five reachable servers answer `tools/list` to anyone, several hundred expose command execution, and the authorization story is worse than the authentication one. The version spread is its own finding - the overwhelming majority of deployed servers are two revisions behind the spec this chapter describes. Figures are point-in-time; re-verify before citing.
+These are the numbers to take to a funding conversation: two in five reachable servers answer `tools/list` to anyone, several hundred expose command execution, and the authorization story is worse than the authentication one. The version spread is its own finding - the overwhelming majority of deployed servers were three revisions behind the current `2026-07-28` spec when measured. Figures are point-in-time; re-verify before citing.
 
 ```mermaid
 flowchart TB
@@ -199,7 +200,7 @@ Consolidated from MCPShield, MCPSecBench, and the comparative threat model. Each
 | **TV-ELICIT** · Elicitation phishing | MCP10 (over-sharing) | A server uses `elicitation/create` to ask the user for sensitive data under false pretenses (a fake prize, a fake "verify your identity"). | - | Render elicitation as clearly server-originated, not app-native; never auto-fill; treat the requested data as attacker-chosen. |
 
 :::note[Cross-reference]
-Formal backing for the offensive MCP techniques in [VI.4 · AI red-team playbook](/method/red-team-playbook/). The public tracker *vulnerablemcp.info* catalogs ~50 MCP vulnerabilities, 13 critical.
+Formal backing for the offensive MCP techniques in [VI.4 · AI red-team playbook](/method/red-team-playbook/). The public tracker *vulnerablemcp.info* keeps a running catalog of MCP vulnerabilities; check its current count rather than quoting an old one.
 :::
 
 ## Threat-modeling an MCP deployment
@@ -312,5 +313,5 @@ The NSA's *Security Design Considerations for AI-Driven Automation Leveraging MC
 :::
 
 :::note[Maps to]
-OWASP **MCP Top 10** · OWASP **Top 10 for LLM Apps 2025** ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) · OWASP **Agentic** (T1-T15 / ASI01-ASI10, [III.4 · Persistence & propagation](/loop/persistence-and-propagation/)) · **MITRE ATLAS** · the securing-agents lifecycle in [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/) · the standards stack in [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/).
+OWASP **MCP Top 10** · OWASP **Top 10 for LLM Apps 2026** ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) · OWASP **Agentic** (T1-T15 / ASI01-ASI10, [III.4 · Persistence & propagation](/loop/persistence-and-propagation/)) · **MITRE ATLAS** `AML.T0051.001` (injection via tool/resource output), `AML.T0053` AI Agent Tool Invocation, `AML.T0115.002` Publish Poisoned AI Artifacts: AI Agent Tools and `AML.T0011.002` User Execution: Poisoned AI Agent Tool (poisoned servers), `AML.T0086` Exfiltration via AI Agent Tool Invocation · the securing-agents lifecycle in [VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/) · the standards stack in [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/).
 :::

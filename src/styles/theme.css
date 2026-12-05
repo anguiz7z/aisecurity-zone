@@ -734,3 +734,9 @@ h1#_top { font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
    a handful of wide tables. Tables wider than the column keep the horizontal
    scroll with the sticky first column, which is what they always had, and the
    prose-heavy ones already restack as cards. */
+
+/* --- "Last reviewed" line under the H1 (frontmatter lastReviewed) --- */
+.pb-reviewed {
+  margin: .5rem 0 0; font-family: var(--sl-font-mono);
+  font-size: .7rem; letter-spacing: .06em; color: var(--sl-color-gray-3);
+}

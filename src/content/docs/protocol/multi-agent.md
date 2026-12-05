@@ -2,6 +2,7 @@
 title: "Multi-agent systems, A2A & the seams"
 description: "Google's A2A protocol for cross-agent delegation, Agent Card discovery, the MAESTRO threat model, and the core A2A attack/defense cards."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **A2A (Agent-to-Agent) is the protocol that lets one agent hand work to another - even across organizations - which means the trust boundary you have to defend now runs between companies, not just inside your own stack.**
@@ -77,5 +78,5 @@ Formal backing for the offensive A2A techniques in [VI.4 · AI red-team playbook
 :::
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10: **ASI07** (insecure inter-agent comms), **ASI03** (identity & privilege abuse via delegation chains); MITRE ATLAS: discovery via Agent Card enumeration, lateral movement between agents. Cross-refs: [VI.4 · AI red-team playbook](/method/red-team-playbook/) red-team playbook.
+OWASP Agentic (ASI) Top 10: **ASI07** (insecure inter-agent comms), **ASI03** (identity & privilege abuse via delegation chains); MITRE ATLAS: `AML.T0084` Discover AI Agent Configuration (Agent Card enumeration), `AML.T0073` Impersonation (rogue agents), `AML.T0118` Autonomous AI Agent Communication, and the Lateral Movement tactic `AML.TA0015` between agents. Cross-refs: [VI.4 · AI red-team playbook](/method/red-team-playbook/) red-team playbook.
 :::

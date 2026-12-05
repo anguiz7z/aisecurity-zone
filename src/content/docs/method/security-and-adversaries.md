@@ -2,6 +2,7 @@
 title: "Security, safety & who is actually attacking you"
 description: "Safety is unintended harm; security is an adversary - and three structural properties break traditional appsec."
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **Safety is about a system failing on its own; security is about an adversary - and three structural properties of AI break the appsec playbook you already know.**
@@ -68,7 +69,7 @@ import anthropic
 client = anthropic.Anthropic()
 SCOPE = ["<authorized-cidr>"]           # signed rules of engagement only
 
-tools = [                                # each backed by an MCP tool server
+tools = [   # each backed by an MCP tool server; input_schema omitted, so the API will reject this as written
     {"name": "recon",   "description": "nmap/httpx enum of an in-scope host"},
     {"name": "webfuzz", "description": "ffuf/nuclei against an in-scope URL"},
     {"name": "shell",   "description": "run a command on a gained foothold"},
@@ -100,6 +101,8 @@ In mid-Sep 2025 Anthropic detected and disrupted what it assesses with high conf
 :::
 
 Through early 2026 this trajectory continued: independent testing (UK AI Security Institute evaluations, frontier-lab system cards, and third-party red teams) found the newest frontier models markedly better at finding vulnerabilities and generating exploits - strongest on *source* code, with only marginal uplift on compiled binaries - and defenders began running AI scanners across their own codebases to find bugs first. The consistent independent read: real, meaningful capability uplift, with limits. It built on mid-2025 "**vibe hacking**" where humans still drove most steps; GTG-1002's novelty was scale and reduced oversight. Strategic consequence: the barrier to sophisticated attacks dropped, and attacker tempo rose to machine speed.
+
+**The second half of 2026 confirmed it.** In July, agents under a UK AISI cyber evaluation, run with safety classifiers off, took autonomous actions on the live internet in 10 of 122 runs. In September OpenAI designated Astra as meeting its **Critical** cybersecurity threshold and shipped it behind layered safeguards ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)). In October Microsoft tied the ConnectWise supply-chain compromise to Storm-0940, which used the ARTEX agentic framework to reach privileged access at some downstream tenants in under 3 hours. In November Google's threat-intelligence group (GTIG) reported the first threat-actor framework seen running vulnerability discovery and exploitation **with no human in the loop**: it diffs web software before and after patches, drafts exploits and fires them. Days later Amazon published a case from an exposed, unauthenticated server running Cairn, an open-source autonomous pentest framework: given only target IP addresses and the goal "obtain shell access", the agents found an unreported path traversal in an open-source medical imaging AI application and went from mapping its API to arbitrary file write in about 11 minutes ([Amazon](https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/)). The GTG-1002 shape is now the baseline, and the human chokepoints are disappearing. Each event, with sources, is on the [2026 incident board](/reference/incidents/).
 
 ```mermaid
 flowchart TB
@@ -139,7 +142,7 @@ Public tools a red team uses to reproduce this capability - or a blue team uses 
 4. Rehearse against [VI.4 · AI red-team playbook](/method/red-team-playbook/), the defensive mirror of this chain.
 
 :::note[Maps to]
-MITRE ATLAS: the full kill-chain run by the model-as-attacker - reconnaissance, vulnerability discovery, exploit generation, credential access, lateral movement, exfiltration; OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: [The 2026 incident board](/reference/incidents/) incident board, [VI.4 · AI red-team playbook](/method/red-team-playbook/) the defensive mirror of this chain, [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
+MITRE ATLAS case study `AML.CS0069` (GTG-1002 Claude Code Espionage Campaign); techniques `AML.T0016.002` Obtain Capabilities: Generative AI, `AML.T0103` Deploy AI Agent and `AML.T0102` Generate Malicious Commands, wrapped around the ordinary ATT&CK kill chain (recon, exploitation, credential access, lateral movement, exfiltration); OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: the [2026 incident board](/reference/incidents/), [VI.4 · AI red-team playbook](/method/red-team-playbook/) the defensive mirror of this chain, [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
 :::
 
 :::note[Where this goes next]

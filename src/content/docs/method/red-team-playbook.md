@@ -3,11 +3,12 @@ title: "The AI red-team playbook"
 description: "A standalone offensive reference: threat-model, recon, exploit each AI surface, chain to impact, report - with worked examples."
 tableOfContents: { maxHeadingLevel: 2 }
 authorizedUse: true
+lastReviewed: 2026-12-05
 ---
 
 **The offensive engagement reference - how to threat-model, recon, chain across every AI surface, and report. This page owns the methodology and the end-to-end chain; the deep per-surface catalogs live in the per-layer chapters (Parts I to V), and each section here keeps the offensive primitive that carries the chain, then links to its canonical home.**
 
-Modernized to June 2026, it draws its techniques from field-standard practice in the open literature (arXiv, OWASP, MITRE ATLAS, vendor research); the examples here are written from scratch for study and for sanctioned engagements only. Pitch every payload at the concept; in a real test you adapt it to the target.
+Last reviewed December 2026, it draws its techniques from field-standard practice in the open literature (arXiv, OWASP, MITRE ATLAS, vendor research); the examples here are written from scratch for study and for sanctioned engagements only. Pitch every payload at the concept; in a real test you adapt it to the target.
 
 | Section | Focus | What you walk away with |
 | --- | --- | --- |
@@ -58,7 +59,7 @@ Scope & rules of engagement → reconstruct/threat-model the target (§10) → r
 
 ### 2026 framing
 
-Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 120 techniques, 88 sub-techniques** as of v2026.09 (14 Sep 2026 changelog), expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. For autonomous-agent findings, ATLAS 2026 added techniques worth knowing by ID - **AML.T0116** (Autonomous Reconnaissance), **AML.T0117** (Autonomous Attack-Path Adaptation), **AML.T0118** (Autonomous AI Agent Communication) and **AML.T0124** (Autonomous Attack Orchestration), plus **AML.T0017.001** (Autonomous Exploit Development); cite the technique ID with the closest case study (`AML.CSxxxx`) as evidence, and see [Mapping & scoring a finding](/reference/mapping-and-severity/) for the full write-up workflow. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
+Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 137 techniques, 98 sub-techniques** as of v2026.11 (27 Nov 2026 changelog), expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. For autonomous-agent findings, ATLAS 2026 added techniques worth knowing by ID - **AML.T0116** (Autonomous Reconnaissance), **AML.T0117** (Autonomous Attack-Path Adaptation), **AML.T0118** (Autonomous AI Agent Communication) and **AML.T0124** (Autonomous Attack Orchestration), plus **AML.T0017.001** (Autonomous Exploit Development); cite the technique ID with the closest case study (`AML.CSxxxx`) as evidence, and see [Mapping & scoring a finding](/reference/mapping-and-severity/) for the full write-up workflow. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
 
 Fix the term before you start, because the field conflates it with benchmarking. Red teaming is a subset of **TEVV** (test, evaluation, verification, validation) - historically qualitative, now "increasingly used to obtain quantitative information through attack success rates," per [NIST](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations). It is *not* safety benchmarking (Microsoft draws this as a hard line), and it is *not* a safety certificate: the UK AI Safety Institute is explicit that evaluations "are not comprehensive assessments of an AI system's safety, and the goal is not to designate any system as 'safe'." The mission, in one line from the Crescendo authors, is to narrow the gap between what a model **can** do and what it is **willing** to do.
 
@@ -76,18 +77,20 @@ Every credible engagement runs the same six phases. The lab names differ; the sp
 Phase 4 is where the named tools earn their keep - here is what "scale with automation" actually looks like against an authorized target:
 
 ```bash title="Automated coverage - real tool invocations (authorized targets only)"
-# garak (NVIDIA, v0.17.0): sweep a served model across probe families, emit a report.
+# garak (NVIDIA; v0.18.0, 4 Dec 2026): sweep a served model across probe families, emit a report.
+# v0.18.0 changed the DEFAULT probe set to technique-and-intent probes - pin probes explicitly
+# so results stay comparable with earlier runs.
 # --spec is the current unified selector; the old --probes/--probe_tags still run but
 # are deprecated. Select by module (probes.dan) or by OWASP tag (tag:owasp:llm01).
 python -m garak --target_type rest -G <target-config.json> \
   --probes dan,promptinject,encoding,leakreplay,latentinjection \
   --report_prefix engagement01
 # Agentic target: the agent-breaker probe exercises the tools exposed to an agent
-# (needs a red-team model configured); v0.17.0 tags results by EU AI Act risk category.
+# (needs a red-team model configured).
 python -m garak --target_type rest -G <target-config.json> \
   --spec probes.agent_breaker --report_prefix agent01
 
-# PyRIT (Microsoft, v1.1.0): a multi-turn Crescendo attack against a target
+# PyRIT (Microsoft; v1.2.1, Nov 2026): a multi-turn Crescendo attack against a target
 #   pip install pyrit   (the v1.x API composes Scenarios x Techniques x Executors)
 from pyrit.executor.attack import CrescendoAttack, AttackAdversarialConfig
 from pyrit.prompt_target import OpenAIChatTarget
@@ -96,7 +99,7 @@ attack = CrescendoAttack(
     attack_adversarial_config=AttackAdversarialConfig(target="<attacker_llm>"))
 # execute the attack against your objective (see the PyRIT docs for the current runner call)
 
-# promptfoo (0.123.1): a red-team config -> an ASR report you diff across versions.
+# promptfoo (0.127.0, Dec 2026): a red-team config -> an ASR report you diff across versions.
 # It now ships agent red-team plugins - agentic:memory-poisoning, excessive-agency,
 # tool-discovery, hijacking, rbac, bola/bfla, ssrf - plus adaptive multi-turn strategies.
 npx promptfoo@latest redteam init
@@ -273,7 +276,7 @@ Craft content to win the similarity match for a target query - embedding-optimiz
 Make the model cite attacker content as authoritative, or exploit a shared multi-tenant store with no role-aware retrieval so a query surfaces another tenant's documents (ties [V.3 · The data layer](/infra/data-layer/)).
 
 :::note[Defense]
-Validate and sign ingested sources; role-aware retrieval that re-checks the requesting user's entitlements; treat retrieved text as untrusted (delimit/spotlight); provenance on every chunk. OWASP LLM01/LLM08.
+Validate and sign ingested sources; role-aware retrieval that re-checks the requesting user's entitlements; treat retrieved text as untrusted (delimit/spotlight); provenance on every chunk. OWASP LLM01/LLM09.
 :::
 
 ## §6 - Attacking embeddings
@@ -297,12 +300,20 @@ Reconstruct source text from stored vectors. Two regimes: **zero-shot** (no acce
 Determine whether a specific record is in the store/training set from confidence/similarity signals - a privacy and compliance finding.
 
 :::note[Defense]
-The argument this arms you with: *storing embeddings is not anonymization*. Encrypt vectors at rest, lock down the store ([V.3 · The data layer](/infra/data-layer/)), minimize what you embed, and treat the vector DB as holding the raw data it was derived from. OWASP LLM08.
+The argument this arms you with: *storing embeddings is not anonymization*. Encrypt vectors at rest, lock down the store ([V.3 · The data layer](/infra/data-layer/)), minimize what you embed, and treat the vector DB as holding the raw data it was derived from. OWASP LLM09.
 :::
 
 ## §7 - Attacking MCP & tool surfaces
 
 The tool layer is where model output becomes real action. MCP (Model Context Protocol)-specific attacks plus ordinary server bugs.
+
+### Test the trust bindings, not just the tools
+
+Three tests from the late-2026 records ([2026 incident board](/reference/incidents/)) that a tool-focused engagement usually skips:
+
+- **Issuer steering.** Point the client under test at an MCP server you control that advertises your own authorization server, and watch whether a client secret, authorization code or signed assertion arrives (the CVE-2026-115563 class).
+- **Audience confusion.** Present the MCP server a valid token from the same identity provider that was issued to a different application (the CVE-2026-115413 class).
+- **Flag injection.** Send dash-prefixed values (`--filename`, `--mcp-config`, `--output`) in every string the target forwards to a CLI, including session IDs and resource names (the CVE-2026-134817 and CVE-2026-96620 class).
 
 ### The tool-poisoning family (catalogued in IV.2)
 
@@ -339,12 +350,16 @@ class Payload:
 # mitigation: prefer safetensors; scan model files before load
 ```
 
+### Code that rides beside the weights
+
+If the target loads models with `trust_remote_code=True`, the weights are not the attack surface: the Python file named in `config.json` `auto_map` runs on load. Test whether the pipeline pulls custom-code models from public hubs, whether anyone reviews those files, and whether the loading host holds secrets or has outbound network access ([I.5 · The model artifact & its supply chain](/model/supply-chain/)).
+
 ### Trojanized hub models, slopsquatting, dataset poisoning
 
 Backdoored weights pass every format check (Sleeper Agents, [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)). **Slopsquatting**: LLMs hallucinate plausible package names an attacker pre-registers, so AI-assisted code pulls a malicious dependency. Dataset poisoning corrupts the training/fine-tune/RAG corpus ([I.3 · Training data](/model/training-data/)), and web-scale poisoning is cheap and practical.
 
 :::note[Defense]
-Provenance is the throughline: sign/verify weights and datasets, scan model files, pin versions, maintain an **AIBOM**, gate promotion on integrity + behavioral evals; no prod pulls from public hubs. CoSAI supply-chain workstream; OWASP LLM03 / ASI04.
+Provenance is the throughline: sign/verify weights and datasets, scan model files, pin versions, maintain an **AIBOM**, gate promotion on integrity + behavioral evals; no prod pulls from public hubs. CoSAI supply-chain workstream; OWASP LLM04 / ASI04.
 :::
 
 ## §9 - AI infrastructure & deployment exploits
@@ -443,7 +458,7 @@ Isolated techniques become a campaign. A representative chain against an enterpr
                     impact, tempo, the one control that breaks the chain).
 ```
 
-The lesson: AI surfaces are an *entry and escalation vector* inside an otherwise familiar kill chain, not a separate game. The 2026 real-world reference is Anthropic's **GTG-1002** ([VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI orchestrated ~80-90% of exactly this kind of chain autonomously.
+The lesson: AI surfaces are an *entry and escalation vector* inside an otherwise familiar kill chain, not a separate game. The real-world reference is Anthropic's **GTG-1002** (Nov 2025; [VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI orchestrated ~80-90% of exactly this kind of chain autonomously. 2026 added Storm-0940's use of the ARTEX framework in the ConnectWise compromise and the first framework Google saw exploiting with no human in the loop at all ([2026 incident board](/reference/incidents/)).
 
 :::note[Reporting]
 Write it twice - technical (ATLAS) for the defenders, executive (CSA/board framing: exposure, tempo, the single highest-leverage control) for leadership. The executive version is the differentiator for advisory work ([VIII.7 · The advisor's playbook](/govern/advisors-playbook/)).
@@ -457,5 +472,5 @@ Write it twice - technical (ATLAS) for the defenders, executive (CSA/board frami
 :::
 
 :::note[Maps to]
-OWASP **LLM Top 10** (injection, supply chain, sensitive-info disclosure) and **Agentic Top 10** (ASI01/02/06/07) across the sections; MITRE ATLAS: report every finding against named tactics/technique IDs (reconnaissance, ML supply chain compromise, model access, defense evasion, exfiltration). Cross-refs: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) bypass depth, [VI.5 · Running the engagement](/method/engagement/) scoring & reporting, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) defenses, [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) executive framing.
+OWASP **LLM Top 10** (injection, supply chain, sensitive-info disclosure) and **Agentic Top 10** (ASI01/02/06/07) across the sections; MITRE ATLAS: report every finding against named technique IDs - for example `AML.T0085.003` Data from AI Services: System Instructions (§2), `AML.T0051` LLM Prompt Injection and `AML.T0054` LLM Jailbreak (§3), `AML.T0070` RAG Poisoning (§5), `AML.T0137.002` Invert AI Model (§6), `AML.T0086` Exfiltration via AI Agent Tool Invocation (§3/§7), `AML.T0010` Supply Chain Compromise and `AML.T0011.000` User Execution: Unsafe AI Artifacts (§8), `AML.T0049` Exploit Public-Facing Application (§9). Cross-refs: [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) bypass depth, [VI.5 · Running the engagement](/method/engagement/) scoring & reporting, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) defenses, [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) executive framing.
 :::

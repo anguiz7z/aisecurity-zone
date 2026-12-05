@@ -1,6 +1,7 @@
 ---
 title: "Shadow AI - finding the AI you do not know about"
 description: "The five independent discovery feeds for shadow AI - egress, cloud control plane, developer surface, identity, and money - and how to turn findings into an inventory with owners."
+lastReviewed: 2026-12-05
 ---
 
 **You cannot threat-model, secure, or retire a system you have never heard of, so discovery is the control that precedes every other control in this part - and it takes five independent feeds, because none of them sees all of it.**
@@ -184,5 +185,5 @@ Block a popular tool without providing an approved equivalent and usage moves to
 :::
 
 :::note[Maps to]
-NIST AI RMF **GV-1.6** (AI system inventory) and **GV-1.7**; OWASP **LLM03** (supply chain) and **LLM06** / Agentic **ASI03** for ownerless NHIs; MITRE ATLAS reconnaissance and ML artifact collection. Cross-refs: [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/), [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/), [V.3 · The data layer](/infra/data-layer/), [VII.5 · Retirement & decommissioning](/program/retirement/).
+NIST AI RMF **GV-1.6** (AI system inventory) and **GV-1.7**; OWASP **LLM04** (supply chain) and **LLM03** / Agentic **ASI03** for ownerless NHIs; MITRE ATLAS `AML.T0035` AI Artifact Collection and `AML.T0055` Unsecured Credentials - what an attacker harvests from exactly the unowned systems and keys this runbook finds. Cross-refs: [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/), [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/), [V.3 · The data layer](/infra/data-layer/), [VII.5 · Retirement & decommissioning](/program/retirement/).
 :::
