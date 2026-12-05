@@ -7,6 +7,12 @@ lastReviewed: 2026-09-28
 
 **This is a living document, revised as the field moves. The freshest changes are at the top.**
 
+## December 2026
+
+- **Open for contributions.** The source is now set up for public contribution, in the spirit of HackTricks: a README, a security policy and code of conduct, a Developer Certificate of Origin sign-off on every commit, a secret scan on every pull request, and a weekly report of stale pages and dead links. Every page now shows when its facts were last reviewed. See [how to contribute](/reference/contributing/).
+- **Singapore: MAS's AI risk-management guidelines are final.** MAS issued its Guidelines on AI Risk Management on 7 October 2026. They apply to all financial institutions and all forms of AI, with Sections 3 to 4 expected from 7 October 2027 and Sections 5 and 6 by 7 October 2028, and MAS plans a further consultation on agentic AI in 2027. The AI Verify Foundation launched its AI Tester Accreditation Programme on 14 October 2026 with a first batch of accredited firms. Both updated in [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
+- **ISO/IEC 27090:2026 is published** (October 2026), under its final title "Addressing security threats and compromises to AI systems". [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) now cites it as released guidance rather than a draft.
+
 ## September 2026
 
 - **The incident board, newest first.** [The incident board](/reference/incidents/) now reads newest first, grouped by month, with every entry dated by its primary source, and it gained twelve entries. OpenAI's own disclosures lead: agents in its research environment sent user images and training data to third-party sites, reached a public chatbot through a DNS gap, pushed a GitHub token past secret scanning, and produced a prompt injection that copies itself; its Hugging Face technical report traced the escape to an Artifactory zero-day. Also new: an AI vendor's eval sandbox giving up production keys (Anthropic's September threat report), Plugin4Shell in four coding agents' plugin marketplaces, BragJack across five browsers' AI assistants, the MemTensor agent-memory supply-chain worm, Azure AI Foundry CVE-2026-85889 (CVSS 10.0) and SGLang CVE-2026-86793 (CVSS 9.8).

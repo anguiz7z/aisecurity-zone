@@ -1,7 +1,7 @@
 ---
 title: "ISO/IEC 42001, verification & maturity"
 description: "AISVS, AIVSS, and AIMA - the standards, scoring, and maturity models that turn a red-team into a verified, benchmarked posture."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **A red-team finds what's broken; this page is the standards, scoring, and maturity models - AISVS, AIVSS, and AIMA - that turn those findings into a verified, scored, benchmarked posture leadership can act on.**
@@ -134,9 +134,9 @@ Sequence it: an **internal audit + management review** (clause 9) must run *befo
 
 "Information technology - Artificial intelligence - Guidance on risk management" (first edition, Feb 2023, SC 42) is **guidance, not certifiable** - the AI-specific application of **ISO 31000:2018**, whose Principles / Framework / Process structure it mirrors clause-for-clause. It is the ISO-native risk method that runs *inside* a 42001 management system: 42001's clause 6.1 risk requirements are method-agnostic, and 23894 supplies the method. One nuance to flag in cross-team conversations - inheriting ISO 31000, it defines risk as the "effect of uncertainty," a **positive or negative** deviation from objectives, not the security-only "bad thing" definition.
 
-### ISO/IEC 27090 - the one actually about AI *security*, still on the way
+### ISO/IEC 27090 - the one actually about AI *security*
 
-Where 42001 governs the management system and 23894 governs risk method, neither is a security-control catalog for attacks on an AI system specifically - that gap is what **ISO/IEC 27090** ("Cybersecurity - Artificial intelligence - Guidance for addressing security threats and failures in artificial intelligence systems") is meant to close. As of late September 2026 it is at **stage 60.00, 'International Standard under publication'** - the stage it entered on 19 August 2026 when FDIS voting closed (it reached FDIS on 12 March 2026), so publication is imminent but it is **not yet released**. Track it, but do not cite it as settled yet - and note that even once published it will be **informative guidance, not a certifiable or normative standard** (no "shall" clauses to audit against), unlike 42001.
+Where 42001 governs the management system and 23894 governs risk method, neither is a security-control catalog for attacks on an AI system specifically - that gap is what **ISO/IEC 27090:2026** ("Cybersecurity - Artificial intelligence (AI) - Addressing security threats and compromises to AI systems") closes. It was **published in October 2026** (edition 1, 56 pages, stage 60.60, ISO/IEC JTC 1/SC 27) ([ISO](https://www.iso.org/standard/27090)). It gives guidance on understanding, detecting and mitigating AI-specific threats across the life cycle - data poisoning and model theft among them - as a complement to established practice such as ISO/IEC 27001 and 27002. Note the title changed from the draft ("Guidance for addressing security threats and failures in artificial intelligence systems"), so cite the published one. It is **informative guidance, not a certifiable or normative standard** (no "shall" clauses to audit against), unlike 42001.
 
 ### How they stack with the rest
 

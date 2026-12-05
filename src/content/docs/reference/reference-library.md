@@ -1,7 +1,7 @@
 ---
 title: "Reference library"
 description: "Primary sources for the playbook - adversarial ML, agent protocols, frontier safety, standards, and defenses. Verify versions against the live source."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **The primary-source spine behind the playbook: the papers, specs, standards, and vendor advisories its claims rest on - grouped by topic, each with a short ID the body text cites inline.**
@@ -91,7 +91,7 @@ lastReviewed: 2026-09-28
 ## Singapore AI testing & accreditation
 
 - `sm` [Project Moonshot - LLM benchmarking & red-teaming toolkit](https://aiverifyfoundation.sg/project-moonshot/) - AI Verify Foundation
-- `sta` [AI Verify Foundation - AI Tester Accreditation Programme](https://aiverifyfoundation.sg/ai-assurance/tester-accreditation/) - aiverifyfoundation.sg; expected to open 3Q 2026, accreditation valid 12 months, explicitly not a certification that a tested system is safe
+- `sta` [AI Verify Foundation - AI Tester Accreditation Programme](https://aiverifyfoundation.sg/ai-assurance/tester-accreditation/) · [accredited testers](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/) - aiverifyfoundation.sg; launched 14 Oct 2026, no fees, accreditation valid 12 months, explicitly not a certification that a tested system is safe
 - `si` [ISO/IEC 42119-8 (proposed/draft) - benchmarking & red-teaming methodology](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) - IMDA, Apr 2026
 - `isk` [IMDA - Starter Kit for Testing LLM-Based Applications](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/starter-kit-for-testing-llm-based-applications-for-safety-and-reliability.pdf) - imda.gov.sg, 2025
 
@@ -134,7 +134,7 @@ lastReviewed: 2026-09-28
 - `sa2` [CSA Advisory AD-2026-004 - Frontier AI Risks](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-004/) - csa.gov.sg, 15 Apr 2026
 - `sa8` [CSA & IMDA Joint Advisory AD-2026-008 - Safe and Secure Use of Generative AI for Individuals](https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-008/) - csa.gov.sg, 28 Jul 2026
 - `pdpcgai` [PDPC - Advisory Guidelines on Use of Personal Data in Generative AI](https://www.pdpc.gov.sg/organisations/regulations-decisions/regulatory-guidance/advisory-guidelines-on-use-of-personal-data-in-generative-ai) - pdpc.gov.sg, issued 20 Jul 2026 (advisory, not legally binding)
-- `masai` [MAS - AI-assisted red teaming required of key FIs from 1 Jul 2026](https://www.mas.gov.sg/news/speeches/2026/md-remarks-for-mas-ar-2025-2026) · [Project MindForge AI risk-management toolkit](https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-ai-risk-management-toolkit-for-the-financial-sector) · [SAFR, runtime safeguards for AI agents](https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-safeguards-for-ai-agents-in-finance) - mas.gov.sg, 20 Mar to 28 Jul 2026; the AI Risk Management Guidelines were still in consultation in Sep 2026
+- `masai` [MAS - AI-assisted red teaming required of key FIs from 1 Jul 2026](https://www.mas.gov.sg/news/speeches/2026/md-remarks-for-mas-ar-2025-2026) · [Project MindForge AI risk-management toolkit](https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-ai-risk-management-toolkit-for-the-financial-sector) · [SAFR, runtime safeguards for AI agents](https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-safeguards-for-ai-agents-in-finance) · [Guidelines on AI Risk Management, final](https://www.mas.gov.sg/news/media-releases/2026/mas-sets-out-supervisory-expectations-on-responsible-ai-adoption-by-financial-institutions) - mas.gov.sg, 20 Mar to 7 Oct 2026; effective 7 Oct 2027 (Sections 5 and 6 by 7 Oct 2028)
 - `imdalr` [IMDA - Discussion Paper: Legal Responsibility for AI Agents](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/agents-legal-responsibility.pdf) - imda.gov.sg, May 2026
 - `s2` [CSA Guidelines & Companion Guide](https://www.csa.gov.sg/resources/publications/guidelines-and-companion-guide-on-securing-ai-systems/) · Securing Agentic AI Addendum · [EU AI Act](https://artificialintelligenceact.eu/) - csa.gov.sg · EU
 - `omni` [Regulation (EU) 2026/1744 - the Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng) - Official Journal, published 24 Jul 2026, in force 27 Jul 2026. Open the EUR-Lex consolidated text yourself before citing a specific article number (the amending regulation renumbers around the points it inserts)
@@ -216,6 +216,7 @@ lastReviewed: 2026-09-28
 
 - `ir` [ISO/IEC 23894:2023 - AI guidance on risk management](https://www.iso.org/standard/77304.html) - ISO/IEC; the risk process, built on ISO 31000
 - `im` [ISO/IEC 42001:2023 - AI management system (AIMS)](https://www.iso.org/standard/81230.html) - ISO/IEC; PDCA + Annex A controls
+- `i27` [ISO/IEC 27090:2026 - Addressing security threats and compromises to AI systems](https://www.iso.org/standard/27090) - ISO/IEC JTC 1/SC 27, Oct 2026; guidance (not certifiable), complements ISO/IEC 27001/27002
 - `ng` [NIST AI RMF 1.0 (Govern/Map/Measure/Manage) & AI 600-1 GenAI Profile](https://www.nist.gov/itl/ai-risk-management-framework) - NIST, 2023-2024
 - `nm` [NIST AI 100-2e - Adversarial ML: a taxonomy & terminology of attacks and mitigations](https://csrc.nist.gov/pubs/ai/100/2/e2023/final) - NIST (the canonical attack-naming scheme; rev. 2025)
 - `ec` [EC-Council Global Services - ADG (Adopt · Defend · Govern) framework](https://aigovernance.eccouncil.org/adgframework/) - aigovernance.eccouncil.org, 2026
