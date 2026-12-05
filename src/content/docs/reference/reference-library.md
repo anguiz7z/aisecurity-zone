@@ -1,6 +1,7 @@
 ---
 title: "Reference library"
 description: "Primary sources for the playbook - adversarial ML, agent protocols, frontier safety, standards, and defenses. Verify versions against the live source."
+lastReviewed: 2026-09-28
 ---
 
 **The primary-source spine behind the playbook: the papers, specs, standards, and vendor advisories its claims rest on - grouped by topic, each with a short ID the body text cites inline.**

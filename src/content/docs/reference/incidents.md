@@ -1,6 +1,7 @@
 ---
 title: "The 2026 incident board"
 description: "A current snapshot of what's actually happened - real AI-security incidents as case material, each mapped to a section's threat class."
+lastReviewed: 2026-09-28
 ---
 
 **A running log of real AI-security incidents, each tied to the threat class it illustrates - so the playbook stays grounded in what has actually happened, not theory.**

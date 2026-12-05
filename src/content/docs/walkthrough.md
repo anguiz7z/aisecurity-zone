@@ -4,6 +4,7 @@ description: "One realistic target - HelpDeskGPT - walked through the full spine
 next:
   link: /model/
   label: 'Part I · The model'
+lastReviewed: 2026-09-28
 ---
 
 **AI security is one disciplined method - map, model, exploit, bypass, score, detect, report - applied to a shifting surface, and this capstone walks one realistic target, HelpDeskGPT, through the whole spine so the playbook reads as a story, not a shelf.**

@@ -4,6 +4,7 @@ description: "Retrieval-augmented generation as one security topic: the pipeline
 tableOfContents: false
 prev: false
 next: false
+lastReviewed: 2026-09-28
 ---
 
 **Retrieval-augmented generation is where an attacker's document meets your model's trust.** RAG is spread across the book because it touches every layer - the context window that ingests it, the data layer that stores it, the method that tests it. This page pulls it into one place: what the pipeline is, where it breaks, how to hold it, and which chapter carries each piece in depth.

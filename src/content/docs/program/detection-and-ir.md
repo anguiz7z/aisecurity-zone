@@ -1,6 +1,7 @@
 ---
 title: "Detection, IR & forensics for AI"
 description: "What to capture, what to detect, how AI incident response differs, and discovering shadow AI across the organization."
+lastReviewed: 2026-09-28
 ---
 
 **If you cannot see the agent's prompts, tool calls, and identity, you cannot detect or investigate an attack on it - this page is what to capture, what to detect, how AI incident response differs, and how to find the shadow AI you do not yet know about.**

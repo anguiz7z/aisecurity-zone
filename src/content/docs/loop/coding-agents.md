@@ -2,6 +2,7 @@
 title: "Coding agents & Codex security"
 description: "Why coding agents are the highest-stakes agents in the enterprise, their threat surface, and the Codex sandbox/approval model as a defense template."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Coding agents are the highest-stakes agents most enterprises run: they live inside the developer's environment with the keys to the codebase, the shell, and the supply chain - so a single injected instruction can ship malicious code, not just say something wrong.**

@@ -1,0 +1,6 @@
+# Sites that block automated link checkers; checked by hand instead.
+^https://www\.linkedin\.com/
+^https://(www\.)?x\.com/
+^https://twitter\.com/
+^http://localhost
+^https?://127\.0\.0\.1

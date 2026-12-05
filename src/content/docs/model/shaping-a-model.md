@@ -1,6 +1,7 @@
 ---
 title: Shaping a model - training, tuning, alignment
 description: "From pre-training to fine-tuning, RAG, and agents - the stages that shape a model and where each one opens a distinct security exposure to attack."
+lastReviewed: 2026-09-27
 ---
 
 **A raw model becomes a product through stages - training, fine-tuning, retrieval, tools - and each stage is where a different attack attaches.**

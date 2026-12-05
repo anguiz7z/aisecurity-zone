@@ -20,6 +20,12 @@ const meta = CHAPTERS[Astro.props.slug];
 //    place, every such page - it used to be the same danger box pasted into each
 //    chapter by hand. Kept out of the search index so it does not match 20+ pages.
 const authorizedUse = Astro.props.entry?.data?.authorizedUse === true;
+// 4. Print when the page's facts were last re-checked, so a reader can judge
+//    how far to trust a dated claim. Comes from frontmatter `lastReviewed`.
+const reviewed: Date | undefined = Astro.props.entry?.data?.lastReviewed;
+const reviewedText = reviewed
+  ? reviewed.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
+  : null;
 // The Part name in the chip links up to that Part's overview, so the address
 // bar doubles as a breadcrumb. Not on the overview page itself.
 const overview = meta?.part
@@ -59,6 +65,11 @@ const partShown = meta?.num && meta?.partLabel ? meta.partLabel : partText;
       <Default {...Astro.props}>
         <slot />
       </Default>
+      {reviewedText && (
+        <p class="pb-reviewed not-content" data-pagefind-ignore>
+          Last reviewed <time datetime={reviewed!.toISOString().slice(0, 10)}>{reviewedText}</time>
+        </p>
+      )}
       {authorizedUse && (
         <p class="pb-authz not-content" data-pagefind-ignore>
           <span class="pb-authz__k">Authorized use only</span>

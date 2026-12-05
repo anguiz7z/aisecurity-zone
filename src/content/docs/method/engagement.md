@@ -2,6 +2,7 @@
 title: Running the engagement
 description: "How to run, score, and report a high-harm red-team session, and slot it into Singapore's accreditation toolchain."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **This is the execution layer - the concrete loop for running, scoring, and reporting a high-harm red-team session so the result holds up in front of a regulator.** Every step is worked so it is concrete and presentable to IMDA / AI Verify.

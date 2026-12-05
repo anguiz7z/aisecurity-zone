@@ -2,6 +2,7 @@
 title: Multimodal - what a text filter cannot see
 description: "Image-based prompt injection, adversarial perturbations through the vision stack, and why text-only defenses lag."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Vision-, audio-, and video-capable models break a core assumption of LLM defenses: that malicious instructions arrive as *text*.** Input sanitizers scan strings, injection classifiers analyze natural language - but a multimodal model encodes an image into visual embeddings merged with text tokens, so a malicious instruction in an image enters the same instruction-following pathway **before any text filter sees it**.

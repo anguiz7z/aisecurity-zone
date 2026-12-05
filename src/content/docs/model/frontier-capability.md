@@ -1,6 +1,7 @@
 ---
 title: "Frontier capability & the if-then frameworks"
 description: "How the field tries to govern frontier capability at the source: the labs' if-then frameworks, capability-gated deployment, and dangerous-capability evals."
+lastReviewed: 2026-09-28
 ---
 
 **These if-then frameworks are where the labs decide whether a model is too capable to ship - read them as both the brake on frontier risk and a forecast of the offensive capability your defenses will soon face.**

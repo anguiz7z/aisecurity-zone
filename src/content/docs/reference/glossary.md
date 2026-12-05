@@ -1,6 +1,7 @@
 ---
 title: "Glossary"
 description: "The ~105 core terms the rest of the playbook uses without stopping to define."
+lastReviewed: 2026-09-27
 ---
 
 **The ~105 terms the rest of the playbook leans on without stopping to define - grouped so you can scan by theme, not just alphabetically.**

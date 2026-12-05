@@ -1,6 +1,7 @@
 ---
 title: "The secure AI SDLC"
 description: "The software development lifecycle for AI systems, stage by stage - what to look for, how to do it, what to implement, and the threats at each - anchored in NIST SSDF SP 800-218A."
+lastReviewed: 2026-09-28
 ---
 
 **[VI.2 · The five boundaries](/method/five-boundaries/) mapped the lifecycle of a *model*; this is the lifecycle of the *build* - the secure software development lifecycle (SDLC) for AI systems, with the control that attaches at each stage and the threat it answers.**

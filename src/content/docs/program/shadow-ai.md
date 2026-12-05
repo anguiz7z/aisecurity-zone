@@ -1,6 +1,7 @@
 ---
 title: "Shadow AI - finding the AI you do not know about"
 description: "The five independent discovery feeds for shadow AI - egress, cloud control plane, developer surface, identity, and money - and how to turn findings into an inventory with owners."
+lastReviewed: 2026-09-28
 ---
 
 **You cannot threat-model, secure, or retire a system you have never heard of, so discovery is the control that precedes every other control in this part - and it takes five independent feeds, because none of them sees all of it.**

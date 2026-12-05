@@ -2,6 +2,7 @@
 title: "Anatomy of an agent - model, tools, memory, loop"
 description: "The four moving parts of an agent and where security lives in each: the model that decides, the tools that act, the memory that persists, and the loop that repeats."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **An agent is four moving parts - a model that decides, tools that act, memory that persists, and a loop that repeats - and nearly every agentic security failure is one of those four parts treating attacker-controlled text as if the operator had written it.**

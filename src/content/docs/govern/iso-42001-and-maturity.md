@@ -1,6 +1,7 @@
 ---
 title: "ISO/IEC 42001, verification & maturity"
 description: "AISVS, AIVSS, and AIMA - the standards, scoring, and maturity models that turn a red-team into a verified, benchmarked posture."
+lastReviewed: 2026-09-28
 ---
 
 **A red-team finds what's broken; this page is the standards, scoring, and maturity models - AISVS, AIVSS, and AIMA - that turn those findings into a verified, scored, benchmarked posture leadership can act on.**

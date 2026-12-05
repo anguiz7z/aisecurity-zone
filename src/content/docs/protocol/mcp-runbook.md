@@ -1,6 +1,7 @@
 ---
 title: "The MCP assessment runbook"
 description: "The end-to-end procedure for assessing an MCP deployment - inventory, enumerate, read what the model reads, test authorization, chain, report - with the commands to run at each step."
+lastReviewed: 2026-09-27
 ---
 
 **[IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) tells you how MCP fails. This tells you whether it is failing in *your* estate - seven phases, run at a terminal, each one ending in a finding you can write down.**

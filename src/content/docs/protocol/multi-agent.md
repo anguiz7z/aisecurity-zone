@@ -2,6 +2,7 @@
 title: "Multi-agent systems, A2A & the seams"
 description: "Google's A2A protocol for cross-agent delegation, Agent Card discovery, the MAESTRO threat model, and the core A2A attack/defense cards."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **A2A (Agent-to-Agent) is the protocol that lets one agent hand work to another - even across organizations - which means the trust boundary you have to defend now runs between companies, not just inside your own stack.**

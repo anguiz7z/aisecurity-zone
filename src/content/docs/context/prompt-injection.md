@@ -2,6 +2,7 @@
 title: "Prompt injection & the LLM attack surface"
 description: "The OWASP Top 10 for LLM Applications, prompt injection, jailbreaks and backdoors, the lethal trifecta, and unbounded consumption."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2025) - where prompt injection sits at LLM01 because there is no known complete defense.**

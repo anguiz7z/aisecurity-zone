@@ -1,6 +1,7 @@
 ---
 title: "Google SAIF - the controls layer"
 description: "Google's Secure AI Framework in depth: the six core elements, four components, fifteen risks, six control categories, the Risk Map, the Risk Assessment tool, SAIF 2.0 for agents, and CoSAI - and how to actually apply it."
+lastReviewed: 2026-09-27
 ---
 
 **SAIF answers one question the risk frameworks deliberately leave open: given an AI system, which concrete safeguards do you build? This page is the full working map of Google's Secure AI Framework - every element, component, risk, and control - written so you can run it against a real deployment.**

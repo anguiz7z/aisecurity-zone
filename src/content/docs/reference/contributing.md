@@ -1,6 +1,7 @@
 ---
 title: "How to contribute"
 description: "How this book is verified, what a contribution needs to merge, and where the citation rule that governs everything else comes from."
+lastReviewed: 2026-08-26
 ---
 
 **This book has one rule that overrides every other consideration: a claim needs a primary source someone personally opened, or it does not go in.** A CVE ID, a version number, a quote, a statistic - each one is only as good as the record behind it, and a security reference that gets a fact wrong is worse than one that says less. Every process described below exists to hold every contribution, the maintainer's own included, to that standard.

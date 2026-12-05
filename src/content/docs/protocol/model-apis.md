@@ -2,6 +2,7 @@
 title: "Model APIs & the tool-use loop"
 description: "Model APIs as stateless endpoints, the tool-use loop that turns a chatbot into an agent, and the classic API hygiene that still applies."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Tool use is the line where a chatbot becomes an agent - the moment model output starts triggering real actions, and the moment untrusted content can ride that loop into your systems.**

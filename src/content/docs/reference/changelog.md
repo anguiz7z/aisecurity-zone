@@ -2,6 +2,7 @@
 title: "Changelog - what's new"
 description: "What's changed in the AI Security Playbook. It's a living document, revised as the field moves."
 tableOfContents: false
+lastReviewed: 2026-09-28
 ---
 
 **This is a living document, revised as the field moves. The freshest changes are at the top.**

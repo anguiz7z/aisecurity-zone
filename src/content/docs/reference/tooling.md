@@ -1,6 +1,7 @@
 ---
 title: "Tools & commands"
 description: "Every tool the playbook actually runs, in one place - offense, eval, supply chain, cloud, defense and identity - each with its real invocation and the chapter that owns it."
+lastReviewed: 2026-09-28
 ---
 
 **Every tool the book actually runs, in one place. If a chapter puts a command in your hands, this is where you find it again - the real invocation, not a description of one.** Where a tool has no meaningful CLI, the invocation column says so rather than dressing a product name up as a command.

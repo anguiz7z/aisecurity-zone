@@ -1,6 +1,7 @@
 ---
 title: "OWASP AIMA - running an AI maturity assessment"
 description: "How to run the OWASP AI Maturity Assessment in practice: the eight domains, the two scoring methods, and worked examples for a client engagement and for adopting it inside your own organization."
+lastReviewed: 2026-09-28
 ---
 
 **A maturity score is only worth having if two assessors would give the same organization the same number, and if the result tells someone what to fix first. This chapter is how to get both out of OWASP AIMA, the open model for measuring how well an organization builds, secures and runs AI.**

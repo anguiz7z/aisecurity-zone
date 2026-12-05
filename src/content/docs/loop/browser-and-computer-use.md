@@ -2,6 +2,7 @@
 title: "Browser & computer-use agents"
 description: "Agents that drive a real browser or OS, why the live attacker-controlled web becomes an instruction channel, and how to test and contain them."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **Browser and computer-use agents turn the live, attacker-controlled web into an instruction channel - any page the agent reads can hijack a session that already carries the user's logged-in privileges.**

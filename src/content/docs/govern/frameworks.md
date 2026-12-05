@@ -1,6 +1,7 @@
 ---
 title: "Frameworks & standards - four altitudes"
 description: "Threat taxonomies, control frameworks, governance systems, and certifiable standards - and how to cross-walk one control across all of them."
+lastReviewed: 2026-09-28
 ---
 
 **The AI-security frameworks are not interchangeable, and using the wrong type for the conversation is the fastest way to lose a room - this page sorts them by type and shows how to cross-walk one control across all of them.**

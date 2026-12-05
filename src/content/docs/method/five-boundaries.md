@@ -1,6 +1,7 @@
 ---
 title: The five boundaries
 description: "Two reusable maps: the four-region attack surface and the model lifecycle where attacks and controls attach."
+lastReviewed: 2026-09-28
 ---
 
 **Two reusable maps - a four-region attack surface and a six-stage lifecycle - tell you where every later attack and control attaches.**

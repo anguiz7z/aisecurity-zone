@@ -2,6 +2,7 @@
 title: "The data layer - stores & retrieval entitlement"
 description: "Vector databases, data lakes, and cloud connections - the most sensitive, least-hardened part of the stack, and its two recurring failure points."
 authorizedUse: true
+lastReviewed: 2026-09-28
 ---
 
 **The data layer holds the most sensitive data in the whole AI system and is, as of 2026, the least-hardened part of the stack.**

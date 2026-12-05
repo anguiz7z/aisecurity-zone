@@ -1,6 +1,7 @@
 ---
 title: "Protecting weights in use - TEEs & attestation"
 description: "Confidential computing for AI: what a GPU TEE actually closes, why attestation is the whole control, and what three sub-$1,000 memory interposers did to it."
+lastReviewed: 2026-09-28
 ---
 
 **Confidential computing closes exactly one gap - plaintext weights and prompts sitting in GPU memory where a privileged host could read them - and everything it appears to promise beyond that is either attestation doing the work or marketing.**
