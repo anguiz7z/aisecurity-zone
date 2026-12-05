@@ -38,7 +38,7 @@ Contributions are welcome, in the spirit of community references like HackTricks
 
 ## Run it locally
 
-Requires Node 20 or later (see `.nvmrc`).
+Requires Node 24 (see `.nvmrc`; Astro needs 22.23.4 or later).
 
 ```bash
 npm ci

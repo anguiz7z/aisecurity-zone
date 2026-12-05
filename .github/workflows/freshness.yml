@@ -22,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Stale pages
         run: node scripts/check-freshness.mjs --report --days 90 > freshness.md

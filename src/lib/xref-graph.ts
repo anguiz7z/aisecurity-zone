@@ -25,12 +25,12 @@ export function xrefGraph(): Promise<Graph> {
       w.set(b, (w.get(b) ?? 0) + 1);
     };
     for (const doc of await getCollection('docs')) {
-      if (!isChapter(doc.slug)) continue;
+      if (!isChapter(doc.id)) continue;
       for (const m of doc.body.matchAll(LINK)) {
         const to = m[1];
-        if (to === doc.slug || !isChapter(to)) continue;
-        bump(out, doc.slug, to);
-        bump(inc, to, doc.slug);
+        if (to === doc.id || !isChapter(to)) continue;
+        bump(out, doc.id, to);
+        bump(inc, to, doc.id);
       }
     }
     return { out, inc };
