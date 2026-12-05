@@ -2,7 +2,7 @@
 title: Training data - extraction and poisoning
 description: "Extraction and memorization, web-scale data poisoning, and the upstream defenses for the training corpus."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **Models memorize, so the training corpus is reachable two ways: pull secrets *out* (extraction) or push poison *in* (data poisoning) - and both are cheap and practical at the scale modern LLMs are trained on.** That is why this is foundational rather than exotic.
@@ -22,7 +22,7 @@ The uncomfortable result: poisoning the public web that models train on is cheap
 - **Split-view poisoning** - the annotator's view of a dataset differs from what later downloaders fetch, because internet content is mutable.
 - **Frontrunning** - edit a source like Wikipedia at the moment it's snapshotted. It works because snapshots are scheduled predictably, so a malicious edit timed just before one persists in the training data even if moderators later revert it.
 
-Follow-ups showed pre-training poisoning *persists through* later SFT/DPO alignment ([Zhang et al., 2410.13722](https://arxiv.org/abs/2410.13722)) and that the effect scales predictably with poison fraction ([Bowen et al., 2408.02946](https://arxiv.org/abs/2408.02946)).
+Follow-ups showed pre-training poisoning *persists through* later SFT/DPO alignment ([Zhang et al., 2410.13722](https://arxiv.org/abs/2410.13722)) and that larger models are *more* susceptible, learning harmful behavior from less poisoned data than smaller ones (24 models from 1.5B to 72B parameters; [Bowen et al., 2408.02946](https://arxiv.org/abs/2408.02946)).
 
 :::caution[Fraction vs absolute count - reconcile the two results]
 The "scales with poison fraction" framing above holds when the *effect strength* is what you measure. But the 2025 study from Anthropic, the UK AI Security Institute, and The Alan Turing Institute (arXiv:2510.07192) found that for a **denial-of-service backdoor** - a `<SUDO>` trigger that makes the model emit gibberish - **~250 poisoned documents reliably installed the backdoor across models from 600M to 13B parameters**, a near-*constant absolute count* largely independent of model size or total clean-data volume (100 documents did not robustly work; 250-500 did). Both results are real because they describe different settings: fraction-scaling governs how much a given contamination *shifts* behavior, while this backdoor-installation threshold is roughly fixed in absolute terms. The operational takeaway is worse than the fraction view suggested - an attacker does not need to keep pace with a growing corpus; a few hundred crafted documents can suffice, which is trivial to seed on the public web.
