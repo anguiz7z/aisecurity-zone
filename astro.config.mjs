@@ -79,6 +79,10 @@ export default defineConfig({
         '@fontsource-variable/jetbrains-mono/wght-italic.css',
         './src/styles/theme.css',
       ],
+      // "Edit this page" opens the page's source on GitHub; the edit becomes a
+      // pull request that a maintainer reviews before anything is published.
+      // src/components/EditLink.astro adds a "Report an error" link beside it.
+      editLink: { baseUrl: 'https://github.com/anguiz7z/aisecurity-zone/edit/main/' },
       pagefind: true,
       expressiveCode: {
         themes: [pbCodeDark, pbCodeLight],
@@ -102,6 +106,7 @@ export default defineConfig({
         SiteTitle: './src/components/SiteTitle.astro',
         PageTitle: './src/components/PageTitle.astro',
         Footer: './src/components/Footer.astro',
+        EditLink: './src/components/EditLink.astro',
       },
       head: [
         // The mermaid renderer used to live here as an inline module importing
