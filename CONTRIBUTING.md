@@ -25,6 +25,20 @@ rarely need to edit navigation, numbering, or an index by hand. Write the
 content; the build derives the rest, and will refuse to build if something you
 changed made the derived state inconsistent.
 
+## The quickest way in
+
+Every page on [aisecurity.zone](https://aisecurity.zone) ends with two links:
+
+- **Edit page** opens that page's source on GitHub. Make your change there and
+  GitHub turns it into a pull request for you - no local setup needed for a
+  small fix. Remember the sign-off (see below).
+- **Report an error** opens the Correction form with the page already filled
+  in. Use it when you know something is wrong but would rather a maintainer
+  make the change; include the source that shows the correct fact.
+
+Every change reaches `main` through a pull request that passes the checks
+below and is reviewed by a maintainer.
+
 ## Before you open a pull request
 
 1. **Read [`src/content/docs/reference/about.md`](src/content/docs/reference/about.md)** for the book's organizing idea and house style.
