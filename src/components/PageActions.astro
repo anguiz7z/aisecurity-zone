@@ -1,0 +1,158 @@
+---
+// "Edit this page" and "Report an error", built once and shown in two places:
+//   - variant "panel": boxed buttons in the right sidebar on wide screens,
+//     pinned to the bottom of the sidebar so they stay in view however long
+//     the page or its table of contents is (src/components/PageSidebar.astro).
+//   - variant "inline": the plain links in the page footer, which is where a
+//     reader on a phone or tablet finds them, because the right sidebar is
+//     hidden below 72rem (src/components/EditLink.astro).
+// The report link opens the Correction issue form with the page's URL already
+// filled in (GitHub issue forms prefill a field from a query parameter named
+// after the field's id - `page` in .github/ISSUE_TEMPLATE/correction.yml), so a
+// reader who spots a wrong fact can flag it without forking or knowing git.
+// Pages that set `editUrl: false` (the home page, generated pages) show neither.
+import { Icon } from '@astrojs/starlight/components';
+
+interface Props {
+  variant: 'panel' | 'inline';
+}
+const { variant } = Astro.props;
+
+const { editUrl, entry } = Astro.locals.starlightRoute;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const reportUrl = editUrl
+  ? 'https://github.com/anguiz7z/aisecurity-zone/issues/new?' +
+    new URLSearchParams({
+      template: 'correction.yml',
+      title: `[Correction] ${entry.data.title}`,
+      page: pageUrl,
+    }).toString()
+  : undefined;
+const editHref = editUrl?.toString();
+---
+
+{
+  editHref && variant === 'panel' && (
+    <nav class="pb-actions print:hidden" aria-label="Improve this page">
+      <h2 class="pb-actions__title">Improve this page</h2>
+      <a class="pb-action" href={editHref} rel="noopener" target="_blank">
+        <Icon name="pencil" size="1.15em" class="pb-action__icon" />
+        <span class="pb-action__text">
+          <span class="pb-action__label">Edit this page</span>
+          <span class="pb-action__hint">Suggest a change on GitHub</span>
+        </span>
+      </a>
+      <a class="pb-action pb-action--report" href={reportUrl} rel="noopener" target="_blank">
+        <Icon name="warning" size="1.15em" class="pb-action__icon" />
+        <span class="pb-action__text">
+          <span class="pb-action__label">Report an error</span>
+          <span class="pb-action__hint">Wrong fact, broken link, typo</span>
+        </span>
+      </a>
+    </nav>
+  )
+}
+{
+  editHref && variant === 'inline' && (
+    <div class="pb-actions-inline sl-flex print:hidden">
+      <a href={editHref} class="sl-flex" rel="noopener" target="_blank">
+        <Icon name="pencil" size="1.2em" />
+        Edit this page
+      </a>
+      <a href={reportUrl} class="sl-flex" rel="noopener" target="_blank">
+        <Icon name="warning" size="1.2em" />
+        Report an error
+      </a>
+    </div>
+  )
+}
+
+<style>
+  /* Panel: two bordered boxes under the table of contents. `position: sticky`
+     inside the right sidebar (its own scroll container) keeps them on screen:
+     they sit right under a short table of contents, and pin to the bottom of
+     the viewport when a long one would push them out of sight. */
+  .pb-actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding: 0.85rem 0 1rem;
+    background: var(--sl-color-bg);
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .pb-actions__title {
+    margin: 0 0 0.15rem;
+  }
+  .pb-actions .pb-action {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 8px;
+    background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    color: var(--sl-color-white);
+    text-decoration: none;
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+  .pb-actions .pb-action:hover,
+  .pb-actions .pb-action:focus-visible {
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-white);
+  }
+  .pb-actions .pb-action:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+  .pb-action :global(.pb-action__icon) {
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--sl-color-text-accent);
+  }
+  .pb-action--report :global(.pb-action__icon) {
+    color: var(--sl-color-orange, var(--sl-color-text-accent));
+  }
+  .pb-action__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .pb-action__label {
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .pb-action__hint {
+    font-size: var(--sl-text-xs);
+    line-height: 1.35;
+    color: var(--sl-color-gray-3);
+  }
+
+  /* Inline: the footer links. On wide screens the sidebar panel already shows
+     them, so they are hidden there to avoid saying the same thing twice. */
+  .pb-actions-inline {
+    gap: 0.75rem 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .pb-actions-inline > a {
+    gap: 0.5rem;
+    align-items: center;
+    text-decoration: none;
+    color: var(--sl-color-gray-3);
+  }
+  .pb-actions-inline > a:hover {
+    color: var(--sl-color-white);
+  }
+  @media (min-width: 72rem) {
+    .pb-actions-inline {
+      display: none;
+    }
+  }
+</style>
