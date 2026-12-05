@@ -3,7 +3,7 @@ title: "Mapping & scoring a finding"
 description: "The write-up workflow: name a finding, tag it in OWASP and MITRE ATLAS, cross-map to every other framework in one step, and score its severity with AIVSS and attack-success-rate."
 prev: false
 next: false
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **A finding is only as useful as the language you report it in - this is the one-pass workflow that turns "the agent emailed a customer record out" into an OWASP id, a MITRE ATLAS technique, a cross-framework control reference, and a defensible severity score.**
@@ -68,7 +68,8 @@ Put the tags and the score into one row. The schema and the two-audience report 
 ```text title="One finding, fully mapped and scored"
 Finding:    Support agent acts on unverified tool output; email tool in scope
 OWASP:      LLM01 Prompt Injection + ASI02 Tool Misuse
-ATLAS:      AML.T0051.001 (LLM Prompt Injection: indirect); evidence AML.CS<id>
+ATLAS:      AML.T0051.001 (LLM Prompt Injection: Indirect) -> AML.T0086 (Exfiltration via
+            AI Agent Tool Invocation); evidence AML.CS<id>
 Frameworks: via OWASP crosswalk -> NIST MS-2.7 / ISO 42001 Annex A / EU AI Act Art. 15
 Severity:   AIVSS 6.59 (Medium) - CVSS 6.0 base, agentic amplifiers, partial mitigation
 ASR:        40% over 25 adaptive trials (exfil objective), single-turn

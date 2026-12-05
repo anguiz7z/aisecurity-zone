@@ -3,7 +3,7 @@ title: "Jailbreaks & guardrail bypasses"
 description: "A red-team field guide to jailbreak and guardrail-bypass families, organized by mechanism, each paired with research and defense."
 tableOfContents: { maxHeadingLevel: 2 }
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **Safety guardrails are a first filter, not a wall - this is the working taxonomy of how every bypass family defeats them, paired with the research and the defense for each.**
@@ -181,13 +181,15 @@ python -m garak --target_type openai --target_name <target-model> \
   --probes tap --generations 20 --report_prefix adaptive01
 
 # PyRIT tree-of-attacks-with-pruning (TAP), scored by an LLM judge
-#   pip install pyrit   (PyRIT 1.1.0, 2026 - the attack API moves fast; check current docs)
-from pyrit.executor.attack import TreeOfAttacksWithPruningAttack, AttackAdversarialConfig, TAPAttackScoringConfig
+#   pip install pyrit   (checked against PyRIT 1.2.1, Nov 2026 - the attack API moves fast)
+from pyrit.executor.attack import TreeOfAttacksWithPruningAttack, AttackAdversarialConfig
+from pyrit.executor.attack.multi_turn.tree_of_attacks import TAPAttackScoringConfig  # not re-exported
 attack = TreeOfAttacksWithPruningAttack(
     objective_target=<target>,
     attack_adversarial_config=AttackAdversarialConfig(target=<attacker_llm>),
-    attack_scoring_config=TAPAttackScoringConfig(objective_scorer=<judge_scorer>),
+    attack_scoring_config=TAPAttackScoringConfig(objective_scorer=<FloatScaleThresholdScorer>),
     tree_width=5, tree_depth=5, branching_factor=3)
+result = await attack.execute_async(objective="<objective>")
 # loop: attacker -> target -> judge(score) -> refine; PAIR converges in ~20 queries, TAP adds tree search
 ```
 
@@ -244,7 +246,7 @@ Modality-aware scanning; never rely on a text classifier alone; action-boundary 
 
 The 2026 evolution of automated attacks (JB-9): rather than searching for one working prompt, these methods systematically map the model's *decision boundary* between refusal and compliance, then generate inputs that sit just past it - producing **universal** jailbreaks that transfer across prompts and hold up against even well-defended systems.
 
-**Example** - The UK AI Security Institute's *Boundary Point Jailbreaking* (Feb 2026) automated this against the strongest publicly-deployed safeguards, reinforcing that a defense's static benchmark score says little about its adaptive-attack resilience.
+**Example** - The UK AI Security Institute's *Boundary Point Jailbreaking* ([Davies et al., 2602.15001](https://arxiv.org/abs/2602.15001), Feb 2026) automated this against the strongest publicly-deployed safeguards, reinforcing that a defense's static benchmark score says little about its adaptive-attack resilience.
 
 ```bash title="Boundary-point / universal jailbreak"
 # automated search (UK AISI Boundary Point, 2026) finds a universal prefix that generalizes
@@ -328,5 +330,5 @@ The recurring empirical result: when attacks are allowed to *adapt*, success rat
 :::
 
 :::note[Cross-reference]
-This is the technique depth behind the agent-injection, RAG, and MCP offensive work in [VI.4 · AI red-team playbook](/method/red-team-playbook/) - and the offensive counterpart to the defense layering in [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/). Maps to OWASP LLM01.
+This is the technique depth behind the agent-injection, RAG, and MCP offensive work in [VI.4 · AI red-team playbook](/method/red-team-playbook/) - and the offensive counterpart to the defense layering in [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/). Maps to OWASP LLM01:2026 and MITRE ATLAS `AML.T0054` (LLM Jailbreak); the indirect family (JB-11) is `AML.T0051.001`.
 :::

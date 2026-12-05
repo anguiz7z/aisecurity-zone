@@ -2,7 +2,7 @@
 title: "Anatomy of an agent - model, tools, memory, loop"
 description: "The four moving parts of an agent and where security lives in each: the model that decides, the tools that act, the memory that persists, and the loop that repeats."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **An agent is four moving parts - a model that decides, tools that act, memory that persists, and a loop that repeats - and nearly every agentic security failure is one of those four parts treating attacker-controlled text as if the operator had written it.**
@@ -51,7 +51,7 @@ Every one of these lands in the same context window with the same weight. None i
 
 - **The user turn.** The least interesting, because the person typing is the person accountable.
 - **The agent's own configuration.** Repository-supplied instruction files, project settings, skills, and hooks are attacker-controlled the moment you clone an untrusted repo. Vendors now treat them that way: Claude Code refuses to honor several sandbox keys from a project's `.claude/settings.json` specifically so that "a checked-out project can't switch filesystem isolation off" ([Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing), fetched 29 Jul 2026).
-- **Tool definitions and their metadata.** Names, descriptions, and JSON schemas are prose that reaches the model before any tool runs. The MCP specification is explicit that clients "**MUST** consider tool annotations to be untrusted unless they come from trusted servers" ([MCP spec, Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)).
+- **Tool definitions and their metadata.** Names, descriptions, and JSON schemas are prose that reaches the model before any tool runs. The MCP specification is explicit that clients "**MUST** consider tool annotations to be untrusted unless they come from trusted servers" ([MCP spec `2026-07-28`, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools); unchanged since `2025-06-18`).
 - **Tool results.** Web pages, files, database rows, API responses ([III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)).
 - **Retrieved documents.** RAG output is a tool result pre-selected for relevance to the user's question, which is a helpful property for an attacker planting content ([V.3 · The data layer](/infra/data-layer/)).
 - **Durable memory.** Anything the agent wrote in a previous session, including things it wrote because it was told to.
@@ -102,5 +102,5 @@ The answers feed the threat model ([VI.3 · Threat modeling for AI systems](/met
 :::
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10: **ASI01** (agent goal hijack), **ASI02** (tool misuse), **ASI06** (memory & context poisoning); OWASP **LLM06** (excessive agency); MITRE ATLAS: execution via tool calls, persistence via memory. Cross-refs: [IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/), [III.4 · Persistence & propagation](/loop/persistence-and-propagation/), [VI.2 · The five boundaries](/method/five-boundaries/).
+OWASP Agentic (ASI) Top 10: **ASI01** (agent goal hijack), **ASI02** (tool misuse), **ASI06** (memory & context poisoning); OWASP **LLM03** (excessive agency); MITRE ATLAS: `AML.T0051.001` LLM Prompt Injection: Indirect (text entering the loop), `AML.T0053` AI Agent Tool Invocation (execution via tool calls), `AML.T0080.000` AI Agent Context Poisoning: Memory (persistence via memory). Cross-refs: [IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/), [III.4 · Persistence & propagation](/loop/persistence-and-propagation/), [VI.2 · The five boundaries](/method/five-boundaries/).
 :::

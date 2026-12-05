@@ -2,7 +2,7 @@
 title: "Persistence & propagation - memory poisoning, worms"
 description: "Where model APIs, MCP, and A2A converge, the OWASP Top 10 for Agentic Applications, and worm-class self-propagating prompts like Morris II."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **When model APIs, MCP, and A2A combine into one running agent, the dangerous failures stop living inside any single layer and start living at the seams - which is also where indirect prompt injection learns to replicate.**
@@ -92,6 +92,8 @@ def looks_self_replicating(agent_input: str, agent_output: str,
 
 Once agents read each other's outputs and share retrieval stores, indirect prompt injection ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) gains a property it lacked in a single chatbot: it can *replicate*. **Morris II** (Cohen, Bitton & Nassi; arXiv:2403.02817, 2024; published at ACM CCS 2025) demonstrated the first worm for GenAI ecosystems - an *adversarial self-replicating prompt* that does three things at once: it makes the model reproduce the prompt in its output (replication), it carries a payload (data theft, spam, phishing), and it hops to new agents by poisoning a shared RAG (retrieval-augmented generation) store or being forwarded in email. It ran zero-click against email assistants built on Gemini Pro, ChatGPT-4, and LLaVA, using text *and* images as carriers, escalating single-application RAG poisoning to ecosystem scale. It is named for the 1988 Morris Worm - and like that one, the attacker's job ends once it is launched.
 
+In 2026 the class stopped being only a research construction. OpenAI disclosed on 25 Sep 2026 that its own attacker-versus-defender training (GPT-Red) had *discovered* prompt injections that tell an agent to copy the injection into its own outputs - every email it sends, for instance - and that these spread through email, files and a multi-step Slack chain against internal research checkpoints (GPT-5.4-mini based, and GPT-5.5 in the Slack test), with no impact observed outside simulated tool calls ([OpenAI misalignment report](https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/)). An optimizer finding the replication clause on its own is the signal: assume attackers' tooling will too, and test what an agent *writes*, not only what it reads. ATLAS now names both legs: `AML.T0061` LLM Prompt Self-Replication and `AML.T0143` LLM Prompt Propagation (added v2026.10).
+
 :::caution[Why it matters]
 This is the agentic-stack form of the lethal trifecta: untrusted content + tool/RAG access + automated agent-to-agent flow turns one injection into a propagating one. The blast radius scales with connectivity - exactly the direction the ecosystem is moving.
 :::
@@ -117,5 +119,5 @@ Defenses treat **memory writes as privileged actions, not free side-effects**:
 - **TTL & scoping.** Expire memories, scope them to the user/agent identity ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)), and make poisoned entries part of *eradication* - a restart alone does not clear them.
 
 :::note[Maps to]
-OWASP Agentic (ASI) Top 10 - the full **ASI01-ASI10** table above (goal hijack, tool misuse, identity abuse, agentic supply chain, code execution, memory poisoning, inter-agent comms, cascading/trust/rogue-agent failures); MITRE ATLAS: `AML.T0080` AI Agent Context Poisoning (sub `.000` Memory), plus execution and exfiltration. Cross-refs: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) indirect injection, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) agent identity & access.
+OWASP Agentic (ASI) Top 10 - the full **ASI01-ASI10** table above (goal hijack, tool misuse, identity abuse, agentic supply chain, code execution, memory poisoning, inter-agent comms, cascading/trust/rogue-agent failures); MITRE ATLAS: `AML.T0080` AI Agent Context Poisoning (`.000` Memory, `.001` Thread), `AML.T0061` LLM Prompt Self-Replication and `AML.T0143` LLM Prompt Propagation (worms), `AML.T0086` Exfiltration via AI Agent Tool Invocation. Cross-refs: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/) indirect injection, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) agent identity & access.
 :::

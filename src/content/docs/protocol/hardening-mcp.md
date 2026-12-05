@@ -2,7 +2,7 @@
 title: "Hardening MCP - gateways, allowlists, runtime defense"
 description: "The defensive half of MCP: what the 2026-07-28 spec makes normative, the gateway pattern, deterministic authorization at the server, and what to log so an incident is reconstructable."
 authorizedUse: true
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **MCP hardening is not a product you buy: it is nine specific attacks the specification now names, a gateway that makes authorization deterministic instead of model-mediated, and a log that lets you answer "what did it do" without asking the agent.**
@@ -74,6 +74,8 @@ What the gateway must do that a server cannot:
 4. **Fail closed, and prove it.** [CVE-2026-16584](https://nvd.nist.gov/vuln/detail/CVE-2026-16584) is the cautionary case: in AWS API MCP Server 0.2.13 through 1.3.46, "When initialization of the security policy enforcement data fails at server startup, the policy check is skipped for the lifetime of the process." Deny and gate rules silently stopped applying while the server looked healthy. CWE-455, fixed in 1.3.47. **Test your gateway's behavior when its own policy source is unavailable**, and require the process to exit rather than serve.
 5. **A kill switch that works without touching each server.** Revoking one agent's access should be one policy change, not an SSH session per host.
 
+**The gateway is now the target, so harden it first.** Between September and November 2026 the [incident board](/reference/incidents/) logged the control point itself failing: Bifrost let an unauthenticated POST register a stdio client that ran as the gateway ([CVE-2026-90898](https://nvd.nist.gov/vuln/detail/CVE-2026-90898), CVSS 9.8); IBM ContextForge accepted a `changeme` default password once its admin UI or basic auth was enabled ([CVE-2026-78573](https://www.ibm.com/support/pages/node/7286834), CVSS 9.8); LiteLLM's MCP auth bypass reached CISA KEV ([CVE-2026-59822](https://nvd.nist.gov/vuln/detail/CVE-2026-59822)) and a later LiteLLM flaw passed MCP stdio configs to a system call ([CVE-2026-136535](https://nvd.nist.gov/vuln/detail/CVE-2026-136535)). And AWS API MCP Server's deny list was bypassable because operation names with consecutive capitals normalized incorrectly ([CVE-2026-125271](https://nvd.nist.gov/vuln/detail/CVE-2026-125271)) - a reminder that rule 2 is only as strong as its name matching. The pattern: auth on by default, no default secrets, no "add a server" endpoint without authorization, canonicalize names before matching, and an IAM role scoped below the tool policy so a policy bypass still hits a wall.
+
 ## Local servers: the consent text you should demand
 
 For one-click local server configuration, the client **MUST** show the exact command without truncation, identify it as a potentially dangerous operation, require explicit approval, and allow cancellation. The spec's own worked examples of what gets hidden are worth putting in a slide:
@@ -118,5 +120,5 @@ Two controls in wide use are not controls. **Tool annotations** are hints: the s
 :::
 
 :::note[Maps to]
-OWASP MCP Top 10 (**v0.1 beta**): MCP01 token mismanagement, MCP07 insufficient authentication, MCP10 context injection & over-sharing; OWASP Agentic **ASI02** (tool misuse), **ASI03** (identity & privilege abuse); OWASP **LLM06**; MITRE ATLAS: execution, persistence, exfiltration. Cross-refs: [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) for the surface, [IV.3 · MCP assessment runbook](/protocol/mcp-runbook/) for the tests, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) for the identity model, [III.5 · Consent & containment](/loop/consent-and-containment/) for the process boundary, [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) for the ledger.
+OWASP MCP Top 10 (**v0.1 beta**): MCP01 token mismanagement, MCP07 insufficient authentication, MCP10 context injection & over-sharing; OWASP Agentic **ASI02** (tool misuse), **ASI03** (identity & privilege abuse); OWASP **LLM03** (excessive agency); MITRE ATLAS: `AML.T0053` AI Agent Tool Invocation, `AML.T0011.002` User Execution: Poisoned AI Agent Tool, `AML.T0086` Exfiltration via AI Agent Tool Invocation. Cross-refs: [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) for the surface, [IV.3 · MCP assessment runbook](/protocol/mcp-runbook/) for the tests, [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) for the identity model, [III.5 · Consent & containment](/loop/consent-and-containment/) for the process boundary, [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) for the ledger.
 :::

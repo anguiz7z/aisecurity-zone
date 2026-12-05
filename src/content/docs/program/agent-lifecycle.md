@@ -1,7 +1,7 @@
 ---
 title: "The Agent Development Lifecycle (Agent DLC)"
 description: "Agents need their own lifecycle - evaluation-first, not code-first. Nine build stages, what to secure at each, and how to harden agentic systems with MCP."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **An agent tested twice on identical data can behave differently each run, so the SDLC's "deploy once staging passes" breaks - agentic systems need an evaluation-first lifecycle of their own.**
@@ -171,7 +171,7 @@ The Model Context Protocol is how most agents reach tools, so it earns its own p
 | **Build and author the server** | Least-privilege tools; validate every input against strict schemas; enforce access controls; rate-limit invocations; sanitize outputs; put no secrets or hidden instructions in tool descriptions (treat tool-authored text as data); clients MUST treat tool annotations as untrusted unless the server is trusted; the server MUST NOT pass a client token upstream; elicitation MUST NOT request passwords, keys, tokens, or payment credentials | [IV.2](/protocol/mcp/) |
 | **Curate tools and supply chain** | Pin and allowlist servers; hash tool descriptions and re-verify on change to catch a silent **rug-pull**; guard against **tool poisoning** (Invariant Labs, Apr 2025) and name-collision or shadowing; minimize the number of concurrently trusted servers - an academic study measured a **78.3% attack success rate** with five servers connected and one compromised (arXiv 2601.17549, Maloyan and Namiot - a research result, not a vendor figure) | [IV.2](/protocol/mcp/) |
 | **Deploy: gateway, OAuth, transport** | Front servers with a gateway policy-enforcement point (authn, authz, allowlist, rate-limit, audit log); as an OAuth 2.1 resource server the MCP server MUST **validate token audience (RFC 8707)** and reject tokens not issued for it, and MUST NOT accept passthrough tokens; clients MUST implement **PKCE S256**, send the `resource` parameter, and consume **RFC 9728** protected-resource metadata; prefer **Streamable HTTP** (the older HTTP+SSE transport was deprecated 2025-03-26); per-client consent plus an exact `redirect_uri` match defeats the confused deputy; block link-local ranges (including 169.254.169.254) against SSRF | [IV.2](/protocol/mcp/) |
-| **Runtime: trust boundaries** | Keep a human able to deny any tool call and show tool inputs before the call; watch the three sampling-abuse vectors - Resource Theft, Conversation Hijacking, Covert Tool Invocation (Unit 42, Dec 2025); for URL-mode elicitation the client MUST show the full URL and MUST NOT auto-open or pre-fetch it; bind session IDs to the user and never use them for authorization; enforce denial-of-wallet rate limits; never log Authorization headers | [IV.2](/protocol/mcp/) |
+| **Runtime: trust boundaries** | Keep a human able to deny any tool call and show tool inputs before the call; watch the three sampling-abuse vectors - Resource Theft, Conversation Hijacking, Covert Tool Invocation (Unit 42, Dec 2025) - on any server still speaking a pre-2026-07-28 revision (the current spec deprecates Sampling, Roots and Logging); for URL-mode elicitation the client MUST show the full URL and MUST NOT auto-open or pre-fetch it; bind session IDs (state handles in the stateless 2026-07-28 revision) to the user and never use them for authorization; enforce denial-of-wallet rate limits; never log Authorization headers | [IV.2](/protocol/mcp/) |
 
 [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) also carries the current MCP CVE roll-up and the enterprise **MCP Gateway** pattern - link, don't restate.
 
@@ -194,6 +194,6 @@ Every stage lands on one of [VI.2 · The five boundaries](/method/five-boundarie
 
 ## Maps to
 
-**OWASP** Agentic AI - Threats and Mitigations (T1-T15) and Top 10 for Agentic Applications (ASI01-ASI10) [^owasp] · **Google** SAIF-for-agents (3 principles, 2-layer hybrid defense) ([VIII.2 · Google SAIF](/govern/saif/)) · **IBM/Anthropic** ADLC (six phases, gates, MCP server lifecycle) · **MITRE ATLAS** · **NIST AI RMF** decommission and kill-switch gates ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)).
+**OWASP** Agentic AI - Threats and Mitigations (T1-T15) and Top 10 for Agentic Applications (ASI01-ASI10) [^owasp] · **Google** SAIF-for-agents (3 principles, 2-layer hybrid defense) ([VIII.2 · Google SAIF](/govern/saif/)) · **IBM/Anthropic** ADLC (six phases, gates, MCP server lifecycle) · **MITRE ATLAS** (`AML.T0053` AI Agent Tool Invocation, `AML.T0080` AI Agent Context Poisoning, `AML.T0011.002` User Execution: Poisoned AI Agent Tool, `AML.T0086` Exfiltration via AI Agent Tool Invocation) · **NIST AI RMF** decommission and kill-switch gates ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)).
 
-[^owasp]: OWASP GenAI's formal document is *Top 10 Risks and Mitigations for Agentic AI Security*; the ASI01-ASI10 and "2026" labels are convenience shorthand used across this book.
+[^owasp]: The Top 10's formal title is *OWASP Top 10 for Agentic Applications for 2026* (released December 2025), whose risk IDs are ASI01-ASI10; the T1-T15 IDs come from the earlier *Agentic AI - Threats and Mitigations* guide (Feb 2025).

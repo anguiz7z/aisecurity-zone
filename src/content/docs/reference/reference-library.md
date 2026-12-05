@@ -38,7 +38,7 @@ lastReviewed: 2026-12-05
 
 ## Agent protocols (MCP / A2A)
 
-- `m` [MCP Specification (Authorization), 2025-11-25](https://modelcontextprotocol.io/specification) - OAuth 2.1 RS; RFC 9728/8707
+- `m` [MCP Specification (Authorization), 2025-11-25, carried into 2026-07-28](https://modelcontextprotocol.io/specification) - OAuth 2.1 RS; RFC 9728/8707
 - `ms` [MCPShield](https://arxiv.org/abs/2604.05969) · [MCPSecBench](https://arxiv.org/abs/2508.13220) - arXiv:2604.05969 · 2508.13220
 - `cm` [Comparative Threat Model - MCP/A2A/Agora/ANP](https://arxiv.org/abs/2602.11327) - arXiv:2602.11327
 - `a` [A2A Protocol Specification](https://a2a-protocol.org/) - a2a-protocol.org
@@ -184,7 +184,7 @@ lastReviewed: 2026-12-05
 
 ## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 120 techniques, 88 sub-techniques, 40 mitigations, 73 case studies; v2026.09, 14 Sep 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations, 85 case studies; v2026.11, 27 Nov 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai

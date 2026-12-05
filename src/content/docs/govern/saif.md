@@ -1,7 +1,7 @@
 ---
 title: "Google SAIF - the controls layer"
 description: "Google's Secure AI Framework in depth: the six core elements, four components, fifteen risks, six control categories, the Risk Map, the Risk Assessment tool, SAIF 2.0 for agents, and CoSAI - and how to actually apply it."
-lastReviewed: 2026-09-27
+lastReviewed: 2026-12-05
 ---
 
 **SAIF answers one question the risk frameworks deliberately leave open: given an AI system, which concrete safeguards do you build? This page is the full working map of Google's Secure AI Framework - every element, component, risk, and control - written so you can run it against a real deployment.**
@@ -62,7 +62,7 @@ Every SAIF risk carries a short code - learn the codes, because the controls and
 | **Application** | Insecure Integrated Component (**IIC**) · Insecure Model Output (**IMO**) · Rogue Actions (**RA**) |
 
 :::note[Read the codes against the attack chapters]
-These fifteen are the same attacks the book's attack chapters teach - just governance-tagged. PIJ is prompt injection ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)); DP is data poisoning ([I.3 · Training data](/model/training-data/)); MXF is model extraction ([I.4 · Adversarial machine learning](/model/adversarial-ml/)); RA is the agent acting on a hijacked goal ([III.4 · Persistence & propagation](/loop/persistence-and-propagation/)). The value of the code is that it lets you say "we tested PIJ and MEV, we did not test MDT" in a language a board and an auditor both accept.
+These fifteen are the same attacks the book's attack chapters teach - just governance-tagged. PIJ is prompt injection ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)); DP is data poisoning ([I.3 · Training data](/model/training-data/)); MXF is theft of the weights themselves ([I.6 · Protecting weights in use](/model/protecting-weights/)), while MRE is query-based extraction ([I.4 · Adversarial machine learning](/model/adversarial-ml/)); RA is the agent acting on a hijacked goal ([III.4 · Persistence & propagation](/loop/persistence-and-propagation/)). The value of the code is that it lets you say "we tested PIJ and MEV, we did not test MDT" in a language a board and an auditor both accept.
 :::
 
 ### Model creator vs model consumer - what a pure consumer can descope
@@ -210,7 +210,7 @@ SAIF is a Google framework; **CoSAI** is the industry standardization path that 
 - By July 2025 it added an **Agentic AI Security** workstream and released "Principles for Secure-by-Design Agentic Systems" - Human-governed & Accountable, Bounded & Resilient, Transparent & Verifiable - which mirror SAIF 2.0's three agent principles ([CoSAI first anniversary](https://www.oasis-open.org/2025/07/17/coalition-for-secure-ai-marks-first-anniversary/)).
 - On **16 September 2025** Google donated the SAIF data - as the **CoSAI Risk Map (CoSAI-RM)** - to CoSAI, making it a vendor-neutral common language ([Google donates SAIF data](https://www.oasis-open.org/2025/09/16/google-donates-secure-ai-framework-saif-data-to-coalition-for-secure-ai/)).
 - On **18 November 2025** CoSAI released actionable frameworks for **AI model signing** and **incident response** ([CoSAI frameworks](https://www.oasis-open.org/2025/11/18/coalition-for-secure-ai-releases-two-actionable-frameworks-for-ai-model-signing-and-incident-response/)).
-- As of mid-2026, **CoSAI-RM** plus the model-signing and incident-response frameworks (Nov 2025), and 2026 workstream papers on agentic security and agentic identity and access, are the current deliverables - check [oasis-open.org](https://www.oasis-open.org/) for newer workstream releases before you cite them.
+- As last verified (mid-2026), **CoSAI-RM** plus the model-signing and incident-response frameworks (Nov 2025), and 2026 workstream papers on agentic security and agentic identity and access, are the current deliverables - check [oasis-open.org](https://www.oasis-open.org/) for newer workstream releases before you cite them.
 
 **Practical takeaway:** if you need a portable, non-Google-branded control taxonomy for a mixed-vendor program or a procurement conversation, cite **CoSAI-RM** rather than "Google SAIF" - it is the same map, governed neutrally.
 

@@ -1,7 +1,7 @@
 ---
 title: "Detection, IR & forensics for AI"
 description: "What to capture, what to detect, how AI incident response differs, and discovering shadow AI across the organization."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **If you cannot see the agent's prompts, tool calls, and identity, you cannot detect or investigate an attack on it - this page is what to capture, what to detect, how AI incident response differs, and how to find the shadow AI you do not yet know about.**
@@ -200,5 +200,5 @@ Discovery without a remediation path just produces a list. Make the response as 
 :::
 
 :::note[Maps to]
-MITRE ATLAS: detections are mapped to ATLAS techniques throughout (the injection-to-egress rule tags `AML.T0051.001` -> `AML.T0057`), covering prompt injection, defense evasion, and exfiltration; OWASP **LLM01** (prompt injection), **LLM06** (excessive agency) where cited; OWASP Agentic (ASI) **ASI01** goal hijack, **ASI06** memory / context poisoning, **ASI07** insecure inter-agent communication, **ASI10** rogue agents for the behavioral, write-time, and multi-agent detections; OpenTelemetry GenAI semantic conventions (and W3C `traceparent` for cross-agent correlation) for the telemetry that feeds the SIEM. Cross-refs: [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) containment by identity revocation; [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) maturity-ladder movement.
+MITRE ATLAS: the Sigma rule tags `AML.T0051.001` LLM Prompt Injection: Indirect, and the lethal-trifecta hunt looks for its follow-on `AML.T0086` Exfiltration via AI Agent Tool Invocation; the write-time detections cover `AML.T0070` RAG Poisoning and `AML.T0080.000` AI Agent Context Poisoning: Memory; OWASP **LLM01** (prompt injection), **LLM03** (excessive agency) where cited; OWASP Agentic (ASI) **ASI01** goal hijack, **ASI06** memory / context poisoning, **ASI07** insecure inter-agent communication, **ASI10** rogue agents for the behavioral, write-time, and multi-agent detections; OpenTelemetry GenAI semantic conventions (and W3C `traceparent` for cross-agent correlation) for the telemetry that feeds the SIEM. Cross-refs: [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/) containment by identity revocation; [VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/) maturity-ladder movement.
 :::

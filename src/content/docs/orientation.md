@@ -1,7 +1,7 @@
 ---
 title: "Start here - the basics"
 description: "Read it as a path: one architecture, three protocol layers, and the trust-boundary error behind every vulnerability."
-lastReviewed: 2026-09-28
+lastReviewed: 2026-12-05
 ---
 
 **This playbook is one path through AI security - read in order, it takes you from how a model works to how to defend and advise on one.**
@@ -62,12 +62,12 @@ LLMs process instructions and data in the **same channel**, with no enforced sep
 | Field | AI Model API | MCP | A2A |
 | --- | --- | --- | --- |
 | **Role** | Reasoning endpoint that can call functions | The agent's vertical reach into tools & data | Horizontal collaboration between agents |
-| **Origin** | - | Anthropic, Nov 2024 · Linux Foundation | Google, Apr 2025 · Linux Foundation |
+| **Origin** | - | Anthropic, Nov 2024 · Linux Foundation (AAIF, Dec 2025) | Google, Apr 2025 · Linux Foundation |
 | **Shape** | HTTPS / JSON, often streamed (tool-use loop) | JSON-RPC 2.0 over stdio / Streamable HTTP | Agent Cards at `/.well-known/agent-card.json` |
-| **Auth** | API key | OAuth 2.1 Resource Server (spec 2025-11-25) | Cross-vendor, card-based trust |
+| **Auth** | API key | OAuth 2.1 Resource Server (defined in 2025-11-25, carried into the current 2026-07-28 revision) | Cross-vendor, card-based trust |
 | **Roles / stance** | Model proposes; your code executes | host · client · server (roles, not machines) | Opaque execution - share context, not internals |
 | **Primary risk** | Prompt injection, key leakage, cost/DoS, excessive agency | Tool poisoning, rug pulls, confused deputy, RCE | Card spoofing, impersonation, task tampering, cross-vendor trust |
-| **Governed by** | OWASP Top 10 for LLM Apps (2025) | OWASP MCP Top 10 | - |
+| **Governed by** | OWASP Top 10 for LLM Apps (2026) | OWASP MCP Top 10 | - |
 
 :::note[Roles, not machines]
 In MCP, **host** (the app you use), **client** (the connector it opens per server) and **server** (the program exposing tools) are protocol roles. A server says nothing about infrastructure: it can be a local process on your own machine over stdio, or a remote service over HTTP. A2A is symmetric the same way - any agent can act as both a client and a remote agent.
