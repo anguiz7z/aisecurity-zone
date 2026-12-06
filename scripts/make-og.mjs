@@ -15,8 +15,9 @@ const svg = `<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http:/
   <text x="76" y="258" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="106" fill="#f2e6cf">The AI Security</text>
   <text x="76" y="372" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="106" fill="#e4a23f">Playbook</text>
   <text x="80" y="452" font-family="Georgia, serif" font-size="34" fill="#cac4b6">A practitioner&#39;s field manual for securing AI systems.</text>
-  <text x="80" y="508" font-family="'Courier New', monospace" font-size="27" letter-spacing="1" fill="#8a8578">I &#183; Foundations     II &#183; Offense     III &#183; Defense     IV &#183; Govern</text>
-  <rect x="80" y="552" width="1040" height="1.5" fill="#2c2a25"/>
+  <text x="80" y="500" font-family="'Courier New', monospace" font-size="22" letter-spacing="1" fill="#8a8578" xml:space="preserve">I Model   II Context   III Agent loop   IV Protocols</text>
+  <text x="80" y="532" font-family="'Courier New', monospace" font-size="22" letter-spacing="1" fill="#8a8578" xml:space="preserve">V Infrastructure   VI Assessment   VII Program   VIII Governance</text>
+  <rect x="80" y="556" width="1040" height="1.5" fill="#2c2a25"/>
   <text x="80" y="596" font-family="'Courier New', monospace" font-size="30" fill="#e4a23f">aisecurity.zone</text>
   <text x="1120" y="596" text-anchor="end" font-family="Georgia, serif" font-size="28" fill="#9a9488">Iaroslav Mezin</text>
 </svg>`;
