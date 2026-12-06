@@ -3,7 +3,8 @@ name: Verify
 # Runs the same checks a contributor is asked to run locally (see CONTRIBUTING.md),
 # so a pull request is mechanically checked before a human reviewer has to read
 # it closely. What this catches: broken internal links, self-referencing links,
-# un-relabeled cross-references, em/en dashes, and a build failure.
+# un-relabeled cross-references, em/en dashes, a build failure, and regressions
+# in the /api/report endpoint's input checks.
 #
 # What it CANNOT catch: whether a citation is real, or says what the PR claims
 # it says. That is a human review step every time - see CONTRIBUTING.md.
@@ -33,6 +34,9 @@ jobs:
 
       - name: House style - no em/en dashes
         run: npm run check:dashes
+
+      - name: Report endpoint attack tests (worker/index.js)
+        run: npm run test:worker
 
       - name: Cross-reference lint, self-link guard, generated index (prebuild), then build
         run: npm run build

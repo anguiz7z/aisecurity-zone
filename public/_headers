@@ -9,6 +9,9 @@
 # Browsers ignore this header over plain HTTP, so it relies on Cloudflare's
 # "Always Use HTTPS" redirect being on for the zone.
 #
+# These headers cover static files only. Responses from the one Worker
+# endpoint (/api/report, worker/index.js) set their own, stricter headers.
+#
 # Deliberately NOT set here:
 # - a script-src / style-src CSP: Starlight, Pagefind and Mermaid use inline
 #   scripts and styles, so a strict CSP needs its own tested pass.

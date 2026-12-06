@@ -1,8 +1,9 @@
 # Security policy
 
-This repository is a static documentation site. It has no user accounts, no database, and no server-side code beyond static asset hosting. The realistic security problems are therefore:
+This repository is a static documentation site. It has no user accounts and no database. Its only server-side code is one endpoint, `POST /api/report` ([`worker/index.js`](worker/index.js)), which receives the "Report an error" form and emails it to the maintainer; every other URL is a static file. The realistic security problems are therefore:
 
 - a vulnerability in the site build or its dependencies that affects visitors (for example, script injection through a rendered page);
+- a way to make the report endpoint do more than send one plain-text email to the maintainer: a bypass of its origin, size, Turnstile or field checks, a way to add an email header or recipient, or a way to read its secrets;
 - a committed secret, credential, or piece of personal data that should not be public;
 - content that is **dangerously wrong** - an incorrect fixed version, a mitigation that does not mitigate, a command that does something other than described.
 
@@ -30,6 +31,7 @@ This is a volunteer-maintained project, so there is no formal SLA. The aim is to
 - Findings that require a compromised maintainer account or local machine.
 - Missing security headers that are documented as deliberate in `public/_headers`.
 - Automated scanner output with no demonstrated impact.
+- Flooding the report form until the Workers Free plan's daily request cap stops it. That cap is the intended limit: the form pauses until midnight UTC and the rest of the site is unaffected. Please do not test it.
 
 ## Using the techniques in this book
 
