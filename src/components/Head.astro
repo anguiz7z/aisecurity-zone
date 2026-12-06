@@ -13,7 +13,7 @@ const data = Astro.locals.starlightRoute.entry?.data ?? {};
 const title = data.title ?? 'The AI Security Playbook';
 const description =
   data.description ??
-  "A practitioner's field manual for securing AI systems - foundations, offense, defense, governance.";
+  "A practitioner's field manual for securing AI systems - models, agents, protocols, infrastructure and governance.";
 const ogImage = new URL('og.png', site).href;
 
 const person = {
@@ -34,7 +34,7 @@ const website = {
   url: site,
   name: 'The AI Security Playbook',
   description:
-    "A practitioner's field manual for securing AI systems - foundations, offense, defense, governance.",
+    "A practitioner's field manual for securing AI systems - models, agents, protocols, infrastructure and governance.",
   inLanguage: 'en',
   author: { '@id': person['@id'] },
   publisher: { '@id': person['@id'] },
