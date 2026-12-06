@@ -1,12 +1,19 @@
 # Security headers for every static response (Cloudflare Workers static assets
 # reads this file from the assets root, the same way it reads _redirects).
 #
+# Strict-Transport-Security: browsers remember it for max-age and then refuse
+# plain HTTP for this host, with no click-through on certificate errors. It
+# starts at one day (86400). After a week with no HTTPS problems, raise it to
+# one year (31536000). Leave out includeSubDomains and preload until every
+# subdomain is HTTPS-only: getting off the preload list takes months.
+# Browsers ignore this header over plain HTTP, so it relies on Cloudflare's
+# "Always Use HTTPS" redirect being on for the zone.
+#
 # Deliberately NOT set here:
 # - a script-src / style-src CSP: Starlight, Pagefind and Mermaid use inline
-#   scripts and styles, so a strict CSP needs its own tested pass;
-# - Strict-Transport-Security: browsers cache it for max-age, so it is an
-#   owner decision (Cloudflare dashboard or one line here).
+#   scripts and styles, so a strict CSP needs its own tested pass.
 /*
+  Strict-Transport-Security: max-age=86400
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
