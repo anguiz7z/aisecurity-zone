@@ -48,3 +48,5 @@ The retrieved chunk is untrusted input that happens to look authoritative. The d
 :::note[Maps to]
 OWASP **LLM01** (Prompt Injection, via retrieved content), **LLM02** (Sensitive Information Disclosure), **LLM05** (Data & Model Poisoning), **LLM09** (Vector & Embedding Weaknesses); OWASP Agentic **ASI06** (Memory & Context Poisoning) where retrieval feeds agent memory; MITRE ATLAS **`AML.T0051.001`** (LLM Prompt Injection: Indirect), **`AML.T0070`** (RAG Poisoning), **`AML.T0071`** (False RAG Entry Injection), **`AML.T0066`** (Retrieval Content Crafting), **`AML.T0064`** (Gather RAG-Indexed Targets) and **`AML.T0085.000`** (Data from AI Services: RAG Databases) for cross-tenant retrieval. Look any up in [Index by risk ID](/reference/by-id/).
 :::
+
+<!-- Demo test edit — checking the Edit this page button works. Please ignore. -->
