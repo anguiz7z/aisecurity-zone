@@ -63,7 +63,7 @@ export default defineConfig({
       title: 'AI Security Playbook',
       favicon: '/favicon.svg',
       description:
-        "A practitioner's field manual for securing AI systems - foundations, offense, defense, governance.",
+        "A practitioner's field manual for securing AI systems - models, agents, protocols, infrastructure and governance.",
       customCss: [
         // Self-hosted. These used to arrive through an @import at the top of
         // theme.css, which is the worst discovery path there is: the preload
