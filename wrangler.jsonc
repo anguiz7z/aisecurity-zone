@@ -5,6 +5,17 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
+  // Production is served only on https://aisecurity.zone. The duplicate
+  // aisecurity-zone.<account>.workers.dev address is off: it exposed the
+  // account name and skipped zone-level settings (Always Use HTTPS, WAF,
+  // rate limits) that apply only to the custom domain.
+  "workers_dev": false,
+  // Branch and pull-request Previews (and Version URLs) keep their
+  // workers.dev URLs. Cloudflare configures these separately from production
+  // and adds X-Robots-Tag: noindex to them. Without this line they would
+  // default to the workers_dev value above and pull requests would get
+  // "No Preview URL".
+  "preview_urls": true,
   // Workers Builds runs `npx wrangler preview` for branch and pull-request
   // builds, which refuses to run without this block. It can stay empty: the
   // assets and compatibility settings above apply to previews too.
