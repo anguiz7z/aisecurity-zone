@@ -3,29 +3,25 @@
 //
 // Readers on corporate laptops often cannot sign in to GitHub, so the report
 // button opens a short form on this site instead of a GitHub issue. The form
-// posts to Formspree (https://formspree.io), which emails each report to the
-// maintainer. Nothing else on the site talks to Formspree, and no Formspree
-// script is loaded: the page sends the form with its own few lines of fetch().
+// posts to /api/report, this site's own Worker (worker/index.js), which checks
+// it and emails it to the maintainer. No third-party form service is involved.
 //
-// REPORT_FORM_ID is the ID from the Formspree dashboard: the part after /f/ in
-// https://formspree.io/f/<id>. It is public by design - it sits in the page's
-// HTML - so it is not a secret and belongs in the repository.
+// TURNSTILE_SITE_KEY is the site key of the Cloudflare Turnstile widget that
+// keeps bots out. It is public by design - it sits in the page's HTML - so it
+// belongs in the repository. Its partner, the secret key, is a Worker secret
+// and never appears here.
 //
 // Leave it empty and nothing changes for readers: the button keeps opening the
-// GitHub Correction issue form, and /report/ points there too.
-//
-// Formspree form settings this code expects (in the Formspree dashboard):
-//   - reCAPTCHA: off. Sends from fetch() cannot show a CAPTCHA, and Google's
-//     reCAPTCHA would be the only tracking script on the site.
-//   - Restrict to domain: aisecurity.zone.
-// Spam protection is the `_gotcha` honeypot field plus Formspree's own filter.
-export const REPORT_FORM_ID = '';
+// GitHub Correction issue form, and /report/ points there too. Set it only
+// once the Worker's secrets and email routing are in place (docs/report-form.md).
+export const TURNSTILE_SITE_KEY = '';
 
-if (REPORT_FORM_ID && !/^[A-Za-z0-9]+$/.test(REPORT_FORM_ID)) {
-  throw new Error(`REPORT_FORM_ID must be letters and digits only, got "${REPORT_FORM_ID}"`);
+if (TURNSTILE_SITE_KEY && !/^[0-9A-Za-z_-]+$/.test(TURNSTILE_SITE_KEY)) {
+  throw new Error(`TURNSTILE_SITE_KEY has unexpected characters: "${TURNSTILE_SITE_KEY}"`);
 }
 
-export const REPORT_ENDPOINT = REPORT_FORM_ID ? `https://formspree.io/f/${REPORT_FORM_ID}` : '';
+/** True once the on-site form is switched on. */
+export const REPORT_FORM_ENABLED = Boolean(TURNSTILE_SITE_KEY);
 
 const GITHUB_CORRECTION = 'https://github.com/anguiz7z/aisecurity-zone/issues/new';
 
@@ -39,6 +35,6 @@ export function githubCorrectionUrl(pageUrl, title) {
 
 /** Where the "Report an error" button goes for a page. */
 export function reportUrl(pageUrl, title) {
-  if (!REPORT_ENDPOINT) return githubCorrectionUrl(pageUrl, title);
+  if (!REPORT_FORM_ENABLED) return githubCorrectionUrl(pageUrl, title);
   return '/report/?' + new URLSearchParams({ page: pageUrl, title }).toString();
 }

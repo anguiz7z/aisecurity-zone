@@ -1,10 +1,35 @@
 {
   "name": "aisecurity-zone",
   "compatibility_date": "2025-01-01",
+  // The site's only server code: POST /api/report, the "Report an error" form
+  // (worker/index.js explains every check it makes).
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    // The script runs for /api/* only. Every page and file is served straight
+    // from static assets without invoking it, so page views stay free and
+    // unlimited and never count toward the Workers Free plan's daily cap.
+    "run_worker_first": ["/api/*"]
   },
+  // Non-secret settings for the report form. Two more values are secrets,
+  // set in the Cloudflare dashboard (Worker > Settings > Variables and
+  // Secrets), never in this file: REPORT_TO (the maintainer's inbox, a
+  // verified Email Routing destination) and TURNSTILE_SECRET_KEY.
+  "vars": {
+    "REPORT_ALLOWED_ORIGIN": "https://aisecurity.zone",
+    "REPORT_FROM": "reports@aisecurity.zone"
+  },
+  // Sends the report email. On the Workers Free plan it can reach only
+  // verified destination addresses in this account, so even a bug here could
+  // not mail anyone else. allowed_sender_addresses pins the From address.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["reports@aisecurity.zone"] }
+  ],
+  // Function logs are off: the report form logs only error codes, but
+  // nothing about readers needs to be kept.
+  "observability": { "enabled": false },
   // Production is served only on https://aisecurity.zone. The duplicate
   // aisecurity-zone.<account>.workers.dev address is off: it exposed the
   // account name and skipped zone-level settings (Always Use HTTPS, WAF,
@@ -19,5 +44,10 @@
   // Workers Builds runs `npx wrangler preview` for branch and pull-request
   // builds, which refuses to run without this block. It can stay empty: the
   // assets and compatibility settings above apply to previews too.
+  //
+  // Previews do not inherit production vars, secrets or the send_email
+  // binding, so /api/report answers 503 on every preview. Keep it that way:
+  // never add REPORT_TO or TURNSTILE_SECRET_KEY to the Previews Base
+  // configuration. A preview runs code from an unmerged branch.
   "previews": {}
 }
