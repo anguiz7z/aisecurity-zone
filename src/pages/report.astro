@@ -1,0 +1,358 @@
+---
+// /report/ - "Report an error" without a GitHub account.
+//
+// The button on every page (src/components/PageActions.astro) links here with
+// ?page=<url>&title=<page title>. The form posts to Formspree, which emails the
+// report to the maintainer; settings and the reasons for them are in
+// src/lib/report-form.mjs. With no form ID set, this page only points to the
+// GitHub Correction issue form.
+//
+// Reports are untrusted text from strangers. They arrive by email and are read
+// by a person; nothing here files them anywhere automatically (no auto-created
+// GitHub issues), and they should never be pasted into an AI tool as
+// instructions.
+//
+// Works without JavaScript: the form is a plain POST to Formspree, which is why
+// public/_headers allows https://formspree.io in form-action. With JavaScript,
+// the script below sends it with fetch() and shows the result in place.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { REPORT_ENDPOINT, githubCorrectionUrl } from '../lib/report-form.mjs';
+
+const github = githubCorrectionUrl();
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Report an error',
+    description: 'Tell the maintainer about a wrong fact, a broken link or a typo. No account needed.',
+    pagefind: false,
+    tableOfContents: false,
+    head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+  }}
+>
+  {
+    REPORT_ENDPOINT ? (
+      <>
+        <p>
+          Spotted a wrong fact, a stale version number, a broken link or a typo? Tell us here. No
+          account needed. Every report is read by a person, and fixes are listed in the{' '}
+          <a href="/reference/changelog/">changelog</a>.
+        </p>
+
+        <form
+          id="report-form"
+          class="rf"
+          method="post"
+          action={REPORT_ENDPOINT}
+          data-endpoint={REPORT_ENDPOINT}
+          data-github={github}
+        >
+          <div class="rf-field">
+            <label for="rf-page">Page</label>
+            <input
+              id="rf-page"
+              name="page"
+              type="text"
+              required
+              maxlength="500"
+              placeholder="https://aisecurity.zone/protocol/mcp/"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="rf-field">
+            <label for="rf-problem">What's wrong</label>
+            <p class="rf-hint" id="rf-problem-hint">
+              Quote the sentence or claim if you can.
+            </p>
+            <textarea
+              id="rf-problem"
+              name="problem"
+              required
+              rows="5"
+              maxlength="4000"
+              aria-describedby="rf-problem-hint"
+            ></textarea>
+          </div>
+
+          <div class="rf-field">
+            <label for="rf-correct">
+              What it should say, with a source <span class="rf-optional">(optional)</span>
+            </label>
+            <p class="rf-hint" id="rf-correct-hint">
+              A link to the primary source - an advisory, the spec, the paper - lets us fix it
+              fastest.
+            </p>
+            <textarea
+              id="rf-correct"
+              name="correct"
+              rows="4"
+              maxlength="4000"
+              aria-describedby="rf-correct-hint"
+            ></textarea>
+          </div>
+
+          <div class="rf-field">
+            <label for="rf-email">
+              Your email <span class="rf-optional">(optional)</span>
+            </label>
+            <p class="rf-hint" id="rf-email-hint">Only if you'd like a reply. Never published.</p>
+            <input
+              id="rf-email"
+              name="email"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              aria-describedby="rf-email-hint"
+            />
+          </div>
+
+          {/* Honeypot: hidden from people, filled by bots; Formspree drops any
+              submission that has it. Off-screen rather than display:none so
+              simple bots still see it, and out of the tab order. */}
+          <div class="rf-trap" aria-hidden="true">
+            <label for="rf-gotcha">Leave this empty</label>
+            <input id="rf-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <input type="hidden" name="subject" value="[Correction] aisecurity.zone" />
+
+          <p class="rf-privacy">
+            Sent through <a href="https://formspree.io/legal/privacy-policy">Formspree</a>, which
+            emails it to the maintainer. Please don't include confidential or personal information
+            beyond your email.
+          </p>
+
+          <button type="submit" class="rf-submit">
+            Send report
+          </button>
+          <p class="rf-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="rf-alt">
+          Have a GitHub account? You can also{' '}
+          <a href={github} rel="noopener" class="rf-github">
+            open a public Correction issue
+          </a>{' '}
+          and follow the fix there.
+        </p>
+      </>
+    ) : (
+      <p>
+        Spotted a wrong fact, a broken link or a typo?{' '}
+        <a href={github} rel="noopener">
+          Open a Correction issue on GitHub
+        </a>
+        . Quote what the page says and link the source that shows the right answer.
+      </p>
+    )
+  }
+</StarlightPage>
+
+<style>
+  .rf {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin-top: 1.5rem;
+  }
+  .rf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .rf-field label {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .rf .rf-hint,
+  .rf .rf-privacy {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .rf-optional {
+    font-weight: 400;
+    color: var(--sl-color-gray-3);
+  }
+  .rf input,
+  .rf textarea {
+    width: 100%;
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 6px;
+  }
+  .rf textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .rf input:focus-visible,
+  .rf textarea:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+    border-color: var(--sl-color-text-accent);
+  }
+  .rf-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rf-submit {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.6rem 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--sl-color-black);
+    background: var(--sl-color-text-accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .rf-submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .rf-submit:focus-visible {
+    outline: 2px solid var(--sl-color-white);
+    outline-offset: 2px;
+  }
+  .rf .rf-status {
+    margin: 0;
+    min-height: 1.5em;
+  }
+  .rf-status[data-state='error'] {
+    color: var(--sl-color-red-high, var(--sl-color-white));
+  }
+  /* Built by the script after a successful send, so outside this
+     component's scoped styles. */
+  :global(.rf-done) {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-text-accent);
+    border-radius: 8px;
+  }
+  .rf-alt {
+    margin-top: 2rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+</style>
+
+<script>
+  // Progressive enhancement for the form above: fill in the page the reader
+  // came from, then send with fetch() so they stay on this site. Everything
+  // read from the URL is only ever assigned to .value or .textContent, never
+  // parsed as HTML.
+  const SITE = 'https://aisecurity.zone';
+  const form = document.querySelector<HTMLFormElement>('#report-form');
+
+  // Accept ?page= only when it points at this site, so a crafted link cannot
+  // prefill the form with someone else's URL.
+  function samePage(raw: string | null): string {
+    if (!raw) return '';
+    try {
+      const u = new URL(raw, location.origin);
+      if (u.origin !== SITE && u.origin !== location.origin) return '';
+      return SITE + u.pathname;
+    } catch {
+      return '';
+    }
+  }
+
+  // Page titles are short plain text; strip control characters and cap the
+  // length because the title ends up in the email subject line.
+  const cleanTitle = (raw: string | null) =>
+    (raw ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120);
+
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    const page = samePage(params.get('page'));
+    const title = cleanTitle(params.get('title'));
+    const pageInput = form.querySelector<HTMLInputElement>('#rf-page')!;
+    const subject = form.querySelector<HTMLInputElement>('input[name="subject"]')!;
+    const status = form.querySelector<HTMLElement>('.rf-status')!;
+    const button = form.querySelector<HTMLButtonElement>('.rf-submit')!;
+    const github = form.dataset.github ?? '';
+
+    if (page) pageInput.value = page;
+    if (title) subject.value = `[Correction] ${title}`;
+
+    // Keep the GitHub alternative pointed at the same page.
+    const ghLink = document.querySelector<HTMLAnchorElement>('.rf-github');
+    if (ghLink && github) {
+      const u = new URL(github);
+      if (title) u.searchParams.set('title', `[Correction] ${title}`);
+      if (page) u.searchParams.set('page', page);
+      ghLink.href = u.href;
+    }
+
+    const fail = (msg: string) => {
+      status.dataset.state = 'error';
+      status.textContent = msg;
+      button.disabled = false;
+      button.textContent = 'Send report';
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      status.dataset.state = '';
+      status.textContent = '';
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        const res = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+          signal: ctrl.signal,
+        });
+        if (res.ok) {
+          const done = document.createElement('div');
+          done.className = 'rf-done';
+          done.setAttribute('role', 'status');
+          done.tabIndex = -1;
+          const h = document.createElement('p');
+          const strong = document.createElement('strong');
+          strong.textContent = 'Thank you - your report is in.';
+          h.append(strong);
+          const p = document.createElement('p');
+          p.textContent =
+            'A person will check it against the source. Confirmed fixes are listed in the changelog.';
+          done.append(h, p);
+          form.replaceWith(done);
+          done.focus();
+          return;
+        }
+        let msg = '';
+        try {
+          const data = await res.json();
+          msg = (data?.errors ?? []).map((x: { message?: string }) => x.message).filter(Boolean).join(' ');
+        } catch {
+          /* not JSON */
+        }
+        fail(
+          `Sorry, the report could not be sent${msg ? `: ${msg}` : ''}. Please try again, or use the GitHub link below.`
+        );
+      } catch {
+        // Network error or timeout: often a corporate proxy blocking the form
+        // service. Say so plainly and offer the other route.
+        fail(
+          'Sorry, the report could not be sent. Your network may be blocking the form service - please try again later or from another network, or use the GitHub link below.'
+        );
+      } finally {
+        clearTimeout(timer);
+      }
+    });
+  }
+</script>

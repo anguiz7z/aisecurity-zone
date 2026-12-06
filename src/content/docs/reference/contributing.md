@@ -16,7 +16,7 @@ There is no third, lower-scrutiny tier. A contribution either meets the bar or i
 ## What to contribute
 
 - **New incident-board rows** - a real, sourced security event with a practitioner lesson. The board's own [note on how to read it](/reference/incidents/) explains the format.
-- **Corrections** - a claim that's wrong, stale, or no longer matches its source. These are usually the fastest contributions to review: cite what's wrong, cite what's right.
+- **Corrections** - a claim that's wrong, stale, or no longer matches its source. These are usually the fastest contributions to review: cite what's wrong, cite what's right. No GitHub account? Use **Report an error** on any page: it opens a [short form](/report/) that reaches the maintainer by email.
 - **New chapters** - the book is organized by system layer, then by what you do with each layer (see the sidebar), with a numbering scheme (`[I.x]` through `[VIII.x]`) that roughly 950 in-body cross-references depend on. A new chapter needs an agreed home before it's worth writing - propose it as an issue first.
 - **Reference library entries** - a primary source worth citing that isn't there yet.
 
