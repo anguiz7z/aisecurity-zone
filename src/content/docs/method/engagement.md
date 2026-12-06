@@ -2,7 +2,7 @@
 title: Running the engagement
 description: "How to run, score, and report a high-harm red-team session, and slot it into Singapore's accreditation toolchain."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **This is the execution layer - the concrete loop for running, scoring, and reporting a high-harm red-team session so the result holds up in front of a regulator.** Every step is worked so it is concrete and presentable to IMDA / AI Verify.
@@ -119,7 +119,7 @@ These fit together as run → frame → standardize → certify:
 
 - **Project Moonshot** (AI Verify Foundation, open-source) - the *run* layer. **Connectors** attach to the model/app under test; **recipes** (dataset + metric) and **cookbooks** run benchmark suites; **attack modules**, **context strategies**, and **prompt templates** drive manual and automated red-teaming; it implements IMDA's **Starter Kit for LLM-based App Testing** and emits HTML reports. 100+ datasets, including CyberSecEval. This is where the engagement workflow above becomes automation.
 - **AI Verify** - your *frame* layer: the testing framework and 11 principles (Safety, Security, Robustness, etc.) that structure what you test and how you report it for governance.
-- **ISO/IEC 42119-8** - the *standardize* layer: the Singapore-led *draft* international standard for generative-AI benchmarking and red-teaming methodology, proposed by IMDA and taken up at the ISO/IEC JTC 1/SC 42 plenary in Singapore (April 2026). Still at draft/committee stage as of mid-2026 - track SC 42 for status - so cite it as a direction of travel, not a certifiable requirement yet.
+- **ISO/IEC 42119-7 and 42119-8** - the *standardize* layer. IMDA proposed a Singapore-led international standard for generative-AI benchmarking and red-teaming methodology at the ISO/IEC JTC 1/SC 42 plenary in Singapore (April 2026). As of December 2026 [SC 42's catalogue](https://www.iso.org/committee/6794475/x/catalogue/p/0/u/1/w/0/d/0) registers Part 8 more narrowly than the announcement: **AWI TS 42119-8**, *Prompt-based text-to-text benchmarking of AI models and AI systems*, an approved work item at the preparatory stage (20.00) with no draft out. Red teaming sits in a separate work item at the same stage, **AWI TS 42119-7**, *Part 7: Red teaming*. Cite them as a direction of travel, not a certifiable requirement, and check the stage before you quote it.
 - **AI Tester Accreditation Programme (AI TAP)** - the *certify* layer: AI Verify Foundation's scheme to accredit third-party testing firms, launched 14 Oct 2026 with a first batch of accredited firms ([AIVF](https://aiverifyfoundation.sg/news/press-release-launch-of-the-ai-tester-accreditation-programme/); [current list](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/)), a first in Asia, growing out of the Global AI Assurance Sandbox. It assesses firms on Technical capability, Good Standing, Financials, Operations, and Business Scope. (Separately, the **Singapore Consensus on Global AI Safety Research Priorities** is adding a fourth pillar - **societal resilience** (hardening institutions against AI failure and misuse) - alongside its risk-assessment, safe-development, and post-deployment-control priorities, plus new work on agentic-AI risk management; that is a research agenda, not an AI TAP criterion.)
 
 ## Moonshot quickstart - a concrete starting configuration

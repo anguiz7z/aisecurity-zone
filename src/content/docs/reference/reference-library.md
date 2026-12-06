@@ -1,7 +1,7 @@
 ---
 title: "Reference library"
 description: "Primary sources for the playbook - adversarial ML, agent protocols, frontier safety, standards, and defenses. Verify versions against the live source."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **The primary-source spine behind the playbook: the papers, specs, standards, and vendor advisories its claims rest on - grouped by topic, each with a short ID the body text cites inline.**
@@ -92,13 +92,13 @@ lastReviewed: 2026-12-05
 
 - `sm` [Project Moonshot - LLM benchmarking & red-teaming toolkit](https://aiverifyfoundation.sg/project-moonshot/) - AI Verify Foundation
 - `sta` [AI Verify Foundation - AI Tester Accreditation Programme](https://aiverifyfoundation.sg/ai-assurance/tester-accreditation/) · [accredited testers](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/) - aiverifyfoundation.sg; launched 14 Oct 2026, no fees, accreditation valid 12 months, explicitly not a certification that a tested system is safe
-- `si` [ISO/IEC 42119-8 (proposed/draft) - benchmarking & red-teaming methodology](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) - IMDA, Apr 2026
+- `si` [ISO/IEC 42119-8 (AWI TS, preparatory stage) - prompt-based text-to-text benchmarking; red teaming is Part 7, AWI TS 42119-7](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) - IMDA, Apr 2026; stage per the SC 42 catalogue, Dec 2026
 - `isk` [IMDA - Starter Kit for Testing LLM-Based Applications](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/starter-kit-for-testing-llm-based-applications-for-safety-and-reliability.pdf) - imda.gov.sg, 2025
 
 ## High-harm capability evaluation
 
 - `hu` [Measuring Harmful Capability Uplift (human-centered evals)](https://arxiv.org/abs/2603.26676) - MIT, arXiv:2603.26676, Mar 2026
-- `hq` [Quantifying CBRN Risk in Frontier Models (WMDP/FORTRESS/VCT)](https://arxiv.org/abs/2510.21133) - arXiv:2510.21133
+- `hq` [Quantifying CBRN Risk in Frontier Models (10 commercial models; a 200-prompt CBRN set plus a FORTRESS subset)](https://arxiv.org/abs/2510.21133) - arXiv:2510.21133
 - `hf` [Nova Premier under the Frontier Model Safety Framework (audited CBRN evals)](https://arxiv.org/abs/2507.06260) - arXiv:2507.06260
 - `he` [Epoch AI - Do biorisk evals actually measure the risk?](https://epoch.ai/gradient-updates/do-the-biorisk-evaluations-of-ai-labs-actually-measure-the-risk-of-developing-bioweapons) - epoch.ai, 2025
 - `hj` [LLMs Outperform Experts on Challenging Biology Benchmarks (VCT, LAB-Bench, GPQA-Bio, WMDP)](https://arxiv.org/abs/2505.06108) - Justen, arXiv:2505.06108, 2025
@@ -172,7 +172,7 @@ lastReviewed: 2026-12-05
 - `mb` [CycloneDX ML-BOM (v1.7)](https://cyclonedx.org/capabilities/mlbom/) · [OWASP SCVS](https://owasp.org/www-project-software-component-verification-standard/) - OWASP, Oct 2025
 - `mcd` [Mitchell - Model Cards for Model Reporting](https://arxiv.org/abs/1810.03993) - FAT* 2019; arXiv:1810.03993
 - `mlfssrf` [CVE-2026-64849 - MLflow webhook-test SSRF via unpinned redirect validation](https://nvd.nist.gov/vuln/detail/CVE-2026-64849) - NVD, 17 Aug 2026. CVSS 9.3, CISA KEV 19 Aug 2026 (actively exploited), fixed 3.15.0
-- `flowise` [Flowise triad - vm2 sandbox escape, Pyodide bridge RCE, blocklist-bypass RCE](https://nvd.nist.gov/vuln/detail/CVE-2026-69253) · [CVE-2026-69255](https://nvd.nist.gov/vuln/detail/CVE-2026-69255) · [CVE-2026-70477](https://nvd.nist.gov/vuln/detail/CVE-2026-70477) - NVD, 4 Aug 2026, CVSS 9.0-9.5, all fixed 3.1.3
+- `flowise` [Flowise triad - vm2 sandbox escape, Pyodide bridge RCE, blocklist-bypass RCE](https://nvd.nist.gov/vuln/detail/CVE-2026-69253) · [CVE-2026-69255](https://nvd.nist.gov/vuln/detail/CVE-2026-69255) · [CVE-2026-70477](https://nvd.nist.gov/vuln/detail/CVE-2026-70477) - NVD, 4 Aug 2026, CVSS 4.0 9.0-9.5 (NVD CVSS 3.1 8.8-9.8), all fixed 3.1.3
 - `llamacpp` [CVE-2026-70638 (JNI integer overflow) and CVE-2026-70640 (JNI use-after-free) - llama.cpp Android bindings](https://nvd.nist.gov/vuln/detail/CVE-2026-70638) · [CVE-2026-70640](https://nvd.nist.gov/vuln/detail/CVE-2026-70640) - NVD, 6 Aug 2026, both fixed in build b7446
 - `ctx7` [CVE-2026-75130 - Context7 MCP server prompt injection via Custom AI Instructions](https://nvd.nist.gov/vuln/detail/CVE-2026-75130) - NVD, 18 Aug 2026. CVSS 3.1 9.0 Critical vs. CVSS 4.0 6.4 Medium (the two scores disagree); no fixed version stated at publication
 
