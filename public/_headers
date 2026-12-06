@@ -9,9 +9,8 @@
 # Browsers ignore this header over plain HTTP, so it relies on Cloudflare's
 # "Always Use HTTPS" redirect being on for the zone.
 #
-# form-action allows https://formspree.io for the "Report an error" form
-# (src/pages/report.astro) when it is sent without JavaScript. With JavaScript
-# it goes through fetch(), which this CSP does not restrict (no connect-src).
+# These headers cover static files only. Responses from the one Worker
+# endpoint (/api/report, worker/index.js) set their own, stricter headers.
 #
 # Deliberately NOT set here:
 # - a script-src / style-src CSP: Starlight, Pagefind and Mermaid use inline
@@ -22,5 +21,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
   Cross-Origin-Opener-Policy: same-origin

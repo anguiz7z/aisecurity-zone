@@ -9,11 +9,11 @@
 // The report link opens this site's own report form (src/pages/report.astro)
 // with the page's URL already filled in, so a reader who spots a wrong fact can
 // flag it without a GitHub account - many readers are on corporate laptops that
-// cannot reach GitHub sign-in. Until a form ID is set in src/lib/report-form.mjs
+// cannot reach GitHub sign-in. Until the form is switched on in src/lib/report-form.mjs
 // it opens the GitHub Correction issue form instead, also prefilled.
 // Pages that set `editUrl: false` (the home page, generated pages) show neither.
 import { Icon } from '@astrojs/starlight/components';
-import { REPORT_ENDPOINT, reportUrl as reportHref } from '../lib/report-form.mjs';
+import { REPORT_FORM_ENABLED, reportUrl as reportHref } from '../lib/report-form.mjs';
 
 interface Props {
   variant: 'panel' | 'inline';
@@ -24,7 +24,7 @@ const { editUrl, entry } = Astro.locals.starlightRoute;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const reportUrl = editUrl ? reportHref(pageUrl, entry.data.title) : undefined;
 // The GitHub form opens in a new tab; the on-site form opens in place.
-const reportTarget = REPORT_ENDPOINT ? undefined : '_blank';
+const reportTarget = REPORT_FORM_ENABLED ? undefined : '_blank';
 const editHref = editUrl?.toString();
 ---
 
