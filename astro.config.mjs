@@ -58,7 +58,8 @@ export default defineConfig({
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     // Generates sitemap-index.xml + sitemap-0.xml at build (robots.txt points here).
-    sitemap(),
+    // /report/ is a form, not content: it is noindex and stays out of the sitemap.
+    sitemap({ filter: (page) => !page.endsWith('/report/') }),
     starlight({
       title: 'AI Security Playbook',
       favicon: '/favicon.svg',

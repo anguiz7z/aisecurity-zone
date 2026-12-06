@@ -32,9 +32,11 @@ Every page on [aisecurity.zone](https://aisecurity.zone) ends with two links:
 - **Edit page** opens that page's source on GitHub. Make your change there and
   GitHub turns it into a pull request for you - no local setup needed for a
   small fix. Remember the sign-off (see below).
-- **Report an error** opens the Correction form with the page already filled
-  in. Use it when you know something is wrong but would rather a maintainer
-  make the change; include the source that shows the correct fact.
+- **Report an error** opens a short form on the site with the page already
+  filled in - no GitHub account needed. Use it when you know something is
+  wrong but would rather a maintainer make the change; include the source that
+  shows the correct fact. Reports go to the maintainer by email. If you would
+  rather track the fix in public, open a Correction issue on GitHub instead.
 
 Every change reaches `main` through a pull request that passes the checks
 below and is reviewed by a maintainer.

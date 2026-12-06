@@ -1,0 +1,415 @@
+---
+// /report/ - "Report an error" without a GitHub account.
+//
+// The button on every page (src/components/PageActions.astro) links here with
+// ?page=<url>&title=<page title>. The form posts to /api/report, this site's
+// own Worker (worker/index.js), which checks it and emails it to the
+// maintainer. A Cloudflare Turnstile check keeps bots out; it is usually
+// invisible and only asks for a click when Cloudflare is unsure.
+//
+// Until TURNSTILE_SITE_KEY is set in src/lib/report-form.mjs, this page only
+// points to the GitHub Correction issue form.
+//
+// Reports are untrusted text from strangers. They arrive by email and are read
+// by a person; nothing files them anywhere automatically.
+//
+// The Turnstile check needs JavaScript, so without it the form is hidden and
+// the GitHub route is offered instead.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { REPORT_FORM_ENABLED, TURNSTILE_SITE_KEY, githubCorrectionUrl } from '../lib/report-form.mjs';
+
+const github = githubCorrectionUrl();
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Report an error',
+    description: 'Tell the maintainer about a wrong fact, a broken link or a typo. No account needed.',
+    pagefind: false,
+    tableOfContents: false,
+    head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex' } }],
+  }}
+>
+  {
+    REPORT_FORM_ENABLED ? (
+      <>
+        <p>
+          Spotted a wrong fact, a stale version number, a broken link or a typo? Tell us here. No
+          account needed. Every report is read by a person, and fixes are listed in the{' '}
+          <a href="/reference/changelog/">changelog</a>.
+        </p>
+
+        <noscript>
+          <style>{'#report-form { display: none; }'}</style>
+          <p>
+            This form needs JavaScript for its anti-spam check. Without it, please{' '}
+            <a href={github}>open a Correction issue on GitHub</a> instead.
+          </p>
+        </noscript>
+
+        <form
+          id="report-form"
+          class="rf"
+          method="post"
+          action="/api/report"
+          data-sitekey={TURNSTILE_SITE_KEY}
+          data-github={github}
+        >
+          <div class="rf-field">
+            <label for="rf-page">Page</label>
+            <input
+              id="rf-page"
+              name="page"
+              type="text"
+              required
+              maxlength="500"
+              placeholder="https://aisecurity.zone/protocol/mcp/"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="rf-field">
+            <label for="rf-problem">What's wrong</label>
+            <p class="rf-hint" id="rf-problem-hint">
+              Quote the sentence or claim if you can.
+            </p>
+            <textarea
+              id="rf-problem"
+              name="problem"
+              required
+              rows="5"
+              maxlength="4000"
+              aria-describedby="rf-problem-hint"
+            ></textarea>
+          </div>
+
+          <div class="rf-field">
+            <label for="rf-correct">
+              What it should say, with a source <span class="rf-optional">(optional)</span>
+            </label>
+            <p class="rf-hint" id="rf-correct-hint">
+              A link to the primary source - an advisory, the spec, the paper - lets us fix it
+              fastest.
+            </p>
+            <textarea
+              id="rf-correct"
+              name="correct"
+              rows="4"
+              maxlength="4000"
+              aria-describedby="rf-correct-hint"
+            ></textarea>
+          </div>
+
+          <div class="rf-field">
+            <label for="rf-email">
+              Your email <span class="rf-optional">(optional)</span>
+            </label>
+            <p class="rf-hint" id="rf-email-hint">Only if you'd like a reply. Never published.</p>
+            <input
+              id="rf-email"
+              name="email"
+              type="email"
+              maxlength="254"
+              autocomplete="email"
+              aria-describedby="rf-email-hint"
+            />
+          </div>
+
+          {/* Honeypot: hidden from people, filled by bots; the Worker quietly
+              drops any report that has it. Off-screen rather than display:none
+              so simple bots still see it, and out of the tab order. */}
+          <div class="rf-trap" aria-hidden="true">
+            <label for="rf-website">Website</label>
+            <input id="rf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="rf-turnstile" id="rf-turnstile"></div>
+
+          <p class="rf-privacy">
+            Your report is emailed to the maintainer and is not published. Please don't include
+            confidential or personal information beyond your email. The anti-spam check is
+            Cloudflare Turnstile (<a
+              href="https://www.cloudflare.com/turnstile-privacy-policy/"
+              rel="noopener">privacy notice</a>).
+          </p>
+
+          <button type="submit" class="rf-submit">
+            Send report
+          </button>
+          <p class="rf-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="rf-alt">
+          Have a GitHub account? You can also{' '}
+          <a href={github} rel="noopener" class="rf-github">
+            open a public Correction issue
+          </a>{' '}
+          and follow the fix there.
+        </p>
+      </>
+    ) : (
+      <p>
+        Spotted a wrong fact, a broken link or a typo?{' '}
+        <a href={github} rel="noopener">
+          Open a Correction issue on GitHub
+        </a>
+        . Quote what the page says and link the source that shows the right answer.
+      </p>
+    )
+  }
+</StarlightPage>
+
+<style>
+  .rf {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-width: 40rem;
+    margin-top: 1.5rem;
+  }
+  .rf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .rf-field label {
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .rf .rf-hint,
+  .rf .rf-privacy {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .rf-optional {
+    font-weight: 400;
+    color: var(--sl-color-gray-3);
+  }
+  .rf input,
+  .rf textarea {
+    width: 100%;
+    margin: 0;
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    font-size: var(--sl-text-base);
+    color: var(--sl-color-white);
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 6px;
+  }
+  .rf textarea {
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .rf input:focus-visible,
+  .rf textarea:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 1px;
+    border-color: var(--sl-color-text-accent);
+  }
+  .rf-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rf-turnstile:empty {
+    display: none;
+  }
+  .rf-submit {
+    align-self: flex-start;
+    margin: 0;
+    padding: 0.6rem 1.2rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--sl-color-black);
+    background: var(--sl-color-text-accent);
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .rf-submit:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .rf-submit:focus-visible {
+    outline: 2px solid var(--sl-color-white);
+    outline-offset: 2px;
+  }
+  .rf .rf-status {
+    margin: 0;
+    min-height: 1.5em;
+  }
+  .rf-status[data-state='error'] {
+    color: var(--sl-color-red-high, var(--sl-color-white));
+  }
+  /* Built by the script after a successful send, so outside this
+     component's scoped styles. */
+  :global(.rf-done) {
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--sl-color-text-accent);
+    border-radius: 8px;
+  }
+  .rf-alt {
+    margin-top: 2rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+</style>
+
+<script>
+  // Fill in the page the reader came from, run the Turnstile check, and send
+  // the form to /api/report with fetch() so the reader stays on this page.
+  // Everything read from the URL or the server is only ever assigned to .value
+  // or .textContent, never parsed as HTML.
+  type Turnstile = {
+    render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+    reset: (id?: string) => void;
+    getResponse: (id?: string) => string | undefined;
+  };
+  const w = window as unknown as { turnstile?: Turnstile };
+
+  const SITE = 'https://aisecurity.zone';
+  const form = document.querySelector<HTMLFormElement>('#report-form');
+
+  // Accept ?page= only when it points at this site, so a crafted link cannot
+  // prefill the form with someone else's URL.
+  function samePage(raw: string | null): string {
+    if (!raw) return '';
+    try {
+      const u = new URL(raw, location.origin);
+      if (u.origin !== SITE && u.origin !== location.origin) return '';
+      return SITE + u.pathname;
+    } catch {
+      return '';
+    }
+  }
+
+  const cleanTitle = (raw: string | null) =>
+    (raw ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120);
+
+  if (form) {
+    const params = new URLSearchParams(location.search);
+    const page = samePage(params.get('page'));
+    const title = cleanTitle(params.get('title'));
+    const pageInput = form.querySelector<HTMLInputElement>('#rf-page')!;
+    const status = form.querySelector<HTMLElement>('.rf-status')!;
+    const button = form.querySelector<HTMLButtonElement>('.rf-submit')!;
+    const box = form.querySelector<HTMLElement>('#rf-turnstile')!;
+    const github = form.dataset.github ?? '';
+    const sitekey = form.dataset.sitekey ?? '';
+
+    if (page) pageInput.value = page;
+
+    // Keep the GitHub alternative pointed at the same page.
+    const ghLink = document.querySelector<HTMLAnchorElement>('.rf-github');
+    if (ghLink && github) {
+      const u = new URL(github);
+      if (title) u.searchParams.set('title', `[Correction] ${title}`);
+      if (page) u.searchParams.set('page', page);
+      ghLink.href = u.href;
+    }
+
+    const say = (msg: string, error = false) => {
+      status.dataset.state = error ? 'error' : '';
+      status.textContent = msg;
+    };
+    const ready = () => {
+      button.disabled = false;
+      button.textContent = 'Send report';
+    };
+
+    // Turnstile: loaded here rather than with a <script> tag so the handlers
+    // below exist before it can call them. "interaction-only" keeps the widget
+    // out of sight unless Cloudflare needs the reader to click.
+    let widget: string | undefined;
+    let turnstileFailed = false;
+    const blocked = () => {
+      turnstileFailed = true;
+      say(
+        "The anti-spam check could not load - your network may block challenges.cloudflare.com. Please use the GitHub link below, or try from another network.",
+        true
+      );
+    };
+    const ts = document.createElement('script');
+    ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    ts.async = true;
+    ts.onload = () => {
+      if (!w.turnstile) return blocked();
+      widget = w.turnstile.render(box, {
+        sitekey,
+        action: 'report',
+        appearance: 'interaction-only',
+        theme: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
+        'error-callback': () => {
+          blocked();
+          return true;
+        },
+        'expired-callback': () => w.turnstile?.reset(widget),
+      });
+    };
+    ts.onerror = blocked;
+    document.head.append(ts);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      if (turnstileFailed) return blocked();
+      if (!w.turnstile || !w.turnstile.getResponse(widget)) {
+        say('Still checking that you are not a bot - please wait a moment and press Send again.');
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      say('');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(20000),
+        });
+        let data: { ok?: boolean; error?: string } = {};
+        try {
+          data = await res.json();
+        } catch {
+          /* not JSON */
+        }
+        if (res.ok && data.ok) {
+          const done = document.createElement('div');
+          done.className = 'rf-done';
+          done.setAttribute('role', 'status');
+          done.tabIndex = -1;
+          const h = document.createElement('p');
+          const strong = document.createElement('strong');
+          strong.textContent = 'Thank you - your report is in.';
+          h.append(strong);
+          const p = document.createElement('p');
+          p.textContent =
+            'A person will check it against the source. Confirmed fixes are listed in the changelog.';
+          done.append(h, p);
+          form.replaceWith(done);
+          done.focus();
+          return;
+        }
+        // A Turnstile token works once; get a fresh one for the next try.
+        w.turnstile?.reset(widget);
+        say(
+          (typeof data.error === 'string' && data.error.slice(0, 300)) ||
+            'Sorry, the report could not be sent. Please try again, or use the GitHub link below.',
+          true
+        );
+      } catch {
+        w.turnstile?.reset(widget);
+        say(
+          'Sorry, the report could not be sent. Please check your connection and try again, or use the GitHub link below.',
+          true
+        );
+      }
+      ready();
+    });
+  }
+</script>

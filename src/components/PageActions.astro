@@ -6,12 +6,14 @@
 //   - variant "inline": the plain links in the page footer, which is where a
 //     reader on a phone or tablet finds them, because the right sidebar is
 //     hidden below 72rem (src/components/EditLink.astro).
-// The report link opens the Correction issue form with the page's URL already
-// filled in (GitHub issue forms prefill a field from a query parameter named
-// after the field's id - `page` in .github/ISSUE_TEMPLATE/correction.yml), so a
-// reader who spots a wrong fact can flag it without forking or knowing git.
+// The report link opens this site's own report form (src/pages/report.astro)
+// with the page's URL already filled in, so a reader who spots a wrong fact can
+// flag it without a GitHub account - many readers are on corporate laptops that
+// cannot reach GitHub sign-in. Until the form is switched on in src/lib/report-form.mjs
+// it opens the GitHub Correction issue form instead, also prefilled.
 // Pages that set `editUrl: false` (the home page, generated pages) show neither.
 import { Icon } from '@astrojs/starlight/components';
+import { REPORT_FORM_ENABLED, reportUrl as reportHref } from '../lib/report-form.mjs';
 
 interface Props {
   variant: 'panel' | 'inline';
@@ -20,14 +22,9 @@ const { variant } = Astro.props;
 
 const { editUrl, entry } = Astro.locals.starlightRoute;
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
-const reportUrl = editUrl
-  ? 'https://github.com/anguiz7z/aisecurity-zone/issues/new?' +
-    new URLSearchParams({
-      template: 'correction.yml',
-      title: `[Correction] ${entry.data.title}`,
-      page: pageUrl,
-    }).toString()
-  : undefined;
+const reportUrl = editUrl ? reportHref(pageUrl, entry.data.title) : undefined;
+// The GitHub form opens in a new tab; the on-site form opens in place.
+const reportTarget = REPORT_FORM_ENABLED ? undefined : '_blank';
 const editHref = editUrl?.toString();
 ---
 
@@ -42,7 +39,7 @@ const editHref = editUrl?.toString();
           <span class="pb-action__hint">Suggest a change on GitHub</span>
         </span>
       </a>
-      <a class="pb-action pb-action--report" href={reportUrl} rel="noopener" target="_blank">
+      <a class="pb-action pb-action--report" href={reportUrl} rel="noopener" target={reportTarget}>
         <Icon name="warning" size="1.15em" class="pb-action__icon" />
         <span class="pb-action__text">
           <span class="pb-action__label">Report an error</span>
@@ -59,7 +56,7 @@ const editHref = editUrl?.toString();
         <Icon name="pencil" size="1.2em" />
         Edit this page
       </a>
-      <a href={reportUrl} class="sl-flex" rel="noopener" target="_blank">
+      <a href={reportUrl} class="sl-flex" rel="noopener" target={reportTarget}>
         <Icon name="warning" size="1.2em" />
         Report an error
       </a>
