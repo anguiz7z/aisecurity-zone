@@ -2,7 +2,7 @@
 title: "Browser & computer-use agents"
 description: "Agents that drive a real browser or OS, why the live attacker-controlled web becomes an instruction channel, and how to test and contain them."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-06
 ---
 
 **Browser and computer-use agents turn the live, attacker-controlled web into an instruction channel - any page the agent reads can hijack a session that already carries the user's logged-in privileges.**
@@ -71,7 +71,7 @@ A zero-click indirect injection in Microsoft 365 Copilot (CVSS 9.3, patched serv
 :::
 
 :::caution[Worked incident - browser-agent injection in Perplexity Comet]
-Two 2025 disclosures show the browser-agent surface is not theoretical. Brave's team (Aug 2025) demonstrated **indirect prompt injection** via hidden webpage content that made Comet act on attacker instructions, enabling theft of credentials and one-time passcodes in the user's authenticated session. LayerX's **CometJacking** (publicly disclosed Oct 2025; reported to Perplexity under responsible disclosure Aug 2025) hid instructions in **URL query parameters** so a single crafted link told the assistant to read connected-service memory, base64-encode it, and exfiltrate it - sidestepping content filters via the encoding. Both illustrate the core lesson: the page (and even the URL) is untrusted input, and the agent's authority is the user's. Sources: https://brave.com/blog/comet-prompt-injection/ , https://layerxsecurity.com/blog/cometjacking-how-one-click-can-turn-perplexitys-comet-ai-browser-against-you/
+Two 2025 disclosures show the browser-agent surface is not theoretical. Brave's team (Aug 2025) demonstrated **indirect prompt injection** via hidden webpage content that made Comet act on attacker instructions, enabling theft of credentials and one-time passcodes in the user's authenticated session. LayerX's **CometJacking** (publicly disclosed Oct 2025; reported to Perplexity under responsible disclosure Aug 2025) hid instructions in **URL query parameters** so a single crafted link told the assistant to read connected-service memory, base64-encode it, and exfiltrate it - sidestepping content filters via the encoding. Both illustrate the core lesson: the page (and even the URL) is untrusted input, and the agent's authority is the user's. Sources: https://brave.com/blog/comet-prompt-injection/ , https://www.akamai.com/blog/security/cometjacking-how-one-click-can-turn-perplexitys-comet-ai-browser-against-you
 :::
 
 ## Beyond the browser - OS and desktop vectors
