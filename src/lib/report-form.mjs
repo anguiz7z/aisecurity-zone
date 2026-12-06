@@ -14,7 +14,7 @@
 // Leave it empty and nothing changes for readers: the button keeps opening the
 // GitHub Correction issue form, and /report/ points there too. Set it only
 // once the Worker's secrets and email routing are in place (docs/report-form.md).
-export const TURNSTILE_SITE_KEY = '';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGih0N15MI7WaGhJ';
 
 if (TURNSTILE_SITE_KEY && !/^[0-9A-Za-z_-]+$/.test(TURNSTILE_SITE_KEY)) {
   throw new Error(`TURNSTILE_SITE_KEY has unexpected characters: "${TURNSTILE_SITE_KEY}"`);
