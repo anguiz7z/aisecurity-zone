@@ -184,6 +184,13 @@ that date in the same pull request. A scheduled workflow
 reviewed in 90 days and external links that stopped resolving - picking one of
 those is a good first contribution.
 
+A second weekly workflow (`.github/workflows/weekly-sweep.yml`) opens an
+issue labelled `sweep` with the week's leads from public feeds: new CVEs and
+advisories touching the AI stack, CISA KEV additions, new papers, and releases
+of the specs and tools the book tracks. Nothing in it is checked yet. Open a
+lead at its source, and if the book needs it, send a PR (a new incident row, a
+version bump, a correction) and tick the box.
+
 ## No secrets, no personal data
 
 - Never commit credentials, tokens, API keys, `.env` files, or real customer or

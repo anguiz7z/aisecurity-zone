@@ -34,10 +34,16 @@ jobs:
           args: >-
             --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
             --accept '100..=103,200..=299,403,429'
+            --base-url https://aisecurity.zone/
+            --exclude '^https://aisecurity\.zone/'
             --exclude-path src/content/docs/reference/by-id.md
             'src/content/docs/**/*.md' 'src/content/docs/**/*.mdx'
           output: links.md
           fail: false
+          # Root-relative links (/protocol/mcp/) are the site's own pages.
+          # npm run check:links already checks them against the build on
+          # every PR, so they resolve against the live site above and are then
+          # excluded. Without this, lychee reported ~1,250 of them as errors.
 
       - name: Build issue body
         run: |
@@ -52,6 +58,16 @@ jobs:
             echo
             echo "Pick any row, re-check it against its primary source, and open a PR (update \`lastReviewed\`). See CONTRIBUTING.md."
           } > body.md
+          # GitHub refuses an issue body over 65,536 characters, which failed
+          # this job on 7 and 14 Dec 2026. Keep the head of the report and say
+          # where the rest is.
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" python3 - <<'PY'
+          import os
+          s = open('body.md', encoding='utf-8').read()
+          if len(s) > 60000:
+              s = s[:58000] + '\n\n_Report cut to fit an issue. The full list is in the job summary: ' + os.environ['RUN_URL'] + '_\n'
+              open('body.md', 'w', encoding='utf-8').write(s)
+          PY
 
       - name: Open or update the freshness issue
         env:
