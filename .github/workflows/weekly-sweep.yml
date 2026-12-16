@@ -1,0 +1,58 @@
+name: Weekly sweep
+
+# Mondays: collects this week's AI-security leads from free public feeds (NVD,
+# GitHub advisories, CISA KEV, arXiv, releases of the specs and tools the book
+# tracks) into one issue labelled "sweep". It edits nothing in the book. Each
+# lead is for a person to open at its source, check, and turn into a PR. See
+# scripts/weekly-sweep.mjs for what is collected and how feed text is made
+# inert before it reaches the issue.
+#
+# Freshness (freshness.yml) is the other half: it finds pages going stale;
+# this finds new things that may belong on a page.
+
+on:
+  schedule:
+    - cron: '30 0 * * 1' # Mondays 00:30 UTC, 08:30 in Singapore
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Days to look back'
+        required: false
+        default: '7'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Collect leads
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DAYS: ${{ github.event.inputs.days || '7' }}
+        run: |
+          case "$DAYS" in ''|*[!0-9]*) echo "days must be a number"; exit 1;; esac
+          node scripts/weekly-sweep.mjs --days "$DAYS" > sweep.md
+          cat sweep.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open this week's sweep issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create sweep --color 1d76db --description "Weekly sweep of new AI-security leads" 2>/dev/null || true
+          title="Weekly sweep: week of $(date -u +%Y-%m-%d)"
+          n=$(gh issue list --label sweep --state all --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file sweep.md
+          else
+            gh issue create --title "$title" --label sweep --body-file sweep.md
+          fi

@@ -38,6 +38,9 @@ jobs:
       - name: Report endpoint attack tests (worker/index.js)
         run: npm run test:worker
 
+      - name: Weekly sweep tests (feed text stays inert)
+        run: npm run test:sweep
+
       - name: Cross-reference lint, self-link guard, generated index (prebuild), then build
         run: npm run build
 
