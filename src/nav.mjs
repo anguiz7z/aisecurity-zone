@@ -252,6 +252,7 @@ export const sidebar = [
       { label: 'Glossary', link: '/reference/glossary/' },
       { label: 'Reference library', link: '/reference/reference-library/' },
       { label: "What's new", link: '/reference/changelog/' },
+      { label: 'Weekly brief', link: '/newsletter/' },
       { label: 'About this document', link: '/reference/about/' },
       { label: 'How to contribute', link: '/reference/contributing/' },
     ],
