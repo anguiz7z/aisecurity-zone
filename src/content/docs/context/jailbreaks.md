@@ -173,7 +173,7 @@ Adversarial training; perplexity filters on inputs (suffixes look unnatural) - t
 
 ## JB-9 - Automated red-teaming & fuzzing
 
-An attacker model iteratively refines jailbreaks against the target - PAIR (query-efficient), TAP (tree-of-attacks with pruning), and fuzzing frameworks. The consistent research finding is that *adaptive* attacks - tuned to the specific target and defense - substantially outperform fixed attack sets, so a defense that scores well on a static benchmark can degrade sharply under adaptive pressure ([research](https://arxiv.org/abs/2511.22047)).
+An attacker model iteratively refines jailbreaks against the target - PAIR (query-efficient), TAP (tree-of-attacks with pruning), and fuzzing frameworks. The consistent research finding is that *adaptive* attacks - tuned to the specific target and defense - substantially outperform fixed attack sets, so a defense that scores well on a static benchmark can degrade sharply under adaptive pressure ([research](https://arxiv.org/abs/2511.22047)). Stateful classifiers, which judge clusters of similar queries instead of one at a time, raise the bar: in a November 2026 [preprint](https://arxiv.org/abs/2611.35163) they cut Boundary Point Jailbreaking from 77% to 0% and PAIR from 80% to 9%, but three attacks aimed at the stateful defense itself reached up to 100%.
 
 ```bash title="Automated red-teaming - real harnesses (authorized targets only)"
 # garak ships TAP/PAIR-style adaptive probes in its `tap` module

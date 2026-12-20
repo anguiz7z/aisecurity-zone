@@ -93,6 +93,8 @@ sequenceDiagram
 # sanitize tool output; gate or allowlist outbound fetch; break a trifecta leg.
 ```
 
+This is not hypothetical on public platforms. A November 2026 [measurement study](https://arxiv.org/abs/2611.28763) of about 145 million GitHub issues, pull requests, comments and READMEs found 2,281 validated cases of text GitHub does not render to a person but an agent receives in full (16 per million items), plus AI-directed hidden text in the READMEs of 107 repositories. Most is projects steering their own agents through hidden markers, a control channel anyone who can comment can imitate; outright attacks are rare (about one in 3.3 million items) and aimed at maintainers' own triage, review and CI agents. Replayed offline, the attacks worked against one small, fast model in 19% of cases and against none of the five models once HTML comments were stripped.
+
 :::note[The lethal trifecta - Simon Willison]
 An agent is exploitable for data theft when it has all three of **private data**, **untrusted content**, and **external communication**. Remove any leg and the path closes. First-pass triage for any LLM design.
 

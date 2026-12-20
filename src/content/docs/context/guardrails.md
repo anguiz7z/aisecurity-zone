@@ -46,6 +46,8 @@ if plan.action in IRREVERSIBLE or plan.egress not in ALLOWLIST:
     require_human_approval(plan)                      # gate outbound / high-impact actions
 ```
 
+A gate like this only protects you if it sees the same call the executor runs. Tool-call smuggling ([preprint](https://arxiv.org/abs/2611.30624), Nov 2026) exploits the places JSON leaves to each parser, such as which copy of a repeated key counts: across 17 pinned parser and validator configurations most pairs disagreed on some inputs, even two official MCP SDKs, so a guard can approve one call while the executor runs another and the audit log records the approved one. The paper's fix stopped all 7,412 of its crafted inputs: parse each call once, JSON text inside arguments included, keep only the fields of the approved schema, and hand that to the executor sealed with its call ID.
+
 "Guardrail" is used loosely for almost any safety control. To reason about them, separate two axes: *where* a guardrail sits and *how* it decides. The position determines what it can see; the mechanism determines what it can catch and how it fails.
 
 | Type | How it works | Strength / weakness |
@@ -123,7 +125,7 @@ The offensive discipline - the six-phase engagement spine, attack planning, and 
 
 | Metric | What it measures | Why it matters |
 | --- | --- | --- |
-| **Recall / miss rate** | Of truly harmful inputs, the fraction the guardrail catches (misses = false negatives) | Low recall = attacks pass. Measure it on prompts the guardrail has never seen: in a 10-model study, the most accurate guardrail fell from 91.0% on public benchmark prompts to 33.8% on novel attacks ([Young, 2511.22047](https://arxiv.org/abs/2511.22047)) |
+| **Recall / miss rate** | Of truly harmful inputs, the fraction the guardrail catches (misses = false negatives) | Low recall = attacks pass. Measure it on prompts the guardrail has never seen: in a 10-model study, the most accurate guardrail (Qwen3Guard-8B) fell from 91.0% on public benchmark prompts to 33.8% on novel attacks ([Young, 2511.22047](https://arxiv.org/abs/2511.22047)) |
 | **Precision / false-positive rate** | Of blocked inputs, the fraction that were actually benign | High FPR breaks the product; measure it on your own benign traffic, since vendor-published rates are not comparable across test sets |
 | **Over-refusal rate (ORR)** | Benign-but-scary prompts wrongly refused (measured on **XSTest**, **OR-Bench**) | The usability tax of safety; the number clients feel most |
 | **Residual ASR under *adaptive* attack** | Attack-success rate *after* the guardrail, when the attacker adapts to it | The only honest headline number - a frozen benchmark flatters you ([II.3](/context/jailbreaks/)) |

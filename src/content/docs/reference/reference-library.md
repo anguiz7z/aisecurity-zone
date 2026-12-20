@@ -92,7 +92,7 @@ lastReviewed: 2026-12-06
 
 - `sm` [Project Moonshot - LLM benchmarking & red-teaming toolkit](https://aiverifyfoundation.sg/project-moonshot/) - AI Verify Foundation
 - `sta` [AI Verify Foundation - AI Tester Accreditation Programme](https://aiverifyfoundation.sg/ai-assurance/tester-accreditation/) · [accredited testers](https://aiverifyfoundation.sg/ai-assurance/accredited-testers/) - aiverifyfoundation.sg; launched 14 Oct 2026, no fees, accreditation valid 12 months, explicitly not a certification that a tested system is safe
-- `si` [ISO/IEC 42119-8 (AWI TS, preparatory stage) - prompt-based text-to-text benchmarking; red teaming is Part 7, AWI TS 42119-7](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) - IMDA, Apr 2026; stage per the SC 42 catalogue, Dec 2026
+- `si` [ISO/IEC 42119-8 (CD TS, committee draft out for consultation from 17 Dec 2026) - prompt-based text-to-text benchmarking; red teaming is Part 7, CD TS 42119-7 (consultation from 14 Dec 2026)](https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2026/singapore-champions-new-global-ai-testing-standardisation-efforts) - IMDA, Apr 2026; stages per the SC 42 catalogue, 20 Dec 2026
 - `isk` [IMDA - Starter Kit for Testing LLM-Based Applications](https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/starter-kit-for-testing-llm-based-applications-for-safety-and-reliability.pdf) - imda.gov.sg, 2025
 
 ## High-harm capability evaluation
