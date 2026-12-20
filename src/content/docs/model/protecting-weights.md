@@ -116,7 +116,7 @@ A TEE protects contents, not the shape of the workload.
 
 ## What breaks it: three interposers, all under $1,000
 
-This is the part vendor material does not lead with, and the part a Big-4 client needs in the risk paper.
+This is the part vendor material does not lead with, and the part that belongs in any risk paper.
 
 - **WireTap** (Purdue and Georgia Tech, CCS '25) built a DDR4 interposer for "under $1000, including the logic analyzer" and recovered an ECDSA signing key from Intel's Quoting Enclave on 3rd Gen Xeon Scalable. **The forged SGX quote passed Intel's own verification**, letting an attacker "masquerade as a real enclave while in fact running outside of SGX protections."
 - **Battering RAM** (KU Leuven, Birmingham, Durham; IEEE S&P May 2026) used a "less than $50" aliasing interposer for arbitrary plaintext access under Intel Scalable SGX and **bypassed AMD SEV-SNP attestation by replaying launch measurements**. No vendor verification library is claimed for this one. Disclosed Feb 2025, advisories Sept 2025; "physical attacks on DRAM are out of scope."
