@@ -45,6 +45,7 @@ for i in $(seq 1 50); do curl -s -o /dev/null -w "%{http_code}\n" -X POST https:
 ```
 
 - **Key management.** Hardcoded keys leak via git history, client bundles, decompiled mobile binaries, container logs. Use a secrets manager, separate keys per environment, rotate, and front shared provider keys with an identity-aware gateway issuing per-agent virtual keys.
+- **Gateway admin and log routes.** A gateway holds every provider key, so its side doors matter as much as its inference route. Keep connection-test, key-management, log and UI routes off any shared network and replace example master keys. Symantec recorded an attacker using LiteLLM's `/health/test_connection` to reach for cloud credentials ([Mooncrack](https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft), 17 Dec 2026), and Portkey's gateway streams keys and prompts at `/log/stream` without a login in its default mode ([CVE-2026-156320](https://www.cve.org/CVERecord?id=CVE-2026-156320)).
 - **Token-aware rate limiting.** An agent chains 10-20 calls per task in bursts that look like a DDoS, and an 8k-token completion costs ~100× a metadata lookup yet ticks the same "one request." Limit by tokens/cost per identity with hard spend caps. (LLM06.)
 - **Monitoring.** Calls from unexpected geographies, off-hours spikes, sudden volume - treat as possible key compromise.
 
