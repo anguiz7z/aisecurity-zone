@@ -33,8 +33,7 @@ for (const f of walk(ROOT)) {
   const m = fm && fm[1].match(/^lastReviewed:\s*["']?(\d{4}-\d{2}-\d{2})/m);
   if (!m) { missing.push(rel); continue; }
   const age = Math.floor((now - Date.parse(m[1] + 'T00:00:00Z')) / 86400000);
-  // A weekly brief is a dated snapshot: it is never re-reviewed, so it never goes stale.
-  if (age > DAYS && !/^newsletter\/\d{4}-\d{2}-\d{2}\.mdx?$/.test(rel)) stale.push([rel, m[1], age]);
+  if (age > DAYS) stale.push([rel, m[1], age]);
 }
 
 if (report) {
