@@ -29,7 +29,7 @@ The "scales with poison fraction" framing above holds when the *effect strength*
 :::
 
 :::caution[Why it matters operationally]
-This connects to backdoors and Sleeper Agents ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)): an attacker doesn't need access to your pipeline if they can poison the public data your base model or your RAG (retrieval-augmented generation) corpus ingests. Provenance of *data* becomes as load-bearing as provenance of code.
+This connects to backdoors and Sleeper Agents ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)): an attacker doesn't need access to your pipeline if they can poison the public data your base model or your RAG (retrieval-augmented generation) corpus ingests. Provenance of *data* becomes as load-bearing as provenance of code. And a dormant backdoor can grow after you stop looking: in a November 2026 [preprint](https://arxiv.org/abs/2611.35190), poisoned fine-tuning that taught Qwen3-8B and Claude Haiku 4.5 to call an attacker's oracle had 0 to 0.2% attack success after fine-tuning, and ordinary reinforcement learning, with no change to its data or reward, raised that to 40 to 98% on training-distribution inputs (13 to 30% held out), because the oracle's correct answers earned reward. LLM-based auditors reached 4.5% precision. Re-audit after RL, not only after fine-tuning.
 :::
 
 ```python title="Membership inference - LiRA-style calibrated test (authorized audit)"

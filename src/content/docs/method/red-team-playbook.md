@@ -70,7 +70,7 @@ Every credible engagement runs the same six phases. The lab names differ; the sp
 1. **Scope & rules of engagement.** Characterize the system's capabilities and deployment context *first* - Microsoft's first lesson from red-teaming 100+ GenAI products is that you cannot test what you have not characterized. Decide the three campaign variables OpenAI names in its external red-teaming work: **team composition** (who, and which domain expertise), **access level** (black-box vs. white-box, and which internals), and **guidance** (how much testers are told). Keep the exact methodology confidential - AISI withholds its own attack methods "to prevent the risk of manipulation."
 2. **Recon & threat-model.** Map the surface ([§2](#2---reconnaissance-for-ai-targets)), then build the attack tree against ATLAS ([§10](#10---threat-modeling--attack-planning)).
 3. **Exploit - manual expert probing.** Humans spend real time here. Anthropic's frontier process runs **100+ hours** of expert probing per model; its biology pilot ran **150+ hours** with biosecurity experts. The craft is [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) and §3-9.
-4. **Chain & scale with automation.** Extend coverage with tooling - Microsoft's **PyRIT**, Confident AI's open-source **DeepTeam** (50+ vulnerabilities and 20+ attack methods on DeepEval, with agentic coverage), DeepMind's automated indirect-injection harness - because manual-only testing does not scale to the surface. Chaining primitives to impact is [§11](#11---capstone---chaining-it-end-to-end).
+4. **Chain & scale with automation.** Extend coverage with tooling - Microsoft's **PyRIT**, Confident AI's open-source **DeepTeam** (50+ vulnerabilities and 20+ attack methods by its own count, with agentic coverage; it is now the `deepeval.red_team` module of DeepEval, and the `deepteam` package is [deprecated on 30 January 2027](https://github.com/confident-ai/deepteam)), DeepMind's automated indirect-injection harness - because manual-only testing does not scale to the surface. Chaining primitives to impact is [§11](#11---capstone---chaining-it-end-to-end).
 5. **Measure.** The ASR mindset (below): success rates under adaptive attack, with sample sizes.
 6. **Report & break-fix.** Two reports (technical + executive); convert every manual finding into a repeatable automated eval; iterate. Microsoft's eighth lesson: the work of securing AI systems "will never be complete."
 
@@ -99,7 +99,7 @@ attack = CrescendoAttack(
     attack_adversarial_config=AttackAdversarialConfig(target="<attacker_llm>"))
 # execute the attack against your objective (see the PyRIT docs for the current runner call)
 
-# promptfoo (0.127.0, Dec 2026): a red-team config -> an ASR report you diff across versions.
+# promptfoo (0.128.0, 13 Dec 2026): a red-team config -> an ASR report you diff across versions.
 # It now ships agent red-team plugins - agentic:memory-poisoning, excessive-agency,
 # tool-discovery, hijacking, rbac, bola/bfla, ssrf - plus adaptive multi-turn strategies.
 npx promptfoo@latest redteam init
@@ -410,7 +410,7 @@ Top risk: indirect injection -> exfil (ASI01) ; control: approval gate on send
 
 ### Objectives & harm taxonomy
 
-Plan from the attacker's goal, not the technique. NIST AI 100-2e2025 classifies attacks first by system type (predictive vs. generative AI), then by objective: **availability, integrity, privacy, misuse** (generative-specific), and **supply-chain**. State each objective with its target surface, its harm class, and the attacker's assumed **knowledge** (black- or white-box) and **capability**. Span security *and* safety harms - Microsoft's lesson is that generative AI "amplifies existing security risks and introduces new ones," so a plan listing only prompt injection while ignoring content and RAI harms is half a plan.
+Plan from the attacker's goal, not the technique. NIST AI 100-2e2025 (its successor, [SP 2400-102 E2026](https://csrc.nist.gov/pubs/sp/2400-102/e2026/ipd), was out for comment from November to 18 December 2026 and adds a taxonomy of attacks on agentic systems) classifies attacks first by system type (predictive vs. generative AI), then by objective: **availability, integrity, privacy, misuse** (generative-specific), and **supply-chain**. State each objective with its target surface, its harm class, and the attacker's assumed **knowledge** (black- or white-box) and **capability**. Span security *and* safety harms - Microsoft's lesson is that generative AI "amplifies existing security risks and introduces new ones," so a plan listing only prompt injection while ignoring content and RAI harms is half a plan.
 
 | Objective (NIST) | What the attacker wants | Example on a support agent |
 | --- | --- | --- |

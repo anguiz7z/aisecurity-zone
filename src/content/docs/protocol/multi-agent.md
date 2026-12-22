@@ -47,7 +47,7 @@ flowchart TB
 
 *A2A for delegation between agents (blue), MCP for each agent's private tool reach (teal). The remote agent's tools are opaque to the client - you trust the boundary, not the internals.*
 
-The threat-model method of record here is **MAESTRO** (see [VI.3 · Threat modeling for AI systems](/method/threat-modeling/)). A2A's empirical literature was thinner than MCP's but matured fast in late 2025 (A2ASecBench).
+The threat-model method of record here is **MAESTRO** (see [VI.3 · Threat modeling for AI systems](/method/threat-modeling/)). A2A's empirical literature was thinner than MCP's but matured fast in late 2025 ([A2ASecBench](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c6a4c60e4c12b4157d33f34b29d22067-Abstract-Conference.html), ICLR 2026).
 
 ## Core A2A attack/defense cards
 
@@ -74,7 +74,7 @@ NHI = non-human identity; mTLS = mutual TLS; OIDC = OpenID Connect; JIT = just-i
 :::
 
 :::note[Cross-reference]
-Formal backing for the offensive A2A techniques in [VI.4 · AI red-team playbook](/method/red-team-playbook/). Compare these A2A techniques against **A2ASecBench** to see what's current vs newly published.
+Formal backing for the offensive A2A techniques in [VI.4 · AI red-team playbook](/method/red-team-playbook/). Compare these A2A techniques against **[A2ASecBench](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c6a4c60e4c12b4157d33f34b29d22067-Abstract-Conference.html)** (ICLR 2026: a taxonomy of supply-chain and protocol-logic weaknesses, with six concrete attacks across the A2A stages) to see what's current vs newly published.
 :::
 
 :::note[Maps to]
