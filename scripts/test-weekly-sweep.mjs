@@ -6,6 +6,8 @@ import { inert, matches } from './weekly-sweep.mjs';
 
 test('feed text cannot ping anyone', () => {
   assert.ok(!/@[A-Za-z]/.test(inert('please review @maintainer and @org/team')));
+  // GitHub decodes entities before it looks for mentions, so &commat;name would ping.
+  assert.ok(!inert('please review &commat;maintainer').includes('&'));
 });
 
 test('feed text cannot carry links, images or HTML into the issue', () => {

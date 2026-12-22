@@ -80,7 +80,7 @@ const WATCH = [
   ['OWASP/www-project-top-10-for-large-language-model-applications', 'OWASP LLM Top 10', '/context/prompt-injection/'],
   ['OWASP/AISVS', 'OWASP AISVS', '/reference/mapping-and-severity/'],
   ['NVIDIA/garak', 'garak', '/reference/tooling/'],
-  ['Azure/PyRIT', 'PyRIT', '/reference/tooling/'],
+  ['microsoft/PyRIT', 'PyRIT', '/reference/tooling/'],
   ['promptfoo/promptfoo', 'promptfoo', '/reference/tooling/'],
   ['confident-ai/deepteam', 'DeepTeam', '/reference/tooling/'],
   ['UKGovernmentBEIS/inspect_ai', 'Inspect', '/method/red-team-playbook/'],
@@ -112,7 +112,7 @@ const gh = (p) =>
 export function inert(s, max = 180) {
   let t = String(s ?? '')
     .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' ')
-    .replace(/[`*_[\]()<>#|~\\!]/g, ' ') // Markdown, links, HTML, tables
+    .replace(/[`*_[\]()<>#|~\\!&]/g, ' ') // Markdown, links, HTML, tables, entities (&commat; renders as @)
     .replace(/\b(?:https?:\/\/|www\.)\S+/gi, 'link-removed') // GitHub autolinks both forms
     .replace(/@/g, '@​') // no mentions
     .replace(/\s+/g, ' ')
