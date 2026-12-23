@@ -2,12 +2,12 @@
 title: "Anatomy of an agent - model, tools, memory, loop"
 description: "The four moving parts of an agent and where security lives in each: the model that decides, the tools that act, the memory that persists, and the loop that repeats."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **An agent is four moving parts - a model that decides, tools that act, memory that persists, and a loop that repeats - and nearly every agentic security failure is one of those four parts treating attacker-controlled text as if the operator had written it.**
 
-Anthropic's working definition is the one worth adopting: agents are "systems where LLMs dynamically direct their own processes and tool usage," as distinct from workflows, "systems where LLMs and tools are orchestrated through predefined code paths" ([Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic, 19 Dec 2024). The implementation is thinner than the marketing suggests: models using tools based on environmental feedback, in a loop. That thinness is the point. There is no planner module to harden and no orchestration engine to patch. There are four parts, and the security of the system is the security of each part plus the seams between them.
+Anthropic's working definition is the one worth adopting: agents are "systems where LLMs dynamically direct their own processes and tool usage," as distinct from workflows, "systems where LLMs and tools are orchestrated through predefined code paths" ([Building effective agents](https://www.anthropic.com/research/building-effective-agents), Anthropic, 19 Dec 2024). The implementation is thinner than the marketing suggests: models using tools based on environmental feedback, in a loop. That thinness is the point. There is no planner module to harden and no orchestration engine to patch. There are four parts, and the security of the system is the security of each part plus the seams between them.
 
 ## The four parts
 
@@ -50,7 +50,7 @@ Read the diagram for one question: **at which arrow does content an attacker wro
 Every one of these lands in the same context window with the same weight. None is tagged untrusted unless you tag it.
 
 - **The user turn.** The least interesting, because the person typing is the person accountable.
-- **The agent's own configuration.** Repository-supplied instruction files, project settings, skills, and hooks are attacker-controlled the moment you clone an untrusted repo. Vendors now treat them that way: Claude Code refuses to honor several sandbox keys from a project's `.claude/settings.json` specifically so that "a checked-out project can't switch filesystem isolation off" ([Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing), fetched 29 Jul 2026).
+- **The agent's own configuration.** Repository-supplied instruction files, project settings, skills, and hooks are attacker-controlled the moment you clone an untrusted repo. Vendors now treat them that way: an administrator can make Claude Code ignore most of the entries in a repository's `.claude/settings.json` that would loosen its sandbox ([Require Bash sandboxing for your organization](https://code.claude.com/docs/en/sandbox-admin-config), fetched 23 Dec 2026). That protection is not on by default.
 - **Tool definitions and their metadata.** Names, descriptions, and JSON schemas are prose that reaches the model before any tool runs. The MCP specification is explicit that clients "**MUST** consider tool annotations to be untrusted unless they come from trusted servers" ([MCP spec `2026-07-28`, Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools); unchanged since `2025-06-18`).
 - **Tool results.** Web pages, files, database rows, API responses ([III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)).
 - **Retrieved documents.** RAG output is a tool result pre-selected for relevance to the user's question, which is a helpful property for an attacker planting content ([V.3 · The data layer](/infra/data-layer/)).
@@ -64,7 +64,7 @@ A jailbroken chatbot produces one bad paragraph. A hijacked agent produces a bad
 
 **Persistence within the turn.** The injected text is not consumed when it is obeyed. It stays in context for every subsequent iteration, so one successful injection steers the remainder of the task after the poisoned result has scrolled past.
 
-**Compounding.** Anthropic's postmortem of a production multi-agent system puts it plainly: "Minor changes cascade into large behavioral changes," and "Without effective mitigations, minor system failures can be catastrophic for agents" ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system), 13 Jun 2025). That is a reliability observation, but the security consequence is identical - the loop has no natural damping.
+**Compounding.** Anthropic's postmortem of a production multi-agent system puts it plainly: "Minor changes cascade into large behavioral changes," and "Without effective mitigations, minor system failures can be catastrophic for agents" ([How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), 13 Jun 2025). That is a reliability observation, but the security consequence is identical - the loop has no natural damping.
 
 **Speed.** The loop runs at machine speed with no human in it by default. The stop condition is therefore a security control, not an ergonomics setting. `max_turns` and `max_iterations` are the cheapest bound you can put on a runaway agent, and they belong in the deployment config next to the credentials. See [III.5 · Consent & containment](/loop/consent-and-containment/) for how to size them.
 
@@ -72,7 +72,7 @@ A jailbroken chatbot produces one bad paragraph. A hijacked agent produces a bad
 
 Anthropic's memory tool gives the model file operations - `view`, `create`, `str_replace`, `insert`, `delete`, `rename` - against a `/memories` directory, and the API injects a system instruction telling Claude to check that directory first and to "ASSUME INTERRUPTION" while recording progress there.
 
-The security-relevant detail is architectural: **the memory tool operates client-side.** The model only requests operations; your application executes each one. The documentation is blunt about who owns the consequences - "Your application executes every file operation Claude requests, so these safeguards are your responsibility" - and warns that a path such as `/memories/../../secrets.env` "can reach files outside the `/memories` directory," with canonical-path resolution, prefix validation, and rejection of URL-encoded traversal listed as the required mitigations.
+The security-relevant detail is architectural: **the memory tool operates client-side.** The model only requests operations; your application executes each one. The documentation is blunt about who owns the consequences - "Your application runs every file operation Claude requests, so these safeguards are your responsibility" - and warns that a path such as `/memories/../../secrets.env` "can reach files outside the `/memories` directory," with canonical-path resolution, prefix validation, and rejection of URL-encoded traversal listed as the required mitigations.
 
 :::caution[The two memory bugs, and they are different bugs]
 **Traversal** is a classic filesystem bug wearing an AI costume: the model emits a path, your handler resolves it, and if you did not canonicalize you have an arbitrary-file-read primitive driven by whatever text the model just read. **Poisoning** is the AI-native one: the write succeeds exactly as designed, and the injected content becomes trusted recollection on every later turn. The mem0 / OpenMemory advisories on the [2026 incident board](/reference/incidents/) are the second class at infrastructure scale. Gate the write ([III.4 · Persistence & propagation](/loop/persistence-and-propagation/)), and validate the path.

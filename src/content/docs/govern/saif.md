@@ -1,7 +1,7 @@
 ---
 title: "Google SAIF - the controls layer"
 description: "Google's Secure AI Framework in depth: the six core elements, four components, fifteen risks, six control categories, the Risk Map, the Risk Assessment tool, SAIF 2.0 for agents, and CoSAI - and how to actually apply it."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **SAIF answers one question the risk frameworks deliberately leave open: given an AI system, which concrete safeguards do you build? This page is the full working map of Google's Secure AI Framework - every element, component, risk, and control - written so you can run it against a real deployment.**
@@ -71,7 +71,7 @@ SAIF tags every risk with the persona that can mitigate it. A **model creator** 
 
 | SAIF persona attribution | Risks (codes) | What it means for a pure consumer |
 | --- | --- | --- |
-| **Creator-only** | DP · UTD · MST · EDH | Descope. You never see the training pipeline, so you cannot poison it, mishandle training data, or tamper with model source. Push these onto the provider via **procurement** (model card, provenance attestation, ML-BOM). |
+| **Creator-only** | DP · UTD · MST · EDH | Descope. You never see the training pipeline, so you cannot poison it, mishandle training data, or tamper with model source. Push these onto the provider via **procurement** (model card, provenance attestation, ML-BOM). One exception: if your product stores prompts, chats or files, excessive data handling (EDH) is yours too, whatever the tag says. |
 | **Both** | MXF · MDT · PIJ · MEV · SDD · ISD | Shared. The creator hardens the base model; you still own the *deployed* copy, the prompt boundary, and what leaks at *your* inference surface. |
 | **Consumer-only** | DMS · MRE · IIC · IMO · RA | Fully yours. Serving availability, query-based extraction of your endpoint, insecure plugins/tools you wired in, unvalidated model output, and agent rogue actions are all your build. |
 
@@ -192,7 +192,7 @@ The chain is the point: PIJ (inherent, cannot be eliminated) is the *entry*, RA 
 
 ## SAIF 2.0 - the agent extension
 
-In **October 2025** Google extended SAIF for agentic systems ([AI security strategy, Oct 2025](https://blog.google/technology/safety-security/ai-security-frontier-strategy-tools/); [Cloud SAIF](https://cloud.google.com/use-cases/secure-ai-framework)). SAIF 2.0 adds:
+In **October 2025** Google extended SAIF for agentic systems ([AI security strategy, Oct 2025](https://blog.google/innovation-and-ai/technology/safety-security/ai-security-frontier-strategy-tools/); [Cloud SAIF](https://cloud.google.com/use-cases/secure-ai-framework)). SAIF 2.0 adds:
 
 1. An **Agent Risk Map** - the Risk Map extended with agent-specific paths.
 2. Security capabilities built across Google's own agents.
@@ -231,8 +231,8 @@ fickling --check-safety ./models/<model.pkl>    # pickle payloads that run on lo
 # 4. IMPLEMENT + EVIDENCE the mapped controls
 #    Assurance: red-team the PIJ / MEV / RA risks
 garak --target_type rest -G rest.json --probes promptinject,dan
-#    Infrastructure: sign the model so MST / MXF tampering is detectable
-cosign sign-blob --key <cosign.key> ./models/<model> > model.sig
+#    Infrastructure: sign the model so tampering (MST) is detectable
+cosign sign-blob --bundle model.sigstore.json ./models/<model>
 
 # 5. FOR AGENTS: enforce the SAIF 2.0 Application controls -
 #    Agent Permissions (allowlist the tools an agent may call),

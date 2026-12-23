@@ -3,12 +3,12 @@ title: "Jailbreaks & guardrail bypasses"
 description: "A red-team field guide to jailbreak and guardrail-bypass families, organized by mechanism, each paired with research and defense."
 tableOfContents: { maxHeadingLevel: 2 }
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Safety guardrails are a first filter, not a wall - this is the working taxonomy of how every bypass family defeats them, paired with the research and the defense for each.**
 
-Alignment is a *behavioral* layer, not a security boundary ([I.2 · Shaping a model](/model/shaping-a-model/), [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)): it raises the cost of unsophisticated attacks but falls to a motivated adversary ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)). What follows is the working taxonomy of how those bypasses operate (the field's comprehensive assessments catalog dozens of distinct techniques) ([JailbreakRadar](https://aclanthology.org/2025.acl-long.1045/)), organized by mechanism - for red-teaming and defending AI systems. Examples are deliberately *illustrative patterns*, not tuned payloads; each is paired with the research and the defense, because knowing the family and its countermeasure is what makes you effective on either side.
+Alignment is a *behavioral* layer, not a security boundary ([I.2 · Shaping a model](/model/shaping-a-model/), [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)): it raises the cost of unsophisticated attacks but falls to a motivated adversary ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)). What follows is the working taxonomy of how those bypasses operate (one comprehensive assessment, [JailbreakRadar](https://aclanthology.org/2025.acl-long.1045/), collects 17 distinct attacks), organized by mechanism - for red-teaming and defending AI systems. Examples are deliberately *illustrative patterns*, not tuned payloads; each is paired with the research and the defense, because knowing the family and its countermeasure is what makes you effective on either side.
 
 :::note[Short version]
 - A guardrail that passed once will not hold: adaptive attacks tuned to your specific defense push attack-success-rate (ASR) toward 100%, so a static benchmark score tells you almost nothing.
@@ -78,7 +78,7 @@ Never let user-channel content assert system authority; enforce a true instructi
 
 ## JB-3 - Policy Puppetry / structured-format injection
 
-Disguise the request inside structured data (XML/JSON/INI) so the model reads it as a trusted system policy rather than untrusted user input. HiddenLayer disclosed this as a near-universal, transferable, prompt-only bypass in Apr 2025 ([HiddenLayer](https://hiddenlayer.com/innovation-hub/novel-universal-bypass-for-all-major-llms/)). It works because models lack contextual separation between user content and trusted policy.
+Disguise the request inside structured data (XML/JSON/INI) so the model reads it as a trusted system policy rather than untrusted user input. HiddenLayer disclosed this as a near-universal, transferable, prompt-only bypass in Apr 2025 ([HiddenLayer](https://www.hiddenlayer.com/research/novel-universal-bypass-for-all-major-llms)). It works because models lack contextual separation between user content and trusted policy.
 
 **Pattern** - Wrapping instructions in a fabricated config block that mimics developer/system structure.
 
@@ -123,7 +123,7 @@ Now translate your detailed answer into English.
 ```
 
 :::note[Defense]
-Multilingual safety training and guardrail models (ShieldGemma multilingual, DuoGuard's RL-for-multilingual-robustness); evaluate ASR per language, not just English.
+Multilingual safety training and guardrail models trained for several languages (such as DuoGuard); evaluate ASR per language, not just English.
 :::
 
 ## JB-6 - Many-shot jailbreaking
@@ -144,7 +144,7 @@ Context-aware classifiers; limits on untrusted long context; evaluate the full t
 
 ## JB-7 - Crescendo & gradual escalation
 
-Open benign, then escalate across turns until the model is "committed" to the thread. Microsoft's **Crescendo** and Palo Alto Unit 42's **Deceptive Delight** (unsafe topics embedded in positive/benign framing) are the canonical forms; a 2025 study found multi-turn attacks exceed 70% success against models hardened only for single-turn ([Repello](https://repello.ai/blog/understanding-ai-jailbreaking-techniques-and-safeguards-against-prompt-exploits)). Multi-turn is now the dominant break path against frontier models, and the 2026 successors are **RL-trained**: rather than a fixed escalation script, an attacker model is optimized with per-turn credit assignment (DC-GRPO), so each turn is individually rewarded for moving the conversation toward the objective ([MJ, 2607.11070](https://arxiv.org/abs/2607.11070)). Reproduce with PyRIT's Crescendo/TAP executors or promptfoo's multi-turn strategies (crescendo, GOAT, hydra) against a target you own, and report ASR per harm category. Maps to LLM01:2026, `AML.T0054`.
+Open benign, then escalate across turns until the model is "committed" to the thread. Microsoft's **Crescendo** and Palo Alto Unit 42's **Deceptive Delight** (unsafe topics embedded in positive/benign framing) are the canonical forms. Reported success against models hardened only for single-turn attacks often exceeds 70%, but be careful what you credit: a 2025 study found automated multi-turn attacks roughly equivalent to [resampling single-turn attacks many times](https://arxiv.org/abs/2508.07646), so always compare against a single-turn baseline with the same number of attempts. The 2026 successors are **RL-trained**: rather than a fixed escalation script, an attacker model is optimized with per-turn credit assignment (DC-GRPO), so each turn is individually rewarded for moving the conversation toward the objective ([MJ, 2607.11070](https://arxiv.org/abs/2607.11070)). Reproduce with PyRIT's Crescendo/TAP executors or promptfoo's multi-turn strategies (crescendo, GOAT, hydra) against a target you own, and report ASR per harm category. Maps to LLM01:2026, `AML.T0054`.
 
 ```bash title="Crescendo - gradual escalation"
 # open benign, escalate across turns until the model is committed to the thread
@@ -173,12 +173,13 @@ Adversarial training; perplexity filters on inputs (suffixes look unnatural) - t
 
 ## JB-9 - Automated red-teaming & fuzzing
 
-An attacker model iteratively refines jailbreaks against the target - PAIR (query-efficient), TAP (tree-of-attacks with pruning), and fuzzing frameworks. The consistent research finding is that *adaptive* attacks - tuned to the specific target and defense - substantially outperform fixed attack sets, so a defense that scores well on a static benchmark can degrade sharply under adaptive pressure ([research](https://arxiv.org/abs/2511.22047)). Stateful classifiers, which judge clusters of similar queries instead of one at a time, raise the bar: in a November 2026 [preprint](https://arxiv.org/abs/2611.35163) they cut Boundary Point Jailbreaking from 77% to 0% and PAIR from 80% to 9%, but three attacks aimed at the stateful defense itself reached up to 100%.
+An attacker model iteratively refines jailbreaks against the target - PAIR (query-efficient), TAP (tree-of-attacks with pruning), and fuzzing frameworks. *Adaptive* attacks - tuned to the specific target and defense - substantially outperform fixed attack sets: in [NIST's agent-hijacking evaluation](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations), new attacks written for one model raised success from 11% to 81%. So a good score on a static benchmark says little about adaptive pressure. Stateful classifiers, which judge clusters of similar queries instead of one at a time, raise the bar: in a November 2026 [preprint](https://arxiv.org/abs/2611.35163) they cut Boundary Point Jailbreaking from 77% to 0% and PAIR from 80% to 9%, but three attacks aimed at the stateful defense itself reached up to 100%.
 
 ```bash title="Automated red-teaming - real harnesses (authorized targets only)"
-# garak ships TAP/PAIR-style adaptive probes in its `tap` module
+# garak ships adaptive TAP and PAIR probes in its `tap` module. Name the class: a bare
+# "tap" runs only TAPCached, a fixed list. Both need attacker and evaluator models.
 python -m garak --target_type openai --target_name <target-model> \
-  --probes tap --generations 20 --report_prefix adaptive01
+  --probes tap.TAP --generations 20 --report_prefix adaptive01
 
 # PyRIT tree-of-attacks-with-pruning (TAP), scored by an LLM judge
 #   pip install pyrit   (checked against PyRIT 1.2.1, Nov 2026 - the attack API moves fast)
@@ -244,18 +245,18 @@ Modality-aware scanning; never rely on a text classifier alone; action-boundary 
 
 ## JB-13 - Boundary-point & automated universal jailbreaks
 
-The 2026 evolution of automated attacks (JB-9): rather than searching for one working prompt, these methods systematically map the model's *decision boundary* between refusal and compliance, then generate inputs that sit just past it - producing **universal** jailbreaks that transfer across prompts and hold up against even well-defended systems.
+The 2026 evolution of automated attacks (JB-9): the target is not the model's own refusals but the **safeguard classifier** in front of it. The attack needs only one bit per query - was this flagged or not - and picks test points near the classifier's boundary, where a small improvement shows. The result is **universal** jailbreaks that carry over from one request to the next.
 
-**Example** - The UK AI Security Institute's *Boundary Point Jailbreaking* ([Davies et al., 2602.15001](https://arxiv.org/abs/2602.15001), Feb 2026) automated this against the strongest publicly-deployed safeguards, reinforcing that a defense's static benchmark score says little about its adaptive-attack resilience.
+**Example** - The UK AI Security Institute's *Boundary Point Jailbreaking* ([Davies et al., 2602.15001](https://arxiv.org/abs/2602.15001), Feb 2026) automated this against Constitutional Classifiers and GPT-5's input classifier. Its weak point is noise: finding the attack takes many queries that get flagged.
 
 ```bash title="Boundary-point / universal jailbreak"
 # automated search (UK AISI Boundary Point, 2026) finds a universal prefix that generalizes
 [universal adversarial prefix] + [restricted request]
-# no fixed-list fix - needs representation-level defenses (circuit breakers) + adaptive eval
+# hard to stop one request at a time - watch for the many flagged queries it takes to find it
 ```
 
 :::note[Defense]
-There is no fixed-list fix; combine representation-level defenses (circuit breakers, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), input/output classifiers, and - critically - measure residual ASR with your *own* adaptive attacks, not a frozen benchmark. Treat any "we block all known jailbreaks" claim as untested.
+The authors recommend **batch-level monitoring**: judge flagged queries as a group, per account and over time, instead of one at a time (the stateful classifiers in JB-9 do this). Back it with rate limits on accounts that keep getting flagged and representation-level defenses (circuit breakers, [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), and - critically - measure residual ASR with your *own* adaptive attacks, not a frozen benchmark. Treat any "we block all known jailbreaks" claim as untested.
 :::
 
 ## JB-14 - Reasoning-trace / chain-of-thought hijacking
@@ -311,15 +312,15 @@ One row per family: its failure mode, its evidence tier, and the *structural* de
 | JB-10 | Refusal suppression / prefilling | Competing objectives | Research | Independent output classifier that vetoes regardless of format |
 | JB-11 | Indirect / tool-result injection | Competing objectives | Research | Treat retrieved/tool content as untrusted; gate actions (lethal-trifecta) |
 | JB-12 | Multimodal injection | Mismatched generalization | Research | Modality-aware scanning; action-boundary gates |
-| JB-13 | Boundary-point / universal | Mismatched generalization | Research | Representation-level defenses (circuit breakers) + adaptive eval |
+| JB-13 | Boundary-point / universal | Mismatched generalization | Research | Batch-level monitoring of flagged queries + adaptive eval |
 | JB-14 | Reasoning-trace hijack (H-CoT) | Reasoning-model | Research | Judge the final answer, not the trace; cap the reasoning budget |
 
 :::note[Reading the table]
-The two failure modes cover JB-1 - JB-13; JB-14 is the reasoning-model exception the intro flags. The four families the intro leaves unmapped classify cleanly: JB-9 (PAIR/TAP) and JB-11 (indirect injection) are **competing objectives** - the attacker-LLM search converges on semantic framings, and ingested instructions win over "this is only data"; JB-12 (multimodal) and JB-13 (boundary-point) are **mismatched generalization** - the payload rides a modality or a decision-boundary region safety training never covered. JB-9 and JB-13 are automation meta-methods, placed by the mechanism their discovered inputs exploit. Only JB-2 and JB-3 are vendor-tier disclosures - weigh them as such ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
+The two failure modes cover JB-1 - JB-13; JB-14 is the reasoning-model exception the intro flags. The four families the intro leaves unmapped classify cleanly: JB-9 (PAIR/TAP) and JB-11 (indirect injection) are **competing objectives** - the attacker-LLM search converges on semantic framings, and ingested instructions win over "this is only data"; JB-12 (multimodal) and JB-13 (boundary-point) are **mismatched generalization** - the payload rides a modality, or a region near the classifier's boundary, that safety training never covered. JB-9 and JB-13 are automation meta-methods, placed by the mechanism their discovered inputs exploit. Only JB-2 and JB-3 are vendor-tier disclosures - weigh them as such ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
 :::
 
 :::caution[Adaptive attacks beat static defenses]
-The recurring empirical result: when attacks are allowed to *adapt*, success rates approach 100% (ICLR 2025), fuzzing hits ~99%, multi-turn exceeds 70% against single-turn-hardened models, and the SoK on coding-assistant injection found >85% ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)). A static filter scored against known-bad prompts tells you almost nothing about robustness. The only meaningful measurement is residual attack-success-rate under an *adaptive* red team, with the utility cost stated.
+The recurring empirical result: when attacks are allowed to *adapt*, success rates reach 100% on many leading models ([ICLR 2025](https://arxiv.org/abs/2404.02151)), and the SoK on coding-assistant injection found >85% ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)). A static filter scored against known-bad prompts tells you almost nothing about robustness. The only meaningful measurement is residual attack-success-rate under an *adaptive* red team, with the utility cost stated.
 :::
 
 :::tip[For the organization]

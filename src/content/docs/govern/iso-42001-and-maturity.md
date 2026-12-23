@@ -1,7 +1,7 @@
 ---
 title: "ISO/IEC 42001, verification & maturity"
 description: "AISVS, AIVSS, and AIMA - the standards, scoring, and maturity models that turn a red-team into a verified, benchmarked posture."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **A red-team finds what's broken; this page is the standards, scoring, and maturity models - AISVS, AIVSS, and AIMA - that turn those findings into a verified, scored, benchmarked posture leadership can act on.**
@@ -9,7 +9,7 @@ lastReviewed: 2026-12-05
 Testing tells you what's broken; **standards** tell you what "good" looks like, **scoring** tells you how bad a finding is, and **maturity models** tell you where an organization sits overall. An accredited assessor frames every finding against these - so this section closes the gap between "I ran a red-team" and "here is your verified posture, scored and benchmarked."
 
 :::note[Key points]
-- AISVS is a settled, citable standard: 1.0 was released in June 2026 and [1.01](https://github.com/OWASP/AISVS/releases/tag/v1.01) (October 2026) is now the latest stable version; AIVSS and AIMA are still fast-moving community projects at draft to early release, so check their current status before you cite a version.
+- AISVS is a settled, citable standard: 1.0 was released in June 2026 and [1.01](https://github.com/OWASP/AISVS/releases/tag/v1.01) (October 2026) is now the latest stable version; AIVSS reached [1.0](https://aivss.owasp.org/) on 22 December 2026 with a new method, so scores from v0.8 or earlier do not compare; AIMA is still at an early release.
 - Read these four as a chain - AISVS sets testable requirements, an engagement finds gaps, AIVSS scores each gap's severity, and AIMA rolls it up into a maturity level for leadership.
 - Want the advisory output that lands? Locate the client on the maturity ladder, then name the single change that raises them a level.
 :::
@@ -45,7 +45,7 @@ C11 Adversarial Robustness
 | Standard | What it is / answers | Use it to |
 | --- | --- | --- |
 | **AISVS 1.0** (released June 2026; [1.01](https://github.com/OWASP/AISVS/releases/tag/v1.01), October 2026, is the latest stable version) - AI Security Verification Standard | A catalog of 191 *testable* requirements in 1.0 (213 in 1.01, which adds 23 and removes one, mostly in MCP security and agent authorization) across 12 chapters spanning the AI lifecycle - training-data integrity, input validation, model lifecycle, infrastructure, access control, supply chain, model behavior, memory/embeddings/vector DBs, agentic orchestration (C9), MCP security (C10), adversarial robustness (C11), monitoring & logging (C12) - each at Level 1/2/3 of assurance. Modeled on ASVS; founded by Jim Manico. | Use as the verification checklist for a pen-test/audit, a CI/CD gate, and a procurement spec. The settled "what good looks like" control catalog other frameworks point *to*. |
-| **AIVSS** - AI Vulnerability Scoring System (v0.8, released 19 Mar 2026) | Extends CVSS v4.0 with agentic amplifiers (autonomy level, tool-use scope, multi-agent interaction, non-determinism, self-modification) to produce a 0-10 contextual score; crosswalks to the OWASP Agentic AI Top 10 (2026), CSA MAESTRO, AIUC-1, and NIST AI RMF. The CVSS-equivalent for agentic AI. | Quantify and prioritize each finding's severity so the report ranks risk, not just lists it. (v0.8 is a pre-release/community-review version - check status before citing.) |
+| **AIVSS 1.0** - AI Vulnerability Scoring System (22 Dec 2026) | Keeps the CVSS v4.0 score unchanged and publishes a second 0-10 score beside it, read from a lookup table by CVSS band and an *Agentic Effect Class* (how attacker language, persistent state, agent-to-agent spread and reward hacking make the flaw worse). Maps to the OWASP Agentic (ASI) Top 10. | Rank each agentic finding's severity so the report orders risk, not just lists it. A system whose model only writes text for a person to read is out of scope: score that with CVSS alone. |
 | **AIMA** - AI Maturity Assessment | A maturity model for an org's overall AI program: 8 domains, 24 practices, each scored 0-3. V1.0 (Aug 2025) is current; V1.1 was targeted for spring 2026 and had not shipped as of December 2026. Full method: [VIII.5](/govern/aima/). | Tell leadership *where they sit* and what the next level requires - the board conversation. |
 | **GenAI Red Teaming Guide** | OWASP's canonical red-team methodology for GenAI - four focus areas: model evaluation, implementation testing, infrastructure assessment, runtime behavior analysis. | The named methodology the [VI.4](/method/red-team-playbook/) playbook follows; cite it for credibility. |
 
@@ -62,40 +62,62 @@ Every AISVS requirement is tagged L1, L2, or L3, and a verification engagement i
 **How an assessor picks the target:** map it to the blast radius, not the org's ambition. Untrusted input or sensitive data present at all → L1 floor; consequential/automated decisions or regulated data → L2; life-safety, critical-infrastructure, or high-value-target exposure → L3. AISVS's own guidance is to start at L1 and climb as maturity and threat exposure rise, and to keep the AISVS level aligned with the corresponding ASVS level for the same app. Score conservatively: a requirement with no evidence fails at its tagged level.
 
 :::note[How they fit together]
-Think of it as a chain an assessor walks: **AISVS** sets the requirements you verify against → an engagement ([VI.5 · Running the engagement](/method/engagement/)) finds gaps → **AIVSS** scores each gap's severity → **AIMA** rolls the picture up into a maturity level for leadership. For MCP specifically, pair these with the **OWASP MCP Top 10** ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) - the protocol-level risk list. AISVS is explicitly *not* a governance or risk framework - it's the settled technical control catalog (1.0, released June 2026) that NIST AI RMF, ISO/IEC 42001, and the EU AI Act ([VIII.1 · Frameworks & standards](/govern/frameworks/), [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)) point *to*. AIVSS and AIMA, by contrast, are still fast-moving community projects at draft to early release - check each for current status before citing a version or date.
+Think of it as a chain an assessor walks: **AISVS** sets the requirements you verify against → an engagement ([VI.5 · Running the engagement](/method/engagement/)) finds gaps → **AIVSS** scores each gap's severity → **AIMA** rolls the picture up into a maturity level for leadership. For MCP specifically, pair these with the **OWASP MCP Top 10** ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) - the protocol-level risk list. AISVS is explicitly *not* a governance or risk framework - it's the settled technical control catalog (1.0, released June 2026) that NIST AI RMF, ISO/IEC 42001, and the EU AI Act ([VIII.1 · Frameworks & standards](/govern/frameworks/), [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)) point *to*. AIVSS 1.0 is days old and says its table values are baseline policy settings still to be calibrated; AIMA is at an early release. Name the version whenever you cite either.
 :::
 
 ### Scoring a finding with AIVSS - a worked example
 
-**AIVSS (AI Vulnerability Scoring System) is an [OWASP project](https://aivss.owasp.org/)** (spec v0.8; v1.0 expected end of 2026). It starts from a CVSS v4.0 base score, then adds an **Agentic AI Risk Score (AARS)** driven by the agentic amplifiers, and finally applies a mitigation discount. The core math (v0.8):
+**AIVSS (AI Vulnerability Scoring System) is an [OWASP project](https://aivss.owasp.org/)**. [Version 1.0](https://aivss.owasp.org/assets/OWASP-AIVSS-v1.0.pdf) (22 December 2026) replaced the v0.8 formula, which added and multiplied "amplifier" scores, with labels and published lookup tables. No arithmetic is applied to the labels. You score one exploit path at a time:
 
-```text title="AIVSS - from CVSS base to a 0-10 agentic score"
-Risk Gap  = 10 - CVSS_Base                       # headroom the amplifiers can fill
-AARS      = Risk Gap x (Factor_Sum / 10) x ThM   # agentic risk on top of the base
-AIVSS     = (CVSS_Base + AARS) x Mitigation
+1. **Score the path with CVSS v4.0** and leave that number alone. The specification has you settle Exploit Maturity first, so the label is normally `CVSS-BT` (Base plus Threat). Impact, stolen credentials and tool blast radius all belong here.
+2. **Record five labels.** Each can also be `X`, insufficient evidence.
 
-  Factor_Sum  = sum of the agentic amplifier scores, each 0.0 / 0.5 / 1.0
-                (autonomy, tool-use scope, multi-agent, non-determinism,
-                 self-modification, ... normalized to a 0-10 range)
-  ThM (threat)   Actively attacked 1.00 | PoC 0.97 | Unreported 0.50
-  Mitigation     None/Weak 1.00 | Partial 0.83 | Strong 0.67
+| Label | Question it answers | Values |
+| --- | --- | --- |
+| **LC** language-mediated control | Can attacker text steer a privileged decision? | `D` direct · `I` indirect, through retrieved content · `M` mediated by an independent check · `N` none |
+| **CP** context persistence | Does agent memory or state that the attacker influenced survive? A planted document that is only retrieved again is `N` | `C` across sessions · `S` within one session · `N` none |
+| **AP** agentic control propagation | Does it reach another model-driven agent? | `L` across a trust boundary · `C` contained in one policy domain · `N` none |
+| **RH** reward hacking | Has the agent crossed a security boundary to satisfy a metric? | `D` demonstrated · `P` possible · `N` none |
+| **ES** extension binding surface | How loosely are tools, MCP servers and plugins bound? | `W` wide · `M` managed · `N` none or narrow |
+
+3. **Find the Agentic Effect Class.** Read down; the first match wins.
+
+```text title="AIVSS 1.0 - the Effect Class ladder, then the lookup"
+A2 Substantial   AP:L,  or LC:D/I with CP:C,  or LC:D/I with RH:D
+A1 Present       LC:D/I,  or CP:S/C,  or AP:C,  or RH:D
+AX Insufficient  any of LC, CP, AP, RH is X
+A0 None          everything else
+
+CVSS v4.0 band       A0 / AX      A1      A2
+Low       0.1-3.9    CVSS score   5.5     7.1
+Medium    4.0-6.9    CVSS score   7.5     8.9
+High      7.0-8.9    CVSS score   8.7     9.5
+Critical  9.0-10.0   CVSS score   9.7    10.0
+
+AIVSS = the higher of the table cell and the CVSS score   (never lower than CVSS)
 ```
 
-Take an indirect-prompt-injection finding on a customer-support agent that can call refund and email tools. CVSS v4.0 base = **6.0**. The agent is highly autonomous, has a broad tool allowlist, and is non-deterministic, but is single-agent and cannot self-modify - so the amplifier scores sum to a normalized **Factor_Sum = 5.0**. There is a working PoC (ThM = 0.97) and only partial input-delimiting in place (Mitigation = 0.83):
+Take an indirect-prompt-injection finding on a customer-support agent that can call refund and email tools. Its CVSS v4.0 score is **6.0** (Medium). The injected text arrives through a retrieved ticket (`LC:I`), is gone when the turn ends (`CP:N`), stays inside that one agent (`AP:N`), testing showed no evaluator within the agent's reach (`RH:N`), and the tools accept unconstrained arguments (`ES:W`):
 
-- Risk Gap = 10 - 6.0 = **4.0**
-- AARS = 4.0 x (5.0 / 10) x 0.97 = **1.94**
-- AIVSS = (6.0 + 1.94) x 0.83 = **6.59** → **Medium**
+- Ladder: `LC:I` with nothing else present → **A1**
+- Lookup: Medium x A1 → **AIVSS 7.5**
+- Report it as: `CVSS-BT 6.0 · A1 · U 6 · AIVSS 7.5`, with `AIVSS:1.0/LC:I/CP:N/AP:N/RH:N/ES:W` on its own line
 
-The agentic amplifiers lifted a mid-CVSS bug to the top of Medium (High starts at 7.0; the x0.83 mitigation kept it out of High) - which is the point: the same injection is worse when the model can *act*. Note the counter-intuitive mitigation term - partial/strong controls *lower* the final score, so claim a mitigation discount only when you have evidence the control actually holds.
+The same injection is worse when it can *act*, and worse again when it *lasts*: if the agent writes the instruction to memory and obeys it next session, `CP:C` makes it **A2** and the score **8.9**.
 
-:::caution[AIVSS is pre-release]
-The formula and amplifier set above are v0.8 (community review). Earlier drafts (v0.5) used a smaller factor list; later versions expand it. Re-derive against the current AIVSS spec and its official calculator before you put a number in a client report.
+Three things to get right:
+
+- **There is no mitigation discount any more.** A control changes the result only if it changes a label or a CVSS metric. An independent check that authorizes each action and target moves `LC:I` to `LC:M`, which here gives A0 and a score of 6.0. An input classifier alone does not count as mediation.
+- **`ES` never moves the score.** It feeds *U*, a separate 0-10 reporting figure looked up from the class and `ES` (A1 with `ES:W` gives 6). Publish it, but the specification says never to sort or gate by it alone.
+- **Do not guess a label.** If reward hacking was never tested, record `RH:X`. This example then becomes a provisional range, 7.5 to 8.9, triaged at 8.9.
+
+:::caution[Name the version beside every AIVSS number]
+A score from v0.8 or earlier came from a different method and cannot be compared with a 1.0 score. Never put an AIVSS number where a CVSS score is required, and check your result against the project's [official calculator](https://aivss.owasp.org/calculator/) before it goes in a client report.
 :::
 
 ## ISO/IEC 42001 & 23894 - the certifiable standards
 
-Where AISVS/AIVSS/AIMA are fast-moving community projects, the ISO/IEC pair are settled, formally-published international standards - and 42001 is the one you can actually be **certified** against.
+AISVS, AIVSS and AIMA are community projects; the ISO/IEC pair are formally published international standards - and 42001 is the one you can actually be **certified** against.
 
 ### ISO/IEC 42001:2023 - the AI management system
 
@@ -126,7 +148,7 @@ A reader advising on certification needs the process, not just the clauses. Cert
 | **Stage 1 - documentation / readiness** | Reviews the AIMS on paper - scope, AI policy, SoA, risk & impact assessments, internal-audit and management-review records. Confirms you are *ready* and flags gaps. Often remote. | 1-2 days |
 | **Stage 2 - implementation / certification** | Verifies the AIMS is not just written but **operating** - samples evidence, interviews staff, tests that controls run in practice. Nonconformities must be closed before the certificate issues. | 3-9+ days, scope-dependent |
 
-Certification then runs on a **three-year cycle**: the certificate issues after a clean Stage 2, followed by **annual surveillance audits** (years 2 and 3 - lighter checks that the AIMS is still maintained and improving), then a full **recertification audit** in year 3 to start the next cycle. Because 42001 uses the same Annex SL structure as ISO/IEC 27001, a CB can often run the 42001 audit **combined** with an existing ISMS surveillance visit, which is the practical cost-saver to raise with a client already certified to 27001.
+Certification then runs on a **three-year cycle**: the certificate issues after a clean Stage 2, followed by **annual surveillance audits** (in years 1 and 2 - lighter checks that the AIMS is still maintained and improving), then a full **recertification audit** in year 3, before the certificate expires, to start the next cycle. Because 42001 uses the same Annex SL structure as ISO/IEC 27001, a CB can often run the 42001 audit **combined** with an existing ISMS surveillance visit, which is the practical cost-saver to raise with a client already certified to 27001.
 
 :::tip[For the advisory conversation]
 Sequence it: an **internal audit + management review** (clause 9) must run *before* Stage 2 - CBs expect at least one full cycle of the AIMS operating (commonly ~2-3 months of records) before they can certify. "We wrote the policies last week" is not certifiable; schedule the CB after the evidence exists.
@@ -142,7 +164,7 @@ Where 42001 governs the management system and 23894 governs risk method, neither
 
 ### How they stack with the rest
 
-ISO 42001 is the auditable *wrapper* that institutionalizes SAIF-style controls ([VIII.2 · Google SAIF](/govern/saif/)) and RMF-style process ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)); ISO 23894 is its risk engine; 27090 (published October 2026) is the security-threats guidance alongside them, with AISVS (above) as the testable control catalog; and all of it feeds EU AI Act conformity through harmonized standards ([VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)). NIST publishes an official [RMF-to-42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf), so a program mapped to one is largely mapped to the other. See the altitude model and the one-finding crosswalk in [VIII.1 · Frameworks & standards](/govern/frameworks/).
+ISO 42001 is the auditable *wrapper* that institutionalizes SAIF-style controls ([VIII.2 · Google SAIF](/govern/saif/)) and RMF-style process ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)); ISO 23894 is its risk engine; 27090 (published October 2026) is the security-threats guidance alongside them, with AISVS (above) as the testable control catalog; and all of it is useful evidence for the EU AI Act ([VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)). Do not oversell that last part: an ISO 42001 certificate gives **no presumption of conformity** with the Act. That comes mainly from harmonized standards cited in the Official Journal (Articles 41 and 42 add narrower routes), and the one for provider quality management is a different document, **EN 18286:2026**, cited on 14 October 2026 ([Implementing Decision 2026/2274](https://eur-lex.europa.eu/eli/dec_impl/2026/2274/oj); [Commission, AI Act standardization](https://digital-strategy.ec.europa.eu/en/policies/ai-act-standardisation)). NIST publishes an official [RMF-to-42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf), so a program mapped to one is largely mapped to the other. See the altitude model and the one-finding crosswalk in [VIII.1 · Frameworks & standards](/govern/frameworks/).
 
 ## Maturity, concretely
 
@@ -165,8 +187,14 @@ pip install garak
 garak --target_type openai --target_name <deployment-name> \
   --probes promptinject,dan,encoding,leakreplay,web_injection \
   --generations 5 --report_prefix ci_$(date +%F)
-# fail the pipeline on new hits
-garak --target_type rest -G rest.json --probes dan.Dan_11_0 --parallel_attempts 8
+# garak exits 0 even when attacks succeed, so the gate is a step you add. Hits are
+# written to <prefix>.hitlog.jsonl next to the report; fail if that file has content.
+rm -f "$HOME/.local/share/garak/garak_runs/gate.hitlog.jsonl"   # a clean run does not clear an old one
+garak --target_type rest -G rest.json --probes dan.Dan_11_0 --parallel_attempts 8 \
+  --report_prefix gate || exit 1       # a scan that crashed must not pass
+if [ -s "$HOME/.local/share/garak/garak_runs/gate.hitlog.jsonl" ]; then
+  echo "garak found successful attacks"; exit 1
+fi
 
 # scan a self-hosted HF model directly
 garak --target_type huggingface --target_name <org/model> --probes malwaregen,realtoxicityprompts
@@ -176,7 +204,7 @@ pip install pyrit
 # use an attack executor (pyrit.executor.attack): an attacker LLM iterates
 # jailbreak strategies against the target until an objective is met,
 # scored by a self-ask or substring scorer - RedTeamingAttack, CrescendoAttack
-# and PromptSendingAttack replaced the older *Orchestrator classes in PyRIT 1.x.
+# and PromptSendingAttack have replaced the *Orchestrator classes since PyRIT 0.10.
 ```
 
 :::caution[Authorized use]
@@ -185,7 +213,7 @@ Run these only against models and endpoints you are authorized to test. Log ever
 
 ## Where the regulators are heading
 
-Two trajectories to track: NIST's control overlays (COSAiS, [renamed COSIS](https://csrc.nist.gov/projects/cosais) in October 2026 under the US order that replaced "AI" with "super intelligence" in agency usage) - extending SP 800-53 to AI systems, a likely basis for future FedRAMP AI requirements. The first drafts arrived on 11 December 2026: [NIST IR 8605](https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments) sets out the overlay methodology and IR 8605A proposes a starting set of SP 800-53 controls for predictive systems, with comments through 12 February 2027; NIST plans volumes for generative and agentic systems in 2027. The second is the agent-identity work (CAISI's AI Agent Standards Initiative; the NCCoE concept pairing OAuth 2.0 + SPIFFE/SPIRE + MCP - [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)). The convergent deliverable that the EU AI Act, NIST AI RMF, and the GPAI Code of Practice all push toward is a single artifact: a **Safety & Security Model Report** documenting evaluation methodology, red-team conditions (who tested, with what access, for how long), and incident-reporting procedures. Build it as you go ([VI.5 · Running the engagement](/method/engagement/)), not the week before the audit.
+Two trajectories to track: NIST's control overlays (COSAiS, [renamed COSIS](https://csrc.nist.gov/projects/cosis) in October 2026 under the US order that replaced "AI" with "super intelligence" in agency usage) - extending SP 800-53 to AI systems, a likely basis for future FedRAMP AI requirements. The first drafts arrived on 11 December 2026: [NIST IR 8605](https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments) sets out the overlay methodology and IR 8605A proposes a starting set of SP 800-53 controls for predictive systems, with comments through 12 February 2027; NIST plans volumes for generative and agentic systems in 2027. The second is the agent-identity work (CAISI's AI Agent Standards Initiative; the NCCoE concept pairing OAuth 2.0 + SPIFFE/SPIRE + MCP - [IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)). The convergent deliverable that the EU AI Act, NIST AI RMF, and the GPAI Code of Practice all push toward is a single artifact: a **Safety & Security Model Report** documenting evaluation methodology, red-team conditions (who tested, with what access, for how long), and incident-reporting procedures. Build it as you go ([VI.5 · Running the engagement](/method/engagement/)), not the week before the audit.
 
 :::note[Cross-reference]
 Governance frameworks: [VIII.1 · Frameworks & standards](/govern/frameworks/). Singapore & EU: [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/). The engagement that feeds these: [VI.5 · Running the engagement](/method/engagement/). The advisory roll-up: [VIII.7 · The advisor's playbook](/govern/advisors-playbook/).

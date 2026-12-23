@@ -4,7 +4,7 @@ description: "Retrieval-augmented generation as one security topic: the pipeline
 tableOfContents: false
 prev: false
 next: false
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Retrieval-augmented generation is where an attacker's document meets your model's trust.** RAG is spread across the book because it touches every layer - the context window that ingests it, the data layer that stores it, the method that tests it. This page pulls it into one place: what the pipeline is, where it breaks, how to hold it, and which chapter carries each piece in depth.
@@ -25,7 +25,7 @@ The one fact that makes it a security topic: **the retrieved text lands in the s
 | Indirect injection at scale | Instructions planted in non-rendered fields of pages a crawler indexes, never seen by a human | [II.2](/context/prompt-injection/) |
 | Cross-tenant leakage | A shared multi-tenant store with no role-aware retrieval surfaces another tenant's documents | [V.3](/infra/data-layer/) |
 | Embedding inversion | Reconstruct source text from stored vectors - storing embeddings is not anonymization | [V.3](/infra/data-layer/) |
-| Membership inference | Decide whether a specific record is in the store or training set, from similarity signals | [I.3](/model/training-data/) |
+| Membership inference | Decide whether a specific record is in the store or training set, from similarity signals | [I.3](/model/training-data/), [VI.4](/method/red-team-playbook/) |
 
 ## How you defend it
 

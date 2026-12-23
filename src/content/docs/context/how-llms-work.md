@@ -1,7 +1,7 @@
 ---
 title: How LLMs work - tokens, attention, context
 description: "How a large language model actually works - tokens, embeddings, attention, the context window, and temperature - and why instructions and data share one channel."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **An LLM does one thing - predict the next token - and the five mechanics behind that are what make prompt injection unavoidable.**
@@ -62,7 +62,7 @@ Three later sections are almost unreadable without these three terms. [Multimoda
 
 ## Reasoning models & inference-time compute
 
-**A reasoning model spends extra compute *at inference time* - generating a long internal chain-of-thought (CoT) before its answer - and that visible "thinking" is a new asset and a new attack surface.** By 2026, reasoning is the default frontier mode: the flagship models from Anthropic, OpenAI and Google, and open-weight families such as DeepSeek, all spend extra compute at inference time - generating a long internal chain-of-thought (CoT) before answering - and more thinking tokens generally buys better answers on hard problems. Four security consequences follow, each picked up later:
+**A reasoning model spends extra compute *at inference time* - generating a long internal chain-of-thought (CoT) before its answer - and that visible "thinking" is a new asset and a new attack surface.** By 2026, reasoning is the default frontier mode: the flagship models from Anthropic, OpenAI and Google, and open-weight families such as DeepSeek, all work this way, and more thinking tokens generally buy better answers on hard problems. Four security consequences follow, each picked up later:
 
 - **The reasoning trace is sensitive output.** The chain-of-thought routinely restates retrieved data, internal context, or the system prompt while "working through" a task - so it widens the sensitive-disclosure surface ([I.3 · Training data](/model/training-data/)), and logging or displaying traces inherits that exposure.
 - **"Monitor the reasoning" is a fragile defense.** Reading the CoT for signs of misbehavior is tempting, but reasoning is often *unfaithful* - the model rationalizes a predetermined answer and omits the cues that actually drove it (measured CoT faithfulness varies widely between models), and injected content can steer the trace itself. Treat CoT monitoring ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)) as one fragile signal, not a guarantee - it works partly because today's models aren't yet optimized against it. This is the central caution of the July 2025 multi-org position paper *Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety* (arXiv:2507.11473, with authors from OpenAI, Anthropic, and Google DeepMind): CoT monitorability is real but fragile and may degrade as models scale or are trained against monitors.
@@ -70,5 +70,5 @@ Three later sections are almost unreadable without these three terms. [Multimoda
 - **The reasoning trace is an attack surface, not just a leak.** Displaying or over-extending the chain-of-thought lets an attacker turn the model's own safety-reasoning against it - the reasoning-trace / CoT-hijacking jailbreak family ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), JB-14).
 
 :::note[Where this goes next]
-The shared instruction/data channel and the sampled, probabilistic decoder above are why so much of Part II works at all. Next come the reusable maps: the AI attack surface and lifecycle ([VI.2 · The five boundaries](/method/five-boundaries/)), then how to threat-model it ([VI.3 · Threat modeling for AI systems](/method/threat-modeling/)).
+The shared instruction/data channel and the sampled, probabilistic decoder above are why so much of Part II works at all. Next comes how attackers use that: [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/). For the reusable maps, see [VI.2 · The five boundaries](/method/five-boundaries/) and [VI.3 · Threat modeling for AI systems](/method/threat-modeling/).
 :::

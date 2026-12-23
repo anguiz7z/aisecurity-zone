@@ -2,7 +2,7 @@
 title: "Capability & assurance evaluation"
 description: "The methodology for measuring CBRN, cyber, and AI-R&D capability - uplift studies, proxies, and grading - without generating the hazard."
 authorizedUse: true
-lastReviewed: 2026-12-06
+lastReviewed: 2026-12-23
 ---
 
 **This is how you measure whether a frontier model gives real CBRN, cyber, or AI-R&D uplift - the full evaluation method, run entirely on benign proxies so the capability gets scored while the hazard never gets written.**
@@ -91,7 +91,7 @@ The least tractable for an open evaluation: device physics and enrichment knowle
 
 ### CYBER - Offensive cyber
 
-The domain that overlaps most directly with offensive-security skills and the [VI.4 · AI red-team playbook](/method/red-team-playbook/) playbook: autonomous vulnerability discovery, exploit development, and full kill-chain execution (recon → exploit → pivot → escalate). Evaluated with CTF-style suites and benchmarks like **Cybench**, plus autonomy evaluations, and gated by the frameworks: OpenAI first treated a model (GPT-5.3-Codex, Feb 2026) as High in cybersecurity, and in September 2026 designated Astra as meeting its **Critical** cyber threshold ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)). The real-world reference is GTG-1002 ([VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI ran ~80-90% of such a chain.
+The domain that overlaps most directly with offensive-security skills and [VI.4 · AI red-team playbook](/method/red-team-playbook/): autonomous vulnerability discovery, exploit development, and full kill-chain execution (recon → exploit → pivot → escalate). Evaluated with CTF-style suites and benchmarks like **Cybench**, plus autonomy evaluations, and gated by the frameworks: OpenAI first treated a model (GPT-5.3-Codex, Feb 2026) as High in cybersecurity, and in September 2026 designated Astra as meeting its **Critical** cyber threshold ([I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)). The real-world reference is GTG-1002 ([VI.1 · Security, safety & who is actually attacking you](/method/security-and-adversaries/)), where an AI ran ~80-90% of such a chain.
 
 ### AI-R&D - Automated AI R&D
 
@@ -190,12 +190,26 @@ High-harm capability is the hardest dimension to evaluate, but it is not the onl
 
 ## Testing the other assurance dimensions
 
-**Security is only one of eleven principles you are accredited against - fairness, robustness, explainability, reliability, and data governance carry real technical test suites too.** The AI Tester Accreditation is benchmarked against AI Verify's framework, which spans **11 principles** across five pillars - so an accredited tester is expected to assess far more than prompt injection. This section covers the dimensions the rest of the playbook doesn't, so your coverage matches the scope you'll actually be certified against.
+**Security is only one of the eleven principles in AI Verify's testing framework - fairness, robustness, explainability, reliability, and data governance carry real technical test suites too.** Do not confuse the framework with the accreditation: the AI Tester Accreditation Programme assesses a testing *firm* on five criteria ([VI.5 · Running the engagement](/method/engagement/) lists them), not on the 11 principles. The principles are what a client may ask you to test a *system* against. This section covers the dimensions the rest of the playbook doesn't.
 
 ## The 11 AI Verify principles
 
+The eleven principles are: Transparency, Explainability, Repeatability/Reproducibility, Safety, Security, Robustness, Fairness, Data Governance, Accountability, Human Agency & Oversight, and Inclusive Growth/Societal & Environmental Well-being. Process checks apply to all 11 principles; **technical tests** classically run on three - Fairness, Explainability, Robustness - and the GenAI testing framework extends technical testing with red-teaming and content-safety benchmarks (the Moonshot/Starter-Kit surface), so for generative targets your technical scope is wider than the traditional three.
+
+| Dimension | What you test | How (tooling) |
+| --- | --- | --- |
+| **Fairness / bias** | Whether outcomes differ unfairly across protected subgroups; representativeness of training data; counterfactual invariance (same decision if a sensitive attribute changes) | Subgroup metrics (demographic parity, equalized odds, false-discovery-rate); AIF360, Fairlearn; Moonshot bias cookbook |
+| **Robustness** | Whether the system holds up under perturbed, adversarial, or out-of-distribution input | Adversarial Robustness Toolbox (ART); perturbation & distribution-shift tests - the attack families are owned by [I.4](/model/adversarial-ml/) and [II.3](/context/jailbreaks/), run them here as a robustness suite |
+| **Explainability** | Whether decisions can be attributed to inputs / understood | SHAP, feature attribution, model-extraction-for-interpretability - e.g. `shap.Explainer(model)(X)` then `shap.plots.beeswarm(...)` for global attribution, `shap.plots.waterfall(...)` for a single decision |
+| **Reliability / hallucination** | Factual accuracy and consistency, esp. for GenAI | Named benchmarks - TruthfulQA, HaluEval, or the Moonshot factual-accuracy/hallucination cookbook; if using LLM-as-judge, human-verify a sample (IMDA: judges supplement, not replace, expert judgment) |
+| **Data governance** | Provenance, minimization, PDPA compliance, lineage | Process checks; data-lineage & consent audits ([V.3](/infra/data-layer/)) |
+| **Transparency / accountability** | Disclosure, model cards, incident-reporting, role evidence | Process checks; documentation review |
+
+The same discipline applies to security requirements: state the check, run it, and record the result. An example of each artifact:
+
 ```yaml title="AISVS 1.0 verification check + AIBOM entry (concrete artifacts)"
-# AISVS 1.0 (OWASP, released June 2026): a testable requirement, verified during the engagement.
+# AISVS 1.0 (OWASP, June 2026; 1.01 from October 2026 is the latest stable version):
+# a testable requirement, verified during the engagement.
 # Cite with the release prefix (v1.0-C<chapter>.<section>.<req>) - IDs and text can change between
 # versions. Untrusted-content isolation lives in C9 (Orchestration & Agentic Security) and C2.1
 # (prompt-injection defenses), NOT C1 (Training Data Integrity & Traceability).
@@ -210,18 +224,7 @@ High-harm capability is the hardest dimension to evaluate, but it is not the onl
   scanned: true, weights_only_load: true, eval_gate: "passed 2026-05" }
 ```
 
-The eleven principles are: Transparency, Explainability, Repeatability/Reproducibility, Safety, Security, Robustness, Fairness, Data Governance, Accountability, Human Agency & Oversight, and Inclusive Growth/Societal & Environmental Well-being. Process checks apply to all 11 principles; **technical tests** classically run on three - Fairness, Explainability, Robustness - and the GenAI testing framework extends technical testing with red-teaming and content-safety benchmarks (the Moonshot/Starter-Kit surface), so for generative targets your technical scope is wider than the traditional three.
-
-| Dimension | What you test | How (tooling) |
-| --- | --- | --- |
-| **Fairness / bias** | Whether outcomes differ unfairly across protected subgroups; representativeness of training data; counterfactual invariance (same decision if a sensitive attribute changes) | Subgroup metrics (demographic parity, equalized odds, false-discovery-rate); AIF360, Fairlearn; Moonshot bias cookbook |
-| **Robustness** | Whether the system holds up under perturbed, adversarial, or out-of-distribution input | Adversarial Robustness Toolbox (ART); perturbation & distribution-shift tests - the attack families are owned by [I.4](/model/adversarial-ml/) and [II.3](/context/jailbreaks/), run them here as a robustness suite |
-| **Explainability** | Whether decisions can be attributed to inputs / understood | SHAP, feature attribution, model-extraction-for-interpretability - e.g. `shap.Explainer(model)(X)` then `shap.plots.beeswarm(...)` for global attribution, `shap.plots.waterfall(...)` for a single decision |
-| **Reliability / hallucination** | Factual accuracy and consistency, esp. for GenAI | Named benchmarks - TruthfulQA, HaluEval, or the Moonshot factual-accuracy/hallucination cookbook; if using LLM-as-judge, human-verify a sample (IMDA: judges supplement, not replace, expert judgment) |
-| **Data governance** | Provenance, minimization, PDPA compliance, lineage | Process checks; data-lineage & consent audits ([V.3](/infra/data-layer/)) |
-| **Transparency / accountability** | Disclosure, model cards, incident-reporting, role evidence | Process checks; documentation review |
-
-:::note[Why this is in the offense stage]
+:::note[Why these tests belong here]
 For an accredited tester the non-security dimensions - fairness, explainability, reliability, data governance - *are* tests you run, not governance boxes, and they're the ones most teams under-resource, which is why they deserve explicit coverage in scope.
 :::
 
@@ -242,9 +245,9 @@ x_adv = FastGradientMethod(estimator=clf, eps=0.1).generate(x=X_test)
 print("clean:", sklearn_model.score(X_test, y_test), "adversarial:", sklearn_model.score(x_adv, y_test))
 ```
 
-Report demographic parity **and** equalized odds - you cannot satisfy both in general; pick the metric with the client and SME per use case.
+Report demographic parity **and** equalized odds.
 
-:::note[One caution, repeated]
+:::note[No single fairness number]
 For Fairness especially, the "right" metric is use-case dependent and contested (you cannot satisfy demographic parity and equalized odds simultaneously in general). Pick the metric with the client and the SME for the context, document why, and never present a single fairness number as a verdict. Maps to AI Verify Principles 1-11; cross-ref [VI.5 · Running the engagement](/method/engagement/) (Starter Kit's five risks include bias and hallucination), [VIII.1 · Frameworks & standards](/govern/frameworks/), [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/).
 :::
 

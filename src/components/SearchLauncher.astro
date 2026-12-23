@@ -1,9 +1,8 @@
 ---
 // A big, obvious search affordance for the landing page.
 //
-// Why: this is a 51-chapter lookup system, and on mobile the only search control
-// is an unlabelled 44px icon in the header - and the splash template renders no
-// sidebar and no hamburger, so the landing page otherwise exposes 8 of 51 pages.
+// Why: this is a book people look things up in, and on mobile the only other
+// search control is an unlabeled 44px icon in the header.
 // This button just forwards to Starlight's own Pagefind modal, so there is no
 // second search implementation to maintain.
 //
@@ -19,12 +18,17 @@
     <circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
   </svg>
   <span class="pb-search__ph">Search <b>MCP07</b>, <b>LLM01</b>, a CVE, a tool name&hellip;</span>
-  <kbd class="pb-search__kbd"><kbd>Ctrl</kbd><kbd>K</kbd></kbd>
+  <kbd class="pb-search__kbd"><kbd data-pb-mod>Ctrl</kbd><kbd>K</kbd></kbd>
 </button>
 
 <script>
   const header = () =>
     document.querySelector<HTMLButtonElement>('site-search button[data-open-modal]');
+
+  // Same test Starlight uses for the shortcut hint in its header button.
+  if (/(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+    for (const k of document.querySelectorAll('[data-pb-mod]')) k.textContent = '⌘';
+  }
 
   function open() {
     const b = header();

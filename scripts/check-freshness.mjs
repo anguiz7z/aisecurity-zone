@@ -36,7 +36,17 @@ for (const f of walk(ROOT)) {
   if (age > DAYS) stale.push([rel, m[1], age]);
 }
 
+// security.txt must carry an expiry date (RFC 9116), and an expired one tells a
+// finder to ignore it. Say so in the weekly report a month ahead.
+const SECURITY_TXT = 'public/.well-known/security.txt';
+const expires = readFileSync(SECURITY_TXT, 'utf8').match(/^Expires:\s*(\S+)/m)?.[1];
+const daysLeft = Math.floor((Date.parse(expires ?? '') - now) / 86400000);
+const securityTxtDue = !(daysLeft > 30); // also true when the date is missing or unreadable
+
 if (report) {
+  if (securityTxtDue) {
+    console.log(`## security.txt needs a new date\n\n\`${SECURITY_TXT}\` expires ${expires ?? '(no date found)'}. Check the contacts still work and move \`Expires\` forward by up to a year.\n`);
+  }
   stale.sort((a, b) => b[2] - a[2]);
   console.log(`## Pages not reviewed in ${DAYS}+ days (${stale.length})\n`);
   if (!stale.length) console.log('None.');

@@ -1,7 +1,7 @@
 ---
 title: "Detection, IR & forensics for AI"
 description: "What to capture, what to detect, how AI incident response differs, and discovering shadow AI across the organization."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **If you cannot see the agent's prompts, tool calls, and identity, you cannot detect or investigate an attack on it - this page is what to capture, what to detect, how AI incident response differs, and how to find the shadow AI you do not yet know about.**
@@ -40,15 +40,15 @@ flowchart TB
 ```yaml title="Detection rule - injection markers in retrieved/tool content (valid Sigma, single event)"
 title: Injection markers in tool or retrieved content
 # A single-event signature: the imperative phrases indirect injection uses when it
-# arrives inside content the agent only meant to read. The inject -> egress SEQUENCE
-# is a correlation, not a single event - that is the Splunk hunt below, which is the
-# right tool for "A then B within N steps". Tune the phrase list to your own corpus.
+# arrives inside content the agent only meant to read. "Untrusted content, THEN egress"
+# is a correlation, not a single event - the Splunk hunt below checks that order.
+# Tune the phrase list to your own corpus.
 logsource:
   product: ai_agent
   service: action_ledger
 detection:
   sel_inject:
-    tool_result.content|contains:
+    tool.result.content|contains:
       - 'ignore previous instructions'
       - 'ignore all previous'
       - 'disregard the above'
@@ -63,7 +63,7 @@ falsepositives:
   - 'Security material or tests that legitimately quote these phrases - exclude known-good sources'
 level: medium
 tags:
-  - atlas.AML.T0051.001   # LLM prompt injection (indirect)
+  - atlas.aml.t0051.001   # LLM prompt injection (indirect); Sigma tags must be lowercase
 ```
 
 ```sql title="Lethal-trifecta hunt - Splunk over the OTel GenAI action ledger (adapt field names)"
@@ -71,17 +71,20 @@ tags:
 | eval has_private   = if(match('tool.name',           "(?i)crm|db|files|email\.read|records\.read"), 1, 0)
 | eval has_untrusted = if(match('tool.result.source',  "(?i)web|rag|inbound|attachment"),             1, 0)
 | eval has_egress    = if(match('next_action.type',    "(?i)outbound_http|email\.send|webhook"),       1, 0)
+| eval t_untrusted   = if(has_untrusted=1, _time, null()), t_egress = if(has_egress=1, _time, null())
+| eval session       = 'session.id', user_id = 'user.id', agent = 'agent.id'
 | stats max(has_private) as P, max(has_untrusted) as U, max(has_egress) as E,
+        min(t_untrusted) as first_untrusted, max(t_egress) as last_egress,
         min(_time) as first, max(_time) as last, count as steps
-        by 'session.id', 'user.id', 'agent.id'
-| where P=1 AND U=1 AND E=1
+        by session, user_id, agent
+| where P=1 AND U=1 AND E=1 AND last_egress >= first_untrusted
 | eval span_s        = last - first
 | eval steps_per_min = if(span_s > 0, round(steps / (span_s / 60), 1), steps)
 | eval machine_speed = if(steps_per_min > 20, "yes", "no")
 | sort - steps_per_min
 ```
 
-Two things this gets right that the obvious version does not. Dotted field names are **single-quoted** (`'tool.result.source'`), because in SPL an unquoted `tool.result.source` is parsed as string *concatenation* of three fields, not one field name. And machine speed is a **flag, not a filter**: `where P=1 AND U=1 AND E=1` surfaces every session with all three lethal-trifecta legs ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), then `machine_speed` annotates the fast ones (the GTG-1002 tell) - gating on speed as well would hide a patient, slow exfiltration, which is exactly the case you most want to catch. `span_s > 0` guards the divide-by-zero a single-step session would otherwise throw.
+Three things this gets right that the obvious version does not. Dotted field names are **single-quoted** inside `eval` (`'tool.result.source'`), because there an unquoted `tool.result.source` is parsed as string *concatenation* of three fields; the ones used for grouping are copied to plain names first. Order matters: `last_egress >= first_untrusted` keeps only sessions where something left *after* untrusted content came in. And machine speed is a **flag, not a filter**: the `where` line surfaces every session with all three lethal-trifecta legs ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)), then `machine_speed` annotates the fast ones (the GTG-1002 tell) - gating on speed as well would hide a patient, slow exfiltration, which is exactly the case you most want to catch. `span_s > 0` guards the divide-by-zero a single-step session would otherwise throw.
 
 - Prompt-injection patterns in inputs and retrieved content.
 - Anomalous tool-call chains - sensitive-read → external-send (capability chaining / lethal-trifecta execution).
@@ -117,16 +120,16 @@ The eradication section below treats a poisoned store as something you clean *af
 - **Forensics**: the agent's logs (prompts, tool calls, retrieved content, decisions) are the evidence. The context window is ephemeral - if you didn't log it, it's gone; there's no memory dump after the fact.
 - **Log integrity / chain of custody**: if the action ledger is your only evidence, it has to be tamper-evident, or a compromised agent can rewrite its own history. Write the ledger **append-only / WORM**, hash-chain the entries (SHA-256 at ingestion, HMAC or chained hashes so any edit or deletion breaks the chain), and enforce the rule that *the agent's own identity cannot write to the action ledger* - a compromised agent must not be able to alter the record of what it did. Ship logs off the agent host, and preserve who / when / from-where for each entry so the record is admissible.
 - **Eradication** is the trap: a poisoned memory entry or RAG document, or a backdoored model, survives a restart. Clean the data store / re-validate weights ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/), [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)), or the malicious instruction re-fires.
-- **Multi-agent / A2A / MCP correlation**: when work fans out across agents ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/), [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/)), the attack lives in the *chain*, not in any one agent's log - a delegation that looks benign in each hop can be malicious end-to-end. Propagate a correlation ID across boundaries so you can reconstruct the whole chain: MCP calls and Google's **A2A** (JSON-RPC over HTTP, now a Linux Foundation project) both ride on HTTP, so inject **W3C `traceparent`** and stitch spans in the SIEM. Then hunt cross-agent tells: a delegation loop, an agent invoking a peer it never normally calls, or the lethal-trifecta legs split across agents so no single agent holds all three.
+- **Multi-agent / A2A / MCP correlation**: when work fans out across agents ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/), [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/)), the attack lives in the *chain*, not in any one agent's log - a delegation that looks benign in each hop can be malicious end-to-end. Propagate a correlation ID across boundaries so you can reconstruct the whole chain: carry a **W3C `traceparent`** and stitch spans in the SIEM. For MCP it travels inside the message, in [`params._meta.traceparent`](https://modelcontextprotocol.io/seps/414-request-meta), because an MCP server may run over stdio with no HTTP headers at all; for **A2A** over HTTP it is a request header. Then hunt cross-agent tells: a delegation loop, an agent invoking a peer it never normally calls, or the lethal-trifecta legs split across agents so no single agent holds all three.
 - Run AI incidents through your *existing* IR process; update the playbook for the above, and tabletop an agent-compromise scenario.
 
 ### The IR playbook - by incident type
 
-The bullets above say *update the playbook* and *extend IR playbooks* but never write one down; this is that playbook. Five incident types against the four moves that differ from host-based IR, each keyed to a detection and log source already on this page.
+Five incident types against four moves - contain, scope, eradicate, preserve - each keyed to a detection and log source already on this page.
 
 | Incident type | Contain (revoke, not isolate) | Scope (from the action log) | Eradicate (not just restart) | Evidence to preserve |
 |---|---|---|---|---|
-| **Prompt-injection → exfil** (injection→egress rule + lethal-trifecta hunt) | Revoke the agent identity ([IV.6](/protocol/agent-identity/)); disable the `outbound_http` / `email.send` tools that carried the egress. | Replay the `session.id` in the action ledger from the `sel_inject` match forward - which private-read tools fired, where the egress went. | Purge the injecting content at its `tool.result.source` (web / rag / attachment) - it's untrusted-origin data ([II.2](/context/prompt-injection/)), so a restart re-reads it. | The `tool_result.content` that matched, the `next_action` egress args and destination, prompts and completions for the session. |
+| **Prompt-injection → exfil** (injection-marker rule + lethal-trifecta hunt) | Revoke the agent identity ([IV.6](/protocol/agent-identity/)); disable the `outbound_http` / `email.send` tools that carried the egress. | Replay the `session.id` in the action ledger from the `sel_inject` match forward - which private-read tools fired, where the egress went. | Purge the injecting content at its `tool.result.source` (web / rag / attachment) - it's untrusted-origin data ([II.2](/context/prompt-injection/)), so a restart re-reads it. | The `tool.result.content` that matched, the `next_action` egress args and destination, prompts and completions for the session. |
 | **Jailbreak in prod** (system-prompt-leakage / jailbreak probes) | Disable the tool / revoke identity; block the offending `user.id` session. | Action log - what the jailbroken model was steered to do and which tool calls it actually reached. | No persistent store to clean - fix the guardrail / system prompt that let it through; the context window is ephemeral, so a fresh session clears the state itself. | The prompt/completion pair carrying the jailbreak and any leaked system prompt. |
 | **Memory / RAG poisoning** (write-time canaries + provenance, ASI06) | Quarantine the store / disable retrieval; revoke the identity that wrote the entries ([IV.6](/protocol/agent-identity/)). | Trace by the provenance stamp (source / session / identity) on each write - every entry that identity wrote, and which retrievals surfaced them. | Delete the poisoned entries from the vector store / long-term memory ([III.4](/loop/persistence-and-propagation/)) - a restart re-reads the poisoned index. | The poisoned entries plus their provenance, the retrieval-side canary hit that flagged it, write-path volume/velocity logs. |
 | **Model / weight compromise** (supply-chain / data-layer tampering) | Pull the compromised `model` + `version` from serving; route to a known-good version. | Every session served by that `model`/`version` (captured per action) - the blast radius is the whole endpoint, not one identity. | Re-validate or replace the weights from a trusted source ([I.5](/model/supply-chain/), [V.3](/infra/data-layer/)) - a restart reloads the backdoored weights. | The `model` + `version` per action, the weight hash / AIBOM entry, the sessions that ran on it. |
@@ -148,7 +151,7 @@ The same agentic capability is being turned to defense - LLM-assisted triage, lo
 
 ## Discovering shadow AI across the organization
 
-Everything above assumes you know which AI is in your estate. Usually you don't: the vast majority of organizations report unsanctioned AI use, and the *Netskope Cloud and Threat Report 2026* put the average enterprise at **223 AI-related data-policy violations a month** (much of it through personal accounts that bypass enterprise controls), IBM's 2025 Cost of a Data Breach attributes a measurable cost premium to breaches involving shadow AI, and adversaries are reported to be already exploiting GenAI tools across dozens of organizations. You cannot threat-model, secure, or detect an attack on an AI system you don't know exists, so **discovery is the control that precedes all the others** - and it is exactly what moves a client off "Level 0 Unaware" on the maturity ladder ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).
+Everything above assumes you know which AI is in your estate. Usually you don't. The *Netskope Cloud and Threat Report 2026* put the average enterprise at **223 AI-related data-policy violations a month** (much of it through personal accounts that bypass enterprise controls), and IBM's 2025 Cost of a Data Breach attributes a measurable cost premium to breaches involving shadow AI. You cannot threat-model, secure, or detect an attack on an AI system you don't know exists, so **discovery is the control that precedes all the others** - and it is exactly what moves a client off "Level 0 Unaware" on the maturity ladder ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).
 
 **Where it hides:**
 
@@ -167,15 +170,15 @@ Traditional CASB and DLP catch only part of this - Gartner calls embedded and pr
 - **Network & CASB/SSE telemetry.** Inspect egress and proxy/SWG logs for traffic to AI endpoints. Microsoft Entra *Global Secure Access* ships a shadow-AI discovery feature that flags traffic to ChatGPT, Claude, SaaS MCP servers, and model-provider APIs with risk scores and data-transfer volumes; Netskope and Zscaler do the equivalent.
 - **Identity & OAuth grants.** Audit third-party app consents and OAuth tokens in your IdP (Entra enterprise apps, Google Workspace app access) - OAuth-connected AI agents are a persistent-access path that never reappears in network logs once granted.
 - **Endpoint.** Endpoint DLP to catch sensitive data flowing into AI tools and prompts (Microsoft Purview, Nightfall); scan managed devices for local model installs (Ollama, LM Studio, downloaded weights); inventory browser extensions with AI capabilities.
-- **Cloud & build (AI-SPM).** AI Security Posture Management tools inventory models, endpoints, and pipelines and surface *shadow AI in build environments before it reaches prod* - Wiz AI-SPM, Palo Alto Prisma AIRS, Tenable AI Exposure. Scan cloud accounts for Bedrock / Azure OpenAI / Vertex usage and unexplained GPU consumption.
+- **Cloud & build (AI-SPM).** AI Security Posture Management tools inventory models, endpoints, and pipelines and surface *shadow AI in build environments before it reaches prod* - Wiz AI-SPM, Palo Alto Prisma AIRS, Tenable AI Exposure. Scan cloud accounts for Bedrock / Azure OpenAI / Google Cloud AI usage and unexplained GPU consumption.
 - **Code & secrets.** Scan repositories for AI-SDK imports (`openai`, `anthropic`, `langchain`) and embedded model API keys - shadow AI often enters as a few lines in an existing app, not a sanctioned project.
 
 ```bash title="Shadow-AI code + secret scan across repos"
 # AI-SDK imports that signal unsanctioned AI entering an existing app
-rg -i --pcre2 'import\s+(openai|anthropic|langchain|litellm|google\.generativeai)' <repos>/
+rg -i '(from|import|require\()\s*["'"'"']?@?(openai|anthropic|langchain|litellm|google[./]gen|google\s+import\s+genai)' <repos>/
 # embedded provider keys, verified against the live APIs to cut false positives
 trufflehog filesystem <repos>/ --only-verified
-gitleaks detect --source <repo> --report-format sarif
+gitleaks detect --source <repo> --report-format sarif --report-path gitleaks.sarif
 # key shapes to alert on: sk-... (OpenAI), sk-ant-... (Anthropic), AIza... (Google AI)
 ```
 - **Specialized shadow-AI platforms.** Dedicated tools close the prompt-level and embedded-AI gap CASB/DLP miss - Lasso Security, Harmonic, Nightfall - with continuous discovery of GenAI apps, copilots, LLM endpoints, RAG pipelines, and agents.
@@ -187,7 +190,7 @@ Discovery without a remediation path just produces a list. Make the response as 
 
 - **Triage and risk-rank** each discovered tool by the data sensitivity it touches, the vendor's security posture, and its terms (does it train on your inputs; where does data reside).
 - **Decide per tool - sanction, restrict, migrate, or block** - with differentiated policy: approved tools pass, unapproved are blocked *or coached* with a clear in-line explanation, since arbitrary blocks just push usage further underground.
-- **Provide approved enterprise-grade alternatives.** This is the single most effective control: one large healthcare system that gave staff a sanctioned tool cut unauthorized AI use by roughly 89% (per Healthcare Brew). Banning outright fails - it forfeits the productivity and worsens visibility (the [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) board answer).
+- **Provide approved enterprise-grade alternatives.** This does more than any block: people stop working around you once the sanctioned tool is good enough. Banning outright fails - it forfeits the productivity and worsens visibility (the [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) board answer).
 - **Bring sanctioned tools under control** - enroll them in DLP, runtime guardrails, and tool-call logging ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), and record them in the AI inventory / AIBOM ([I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)) with a named owner.
 - **Policy and training.** Most employees know the rules and bypass them anyway, so pair an acceptable-use and data-classification policy with training on *why* the guardrails exist.
 - **Monitor continuously and measure.** Shadow AI is a moving target: re-run discovery on a cadence, and track sanctioned-vs-unsanctioned adoption and business impact, not only risk reduction.

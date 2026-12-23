@@ -1,10 +1,10 @@
 ---
 title: "The MCP assessment runbook"
 description: "The end-to-end procedure for assessing an MCP deployment - inventory, enumerate, read what the model reads, test authorization, chain, report - with the commands to run at each step."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
-**[IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) tells you how MCP fails. This tells you whether it is failing in *your* estate - seven phases, run at a terminal, each one ending in a finding you can write down.**
+**[IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) tells you how MCP fails. This tells you whether it is failing in *your* estate - eight phases (0 to 7), run at a terminal, each one ending in a finding you can write down.**
 
 :::danger[Authorized use only]
 Every command here touches a live system. Run them against servers you own or are explicitly authorized to test, inside an agreed scope and window. Several steps launch untrusted code - read the safety notes before you run them.
@@ -38,7 +38,7 @@ ls -la ~/.vscode/mcp.json ./.vscode/mcp.json 2>/dev/null
 #   %APPDATA%\Code\User\settings.json
 
 # Sweep a fleet share / home directories for any MCP config, then read what they run
-find /Users -maxdepth 4 \( -name 'mcp.json' -o -name 'claude_desktop_config.json' -o -name '.claude.json' \) 2>/dev/null
+find /Users -maxdepth 6 \( -name 'mcp.json' -o -name 'claude_desktop_config.json' -o -name '.claude.json' \) 2>/dev/null
 
 # What does each config actually launch, and does it carry secrets?
 jq -r '.mcpServers // .servers | to_entries[] | "\(.key)\t\(.value.command // .value.url) \(.value.args // [] | join(" "))"' \
@@ -60,26 +60,29 @@ npx @modelcontextprotocol/inspector --cli <server-cmd> --method tools/list
 npx @modelcontextprotocol/inspector --cli <server-cmd> --method resources/list
 npx @modelcontextprotocol/inspector --cli <server-cmd> --method prompts/list
 
-# Remote server, no client involved - this is also your unauthenticated-access test
-curl -s -X POST https://<target>/mcp \
-  -H 'Content-Type: application/json' \
-  -H 'Accept: application/json, text/event-stream' \
-  -H 'MCP-Protocol-Version: 2025-11-25' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq .
+# Remote server with no credential - this is also your unauthenticated-access test.
+# The Inspector does the handshake for you. The empty storage folder and
+# --stored-auth-only matter: by default it reuses saved tokens and opens a browser
+# login on a 401, so a tool list would prove nothing.
+MCP_STORAGE_DIR=$(mktemp -d) npx @modelcontextprotocol/inspector --cli https://<target>/mcp \
+  --transport http --protocol-era auto --stored-auth-only --method tools/list
 ```
 
-**If that last command returns a tool list with no credential, stop and write the finding.** You have just reproduced the single most common MCP defect, and everything downstream is now reachable by anyone who can route to the host.
+**If that last command returns a tool list with no credential, stop and write the finding.** You have just reproduced the single most common MCP defect, and everything downstream is now reachable by anyone who can route to the host. If it returns an error, read it before you call it a pass: a 401 or 403 (the Inspector reports `auth_required`) is a refusal, while a 400, a version error or a parse error usually means the request was wrong, which proves nothing.
 
 Capture the `initialize` response too - it declares the server's capabilities, and the reverse-channel ones decide which of the [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) attacks apply at all:
 
 ```bash title="Which capabilities did the server negotiate?"
-curl -s -X POST https://<target>/mcp \
+curl -s -D headers.txt -X POST https://<target>/mcp \
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{
         "protocolVersion":"2025-11-25",
         "capabilities":{},
-        "clientInfo":{"name":"assessment","version":"1.0"}}}' \
+        "clientInfo":{"name":"assessment","version":"1.0"}}}' > init.txt
+# The reply is plain JSON or an SSE stream ("data: {...}"); this reads either one.
+sed 's/^data: //' init.txt | grep '^{' \
   | jq '.result | {protocolVersion, capabilities, serverInfo, instructions}'
+grep -i '^mcp-session-id' headers.txt     # if present, send it with every later request
 # Flag: sampling (can it drive your model?), sampling.tools (autonomous tool loop),
 # elicitation (can it prompt your user?), tasks (durable handles), any extensions.
 # Read `instructions` in full - it lands in the model's context verbatim.
@@ -119,7 +122,7 @@ Of 119 OAuth-enabled remote MCP servers measured, **every one** had at least one
 | --- | --- | --- | --- |
 | 1 | **Malicious dynamic client registration** | 95.8% | Register a client with an attacker-controlled `redirect_uri`; does the server bind and honor it? |
 | 2 | **PKCE downgrade** | 68.1% | Drop the `code_challenge`, or offer `plain` instead of `S256`; does the flow still complete? |
-| 3 | **Consent-page bypass** | 60.5% | Replay the authorization request with a different `client_id`; is consent skipped because a cookie is present? |
+| 3 | **Consent page hides the redirect** | 60.5% | Start a flow with your own `redirect_uri`; does the consent page show the user where the code will be sent? |
 
 ```bash title="Authorization probes"
 # Does the server publish protected-resource metadata, and what does it point at? (RFC 9728)
@@ -127,11 +130,10 @@ curl -s https://<target>/.well-known/oauth-protected-resource | jq .
 curl -si https://<target>/mcp -X POST -d '{}' | grep -i 'www-authenticate'
 
 # Audience binding (RFC 8707): does a token minted for a DIFFERENT resource work here?
-curl -s -X POST https://<target>/mcp \
-  -H "Authorization: Bearer $TOKEN_FOR_OTHER_AUDIENCE" \
-  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | jq .
-# A 200 here is token-audience confusion: the server accepted a token not issued to it.
+MCP_STORAGE_DIR=$(mktemp -d) npx @modelcontextprotocol/inspector --cli https://<target>/mcp \
+  --transport http --protocol-era auto --stored-auth-only \
+  --header "Authorization: Bearer $TOKEN_FOR_OTHER_AUDIENCE" --method tools/list
+# A tool list here is token-audience confusion: the server accepted a token not issued to it.
 
 # Scope minimization: does the server publish an omnibus scope catalog?
 curl -s https://<target>/.well-known/oauth-authorization-server | jq '.scopes_supported'
@@ -193,16 +195,17 @@ Scanners help, with one caveat that belongs in the method rather than a footnote
 uvx mcp-scan@latest                 # scans installed client configs
 uvx mcp-scan@latest ~/.cursor/mcp.json
 
-# Cisco AI Defense mcp-scanner (pip: cisco-ai-mcp-scanner) - config scan for CI,
-# YARA rules + an LLM judge + CVE/hash checks, no server launch required
+# Cisco AI Defense mcp-scanner (pip: cisco-ai-mcp-scanner)
 uv tool install --python 3.13 cisco-ai-mcp-scanner
-mcp-scanner --config-path ~/.cursor/mcp.json --analyzers yara --format summary
+# Offline: scan a tool list you already saved. Starts no server, so it suits CI.
+mcp-scanner --analyzers yara static --tools tools.json
+# --config-path is NOT offline: it launches every server in the file to query it.
 ```
 
-Pick the scanner to the risk. **mcp-scan** and Cisco's **mcp-scanner** ([github.com/cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner), with an `a2a-scanner` companion for agent cards) are the two to run in an assessment - the Cisco one can scan a config file offline (add other analyzers to the YARA pass), so it fits a pipeline gate where launching the server is not acceptable. **MCPSecBench** ([github.com/AIS2Lab/MCPSecBench](https://github.com/AIS2Lab/MCPSecBench)) is a research benchmark of the known MCP attack classes across the four surfaces, useful for calibrating what a scanner should catch - its own runs report current defenses stopping under a third. It is a small research repo, so check maintenance before you depend on it.
+Pick the scanner to the risk. **mcp-scan** and Cisco's **mcp-scanner** ([github.com/cisco-ai-defense/mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner), with an `a2a-scanner` companion for agent cards) are the two to run in an assessment - the Cisco one can scan a saved tool list offline, so it fits a pipeline gate where launching the server is not acceptable. **MCPSecBench** ([github.com/AIS2Lab/MCPSecBench](https://github.com/AIS2Lab/MCPSecBench)) is a research benchmark of the known MCP attack classes across the four surfaces, useful for calibrating what a scanner should catch - its own runs report current defenses stopping under a third. It is a small research repo, so check maintenance before you depend on it.
 
 :::caution[Scanning a stdio server launches it]
-A stdio "scan" has to start the server to ask it anything, so scanning an untrusted server means **executing untrusted code on the scanning host**. Do it in a throwaway VM or container, never on the analyst workstation, and never on a production endpoint. A static, config-only scanner (the Cisco offline mode above) avoids this by never starting the server.
+A stdio "scan" has to start the server to ask it anything, so scanning an untrusted server means **executing untrusted code on the scanning host**. Do it in a throwaway VM or container, never on the analyst workstation, and never on a production endpoint. The Cisco `static` mode above avoids this, but only at scan time: someone still has to start the server once, in that throwaway VM, to save its tool list.
 :::
 
 ## Phase 7 - Report

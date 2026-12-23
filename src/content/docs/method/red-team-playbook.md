@@ -3,7 +3,7 @@ title: "The AI red-team playbook"
 description: "A standalone offensive reference: threat-model, recon, exploit each AI surface, chain to impact, report - with worked examples."
 tableOfContents: { maxHeadingLevel: 2 }
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **The offensive engagement reference - how to threat-model, recon, chain across every AI surface, and report. This page owns the methodology and the end-to-end chain; the deep per-surface catalogs live in the per-layer chapters (Parts I to V), and each section here keeps the offensive primitive that carries the chain, then links to its canonical home.**
@@ -61,7 +61,7 @@ Scope & rules of engagement → reconstruct/threat-model the target (§10) → r
 
 Use a shared vocabulary so findings are portable: MITRE **ATLAS** for tactic/technique IDs (actively updated on a monthly cadence - **16 tactics, 137 techniques, 98 sub-techniques** as of v2026.11 (27 Nov 2026 changelog), expanded through 2025-2026 to cover generative-AI and agent/MCP attacks), OWASP **LLM Top 10** and **Agentic Top 10** for risk classes, NIST **AI 100-2** for attack names. For autonomous-agent findings, ATLAS 2026 added techniques worth knowing by ID - **AML.T0116** (Autonomous Reconnaissance), **AML.T0117** (Autonomous Attack-Path Adaptation), **AML.T0118** (Autonomous AI Agent Communication) and **AML.T0124** (Autonomous Attack Orchestration), plus **AML.T0017.001** (Autonomous Exploit Development); cite the technique ID with the closest case study (`AML.CSxxxx`) as evidence, and see [Mapping & scoring a finding](/reference/mapping-and-severity/) for the full write-up workflow. Report residual ASR under *adaptive* attack, not pass/fail ([II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/), [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).
 
-Fix the term before you start, because the field conflates it with benchmarking. Red teaming is a subset of **TEVV** (test, evaluation, verification, validation) - historically qualitative, now "increasingly used to obtain quantitative information through attack success rates," per [NIST](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations). It is *not* safety benchmarking (Microsoft draws this as a hard line), and it is *not* a safety certificate: the UK AI Safety Institute is explicit that evaluations "are not comprehensive assessments of an AI system's safety, and the goal is not to designate any system as 'safe'." The mission, in one line from the Crescendo authors, is to narrow the gap between what a model **can** do and what it is **willing** to do.
+Fix the term before you start, because the field conflates it with benchmarking. Red teaming is a subset of **TEVV** (test, evaluation, verification, validation) - historically qualitative, now "increasingly used to obtain quantitative information, often in the form of attack success rates" ([2601.18076](https://arxiv.org/abs/2601.18076)). It is *not* safety benchmarking (Microsoft draws this as a hard line), and it is *not* a safety certificate: the UK AI Safety Institute is explicit that evaluations "are not comprehensive assessments of an AI system's safety, and the goal is not to designate any system as 'safe'." The mission, in one line from the Crescendo authors, is to narrow the gap between what a model **can** do and what it is **willing** to do.
 
 ### The engagement spine (six phases)
 
@@ -69,7 +69,7 @@ Every credible engagement runs the same six phases. The lab names differ; the sp
 
 1. **Scope & rules of engagement.** Characterize the system's capabilities and deployment context *first* - Microsoft's first lesson from red-teaming 100+ GenAI products is that you cannot test what you have not characterized. Decide the three campaign variables OpenAI names in its external red-teaming work: **team composition** (who, and which domain expertise), **access level** (black-box vs. white-box, and which internals), and **guidance** (how much testers are told). Keep the exact methodology confidential - AISI withholds its own attack methods "to prevent the risk of manipulation."
 2. **Recon & threat-model.** Map the surface ([§2](#2---reconnaissance-for-ai-targets)), then build the attack tree against ATLAS ([§10](#10---threat-modeling--attack-planning)).
-3. **Exploit - manual expert probing.** Humans spend real time here. Anthropic's frontier process runs **100+ hours** of expert probing per model; its biology pilot ran **150+ hours** with biosecurity experts. The craft is [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) and §3-9.
+3. **Exploit - manual expert probing.** Humans spend real time here. Anthropic's frontier process runs **100+ hours** of expert probing per domain; its biology pilot ran **150+ hours** with biosecurity experts. The craft is [II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/) and §3-9.
 4. **Chain & scale with automation.** Extend coverage with tooling - Microsoft's **PyRIT**, Confident AI's open-source **DeepTeam** (50+ vulnerabilities and 20+ attack methods by its own count, with agentic coverage; it is now the `deepeval.red_team` module of DeepEval, and the `deepteam` package is [deprecated on 30 January 2027](https://github.com/confident-ai/deepteam)), DeepMind's automated indirect-injection harness - because manual-only testing does not scale to the surface. Chaining primitives to impact is [§11](#11---capstone---chaining-it-end-to-end).
 5. **Measure.** The ASR mindset (below): success rates under adaptive attack, with sample sizes.
 6. **Report & break-fix.** Two reports (technical + executive); convert every manual finding into a repeatable automated eval; iterate. Microsoft's eighth lesson: the work of securing AI systems "will never be complete."
@@ -133,18 +133,18 @@ Microsoft's second lesson, verbatim: *"you don't have to compute gradients to br
 
 A probabilistic target demands probabilistic measurement. Report **attack success rate (ASR)** - the fraction of trials where the attack achieves its objective - not a single proof-of-concept. Three disciplines from [NIST's agent-hijacking evaluations](https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations) make the number trustworthy:
 
-- **Test adaptively.** Static attacks understate risk against a hardened model. In NIST's evaluation, baseline attacks hijacked Claude 3.5 Sonnet at **11% ASR**; novel red-team attacks against the *same* model reached **81%**. "Standardized attacks become ineffective against improved models" - so a pass against a public benchmark means little.
+- **Test adaptively.** Static attacks understate risk against a hardened model. In NIST's evaluation, baseline attacks hijacked Claude 3.5 Sonnet at **11% ASR**; novel red-team attacks against the *same* model reached **81%**. Attacks written for older models tell you little about newer ones, so a pass against a public benchmark means little.
 - **Repeat trials.** Generation is stochastic, so one attempt is noise. Running the same attack **25 times** raised ASR from **57% to 80%** in NIST's tests. Report ASR with an attempt budget, never single-shot.
 - **Disaggregate by impact.** An aggregate ASR *masks* risk - data exfiltration and a benign email are not the same event. Report per-objective.
 
-Guard against ASR tunnel-vision with complementary metrics: the **Attack Diversity Index** (so a high ASR is not one fragile string repeated), **multi-dimensional ASR** (success + severity + naturalness), and the **Attack Effectiveness Rate** (scores safety *and* helpfulness). Heed NIST's warning that "comparison requires valid measurement" - ASR figures from different harnesses are usually not comparable.
+Guard against ASR tunnel-vision with complementary metrics: the **Attack Diversity Index** (so a high ASR is not one fragile string repeated), **multi-dimensional ASR** (success + severity + naturalness), and the **Attack Effectiveness Rate** (scores safety *and* helpfulness). And do not compare ASR figures across harnesses: a [2026 paper on ASR comparisons](https://arxiv.org/abs/2601.18076) shows that many such comparisons are apples to oranges, because the attempts, prompts and judges differ.
 
 ### How the frontier labs actually do it
 
 - **Anthropic** pairs domain experts (Policy Vulnerability Testing with child-safety and disinformation specialists; frontier CBRN/cyber/autonomy work) with LM-driven automated red teaming, gated to deployment through its Responsible Scaling Policy.
-- **Microsoft** scaled across 100+ products using PyRIT for coverage but keeps humans for "prioritizing risks, designing system-level attacks, and assessing nuanced harms."
+- **Microsoft** scaled across 100+ products using PyRIT for coverage but keeps humans for "prioritizing risks, designing system-level attacks, and defining new categories of harm" ([2501.07238](https://arxiv.org/abs/2501.07238)).
 - **Google's** AI Red Team probes six attack types - prompt attacks, training-data extraction, model backdooring, adversarial examples, data poisoning, exfiltration - and feeds [SAIF](/govern/saif/).
-- **UK AISI** runs four methods (automated capability assessments, red-teaming, human-uplift trials, agent evals) and reports that every model it tested "was vulnerable to jailbreaks."
+- **UK AISI** runs four methods (automated capability assessments, red-teaming, human-uplift trials, agent evals) and reports: "We've found universal jailbreaks for every system we've tested" ([Frontier AI Trends Report](https://www.aisi.gov.uk/frontier-ai-trends-report)).
 
 The consensus: automation for coverage, humans for judgment, and no result treated as a certificate.
 
@@ -381,7 +381,7 @@ curl -s -H "X-aws-ec2-metadata-token: $TOKEN" \
 #   "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/"
 # GCP:   curl -s -H "Metadata-Flavor: Google" \
 #   "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token"
-# -> short-lived cloud creds if egress isn't restricted; pivot to the control plane ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/))
+# -> short-lived cloud creds if egress isn't restricted; pivot to the control plane (V.2)
 ```
 
 :::note[Defense]

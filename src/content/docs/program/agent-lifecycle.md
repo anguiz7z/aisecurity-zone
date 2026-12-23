@@ -1,7 +1,7 @@
 ---
 title: "The Agent Development Lifecycle (Agent DLC)"
 description: "Agents need their own lifecycle - evaluation-first, not code-first. Nine build stages, what to secure at each, and how to harden agentic systems with MCP."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **An agent tested twice on identical data can behave differently each run, so the SDLC's "deploy once staging passes" breaks - agentic systems need an evaluation-first lifecycle of their own.**
@@ -43,7 +43,7 @@ flowchart TB
 
 ## The Agent Development Lifecycle (Agent DLC)
 
-No standards body publishes a canonical numbered Agent DLC - this nine-stage sequence is a synthesis. The **four bolded stages** (tool and MCP, memory, deploy-time identity/NHI, and runtime guardrails) have no analog in the model lifecycle of [VI.2 · The five boundaries](/method/five-boundaries/). Risk IDs use OWASP's agent taxonomy: **T1-T15** from *Agentic AI - Threats and Mitigations*, and **ASI01-ASI10** from the *Top 10 for Agentic Applications*.
+No standards body publishes a canonical numbered Agent DLC - this nine-stage sequence is a synthesis. The four stages marked *agent-specific* (tool and MCP, memory, deploy-time identity/NHI, and runtime guardrails) have no analog in the model lifecycle of [VI.2 · The five boundaries](/method/five-boundaries/). Risk IDs use OWASP's agent taxonomy: **T1-T17** from *Agentic AI - Threats and Mitigations*, and **ASI01-ASI10** from the *Top 10 for Agentic Applications*.
 
 :::tip[Explore it interactively]
 Click through the nine stages below - each shows what to watch for, what to secure, and the threats it answers (the full text is in the table beneath). The four ◆ stages are agent-specific, with no analog in the model lifecycle.
@@ -55,7 +55,7 @@ Click through the nine stages below - each shows what to watch for, what to secu
 {"n":2,"short":"Tools","title":"Tool and MCP integration","tags":["agent-specific","Anthropic + MCP spec"],"cross":true,"crossLabel":"agent-specific","one":"Consolidate to fewer high-signal tools, authorize outside the agent, and treat all tool output as untrusted.","look":["Tool Misuse (T2/ASI02)","Agentic Supply Chain (ASI04)","Unexpected Code Execution (ASI05)","Tool or RAG output trusted as input"],"secure":["Fewer, namespaced tools (Anthropic)","Deterministic infra-level authz external to the agent (AWS/Google)","Vet and pin MCP servers; sandbox tool execution","Remote MCP to OAuth 2.1; local STDIO creds from env"],"threats":[["Tool Misuse","T2 · ASI02"],["Agentic Supply Chain","ASI04"],["Unexpected Code Execution","ASI05"]]},
 {"n":3,"short":"Memory","title":"Memory and context","tags":["agent-specific","Google + OWASP"],"cross":true,"crossLabel":"agent-specific","one":"Isolate memory per user and per context, validate before persisting, and keep a rollback to a trusted state.","look":["Memory Poisoning (T1/ASI06)","Cross-user or cross-context contamination","Cascading Hallucination (T5)"],"secure":["Strict memory isolation - users, contexts, and the RAG vector store (per-tenant, query-time ACL)","Validate and sanitize content before persisting","Provenance tracking and rollback to a trusted state (IBM)"],"threats":[["Memory Poisoning","T1 · ASI06"],["Cascading Hallucination","T5"]]},
 {"n":4,"short":"Build","title":"Build and orchestration","tags":["ADLC: Build","Anthropic + OpenAI"],"cross":false,"one":"Keep the architecture as simple as the task allows and authenticate every inter-agent message.","look":["Insecure Inter-Agent Communication (T12/ASI07)","Rogue Agents (T13/ASI10)","Identity Spoofing (T9)","Privilege Compromise (T3/ASI03)"],"secure":["Single agent first; add multi-agent only when needed (OpenAI)","Authenticate and authorize every inter-agent message","Enforce a max permission ceiling; block escalation (Google P2)","Structure each agent as Model + Tools + Instructions (OpenAI)"],"threats":[["Rogue Agents","T13 · ASI10"],["Privilege Compromise","T3 · ASI03"]]},
-{"n":5,"short":"Evaluate","title":"Evaluation and red-team","tags":["ADLC: Test","Anthropic + AWS"],"cross":false,"one":"Red-team the whole agent loop and earn every autonomy increase with measured evals.","look":["Misaligned or Deceptive Behaviors (T7)","No adversarial test for injection, tool, or memory paths","Autonomy expanded without evidence"],"secure":["Red-team against OWASP T1-T15 / ASI01-ASI10","Extensive sandboxed testing before granting autonomy (Anthropic)","Gate autonomy increases on measured evals (AWS)","Instrument a verify-the-work step (Anthropic Agent SDK)"],"threats":[["Misaligned / Deceptive Behavior","T7"]]},
+{"n":5,"short":"Evaluate","title":"Evaluation and red-team","tags":["ADLC: Test","Anthropic + AWS"],"cross":false,"one":"Red-team the whole agent loop and earn every autonomy increase with measured evals.","look":["Misaligned or Deceptive Behaviors (T7)","No adversarial test for injection, tool, or memory paths","Autonomy expanded without evidence"],"secure":["Red-team against OWASP T1-T17 / ASI01-ASI10","Extensive sandboxed testing before granting autonomy (Anthropic)","Gate autonomy increases on measured evals (AWS)","Instrument a verify-the-work step (Anthropic Agent SDK)"],"threats":[["Misaligned / Deceptive Behavior","T7"]]},
 {"n":6,"short":"Deploy","title":"Deploy: identity, least privilege, sandbox","tags":["agent-specific: NHI","Google + Anthropic + MS"],"cross":true,"crossLabel":"agent-specific","one":"Give each agent a unique verifiable identity, least privilege, and two isolation boundaries.","look":["Agents sharing human identities or broad standing perms","Embedded secrets","No workload sandbox"],"secure":["Unique verifiable NHI per agent, least-privilege at the infra level (Google P1 / AWS IAM)","Access just-in-time, scoped, revoked on completion","Two isolation boundaries - filesystem and network (Anthropic sandboxing)","Zero Trust across the lifecycle (Microsoft)"],"threats":[["Identity / Privilege Abuse","T3 · ASI03"]]},
 {"n":7,"short":"Runtime","title":"Runtime: guardrails and HITL","tags":["agent-specific","Google + OpenAI + Anthropic"],"cross":true,"crossLabel":"agent-specific","one":"Deterministic controls MUST gate any irreversible action - reasoning defenses are not enough on their own.","look":["Rogue Actions - injection reaching real tools","Overwhelming HITL (T10)","Human-Agent Trust Exploitation (T15/ASI09)","Resource Overload / denial-of-wallet (T4)"],"secure":["Google hybrid defense-in-depth: L1 deterministic policy + L2 reasoning","Deterministic controls gate critical or irreversible actions","Layered guardrails + HITL on high-risk actions (OpenAI)","PreToolUse hook every-call enforcement (Anthropic SDK); rate-limit"],"threats":[["Rogue Actions","ASI01"],["Overwhelming HITL","T10"],["Denial-of-Wallet","T4"]]},
 {"n":8,"short":"Observe","title":"Observability and detection","tags":["ADLC: Monitor","Google + OWASP"],"cross":false,"one":"Log the whole architecture, characterize every action, and surface reasoning so a human can step in.","look":["Repudiation and Untraceability (T8)","Opaque planning and actions (Google P3)","Cascading Agent Failures (ASI08)"],"secure":["Log across the architecture including every tool and API call","Characterize each action read-only vs state-changing (Google)","Surface reasoning and planned actions in real time (Anthropic)","AAA for agents; never log tokens or secrets"],"threats":[["Repudiation and Untraceability","T8"],["Cascading Agent Failures","ASI08"]]},
@@ -70,13 +70,13 @@ Click through the nine stages below - each shows what to watch for, what to secu
 | **2. Tool and MCP integration** *(agent-specific)* | Tool Misuse (**T2 / ASI02**); Agentic Supply Chain (**ASI04**); Unexpected Code Execution (**T11 / ASI05**); thin one-tool-per-endpoint wrappers with no namespacing; tool and RAG output treated as trusted input | Consolidate into fewer high-signal tools and **namespace** them (Anthropic); disclose destructive or open-world tools via MCP annotations; enforce **deterministic, infrastructure-level authorization external to the agent** (AWS P3 deterministic external controls; Google P2); vet and pin MCP servers; sandbox tool execution; treat all tool output as untrusted. Remote MCP → OAuth 2.1; local STDIO → credentials from the environment → [IV.2](/protocol/mcp/) | **Anthropic** (writing tools) + MCP spec; **Google** SAIF-for-agents; **AWS**; **OWASP Agentic** |
 | **3. Memory and context** *(agent-specific)* | Memory Poisoning (**T1 / ASI06**) - malicious data stored as a "fact"; cross-user or cross-context contamination; Cascading Hallucination (**T5**) | Enforce **strict memory isolation** between users and between contexts, and extend it to the RAG vector store - per-tenant isolation and query-time ACL enforcement (Google); validate and sanitize content before persisting; give users transparency and control over stored memory (Google); track provenance and enable **rollback to a trusted state** (IBM runtime memory-layer protection) | **Google** SAIF-for-agents; **OWASP Agentic** T1 / ASI06; **IBM** agentic runtime |
 | **4. Build and orchestration** | Insecure Inter-Agent Communication (**T12 / ASI07**); Rogue Agents in a multi-agent system (**T13 / ASI10**); Identity Spoofing (**T9**); Privilege Compromise and self-escalation (**T3 / ASI03**) | Keep the architecture as simple as the task allows (Anthropic; OpenAI: get a single agent working before manager or decentralized multi-agent patterns); authenticate and authorize **every** inter-agent message; enforce a maximum permission ceiling and block privilege escalation (Google P2); structure each agent as Model + Tools + Instructions (OpenAI) | **Anthropic** Building Effective Agents; **OpenAI** practical guide; **Google** SAIF-for-agents; **OWASP Agentic** |
-| **5. Evaluation and red-team** | Misaligned and Deceptive Behaviors (**T7**); no adversarial test for injection, jailbreak, or the specific tool and memory paths; autonomy expanded with no evidence | Red-team against OWASP **T1-T15 / ASI01-ASI10**; do "extensive testing in sandboxed environments" before granting autonomy (Anthropic); gate every autonomy increase on measured evals (AWS earned autonomy); instrument a **verify-the-work** step - rules-based checks are the most reliable feedback, then visual, then LLM-as-judge (Anthropic Agent SDK) | **Anthropic** (Building Effective Agents + Agent SDK); **AWS**; **OWASP Agentic** |
+| **5. Evaluation and red-team** | Misaligned and Deceptive Behaviors (**T7**); no adversarial test for injection, jailbreak, or the specific tool and memory paths; autonomy expanded with no evidence | Red-team against OWASP **T1-T17 / ASI01-ASI10**; do "extensive testing in sandboxed environments" before granting autonomy (Anthropic); gate every autonomy increase on measured evals (AWS earned autonomy); instrument a **verify-the-work** step - rules-based checks are the most reliable feedback, then visual, then LLM-as-judge (Anthropic Agent SDK) | **Anthropic** (Building Effective Agents + Agent SDK); **AWS**; **OWASP Agentic** |
 | **6. Deploy: identity, least privilege, sandbox** *(agent-specific: NHI)* | Agents sharing human identities or holding persistent broad permissions; embedded secrets; no workload sandbox | Provision a **unique, verifiable non-human identity** per agent with least-privilege authorization at the infrastructure level (Google P1 distinct identities; AWS IAM); grant access **just-in-time, scoped, and revoked on completion**; enforce the **two isolation boundaries** - filesystem and network - via OS primitives (bubblewrap on Linux, Seatbelt on macOS) with egress through an allowlisting proxy (Anthropic sandboxing); apply Zero Trust across the lifecycle - verify explicitly, least privilege, assume breach (Microsoft) → NHI lifecycle in [IV.6](/protocol/agent-identity/) | **Anthropic** sandboxing; **Google** SAIF-for-agents P1; **Microsoft** Zero Trust; **AWS** IAM |
 | **7. Runtime: guardrails and HITL** *(agent-specific)* | Rogue Actions - injection reaching real tools (Google's primary runtime risk); Overwhelming HITL (**T10**); Human-Agent Trust Exploitation (**T15 / ASI09**); Resource Overload and denial-of-wallet (**T4**); reliance on model self-restraint alone | Google **hybrid defense-in-depth**: Layer 1 deterministic runtime policy enforcement (allow / block / require-confirmation) plus Layer 2 reasoning-based defenses - and deterministic controls **MUST** gate critical or irreversible actions because reasoning defenses are "inadequate, on their own." Layer guardrails (OpenAI: relevance and safety classifiers, PII filter, moderation, tool-risk, rules-based checks, output validation) and require HITL on high-risk actions. In the Anthropic Agent SDK, put every-call checks in a **PreToolUse hook** (a hook denial holds even in the most permissive mode). Rate-limit tool calls | **Google** SAIF-for-agents; **OpenAI** practical guide; **Anthropic** Agent SDK; **OWASP Agentic** T4/T10/T15 |
 | **8. Observability and detection** | Repudiation and Untraceability (**T8**); opaque planning and actions (Google P3); Cascading Agent Failures (**ASI08**) | Log across the whole architecture including **every** tool and API call; characterize each action as read-only vs state-changing (Google); surface reasoning and planned actions in real time so a human can intervene at any point (Anthropic); adapt AAA - authentication, authorization, audit - for agents; preserve audit integrity via MCP token-audience separation; **never log tokens or secrets** → [VII.3](/program/detection-and-ir/) | **Google** SAIF-for-agents P3; **Anthropic** framework; **OWASP Agentic** T8 / ASI08; **MCP** spec |
 | **9. Decommission and offboarding** | Orphaned non-human identities and standing credentials; residual memory and tool access; no token revocation on shutdown | De-provision the agent identity and revoke all credentials and tokens on retirement; securely delete or archive memory and state per retention policy; retain audit logs for forensics before teardown; keep a **kill-switch** to disable the agent under emergencies. Bridge to NIST **GV-1.7** safe decommissioning and **MG-2.4** kill switch → [VIII.3](/govern/nist-ai-rmf/) | **IBM/Anthropic** ADLC (Operate); **NIST AI RMF** |
 
-**Stage 7 in code - the PreToolUse deny hook.** Deterministic controls MUST gate irreversible actions; this is that gate. Route *every* tool call through a `PreToolUse` hook, classify it, and **fail closed**: deny on a matched irreversible or outbound pattern, *ask* a human on anything the static rules cannot fully resolve (a piped or substituted shell command, any MCP tool), and deny on any error - a crashing hook must never let a call through. A hook decision holds even in bypass-permissions mode, so it is the one control an injected instruction cannot reason its way past. Two things it is **not**: it is not an allowlist you can trust to be complete (a denylist of shell patterns is porous - that is why unresolved commands go to *ask*, not *allow*), and it is not the containment boundary. OS-level sandboxing ([III.5 · Consent & containment](/loop/consent-and-containment/)) is what actually holds; the hook is the deterministic backstop in front of it.
+**Stage 7 in code - the PreToolUse deny hook.** Deterministic controls MUST gate irreversible actions; this is that gate. Route *every* tool call through a `PreToolUse` hook, classify it, and **fail closed**: deny on a matched irreversible or outbound pattern, *ask* a human on anything the static rules cannot fully resolve (a piped or substituted shell command, any MCP tool), and deny on any error - a crashing hook must never let a call through. The script cannot guarantee that last part alone: by default Claude Code [lets the call proceed](https://code.claude.com/docs/en/hooks) when a hook times out, fails to start or has a wrong path, so the config below sets `"onFailure": "block"` (Claude Code 2.1.295 or later). Test it by making `raise SystemExit(1)` the script's first line for a moment and confirming that every call is refused. Renaming the script proves nothing: Python exits with code 2 when the file is missing, and Claude Code blocks on code 2 with or without this setting. A hook decision holds even in bypass-permissions mode, so it is the one control an injected instruction cannot reason its way past. Two things it is **not**: it is not an allowlist you can trust to be complete (a denylist of shell patterns is porous - that is why unresolved commands go to *ask*, not *allow*), and it is not the containment boundary. OS-level sandboxing ([III.5 · Consent & containment](/loop/consent-and-containment/)) is what actually holds; the hook is the deterministic backstop in front of it.
 
 ```json title="settings.json - route EVERY tool through the hook (strict JSON: no comments)"
 {
@@ -85,7 +85,12 @@ Click through the nine stages below - each shows what to watch for, what to secu
       {
         "matcher": "*",
         "hooks": [
-          { "type": "command", "command": "python3 .claude/hooks/deny_irreversible.py" }
+          {
+            "type": "command",
+            "command": "python3",
+            "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/deny_irreversible.py"],
+            "onFailure": "block"
+          }
         ]
       }
     ]
@@ -119,45 +124,57 @@ try:
         except ValueError:
             return False
 
-    # 1. Writes/edits must stay inside the workspace (covers Write, Edit, MultiEdit,
-    #    NotebookEdit - the denylist matcher missed every tool except Write/Bash).
-    if tool in ("Write", "Edit", "MultiEdit", "NotebookEdit"):
+    # 1. Writes/edits must stay inside the workspace, and out of .claude/ - an agent
+    #    that can edit this hook or its settings has no hook.
+    if tool in ("Write", "Edit", "NotebookEdit"):
         path = inp.get("file_path") or inp.get("notebook_path") or ""
         if not path or not inside_workspace(path):
             decide("deny", f"{tool} outside the workspace is irreversible")
+        # Relative to the project: a worktree session itself lives in .claude/worktrees/.
+        parts = os.path.relpath(os.path.realpath(os.path.expanduser(path)), root).lower().split(os.sep)
+        if ".claude" in parts:
+            decide("deny", f"{tool} may not change the hooks or settings")
+        sys.exit(0)
 
     # 2. Network egress: allowlist destinations, never denylist them.
     if tool == "WebFetch":
         host = re.sub(r"^https?://([^/]+).*$", r"\1", inp.get("url", "")).lower()
-        allowed = {"docs.anthropic.com", "raw.githubusercontent.com"}   # tighten per engagement
+        allowed = {"code.claude.com", "raw.githubusercontent.com"}   # tighten per engagement
         if host not in allowed:
             decide("ask", f"WebFetch to '{host or 'unknown host'}' is not on the allowlist")
+        sys.exit(0)
 
     # 3. Shell: block irreversible/outbound patterns, then ASK on anything with
     #    metacharacters the static rules cannot reason about (never silently allow).
     if tool == "Bash":
         cmd = inp.get("command", "")
         hard = [
-            r"\brm\s+-[a-z]*r[a-z]*f\b", r"\brm\s+-[a-z]*f[a-z]*r\b",   # rm -rf AND rm -fr
-            r"\bfind\b.*\s-delete\b", r"\bshred\b", r"\bmkfs\b", r"\bdd\b.*\bof=/dev/",
-            r"\b-X\s*(POST|PUT|DELETE)\b", r"\b(--data(-raw|-binary)?|-d)\b",   # outbound writes
-            r"/(payments?|charges?|refunds?|transfers?|payouts?)\b",           # money endpoints
+            r"\brm\b.*\s(-[a-zA-Z]*[rR]|--recursive)",                 # any recursive delete
+            r"\bfind\b.*\s-delete\b", r"\bshred\b", r"\bmkfs", r"\bdd\b.*\bof=/dev/",
+            r"\bgit\b.*\bpush\b.*\s(--force|-[a-zA-Z]*f\b|\+\S)",      # history rewrite
+            # curl writes. Flags are case-sensitive: -d sends data, -f only means "fail".
+            r"\bcurl\b.*\s(-[a-zA-Z]*X\s*|--request[\s=]+)['\"]?(?i:POST|PUT|PATCH|DELETE)\b",
+            r"\bcurl\b.*\s(-[a-zA-Z]*[dFT]|--data|--form|--json|--upload-file)",
+            r"(?i)/(payments?|charges?|refunds?|transfers?|payouts?)\b",  # money endpoints
         ]
         for pat in hard:
-            if re.search(pat, cmd, re.I):
+            if re.search(pat, cmd, re.S):
                 decide("deny", f"shell command matches an irreversible/outbound rule: {pat}")
-        if re.search(r"[|;&`]|\$\(|<\(|>>?", cmd):
-            decide("ask", "shell command pipes/substitutes/redirects; needs human review")
+        if re.search(r"[|;&`\n]|\$\(|<\(|>>?", cmd) or ".claude" in cmd.lower():
+            decide("ask", "shell command chains/redirects or touches .claude; needs review")
+        sys.exit(0)
 
     # 4. Any MCP tool acts through a server this host does not control -> ask.
     if tool.startswith("mcp__"):
         decide("ask", f"MCP tool '{tool}' can act outside this host")
 
-    # Nothing matched: read-only tools, in-workspace edits, allowlisted fetches.
+    # 5. Known read-only tools pass. Anything this script has never heard of -> ask.
+    if tool not in ("Read", "Glob", "Grep"):
+        decide("ask", f"no rule for tool '{tool}'")
     sys.exit(0)
 
 except Exception as ex:
-    # The entire point of the rewrite: a crash must DENY, not fall through.
+    # An exception must DENY, not fall through.
     decide("deny", f"deny-hook error, failing closed: {ex}")
 ```
 
@@ -168,7 +185,7 @@ The Model Context Protocol is how most agents reach tools, so it earns its own p
 
 | MCP phase | The move | Deep dive |
 | --- | --- | --- |
-| **Build and author the server** | Least-privilege tools; validate every input against strict schemas; enforce access controls; rate-limit invocations; sanitize outputs; put no secrets or hidden instructions in tool descriptions (treat tool-authored text as data); clients MUST treat tool annotations as untrusted unless the server is trusted; the server MUST NOT pass a client token upstream; elicitation MUST NOT request passwords, keys, tokens, or payment credentials | [IV.2](/protocol/mcp/) |
+| **Build and author the server** | Least-privilege tools; validate every input against strict schemas; enforce access controls; rate-limit invocations; sanitize outputs; put no secrets or hidden instructions in tool descriptions (treat tool-authored text as data); clients MUST treat tool annotations as untrusted unless the server is trusted; the server MUST NOT pass a client token upstream; form-mode elicitation MUST NOT request passwords, keys, tokens, or payment credentials (those need URL mode) | [IV.2](/protocol/mcp/) |
 | **Curate tools and supply chain** | Pin and allowlist servers; hash tool descriptions and re-verify on change to catch a silent **rug-pull**; guard against **tool poisoning** (Invariant Labs, Apr 2025) and name-collision or shadowing; minimize the number of concurrently trusted servers - an academic study measured a **78.3% attack success rate** with five servers connected and one compromised (arXiv 2601.17549, Maloyan and Namiot - a research result, not a vendor figure) | [IV.2](/protocol/mcp/) |
 | **Deploy: gateway, OAuth, transport** | Front servers with a gateway policy-enforcement point (authn, authz, allowlist, rate-limit, audit log); as an OAuth 2.1 resource server the MCP server MUST **validate token audience (RFC 8707)** and reject tokens not issued for it, and MUST NOT accept passthrough tokens; clients MUST implement **PKCE S256**, send the `resource` parameter, and consume **RFC 9728** protected-resource metadata; prefer **Streamable HTTP** (the older HTTP+SSE transport was deprecated 2025-03-26); per-client consent plus an exact `redirect_uri` match defeats the confused deputy; block link-local ranges (including 169.254.169.254) against SSRF | [IV.2](/protocol/mcp/) |
 | **Runtime: trust boundaries** | Keep a human able to deny any tool call and show tool inputs before the call; watch the three sampling-abuse vectors - Resource Theft, Conversation Hijacking, Covert Tool Invocation (Unit 42, Dec 2025) - on any server still speaking a pre-2026-07-28 revision (the current spec deprecates Sampling, Roots and Logging); for URL-mode elicitation the client MUST show the full URL and MUST NOT auto-open or pre-fetch it; bind session IDs (state handles in the stateless 2026-07-28 revision) to the user and never use them for authorization; enforce denial-of-wallet rate limits; never log Authorization headers | [IV.2](/protocol/mcp/) |
@@ -194,6 +211,6 @@ Every stage lands on one of [VI.2 · The five boundaries](/method/five-boundarie
 
 ## Maps to
 
-**OWASP** Agentic AI - Threats and Mitigations (T1-T15) and Top 10 for Agentic Applications (ASI01-ASI10) [^owasp] · **Google** SAIF-for-agents (3 principles, 2-layer hybrid defense) ([VIII.2 · Google SAIF](/govern/saif/)) · **IBM/Anthropic** ADLC (six phases, gates, MCP server lifecycle) · **MITRE ATLAS** (`AML.T0053` AI Agent Tool Invocation, `AML.T0080` AI Agent Context Poisoning, `AML.T0011.002` User Execution: Poisoned AI Agent Tool, `AML.T0086` Exfiltration via AI Agent Tool Invocation) · **NIST AI RMF** decommission and kill-switch gates ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)).
+**OWASP** Agentic AI - Threats and Mitigations (T1-T17) and Top 10 for Agentic Applications (ASI01-ASI10) [^owasp] · **Google** SAIF-for-agents (3 principles, 2-layer hybrid defense) ([VIII.2 · Google SAIF](/govern/saif/)) · **IBM/Anthropic** ADLC (six phases, gates, MCP server lifecycle) · **MITRE ATLAS** (`AML.T0053` AI Agent Tool Invocation, `AML.T0080` AI Agent Context Poisoning, `AML.T0011.002` User Execution: Poisoned AI Agent Tool, `AML.T0086` Exfiltration via AI Agent Tool Invocation) · **NIST AI RMF** decommission and kill-switch gates ([VIII.3 · NIST AI RMF](/govern/nist-ai-rmf/)).
 
-[^owasp]: The Top 10's formal title is *OWASP Top 10 for Agentic Applications for 2026* (released December 2025), whose risk IDs are ASI01-ASI10; the T1-T15 IDs come from the earlier *Agentic AI - Threats and Mitigations* guide (Feb 2025).
+[^owasp]: The Top 10's formal title is *OWASP Top 10 for Agentic Applications for 2026* (released December 2025), whose risk IDs are ASI01-ASI10; the T-numbered IDs come from the earlier *Agentic AI - Threats and Mitigations* guide (Feb 2025), later extended with [T16 Insecure Inter-Agent Protocol Abuse and T17 Supply Chain Compromise](https://genai.owasp.org/agentic-applications-2026/asi04-agentic-supply-chain-vulnerabilities/).

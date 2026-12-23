@@ -1,7 +1,7 @@
 ---
 title: "Protecting weights in use - TEEs & attestation"
-description: "Confidential computing for AI: what a GPU TEE actually closes, why attestation is the whole control, and what three sub-$1,000 memory interposers did to it."
-lastReviewed: 2026-12-05
+description: "Confidential computing for AI: what a GPU TEE actually closes, why attestation is the whole control, and what four sub-$1,000 memory interposers did to it."
+lastReviewed: 2026-12-23
 ---
 
 **Confidential computing closes exactly one gap - plaintext weights and prompts sitting in GPU memory where a privileged host could read them - and everything it appears to promise beyond that is either attestation doing the work or marketing.**
@@ -9,10 +9,10 @@ lastReviewed: 2026-12-05
 :::note[The short version]
 - The gap is narrow and real. Encryption at rest and TLS in transit leave the *in-use* state uncovered: while a model serves, its weights and the user's prompt sit decrypted in GPU memory.
 - **Attestation is the control, not the encryption.** Build a key service that refuses to release the weight-decryption key unless a hardware-signed quote proves *both* the CPU trust domain and the GPU are genuine and in the expected state. No valid quote, no key, no plaintext weights.
-- **Three sub-$1,000 memory interposers have now broken attestation.** Two of them forged quotes that passed the vendors' own verification libraries; the third bypassed AMD SEV-SNP attestation by replaying launch measurements. Intel and AMD both classify interposers as outside their threat models. That does not make confidential computing useless. It means what you bought is a strong control against software and remote-operator access, resting on the provider's *physical* security.
+- **Four sub-$1,000 memory interposers have now broken attestation.** Two forged quotes that passed the vendors' own verification libraries, one bypassed AMD SEV-SNP attestation by replaying launch measurements, and the newest made Intel TDX sign a false one. Intel and AMD both classify interposers as outside their threat models. That does not make confidential computing useless. It means what you bought is a strong control against software and remote-operator access, resting on the provider's *physical* security.
 :::
 
-This is the deep dive on the mechanism [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) names in passing and [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/) assumes when it says "secure the weights."
+This is the deep dive on the mechanism [II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/) introduces and [I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/) assumes when it says "secure the weights."
 
 ## The gap it closes
 
@@ -24,19 +24,19 @@ This is the deep dive on the mechanism [II.5 · Guardrails - what holds, and how
 
 The in-use gap only matters when someone else controls the host. On your own metal it is a rounding error next to the twenty other ways in. On rented GPUs, a neocloud, or a shared-tenancy inference platform, it is the difference between "our provider promises not to look" and "our provider cannot look."
 
-## The hardware, as of mid-2026
+## The hardware, as of late 2026
 
 A trusted execution environment (TEE) is a hardware-isolated, attested region the privileged host cannot read into. AI serving needs two, stitched together.
 
 | Layer | What it covers | The catch |
 | --- | --- | --- |
 | **NVIDIA GPU Confidential Computing** | The only piece that closes the in-use VRAM gap. NVIDIA lists support on **Rubin, Blackwell, and Hopper GPUs** | Generation-dependent. The rack-scale claim is for **Vera Rubin NVL72** (72 Rubin GPUs, 36 Vera CPUs) across NVLink |
-| **Intel TDX** | The CPU-side host for the GPU workload | Quote forgery demonstrated by the DDR5 interposer below |
+| **Intel TDX** | The CPU-side host for the GPU workload | Quote forgery and a forged launch measurement demonstrated by the DDR5 interposers below |
 | **AMD SEV-SNP** | Same role; the CPU TEE under Azure's confidential GPU SKU | Attestation replay (Battering RAM); Ciphertext Hiding defeated (TEE.fail) |
-| **AWS Nitro Enclaves** | Key handling and decryption; attested via NitroTPM | CPU and memory only. AWS asserts no operator can access instance data or data sent to a GPU, but that is an architectural assertion, not a customer-verifiable GPU quote |
+| **AWS Nitro Enclaves** | Key handling and decryption; [attestation documents are generated and signed by the Nitro Hypervisor](https://docs.aws.amazon.com/enclaves/latest/user/set-up-attestation.html) | CPU and memory only. AWS asserts no operator can access instance data or data sent to a GPU, but that is an architectural assertion, not a customer-verifiable GPU quote |
 | **Composite CPU + GPU attestation** | The thing that actually gates the weights | Never release weights on GPU attestation alone |
 
-What you can buy, with dates: Azure's `Standard_NCC40ads_H100_v5` puts the TEE across an AMD EPYC Genoa confidential VM and one attached H100 NVL, and Microsoft's size page notes it does **not** support live migration. Google announced on 24 June 2026 that Confidential Space with H100 is GA, that Intel Trust Authority is GA as an independent verifier "decoupling attestation verification from the cloud service provider," and that Confidential G4 with RTX PRO 6000 Blackwell is in preview. On 9 June 2026 NVIDIA announced Blackwell GPUs with Confidential Computing on Google Cloud serving Apple Foundation Models for Private Cloud Compute - the most consequential production reference the technology has.
+What you can buy, with dates: Azure's `Standard_NCC40ads_H100_v5` puts the TEE across an AMD EPYC Genoa confidential VM and one attached H100 NVL, and Microsoft's size page notes it does **not** support live migration. Google announced on 24 June 2026 that Confidential Space with H100 is GA and that Intel Trust Authority is GA as an independent verifier "decoupling attestation verification from the cloud service provider"; Confidential G4 with RTX PRO 6000 Blackwell [followed as GA in October 2026](https://cloud.google.com/blog/topics/ai-infrastructure/google-cloud-infrastructure-at-nvidia-gtc-berlin-2026). On 9 June 2026 NVIDIA announced Blackwell GPUs with Confidential Computing on Google Cloud serving Apple Foundation Models for Private Cloud Compute - the most consequential production reference the technology has.
 
 ## Attestation is the whole control
 
@@ -64,6 +64,8 @@ The artifact that turns that into a control is a **release policy on the key**. 
 ```bash title="KMS-backed weight decryption: the key never leaves the HSM unless the TEE attests"
 # 1) Write a release policy naming the attestation authority and required claims.
 #    An empty or over-broad policy is the whole control failing open.
+#    THIS POLICY COVERS THE CPU HALF ONLY: neither claim says anything about the GPU.
+#    See step 4 for the other half.
 cat > skr-policy.json <<'JSON'
 {
   "version": "1.0.0",
@@ -83,24 +85,21 @@ az keyvault key create --vault-name <hsm-vault> --name model-wrap-key \
   --kty RSA-HSM --exportable true --policy @skr-policy.json
 
 # 3) Encrypt the weights ONCE under a data key wrapped by that KMS key, and publish only
-#    the ciphertext. Use a real AEAD. Note that `openssl enc` CANNOT do this: its own
-#    manual says it "does not support authenticated encryption modes like CCM and GCM,
-#    and will not support such modes in the future". Use age, or a few lines of Python.
-python - <<'PY'
-import os
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-dek = AESGCM.generate_key(bit_length=256)          # raw 256-bit key, not a passphrase
-nonce = os.urandom(12)
-pt = open("model.safetensors", "rb").read()
-open("model.safetensors.enc", "wb").write(nonce + AESGCM(dek).encrypt(nonce, pt, None))
-open("dek.bin", "wb").write(dek)                    # wrap this with the KMS key, then destroy
-PY
+#    the ciphertext. Use a tool that authenticates and streams. `openssl enc` cannot
+#    authenticate (its manual rules out CCM and GCM), and one-shot AES-GCM in Python's
+#    cryptography library refuses inputs over 2 GiB, which most weight files exceed.
+age-keygen -o dek.txt
+age -r "$(age-keygen -y dek.txt)" -o model.safetensors.enc model.safetensors
+#    Wrap the AGE-SECRET-KEY line of dek.txt with the KMS key, then destroy dek.txt.
 
-# 4) Inside the confidential VM the workload attests, then calls key RELEASE (AKV 7.3+).
-#    No valid attestation token -> no key -> serving cannot start. Fail closed.
+# 4) Inside the confidential VM, in this order:
+#    a. verify the GPU's own attestation report, and stop if it fails
+#    b. attest the VM and call key RELEASE (AKV 7.3+)
+#    Step (a) is only as trustworthy as the code that runs it, so that code must be part
+#    of the measured VM image. No valid evidence -> no key -> serving cannot start.
 ```
 
-Two things to notice. Microsoft's documentation states that "AKV only understands and integrates with MAA today," so the verifier is not portable across clouds. Google's answer is the opposite bet: Intel Trust Authority is GA precisely so attestation verification is decoupled from the cloud provider. If your reason for doing any of this is "we do not want to trust the cloud provider," a verifier operated by that provider partially defeats the purpose.
+Two things to notice. Microsoft's documentation pulls in two directions on who can verify: one page says "AKV only understands and integrates with MAA today," while the [policy grammar page](https://learn.microsoft.com/en-us/azure/key-vault/keys/policy-grammar) allows tokens from other attestation servers that meet its format and certificate rules. Test it before you design around a verifier other than Microsoft's. Google's answer is the opposite bet: Intel Trust Authority is GA precisely so attestation verification is decoupled from the cloud provider. If your reason for doing any of this is "we do not want to trust the cloud provider," a verifier operated by that provider partially defeats the purpose.
 
 Second, the same release-policy pattern gates more than weights: it is how you keep a retired model from being reloaded ([VII.5 · Retirement & decommissioning](/program/retirement/)) and how you crypto-shred one at end of life.
 
@@ -109,18 +108,19 @@ Second, the same release-policy pattern gates more than weights: it is how you k
 A TEE protects contents, not the shape of the workload.
 
 - **Metadata and traffic shape.** Request timing, request and response sizes, streaming cadence, GPU utilization curves, billing records. Prompt and output length are visible even when contents are not.
-- **Availability.** The academic analysis of GPU confidential computing (Gu et al., arXiv:2507.02770, MLSys 2026) states the threat model excludes DoS, "as adversaries can control compute resources and launch Denial of Service (DoS) attacks from the host." Anyone who can run your workload can stop it.
+- **Availability.** The academic analysis of GPU confidential computing (Gu et al., arXiv:2507.02770, MLSys 2026) excludes denial of service from its threat model, because whoever controls the host can cause it at will. Anyone who can run your workload can stop it.
 - **The control plane.** Who launches the workload, which image gets attested, who publishes the reference integrity manifest, who can change the release policy. Attestation proves *what* is running, not *who decided* it should run.
 - **Everything your own code hands out.** A TEE is not a guardrail. A prompt injection that makes an in-enclave agent exfiltrate data ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) succeeds exactly as well inside the enclave. Nor does it stop model extraction through the API ([I.4 · Adversarial machine learning](/model/adversarial-ml/)) - the attacker is querying the model, not reading its memory.
-- **Side channels.** The same paper identifies timing and plaintext RPC metadata (physical address tables, queue headers) as live leakage concerns, and confirms that decapsulation and on-package HBM probing are out of scope "as such attacks are considered highly impractical."
+- **Side channels.** The same paper identifies timing and plaintext RPC metadata (physical address tables, queue headers) as live leakage concerns, and confirms that decapsulation and on-package HBM probing are out of scope.
 
-## What breaks it: three interposers, all under $1,000
+## What breaks it: four interposers, all under $1,000
 
 This is the part vendor material does not lead with, and the part that belongs in any risk paper.
 
 - **WireTap** (Purdue and Georgia Tech, CCS '25) built a DDR4 interposer for "under $1000, including the logic analyzer" and recovered an ECDSA signing key from Intel's Quoting Enclave on 3rd Gen Xeon Scalable. **The forged SGX quote passed Intel's own verification**, letting an attacker "masquerade as a real enclave while in fact running outside of SGX protections."
 - **Battering RAM** (KU Leuven, Birmingham, Durham; IEEE S&P May 2026) used a "less than $50" aliasing interposer for arbitrary plaintext access under Intel Scalable SGX and **bypassed AMD SEV-SNP attestation by replaying launch measurements**. No vendor verification library is claimed for this one. Disclosed Feb 2025, advisories Sept 2025; "physical attacks on DRAM are out of scope."
-- **TEE.fail** (Georgia Tech and Purdue, IEEE S&P '26) moved to **DDR5** for under $1,000, extracting ECDSA attestation keys "in a fully automated manner from a single signing operation." **The forged TDX quote "can be successfully verified using Intel's DCAP Quote Verification Library at the highest trust level of UpToDate."** It also extracted keys under SEV-SNP *with Ciphertext Hiding*. On NVIDIA, the claim is narrower than it is often reported: the researchers can "borrow" NVIDIA attestations from devices that are not theirs, convincing a user that a workload is in a GPU TEE when it is running unprotected. **GPU memory was not decrypted.** Both CPU vendors again treat interposers as out of scope and tell customers to "separately ensure the physical security of their servers."
+- **TEE.fail** (Georgia Tech and Purdue, IEEE S&P '26) moved to **DDR5** for under $1,000, extracting ECDSA attestation keys "in a fully automated manner from a single signing operation." **The forged TDX quote "can be successfully verified using Intel's DCAP Quote Verification Library at the highest trust level of UpToDate."** It also extracted keys under SEV-SNP *with Ciphertext Hiding*. On NVIDIA, the claim is narrower than it is often reported: the researchers can "borrow" NVIDIA attestations from devices that are not theirs, convincing a user that a workload is in a GPU TEE when it is running unprotected. **GPU memory was not decrypted.** Both CPU vendors again treat interposers as out of scope; the researchers' own advice is to secure the servers physically.
+- **[DDRop](https://ddropattack.eu/)** (KU Leuven, ETH Zurich, Google and Durham; CCS '26, disclosed Sept 2026) costs $159 in parts and works on **DDR5 at full speed**. It makes chosen memory writes silently disappear, so the processor goes on using old data that still decrypts correctly. On Intel TDX that is enough to **forge the launch measurement in an attestation report**, and in the default integrity mode to switch a victim VM into debug mode and read its memory. On AMD SEV-SNP the published result is narrower: copying a victim's memory pages.
 
 :::caution[Say this out loud to the risk committee]
 The selling proposition is that you no longer have to trust the infrastructure operator. The 2025-2026 interposer results say you still do - just about *physical* access to the DIMM slots rather than root on the hypervisor. That is a genuine and large reduction in trust surface, and a different claim from the one on the marketing page. Write it as: strong control against remote and software-level operator access; unproven against an adversary with physical access to the rack, by explicit vendor design.
@@ -150,9 +150,9 @@ EU AI Act **Article 55(1)(d)** requires providers of GPAI models with systemic r
 
 :::tip[For the organization]
 - Decide the question first: are you protecting the **weights** or the **prompts and outputs**? They lead to different designs.
-- Make the key the control. Weights ship encrypted; the key is released only against a policy naming both the CPU TEE type and the GPU state. Fail closed.
+- Make the key the control. Weights ship encrypted; the key is released only when both halves check out: the CPU TEE through the release policy, and the GPU through a verification step inside the measured VM image, unless your verifier can put both in one policy. Fail closed.
 - Use a verifier you do not have to trust your provider about, and treat the reference integrity manifest and release policy as change-controlled artifacts with named owners.
-- Write the residual risk down honestly: physical access to the rack is out of scope by vendor design, and two published interposers have forged quotes that passed vendor verification libraries while a third bypassed SEV-SNP attestation by replay.
+- Write the residual risk down honestly: physical access to the rack is out of scope by vendor design, and four published interposers have beaten attestation: two with forged quotes that passed vendor verification libraries, one by replay on SEV-SNP, and one by falsifying a TDX launch measurement.
 - Do not let a TEE displace the controls that stop the incidents you are likely to have - artifact provenance ([I.5 · The model artifact & its supply chain](/model/supply-chain/)), least privilege on the weight store, egress control, tamper-evident logging.
 :::
 

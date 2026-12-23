@@ -1,5 +1,5 @@
 // Harvests the identifier index and llms.txt out of the prose. Nothing here is
-// hand-written data: the book already names ~70 practitioner identifiers
+// hand-written data: the book already names hundreds of practitioner identifiers
 // (OWASP LLM/ASI/MCP Top 10, MITRE ATLAS techniques, CVEs), and a reader who
 // arrives holding one of them had no page to land on.
 //
@@ -209,7 +209,10 @@ for (const c of Object.values(CHAPTERS)) {
     missing.push(c.link);
     continue;
   }
-  lines.push(`- [${c.num ? c.num + ' · ' : ''}${c.title}](https://aisecurity.zone${c.link})`);
+  // Eight pages are titled "Overview". On their own in a flat list that says
+  // nothing, so give each one its Part.
+  const name = c.num ? `${c.num} · ${c.title}` : c.kind === 'overview' && c.part ? `Part ${c.part} · ${c.partLabel} - overview` : c.title;
+  lines.push(`- [${name}](https://aisecurity.zone${c.link})`);
 }
 mkdirSync('public', { recursive: true });
 writeFileSync('public/llms.txt', lines.join('\n') + '\n');

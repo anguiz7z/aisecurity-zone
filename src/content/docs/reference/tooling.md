@@ -1,7 +1,7 @@
 ---
 title: "Tools & commands"
 description: "Every tool the playbook actually runs, in one place - offense, eval, supply chain, cloud, defense and identity - each with its real invocation and the chapter that owns it."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Every tool the book actually runs, in one place. If a chapter puts a command in your hands, this is where you find it again - the real invocation, not a description of one.** Where a tool has no meaningful CLI, the invocation column says so rather than dressing a product name up as a command.
@@ -28,7 +28,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **PyRIT** | Microsoft multi-turn adaptive red-team (Crescendo / TAP) for depth | `from pyrit.executor.attack import CrescendoAttack` | [VI.4](/method/red-team-playbook/) |
 | **promptfoo** | Red-team config to a per-plugin attack-success-rate report you diff across model versions; ships agent plugins (`agentic:memory-poisoning`, `excessive-agency`, `tool-discovery`, `bola`/`bfla`) | `promptfoo redteam run` (endpoint set in the config) | [VI.4](/method/red-team-playbook/) |
 | **DeepTeam** | Confident AI's open-source LLM/agent red-team, now the `deepeval.red_team` module ([`deepteam` is deprecated on 30 Jan 2027](https://github.com/confident-ai/deepteam)) - 50+ vulnerabilities, single- and multi-turn, runs locally | `from deepeval.red_team import red_team` | [VI.4](/method/red-team-playbook/) |
-| **Project Moonshot** | AI Verify run layer - connectors plus cookbooks / recipes and red-teaming | `run_cookbook "runner" "['singapore-safety-cookbook']" "['<target>']"` (in the Moonshot CLI) | [VI.5](/method/engagement/) |
+| **Project Moonshot** | AI Verify run layer - connectors plus cookbooks / recipes and red-teaming | `run_recipe "runner" "['singapore-safety']" "['<target>']"` (inside `python -m moonshot cli interactive`) | [VI.5](/method/engagement/) |
 | **Inspect** | UK AISI eval harness - public capability benchmarks, and the bundled agent-attack benchmarks (AgentDojo, AgentHarm) used in [VI.4](/method/red-team-playbook/) | `inspect eval inspect_evals/wmdp_bio --model <provider>/<model> --limit 100` | [VI.6](/method/capability-and-assurance/) |
 
 ## Supply chain - proving the artifact
@@ -39,7 +39,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **fickling** | Trail of Bits - decompile a pickle, inspect opcodes, detect code payloads | `fickling --check-safety ./<model>.pkl` | [I.5](/model/supply-chain/) |
 | **picklescan** | Denylist pickle scanner - a secondary gate only, it has known bypasses | `picklescan --path ./<model>.pkl` | [I.5](/model/supply-chain/) |
 | **safetensors** | Code-free tensor format - the safe alternative to pickle weights | `python -c "from safetensors.torch import load_file; load_file('model.safetensors')"` | [I.5](/model/supply-chain/) |
-| **cosign / Sigstore** | Sign, verify and attest the artifact; keyless, transparency-logged | `cosign sign-blob --key <cosign.key> ./models/<model> > model.sig` | [I.5](/model/supply-chain/) |
+| **cosign / Sigstore** | Sign, verify and attest the artifact; keyless by default (you sign in, no key to store), transparency-logged | `cosign sign-blob --bundle model.sigstore.json ./models/<model>` | [I.5](/model/supply-chain/) |
 | **model_signing (OMS)** | OpenSSF Model Signing - verify weights against a signer identity | `model_signing verify <model-dir> --signature <model.sig> --identity <id> --identity-provider <oidc>` | [I.5](/model/supply-chain/) |
 | **slsa-verifier** | Verify tamper-resistant build provenance (in-toto / SLSA attestation) | `slsa-verifier verify-artifact <artifact> --provenance-path <att.jsonl> --source-uri github.com/<org>/<repo>` | [I.5](/model/supply-chain/) |
 | **DVC** | Content-addressed dataset versioning - hash-pin and diff each external set | `dvc add data/raw && dvc push` | [VII.1](/program/build-lifecycle/) |
@@ -54,7 +54,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | **Pacu** | AWS exploitation framework - enumerate permissions, test privesc | `pacu` then `run iam__privesc_scan` | [V.2](/infra/cloud-red-teaming/) |
 | **nuclei** | Sweep the estate for exposed MLOps, vector and MCP services | `nuclei -tags mlflow,ray,kubeflow -u https://<target-host>` | [I.5](/model/supply-chain/) |
 | **mcp-scan** | Invariant Labs (now Snyk "Agent Scan") - tool poisoning, shadowing, rug-pulls and toxic flows across installed MCP servers | `uvx mcp-scan@latest ~/.cursor/mcp.json` | [IV.3](/protocol/mcp-runbook/) |
-| **Cisco mcp-scanner** | Config-only MCP scan for CI (YARA + LLM judge + CVE/hash), no server launch; `a2a-scanner` companion for agent cards | `mcp-scanner --config-path <file> --analyzers yara --format summary` | [IV.3](/protocol/mcp-runbook/) |
+| **Cisco mcp-scanner** | MCP scan for CI (YARA + LLM judge + CVE/hash). `static` mode reads a saved tool list and starts no server; `a2a-scanner` companion for agent cards | `mcp-scanner --analyzers yara static --tools tools.json` | [IV.3](/protocol/mcp-runbook/) |
 
 ## Defense - build and run
 
@@ -62,7 +62,7 @@ A command is the shortest form that actually does the job - placeholders in `<an
 | --- | --- | --- | --- |
 | **pytm** | Threat-model-as-code - regenerates the data-flow diagram and findings on every design change | `python tm.py --dfd \| dot -Tpng -o dfd.png` | [VI.3](/method/threat-modeling/) |
 | **Presidio** | Microsoft PII detection and redaction, on ingest and on live responses and logs | `from presidio_analyzer import AnalyzerEngine` | [VII.1](/program/build-lifecycle/) |
-| **Amazon Macie** | Managed PII discovery across S3 before data reaches a training or RAG pipeline | `aws macie2 create-classification-job --job-type ONE_TIME --s3-job-definition <file://job.json>` | [VII.1](/program/build-lifecycle/) |
+| **Amazon Macie** | Managed PII discovery across S3 before data reaches a training or RAG pipeline | `aws macie2 create-classification-job --name <job-name> --job-type ONE_TIME --s3-job-definition <file://job.json>` | [VII.1](/program/build-lifecycle/) |
 | **Evidently** | Data and prediction drift baselining (PSI / KL) with alert thresholds | `from evidently.presets import DataDriftPreset` | [VII.1](/program/build-lifecycle/) |
 | **NannyML** | Post-deploy performance estimation without fresh labels | `import nannyml as nml` | [VII.1](/program/build-lifecycle/) |
 | **Llama Guard / Prompt Guard** | Meta's input / output safety and injection classifiers, run as an inline guardrail | `-` (models, served behind your own inference endpoint) | [II.5](/context/guardrails/) |

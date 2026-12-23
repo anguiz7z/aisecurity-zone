@@ -1,0 +1,8 @@
+# Security problems with this site or its repository. For a wrong fact on a
+# page, https://aisecurity.zone/report/ is the better place.
+Contact: https://github.com/anguiz7z/aisecurity-zone/security/advisories/new
+Contact: https://aisecurity.zone/report/
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://aisecurity.zone/.well-known/security.txt
+Policy: https://github.com/anguiz7z/aisecurity-zone/blob/main/SECURITY.md

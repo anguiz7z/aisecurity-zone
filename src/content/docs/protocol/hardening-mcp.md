@@ -2,16 +2,16 @@
 title: "Hardening MCP - gateways, allowlists, runtime defense"
 description: "The defensive half of MCP: what the 2026-07-28 spec makes normative, the gateway pattern, deterministic authorization at the server, and what to log so an incident is reconstructable."
 authorizedUse: true
-lastReviewed: 2026-12-06
+lastReviewed: 2026-12-23
 ---
 
 **MCP hardening is not a product you buy: it is nine specific attacks the specification now names, a gateway that makes authorization deterministic instead of model-mediated, and a log that lets you answer "what did it do" without asking the agent.**
 
 [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/) is the attack surface. This is what you do about it. [IV.3 · MCP assessment runbook](/protocol/mcp-runbook/) is how you prove any of it holds.
 
-The starting point changed on **28 July 2026**, when the `2026-07-28` revision shipped as a stable release. Its [Security Best Practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices) page is now the most useful single document in MCP security, because it converts advice into normative language you can hold a vendor to. Read the whole thing. What follows is the practitioner's cut.
+The starting point changed on **28 July 2026**, when the `2026-07-28` revision shipped as a stable release. Its [Security Best Practices](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices) page is now the most useful single document in MCP security, because it converts advice into normative language you can hold a vendor to. Read the whole thing. What follows is the practitioner's cut.
 
-## The nine named attacks, and the one MUST each turns into
+## The nine named attacks, and the one rule each turns into
 
 | Attack | The normative line to test against |
 | --- | --- |

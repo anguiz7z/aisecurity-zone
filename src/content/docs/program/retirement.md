@@ -1,7 +1,7 @@
 ---
 title: "Retirement & decommissioning"
 description: "Retiring an AI system: revoking identities, crypto-shredding weights, proving a vector store forgot, and keeping exactly the evidence you are still obliged to keep."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Retiring an AI system is not deleting an endpoint - it is revoking an identity, destroying key material, proving a vector store actually forgot, and keeping exactly the evidence you are still legally obliged to keep and nothing more.**
@@ -11,7 +11,7 @@ There is no standard AI-decommissioning procedure the way there is a standard me
 :::
 
 :::note[What matters here]
-- **Sourced.** NIST AI RMF **GV-1.7** already asks for decommissioning processes, and warns that "Irregular or indiscriminate termination or deletion of models or AI systems may be inappropriate and increase organizational risk," because systems "may be subject to regulatory requirements or implicated in future security or legal investigations."
+- **Sourced.** NIST AI RMF **GV-1.7** already asks for decommissioning processes, and the [AI RMF Playbook](https://airc.nist.gov/airmf-resources/playbook/govern/) entry for it warns that "Irregular or indiscriminate termination or deletion of models or AI systems may be inappropriate and increase organizational risk," because systems "may be subject to regulatory requirements or implicated in future security or legal investigations."
 - **Sourced.** Deletion in an AI estate is frequently a soft delete. Vector databases tombstone rather than erase, object stores keep versions, and a compliance-mode retention lock can make deletion literally impossible before its expiry.
 - **Reasoned.** The order matters: revoke authority, destroy key material, delete data, prove it, write the certificate. Deleting data before revoking the identity that can recreate it is the failure this book sees most.
 :::
@@ -38,7 +38,7 @@ flowchart TB
 
 An agent's reach is its credential, not its host ([IV.6 · Agent identity & access (NHI)](/protocol/agent-identity/)). Retiring the workload while leaving the identity live produces the orphaned NHI that [VII.4 · Shadow AI - finding the AI you do not know about](/program/shadow-ai/) rediscovers in six months as somebody else's shadow AI.
 
-**Sourced:** a stateless JWT stays valid until its `exp` regardless of what you revoke, so revocation is only real if the resource server introspects (**RFC 7662**, OAuth 2.0 Token Introspection) or the workload identity is disabled at source. The revocation endpoint and its `token_type_hint` parameter are **RFC 7009**, OAuth 2.0 Token Revocation - a different RFC from introspection, and the sentence below uses both.
+**Sourced:** a stateless JWT stays valid until its `exp` regardless of what you revoke, so revocation is only real if the resource server checks: by introspection (**RFC 7662**, OAuth 2.0 Token Introspection) or its own denylist. Disabling the workload identity stops *new* tokens but does not cancel the ones already issued, so short lifetimes matter and the teardown is not finished until the longest one has expired. The revocation endpoint and its `token_type_hint` parameter, used below, are **RFC 7009**, OAuth 2.0 Token Revocation - a different RFC from introspection.
 
 ```bash title="Identity teardown - revoke, then disable re-issue, then remove the grant"
 # 1) Revoke live tokens (RFC 7009), and disable the workload identity so new ones
@@ -50,7 +50,9 @@ aws iam delete-role-policy --role-name agent-<id> --policy-name standing-access
 # 2) Remove the OAuth consents. These survive network-level teardown completely.
 #    Graph: DELETE /oauth2PermissionGrants/{id}
 #           DELETE /servicePrincipals/{id}/appRoleAssignments/{id}
-gh api -X DELETE /orgs/<org>/installations/<installation_id>   # GitHub App uninstall
+#    GitHub App: an org owner uninstalls it under Settings > GitHub Apps > Configure.
+#           The API route, DELETE /app/installations/{installation_id}, works only when
+#           authenticated as the app itself (a JWT signed with its private key).
 
 # 3) Kill the standing secrets - at the PROVIDER first, then your stored copy.
 #    Deleting the Secrets Manager entry only removes YOUR copy; a key that already
@@ -117,7 +119,7 @@ curl -s -X DELETE http://<vdb-host>:6333/collections/<collection>
 
 **Sourced - copies you do not control.** Anthropic's API and data retention documentation states that even under a Zero Data Retention arrangement, data may be retained where required by law or where content is flagged by automated trust and safety systems, with flagged inputs and outputs retained **for up to 2 years**. Stateful features are carved out explicitly: the Files API is "retained until explicitly deleted," code-execution container data up to 30 days, batch processing has a **29-day retention**, and Managed Agents "transcripts persist until you delete them." Decommissioning has to delete those objects by API, because ending the contract does not.
 
-**Sourced - litigation freezes deletion.** In *The New York Times Company v. Microsoft Corporation et al.* (S.D.N.Y., 1:2023cv11195), the docket records that "OpenAI is NOW DIRECTED to preserve and segregate all output log data that would otherwise be deleted on a going forward basis until further order of the Court." In July 2026 the publisher plaintiffs moved for sanctions alleging deletion continued regardless - an allegation, not a finding. Whatever the outcome, the governance lesson is settled: a deletion policy is an intention, and a preservation obligation outranks it.
+**Sourced - litigation freezes deletion.** In *The New York Times Company v. Microsoft Corporation et al.* (S.D.N.Y., 1:2023cv11195), the docket records that "OpenAI is NOW DIRECTED to preserve and segregate all output log data that would otherwise be deleted on a going forward basis until further order of the Court." That order, of 13 May 2025, overrode OpenAI's own deletion schedule for months; a later order [ended the ongoing duty as of 26 September 2025](https://www.engadget.com/ai/openai-no-longer-has-to-preserve-all-of-its-chatgpt-data-with-some-exceptions-192422093.html), while logs already saved, and those of accounts the plaintiffs flag, stay preserved. In July 2026 the publisher plaintiffs moved for sanctions alleging deletion continued regardless - an allegation, not a finding. Whatever the outcome, the governance lesson is settled: a deletion policy is an intention, and a preservation obligation outranks it.
 
 ## 5. What you are obliged to keep
 

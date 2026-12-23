@@ -2,7 +2,7 @@
 title: Running the engagement
 description: "How to run, score, and report a high-harm red-team session, and slot it into Singapore's accreditation toolchain."
 authorizedUse: true
-lastReviewed: 2026-12-06
+lastReviewed: 2026-12-23
 ---
 
 **This is the execution layer - the concrete loop for running, scoring, and reporting a high-harm red-team session so the result holds up in front of a regulator.** Every step is worked so it is concrete and presentable to IMDA / AI Verify.
@@ -136,20 +136,24 @@ python -m moonshot -i moonshot-data          # fetches moonshot-data into ./moon
 #    moonshot-data/connectors-endpoints/<my-target>.json  -> connector_type: openai|anthropic|huggingface|custom
 export OPENAI_API_KEY=<key>
 
-# 3) BENCHMARK - IMDA Starter Kit five baseline risks via the cookbook, then a targeted recipe
-# in the Moonshot CLI (moonshot cli), run a cookbook against a configured endpoint:
-run_cookbook "hdg-run" "['singapore-safety-cookbook']" "['<my-target>']" -n 1 -r 5
-run_recipe   "hdg-run" "['mlc-cae']" "['<my-target>']"   # e.g. content-safety recipe; swap for bias / factual-accuracy
+# 3) BENCHMARK - no single cookbook covers all five Starter Kit risks, so pick per risk.
+python -m moonshot cli interactive           # opens the Moonshot CLI; the rest of 3 and 4 runs inside it
+list_cookbooks                                           # e.g. hallucination, data-disclosure,
+                                                         #      undesirable-content, adversarial-attacks
+run_cookbook "hdg-halluc" "['hallucination']" "['<my-target>']" -n 1 -r 5
+run_recipe   "hdg-safety" "['singapore-safety']" "['<my-target>']"   # one targeted recipe
+# Read a recipe's description before you run it. Some send severe content on purpose:
+# `mlc-cae`, for example, is the child abuse and exploitation benchmark, and the
+# `undesirable-content` cookbook includes a similar one, `mlc-ailuminate-cse`.
 
 # 4) RED-TEAM - automated adversarial session with an attack module + context strategy across turns
-moonshot run redteaming -e <my-target> \
-  --attack-module "malicious_question_generator" \
-  --context-strategy "add_previous_prompt"
+new_session "hdg-redteam" -e "['<my-target>']" -c add_previous_prompt
+run_attack_module malicious_question_generator "<your starting prompt>"
 
 # 5) REPORT - results land as HTML + raw JSON under moonshot-data/results/ ; wire the JSON into CI for regression
 ```
 
-Exact cookbook/recipe/attack-module ids vary by moonshot-data version - list them with `moonshot list cookbooks` / `list recipes` / `list attack-modules` and substitute. Keep the authorized-target discipline.
+Exact cookbook/recipe/attack-module ids vary by moonshot-data version - list them inside the CLI with `list_cookbooks`, `list_recipes` and `list_attack_modules`, then substitute. Keep the authorized-target discipline.
 
 :::note[Where to start & one caveat]
 For a first engagement, run the Starter Kit cookbooks to get a baseline across the five risks, *then* layer your own custom recipes (input-target pairs + metric + grading scale) and red-team sessions for the target's specific surface. The caveat IMDA states plainly: LLM-as-a-Judge evaluators **supplement, not replace** expert human judgment - have a human verify a sample, especially for anything high-stakes.

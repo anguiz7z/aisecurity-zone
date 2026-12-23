@@ -107,6 +107,23 @@ pre.mermaid[data-mermaid][data-zoom-bound]::after {
   pre.mermaid[data-mermaid] { margin-top: 1.25rem; margin-bottom: 0.4rem; }
   pre.mermaid[data-mermaid][data-zoom-bound]::after { opacity: 1; font-size: 0.64rem; padding: 0.15rem 0.5rem; }
   .sl-markdown-content pre.mermaid[data-mermaid] + p:has(> em:only-child) { font-size: 0.8rem; }
+  /* A 1200px drawing squeezed into 340px puts 16px labels at 4px. Never go below
+     65% of natural size (about 10px); past that the diagram scrolls sideways
+     inside its own box, and a tap still opens it full size. --mz-w is set in
+     Head.astro after each diagram is drawn. */
+  pre.mermaid[data-mermaid] svg { min-width: calc(var(--mz-w, 0px) * .65); }
+  /* Under the drawing, not on top of it, and pinned while the drawing scrolls. */
+  pre.mermaid[data-mermaid][data-zoom-bound]::after {
+    position: sticky; left: 0; right: auto; bottom: auto;
+    display: block; width: max-content; margin: .5rem 0 0 auto;
+  }
+}
+/* Expressive Code centers a terminal title and paints the three window dots on
+   top of the left edge, so a title that fills the bar ran through them. Keep the
+   dots' own width clear on both sides, which also keeps a short title centered. */
+.expressive-code .frame.is-terminal .header { padding-inline: 3.6rem; }
+@media (max-width: 50rem) {
+  .expressive-code .frame.is-terminal .header { justify-content: flex-start; padding-inline-end: 1rem; }
 }
 
 /* ================= Landing page =================
@@ -144,12 +161,11 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
 .pb-search__ph { flex: 1; min-width: 0; font-family: var(--sl-font-mono); font-size: 0.8rem; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pb-search__ph b { color: var(--sl-color-gray-2); font-weight: 500; }
 .pb-search__kbd { display: flex; gap: 2px; flex: none; }
-.pb-search__kbd kbd { font-family: var(--sl-font-mono); font-size: 0.66rem; padding: 2px 5px; border-radius: 5px; background: var(--sl-color-gray-5); color: var(--sl-color-gray-3); }
+.pb-search__kbd kbd { font-family: var(--sl-font-mono); font-size: 0.66rem; padding: 2px 5px; border-radius: 5px; background: var(--sl-color-gray-5); color: var(--sl-color-gray-2); }
 @media (max-width: 50rem) { .pb-search__kbd { display: none; } }
 
 /* Credibility as generated facts, not adjectives. */
 .pb-stats { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.35rem 0.9rem; margin: 0.9rem 0 0; font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--sl-color-gray-3); }
-.pb-stats span { display: inline-flex; align-items: center; }
 .pb-stats span + span::before { content: '·'; margin-right: 0.9rem; color: var(--sl-color-gray-4); }
 .pb-stats a { color: var(--sl-color-gray-2); text-decoration: underline; text-underline-offset: 2px; }
 .pb-stats a:hover { color: var(--sl-color-text-accent); }
@@ -297,7 +313,7 @@ main:has(.pb-hero) > .content-panel { border-top: 0; }
 
 /* ---------- I.9 interactive lifecycle explorer (hydrated client-side; see astro.config head) ---------- */
 .lifecycle-explorer { --sx-teal: #5bd1c5; --sx-red: #ff6b5e; margin: 1.5rem 0 0; }
-:root[data-theme='light'] .lifecycle-explorer { --sx-teal: #0d857c; --sx-red: #b83227; }
+:root[data-theme='light'] .lifecycle-explorer { --sx-teal: #0a6d66; --sx-red: #b83227; }
 .lifecycle-explorer .sx-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
 .lifecycle-explorer .sx-pill { display: flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; cursor: pointer; font-family: var(--sl-font-mono); font-size: 0.8rem; line-height: 1; background: var(--sl-color-gray-6); color: var(--sl-color-gray-2); border: 1px solid var(--sl-color-hairline); transition: border-color .15s, color .15s, background .15s; }
 .lifecycle-explorer .sx-pill:hover { border-color: var(--sl-color-accent); color: var(--sl-color-white); }

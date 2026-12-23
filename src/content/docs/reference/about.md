@@ -1,7 +1,7 @@
 ---
 title: "About this document"
 description: "A living reference for securing modern AI systems - models, cloud, retrieval, agents, protocols, and the governance forming around them."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **One reference for securing the whole modern AI stack - models, cloud, retrieval, agents, the protocols that connect them, and the governance forming around them - organized around a single idea: the decisive boundary is the path from untrusted content in to privileged action out.**
@@ -22,6 +22,10 @@ Retrieval, browser agents, coding agents, MCP, and identity all turn out to be v
 The sections run foundations to advanced, but each stands alone - start anywhere via the sidebar. Look up any term in the [glossary](/reference/glossary/); trace any claim in the [reference library](/reference/reference-library/). The incident board ([The 2026 incident board](/reference/incidents/)) and any dated vendor claim are point-in-time snapshots - verify specifics against primary sources before relying on or citing them. This is a living, open document - see [how to contribute](/reference/contributing/) for the citation standard everything here is held to, and how to propose a correction or a new chapter.
 :::
 
+:::note[What this site records about you]
+The site sets no cookies of its own and has no accounts. It counts page views with Cloudflare Web Analytics, which works without cookies. The [report form](/report/) sends what you type to the maintainer by email, and a Cloudflare Turnstile check runs there to stop bots.
+:::
+
 :::caution[Security, legal & privacy notice]
 This document is for **defensive research, security assessment, and authorized testing only**. Do not use its methods, prompts, or examples against systems you do not own or lack written authorization to test. It is **not legal or compliance advice**; privacy, security, and export-control obligations vary by jurisdiction and use case - obtain qualified counsel where required. Do not place real personal data, credentials, or regulated information into testing workflows without authority, a lawful basis, and a retention plan.
 :::
@@ -33,7 +37,7 @@ theme, and it obeys one rule: **restraint carries the meaning, color does not.**
 
 - **One fill, one stroke weight.** Nodes share a single fill and a single 1px
   stroke. Edges and arrowheads share one gray. This is set once in the renderer,
-  not per diagram, so thirty figures look like one hand.
+  not per diagram, so every figure looks like one hand.
 - **Labels are set at body size, in the body face.** A diagram should read as part
   of the sentence around it, not as an illustration pasted in.
 - **Decorative `classDef` lines are stripped at render time.** Adding color to a

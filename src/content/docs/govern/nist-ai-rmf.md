@@ -1,7 +1,7 @@
 ---
 title: "NIST AI RMF - the risk process"
 description: "The NIST AI Risk Management Framework in depth: the four functions (Govern, Map, Measure, Manage), the seven trustworthiness characteristics, and the Generative AI Profile - and how to run it as a process."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Where [SAIF](/govern/saif/) tells you which safeguards to build, NIST AI RMF tells you how to reason about and act on risk - the process that decides which safeguards you need, whether a gap blocks a launch, and how you prove you are managing it over time. This is the full working map of the framework and its Generative AI Profile.**
@@ -19,13 +19,13 @@ On 9 December 2026 NIST released a [draft Super Intelligence Risk Management Fra
 
 ## Document identity
 
-The *Artificial Intelligence Risk Management Framework (AI RMF 1.0)* is **NIST AI 100-1** (DOI 10.6028/NIST.AI.100-1), released **26 January 2023** under the National AI Initiative Act of 2020. It is voluntary, non-sector-specific, and use-case-agnostic, with the stated purpose "to better manage risks to individuals, organizations, and society associated with AI" ([NIST AI RMF landing](https://www.nist.gov/itl/ai-risk-management-framework); [AI 100-1 PDF](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf); [AIRC Knowledge Base](https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF)).
+The *Artificial Intelligence Risk Management Framework (AI RMF 1.0)* is **NIST AI 100-1** (DOI 10.6028/NIST.AI.100-1), released **26 January 2023** under the National AI Initiative Act of 2020. It is voluntary, non-sector-specific, and use-case-agnostic, with the stated purpose "to better manage risks to individuals, organizations, and society associated with AI" ([NIST AI RMF landing](https://www.nist.gov/itl/ai-risk-management-framework); [AI 100-1 PDF](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf); [AIRC Knowledge Base](https://airc.nist.gov/airmf-resources/airmf/)).
 
 The framework defines **risk** as "a composite measure of an event's probability of occurring and the magnitude ... of the consequences," and insists that harm be considered across three dimensions: **people, organizations, and the ecosystem**. It comes in two parts: **Part 1 - Foundational Information** (framing, trustworthiness, AI actors and lifecycle, including **TEVV** - test, evaluation, verification, and validation) and **Part 2 - Core and Profiles** (the four functions plus how to build Profiles).
 
 ## The seven characteristics of trustworthy AI
 
-Every function ultimately serves these seven characteristics ([AIRC - Characteristics](https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Foundational_Information/3-sec-characteristics)). They are not co-equal: **Valid and Reliable** is foundational (the others build on it), and **Accountable and Transparent** cuts across all the rest.
+Every function ultimately serves these seven characteristics ([AIRC - Characteristics](https://airc.nist.gov/airmf-resources/airmf/3-sec-characteristics/)). They are not co-equal: **Valid and Reliable** is foundational (the others build on it), and **Accountable and Transparent** cuts across all the rest.
 
 | # | Characteristic | What it demands |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Most of this book lives under "Secure and Resilient," but the boundaries blur: a
 
 ## The Core - four functions
 
-The Core is where the work happens. Below is the full structure with every category and subcategory ID, verified against the [AIRC Core (Section 5)](https://airc.nist.gov/AI_RMF_Knowledge_Base/AI_RMF/Core_And_Profiles/5-sec-core). Read GOVERN as the always-on culture layer, and MAP -> MEASURE -> MANAGE as the per-system loop that runs inside it.
+The Core is where the work happens. Below is the full structure with every category and subcategory ID, verified against the [AIRC Core (Section 5)](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/). Read GOVERN as the always-on culture layer, and MAP -> MEASURE -> MANAGE as the per-system loop that runs inside it.
 
 ### GOVERN (6 categories / 19 subcategories) - cross-cutting
 
@@ -97,14 +97,14 @@ Prioritize, respond, and monitor - act on what MEASURE found.
 | **MG-4** Risk treatment & communication | 4.1 post-deployment monitoring / IR / change mgmt · 4.2 continual improvement · 4.3 communicate incidents to affected communities |
 
 :::note[On the counts]
-Enumerating the Core gives **4 functions, 19 categories, and 72 subcategories** (GV 6/19, MAP 5/18, MEASURE 4/22, MANAGE 4/13). NIST does not publish this as a headline number - it is derived by counting the released Core - so present it as "as enumerated," not as an official NIST figure.
+Enumerating the Core gives **4 functions, 19 categories, and 72 subcategories** (GV 6/19, MAP 5/18, MEASURE 4/22, MANAGE 4/13). The totals and the per-function split are this book's tally of the released Core, so present them "as enumerated."
 :::
 
 ## The AI RMF Playbook
 
-The [Playbook](https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook) is the companion that turns the Core's outcomes into action. It offers "suggested actions for achieving the outcomes laid out in the AI RMF Core," keyed to each subcategory with three things: **Suggested Actions**, **Transparency & Documentation** questions, and **References**.
+The [Playbook](https://airc.nist.gov/airmf-resources/playbook/) is the companion that turns the Core's outcomes into action. It offers "suggested actions for achieving the outcomes laid out in the AI RMF Core," keyed to each subcategory with three things: **Suggested Actions**, **Transparency & Documentation** questions, and **References**.
 
-Crucially, NIST states the Playbook is "neither a checklist nor set of steps to be followed in its entirety" - you select the actions that fit your context and risk tolerance. It ships in PDF, CSV, Excel, and JSON and is updated roughly twice a year. Related companions include the **Roadmap**, **Crosswalks** (to ISO 42001, SP 800-53, EU AI Act, and more), and **Profiles**. For the security function specifically, NIST also has two newer AI-security tracks running alongside the RMF: a **Cybersecurity Framework Profile for AI** (the "Cyber AI Profile", NIST IR 8596; still the initial preliminary draft of December 2025 as of December 2026) and **SP 800-53 control overlays** for these systems (COSAiS, announced with a concept paper in August 2025 and [renamed COSIS](https://csrc.nist.gov/projects/cosais), Control Overlays for Super Intelligence Systems, in October 2026). The first two overlay volumes, NIST IR 8605 (methodology) and IR 8605A (controls for predictive systems), were [released as drafts](https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments) on 11 December 2026 with comments through 12 February 2027; volumes for generative and agentic systems are planned for 2027. Both tracks are still moving, so check their status on [csrc.nist.gov](https://csrc.nist.gov/) before you cite either.
+Crucially, NIST states the Playbook is "neither a checklist nor set of steps to be followed in its entirety" - you select the actions that fit your context and risk tolerance. It ships in PDF, CSV, Excel, and JSON and is updated roughly twice a year. Related companions include the **Roadmap**, **Crosswalks** (to ISO 42001, SP 800-53, EU AI Act, and more), and **Profiles**. For the security function specifically, NIST also has two newer AI-security tracks running alongside the RMF: a **Cybersecurity Framework Profile for AI** (the "Cyber AI Profile", NIST IR 8596; still the initial preliminary draft of December 2025 as of December 2026) and **SP 800-53 control overlays** for these systems (COSAiS, announced with a concept paper in August 2025 and [renamed COSIS](https://csrc.nist.gov/projects/cosis), Control Overlays for Super Intelligence Systems, in October 2026). The first two overlay volumes, NIST IR 8605 (methodology) and IR 8605A (controls for predictive systems), were [released as drafts](https://csrc.nist.gov/News/2026/nist-ir-8605-ipd-series-released-for-comments) on 11 December 2026 with comments through 12 February 2027; volumes for generative and agentic systems are planned for 2027. Both tracks are still moving, so check their status on [csrc.nist.gov](https://csrc.nist.gov/) before you cite either.
 
 ## The Generative AI Profile (AI 600-1)
 

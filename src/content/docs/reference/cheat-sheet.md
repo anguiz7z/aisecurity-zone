@@ -4,7 +4,7 @@ description: "The playbook distilled: the trust-boundary principle, the lethal t
 tableOfContents: false
 prev: false
 next: false
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **The whole playbook on one page - the reusable scaffolding you'll keep coming back to. Made to be screenshotted.**
@@ -20,7 +20,7 @@ An AI system is exploitable for data theft when it has all three. **Break any on
 | Leg | The question | Break it by |
 | --- | --- | --- |
 | Private data | Can it reach sensitive data? | Scope access on-behalf-of the user, just-in-time |
-| Untrusted content | Does it ingest external / attacker-influenced text? | Quarantine or spotlight untrusted input |
+| Untrusted content | Does it ingest external / attacker-influenced text? | Keep it out, or isolate it in a model with no tools (spotlighting only lowers the odds) |
 | External comms | Can it send data out (mail, webhook, API)? | Allowlist egress; gate irreversible actions |
 
 ## The agentic stack

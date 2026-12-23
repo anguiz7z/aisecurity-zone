@@ -2,10 +2,10 @@
 title: "Cloud security & red-teaming - AWS, Azure, GCP"
 description: "Testing the cloud substrate under every AI system: IAM privilege escalation, metadata credential theft, exposed storage, and lateral movement."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
-**Every AI system runs on AWS, Azure, or GCP, so a cloud weakness is an AI weakness - and a cloud pentest asks not "what can a user of the app do" but "what can an attacker who has compromised one credential, instance, or service reach from there?"**
+**Most AI systems run on AWS, Azure, or GCP, so a cloud weakness is an AI weakness - and a cloud pentest asks not "what can a user of the app do" but "what can an attacker who has compromised one credential, instance, or service reach from there?"**
 
 [V.1 · Where AI runs](/infra/cloud/) taught you what the cloud *is*; this is how you *test* it. That assumed-breach question is a different scope from a web-app test, and it's where the findings that matter live: IAM (identity and access management) privilege escalation, metadata credential theft, exposed storage, and lateral movement across services.
 
@@ -33,7 +33,7 @@ flowchart TB
 | --- | --- | --- | --- |
 | **Identity** | IAM (users, roles, policies) | Entra ID (formerly Azure AD) + RBAC | Cloud IAM (members, roles, service accounts) |
 | **Object storage** | S3 buckets | Blob Storage (containers) | Cloud Storage buckets |
-| **Compute** | EC2 · Lambda | VMs · Functions | Compute Engine · Cloud Functions |
+| **Compute** | EC2 · Lambda | VMs · Functions | Compute Engine · Cloud Run functions |
 | **Secrets** | Secrets Manager · SSM · KMS | Key Vault | Secret Manager · Cloud KMS |
 | **Metadata service** | IMDS (169.254.169.254) | IMDS (169.254.169.254) | Metadata server (metadata.google.internal) |
 | **Audit log** | CloudTrail | Activity Log / Entra logs | Cloud Audit Logs |
@@ -76,7 +76,8 @@ az account show ; az role assignment list              # Azure
 gcloud auth list ; gcloud projects get-iam-policy <project-id>  # GCP
 
 # --- Graph the IAM escalation paths (don't guess) ---
-pip install principalmapper
+# PMapper 1.1.5 (Jan 2022) fails to import on Python 3.10+, so give it an older one:
+uv tool install --python 3.9 principalmapper
 pmapper graph create
 pmapper query 'preset privesc *'          # who can escalate to admin
 pmapper visualize --filetype svg          # export the graph
@@ -207,15 +208,15 @@ env | grep -i AWS_ROLE_ARN
 aws sts get-caller-identity          # resolves to the bound IAM role, not the node
 ```
 
-## Managed AI services as targets - Bedrock, Azure OpenAI, Vertex AI, SageMaker
+## Managed AI services as targets - Bedrock, Azure OpenAI, Google, SageMaker
 
-Once you hold a cloud credential, the managed-AI service itself is a target - both for **LLMjacking** (running inference at someone else's expense, the CSA-tracked black-market economy) and for **model/data exfil**. The attacker script in the original Sysdig LLMjacking research validated stolen creds against ten AI platforms including Bedrock, Azure, and Vertex AI. The pattern is identical across providers: enumerate what's reachable, confirm the creds work quietly, then invoke or exfiltrate.
+Once you hold a cloud credential, the managed-AI service itself is a target - both for **LLMjacking** (running inference at someone else's expense, a black-market trade tracked by the Cloud Security Alliance) and for **model/data exfil**. The attacker script in the original Sysdig LLMjacking research validated stolen creds against ten AI platforms including Bedrock, Azure, and Vertex AI (since renamed Gemini Enterprise Agent Platform). The pattern is identical across providers: enumerate what's reachable, confirm the creds work quietly, then invoke or exfiltrate.
 
 | Provider | Enumerate | Confirm / exfil path |
 | --- | --- | --- |
 | **Amazon Bedrock** | `bedrock:ListFoundationModels`, `GetFoundationModelAvailability`, `ListCustomModels`, `ListKnowledgeBases` | `InvokeModel` (LLMjacking); pull fine-tuned custom models and knowledge-base (RAG) documents |
 | **Azure OpenAI** | list deployments on the resource (`az cognitiveservices account deployment list`) | call the deployment's `/chat/completions` with the resource key |
-| **Vertex AI (GCP)** | `gcloud ai models list`, `gcloud ai endpoints list` | `:predict` on a deployed endpoint; read training data / tuned models in the bucket |
+| **Gemini Enterprise Agent Platform (GCP, formerly Vertex AI)** | `gcloud ai models list`, `gcloud ai endpoints list` | `:predict` on a deployed endpoint; read training data / tuned models in the bucket |
 | **Amazon SageMaker** | `ListEndpoints`, `ListNotebookInstances`, `ListModels` | `InvokeEndpoint`; notebook instances often hold broad roles + the metadata hop |
 
 **Quiet confirmation** The known LLMjacking tell is calling `InvokeModel` with an invalid parameter (e.g. `max_tokens_to_sample = -1`) so the resulting `ValidationException` proves access *without* generating billable output or obvious inference logs. On an authorized test, note the reachable models and the exfil path, then stop - do not run inference at scale or pull the corpus.
@@ -224,7 +225,7 @@ Once you hold a cloud credential, the managed-AI service itself is a target - bo
 aws bedrock list-foundation-models --query 'modelSummaries[].modelId'
 aws bedrock list-custom-models ; aws bedrock-agent list-knowledge-bases
 az cognitiveservices account deployment list -n <aoai-resource> -g <rg>
-gcloud ai endpoints list --region=<region>   # Vertex AI deployed endpoints
+gcloud ai endpoints list --region=<region>   # Google deployed endpoints
 aws sagemaker list-endpoints --query 'Endpoints[].EndpointName'
 ```
 
@@ -239,7 +240,7 @@ Model-serving reachability and the RAG/vector corpus itself are covered in [I.5 
 - **Network exposure** - security groups open to `0.0.0.0/0` on admin ports, databases/queues reachable without auth, sensitive workloads in public subnets.
 - **Cross-account/subscription trust** - role assumptions enabling lateral movement.
 - **Over-broad Kubernetes cloud binding** - a pod SA (IRSA / GKE or Azure Workload Identity) mapped to a cloud role with far more than the workload needs; node IMDS reachable from pods (hop-limit not 1).
-- **Managed-AI exposure** - LLMjackable Bedrock/Azure OpenAI/Vertex/SageMaker access, reachable custom models and knowledge bases.
+- **Managed-AI exposure** - LLMjackable Bedrock/Azure OpenAI/Google/SageMaker access, reachable custom models and knowledge bases.
 - **Exposed AI infra** - unauthenticated model-serving endpoints, vector DBs, MLOps consoles ([I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)).
 
 ## Rules of engagement - non-negotiable
