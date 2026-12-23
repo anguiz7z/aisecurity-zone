@@ -9,7 +9,7 @@ lastUpdated: false
 head:
   - tag: title
     content: "The AI Security Playbook - a practitioner's field manual"
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 import Stats from '../../components/PlaybookStats.astro';
@@ -21,7 +21,7 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
 
 <div class="pb-hero not-content">
   <p class="pb-hero__eyebrow">Offensive security · for the agentic age</p>
-  <h1 class="pb-hero__title">The AI Security <span class="pb-accent">Playbook</span></h1>
+  <h1 id="_top" class="pb-hero__title">The AI Security <span class="pb-accent">Playbook</span></h1>
   <p class="pb-hero__tagline">How AI systems actually get attacked - and what actually stops it. Written for the people who have to test one, defend one, or sign one off.</p>
   <SearchLauncher />
   <Stats variant="strip" />
@@ -35,7 +35,7 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
       <h3 class="pb-door__title">Break it</h3>
       <p class="pb-door__purpose">Assess an AI system you are authorized to test, from recon to the report.</p>
       <ul class="pb-door__links">
-        <li><a href="/attack-index/"><span class="pb-door__ref">Ref</span><span class="pb-door__job">Attack index: every technique, by objective</span></a></li>
+        <li><a href="/attack-index/"><span class="pb-door__ref">Ref</span><span class="pb-door__job">Attack index: techniques by objective</span></a></li>
         <li><a href="/protocol/mcp-runbook/"><span class="pb-door__ref">IV.3</span><span class="pb-door__job">Assess an MCP server or client</span></a></li>
         <li><a href="/method/engagement/"><span class="pb-door__ref">VI.5</span><span class="pb-door__job">Scope and run an engagement</span></a></li>
         <li><a href="/reference/mapping-and-severity/"><span class="pb-door__ref">Ref</span><span class="pb-door__job">Map & score a finding for the report</span></a></li>
@@ -80,7 +80,7 @@ import SearchLauncher from '../../components/SearchLauncher.astro';
       <span class="pb-leg__n">2</span>
       <h3 class="pb-leg__t">Untrusted content</h3>
       <p class="pb-leg__q">Does it read text an attacker can influence?</p>
-      <p class="pb-leg__fix"><span>Close it</span> quarantine or spotlight untrusted input</p>
+      <p class="pb-leg__fix"><span>Close it</span> keep it out, or isolate it in a model with no tools</p>
     </div>
     <div class="pb-leg">
       <span class="pb-leg__n">3</span>

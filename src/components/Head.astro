@@ -71,14 +71,14 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 <script>
   // Mermaid, bundled and pinned. This used to be an inline head script that did
   // `import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/...'` on every
-  // one of the 57 pages: an unpinned major range on a third-party CDN, pulling
+  // page: an unpinned major range on a third-party CDN, pulling
   // ~29 requests before anything could render. In a book with a supply chain
   // chapter that was a credibility problem before it was a speed one.
   //
   // It lives here rather than in astro.config's `head` array because a Starlight
   // head entry is emitted as a raw tag and can never be bundled. As a component
   // script Astro bundles it, so the version is locked by package.json and the
-  // import is deferred until a page actually has a diagram - 29 of 57 do not.
+  // import is deferred until a page actually has a diagram - about half do not.
   type Mermaid = typeof import('mermaid').default;
   let mermaid: Mermaid | undefined;
 
@@ -128,6 +128,9 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       labelBoxBkgColor: light ? '#eae5da' : '#111419',
       labelBoxBorderColor: light ? '#b9b5aa' : '#3a3d45',
       labelTextColor: light ? '#24241f' : '#e8e4da',
+      // The step number sits on a disc filled with signalColor. Mermaid's default
+      // for it is close to that fill, so the numbers all but vanished.
+      sequenceNumberColor: light ? '#ffffff' : '#0b0c0f',
       loopTextColor: light ? '#24241f' : '#e8e4da',
       noteBkgColor: light ? '#f0e6d2' : '#2c2110',
       noteBorderColor: light ? '#b9781a' : '#e4a23f',
@@ -138,20 +141,38 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
   });
 
   let overlay: HTMLElement | null = null;
+  let opener: HTMLElement | null = null; // where keyboard focus returns on close
+  function closeLightbox() {
+    if (!overlay?.classList.contains('open')) return;
+    overlay.classList.remove('open');
+    opener?.focus({ preventScroll: true });
+    opener = null;
+  }
   function lightbox() {
     if (overlay) return overlay;
     const existing = document.getElementById('mz-lightbox');
     if (existing) return (overlay = existing);
     const ov = document.createElement('div');
     ov.id = 'mz-lightbox';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-label', 'Enlarged diagram');
     ov.innerHTML =
-      '<button id="mz-lb-close" aria-label="Close diagram">Close ✕</button><div id="mz-lb-inner"></div>';
+      '<button type="button" id="mz-lb-close" aria-label="Close diagram">Close ✕</button><div id="mz-lb-inner" tabindex="0" role="group" aria-label="Diagram"></div>';
     ov.addEventListener('click', (e) => {
       const t = e.target as HTMLElement;
-      if (t === ov || t.id === 'mz-lb-close') ov.classList.remove('open');
+      if (t === ov || t.id === 'mz-lb-close') closeLightbox();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') ov.classList.remove('open');
+      if (!ov.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      // Two stops, so Tab and Shift+Tab both just swap between them.
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const close = document.getElementById('mz-lb-close');
+        const inner = document.getElementById('mz-lb-inner');
+        (document.activeElement === close ? inner : close)?.focus({ preventScroll: true });
+      }
     });
     document.body.appendChild(ov);
     return (overlay = ov);
@@ -182,7 +203,9 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
           clone.style.height = 'auto';
         }
         inner.appendChild(clone);
+        opener = pre;
         ov.classList.add('open');
+        document.getElementById('mz-lb-close')?.focus({ preventScroll: true });
       };
       pre.addEventListener('click', open);
       pre.addEventListener('keydown', (e) => {
@@ -201,16 +224,21 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       pending = true;
       return;
     }
-    const els = nodes();
-    if (!els.length) return; // 29 of 57 pages exit here and never fetch mermaid
-    if (!mermaid) mermaid = (await import('mermaid')).default;
+    // Only what is not already drawn in this theme. Several events ask for a draw
+    // while a page loads, and only a theme change should cost a second one.
+    const theme = isLight() ? 'light' : 'dark';
+    const els = nodes().filter((el) => el.dataset.drawn !== theme);
+    if (!els.length) return; // pages with no diagram exit here and never fetch mermaid
+    // Claimed before the first await: while the import was pending, a second call
+    // used to start a second draw of the same diagrams.
     busy = true;
     try {
-      mermaid.initialize(config(isLight()));
+      if (!mermaid) mermaid = (await import('mermaid')).default;
+      mermaid.initialize(config(theme === 'light'));
       for (const el of els) {
         if (el.dataset.src === undefined) el.dataset.src = el.textContent ?? '';
         // Every decorative classDef is stripped: per-diagram color coding is what
-        // made 30 diagrams look like 30 different hands, and the theme above now
+        // made every diagram look like a different hand, and the theme above now
         // carries the whole visual system.
         //
         // One exception. A diagram may mark the single node under discussion with
@@ -227,17 +255,25 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
           return !STYLE.test(l);
         });
         if (kept.some((l) => FOCUS.test(l))) {
-          const light = isLight();
+          const light = theme === 'light';
           kept.push(
             `  classDef focus fill:${light ? '#f0e6d2' : '#2c2110'},` +
               `stroke:${light ? '#b9781a' : '#e4a23f'},stroke-width:1px,` +
               `color:${light ? '#24241f' : '#e8e4da'}`
           );
         }
+        // The old drawing goes here, so a failed draw must not count as drawn.
+        delete el.dataset.drawn;
         el.textContent = kept.join('\n');
         el.removeAttribute('data-processed');
         try {
           await mermaid.run({ nodes: [el] }); // per node: one bad diagram cannot block the rest
+          // The drawing's natural width, for the phone rule in theme.css that
+          // stops a wide diagram shrinking until its labels cannot be read.
+          const svg = el.querySelector('svg');
+          const w = parseFloat((svg?.getAttribute('viewBox') ?? '').split(/\s+/)[2] ?? '');
+          if (svg && w) svg.style.setProperty('--mz-w', `${Math.round(w)}px`);
+          el.dataset.drawn = theme;
         } catch (e) {
           console.error('mermaid render failed:', e);
         }
@@ -266,4 +302,16 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
       }
     }
   }).observe(document.documentElement, { attributes: true });
+
+  // A table wider than its column scrolls sideways. A mouse or a finger can do
+  // that; a keyboard only can if the table takes focus.
+  const focusableTables = () => {
+    for (const t of document.querySelectorAll<HTMLElement>('.sl-markdown-content table')) {
+      if (t.scrollWidth > t.clientWidth + 1) t.tabIndex = 0;
+      else t.removeAttribute('tabindex');
+    }
+  };
+  if (document.readyState === 'complete') focusableTables();
+  else window.addEventListener('load', focusableTables);
+  window.addEventListener('resize', focusableTables);
 </script>
