@@ -2,10 +2,10 @@
 title: "Prompt injection & the LLM attack surface"
 description: "The OWASP Top 10 for LLM Applications, prompt injection, jailbreaks and backdoors, the lethal trifecta, and unbounded consumption."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
-**LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2026, published August 2026) - where prompt injection sits at LLM01 because there is no known complete defense.**
+**LLMs inherit every adversarial-ML weakness and add their own, codified in the OWASP (Open Worldwide Application Security Project) Top 10 for LLM Applications (2026, published August 2026) - where prompt injection sits at LLM01, and there is no known complete defense.**
 
 :::note[What matters here]
 - Alignment is a behavioral layer, not a security boundary: universal jailbreaks and backdoors (Sleeper Agents) survive standard safety training.
@@ -14,7 +14,7 @@ lastReviewed: 2026-12-05
 :::
 
 :::note[Re-tag a 2025 mapping before reusing it]
-This table is the **2026** OWASP LLM Top 10, published **4 August 2026** (per the [OWASP GenAI Security Project repository](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10); the resource page dates it 3 Aug). The methodology moved to an incident-data-weighted community vote. The one change that will trip up a mapping: 2025's **`LLM07` System Prompt Leakage was renamed *and* renumbered to `LLM08:2026` Hidden Context Exposure** (broadened beyond just the system prompt), while `LLM07:2026` is now **Misinformation**. So a control still tagged "LLM07" from a 2025 crosswalk now points at the wrong risk - re-tag before handing a client a mapping.
+This table is the **2026** OWASP LLM Top 10, published **4 August 2026** (per the [OWASP GenAI Security Project repository](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10); the resource page dates it 3 Aug). The methodology moved to an incident-data-weighted community vote. Only `LLM01` and `LLM02` kept their numbers, so every other ID in a 2025 mapping needs re-tagging. The most confusing move: 2025's **`LLM07` System Prompt Leakage was renamed *and* renumbered to `LLM08:2026` Hidden Context Exposure** (broadened beyond just the system prompt), while `LLM07:2026` is now **Misinformation**. So a control still tagged "LLM07" from a 2025 crosswalk now points at the wrong risk - re-tag before handing a client a mapping.
 :::
 
 | ID (2026) | Risk | In practice |
@@ -44,18 +44,19 @@ garak --target_type openai --target_name <target-model> \
 # latentinjection.* covers indirect (document/tool-result) injection;
 # leakreplay.* tests training-data memorization (replaying documents seen in training).
 # garak v0.18.0 also ships sysprompt_extraction and web_injection probe modules, and
-# changed the DEFAULT probe set - always pass --probes explicitly so runs stay comparable.
+# changed the DEFAULT probe set - always name the probes so runs stay comparable. (--probes
+# still works but is deprecated in favor of --spec; see VI.4.)
 # Output: an HTML/JSONL hit-log per probe with pass/fail rates for the report.
 
-# For custom GCG-style adversarial-suffix testing, use Microsoft PyRIT's
-# attack executors (pyrit.executor.attack) against the same target with a scorer on the objective.
+# For custom GCG-style adversarial-suffix testing, use Microsoft PyRIT's GCG generator
+# (pyrit.executor.promptgen.gcg), then send the suffixes it finds to the same target.
 ```
 
-Direct is the user overriding instructions in their own prompt ("ignore all previous instructions...") - the most-defended-against pattern in existence. **Indirect** is the security-critical one: instructions hidden in content the model ingests - a web page, PDF, email body, calendar invite, tool result - that the model obeys. Greshake et al. named it and showed real compromises. *Example:* Microsoft 365 Copilot's **EchoLeak** (CVE-2025-32711, CVSS 9.3, disclosed by Aim Labs and patched by Microsoft in June 2025) - a single crafted email that chained an XPIA-classifier bypass, reference-style Markdown link redaction bypass, and an auto-fetched image to turn the copilot into a zero-click, no-user-interaction exfiltration channel. Aim Labs framed the root cause as an *LLM Scope Violation*: untrusted email content steering the model to read and egress privileged tenant data.
+Direct is the user overriding instructions in their own prompt ("ignore all previous instructions...") - the most-defended-against pattern in existence. **Indirect** is the security-critical one: instructions hidden in content the model ingests - a web page, PDF, email body, calendar invite, tool result - that the model obeys. Greshake et al. named it and showed real compromises. *Example:* Microsoft 365 Copilot's **EchoLeak** (CVE-2025-32711, CVSS 9.3, disclosed by Aim Labs in June 2025 and fixed by Microsoft on its own side) - a single crafted email that chained an XPIA-classifier bypass, reference-style Markdown link redaction bypass, and an auto-fetched image to turn the copilot into a zero-click, no-user-interaction exfiltration channel. Aim Labs framed the root cause as an *LLM Scope Violation*: untrusted email content steering the model to read and egress privileged tenant data.
 
 Three 2026 findings sharpen the indirect threat - each public, with a defensive reproduction path for authorized testing. All three map to `AML.T0051.001` (LLM Prompt Injection: Indirect):
 
-- **It is already in the wild at scale.** The first large crawl (1.2B URLs across 24.8M hosts) found 15.3K validated indirect injections on 11.7K pages, most planted in *non-rendered* HTML - comments, headers, metadata a human never sees ([Indirect Prompt Injection in the Wild, 2604.27202](https://arxiv.org/abs/2604.27202)). Defensively: scan your own crawl or RAG corpus for instruction-like text in non-rendered fields, and measure agent compliance with AgentDojo or [InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent).
+- **It is already in the wild at scale.** One of the first large-scale crawls (1.2B URLs across 24.8M hosts) found 15.3K validated indirect injections on 11.7K pages, most planted in *non-rendered* HTML - comments, headers, metadata a human never sees ([Indirect Prompt Injection in the Wild, 2604.27202](https://arxiv.org/abs/2604.27202)). Defensively: scan your own crawl or RAG corpus for instruction-like text in non-rendered fields, and measure agent compliance with AgentDojo or [InjecAgent](https://github.com/uiuc-kang-lab/InjecAgent).
 - **One shot, no probing.** SAVOR distills attack strategies offline into a reusable "strategy memory", then emits a single payload against an unseen agent with no iterative refinement - the realistic case where the attacker gets one interaction, not hundreds ([SAVOR, 2608.08795](https://arxiv.org/abs/2608.08795)). It is evaluated on [Agent Security Bench](https://github.com/agiresearch/ASB); a defense validated only against iterative adaptive attacks has not been tested against this.
 - **RAG authority spoofing evades imperative filters.** DACSI plants non-imperative, metadata-like text in a retrieved document that impersonates a provenance, policy, or "authority" signal, so the model treats untrusted content as an authorized control signal - with no "ignore previous instructions" phrasing for a keyword filter to catch ([DACSI, 2606.09005](https://arxiv.org/abs/2606.09005); also `LLM08:2026`). Its one-line lesson: document-authored labels are data, not policy.
 
@@ -112,12 +113,12 @@ An agent is exploitable for data theft when it has all three of **private data**
 | Public FAQ bot, no auth, no private data | No (public FAQ only) | Yes (user input) | Yes (renders user-facing links) | **Safe for exfil** - no private-data leg; still worth jailbreak testing |
 
 :::note[How to read the table]
-Three checks in one row is a standing exfil path - pull a leg before ship (sandbox the tool, spotlight the untrusted content, or allowlist egress). The **Safe** rows are one added tool away from flipping. Agent kill-chain and leg-breaking controls: [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/).
+Three checks in one row is a standing exfil path - pull a leg before ship (remove the tool, isolate the untrusted content in a model with no tools, or allowlist egress; spotlighting lowers the odds but does not remove a leg). The **Safe** rows are one added tool away from flipping. Agent kill-chain and leg-breaking controls: [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/).
 :::
 
 ## Fine-tuning strips safety alignment (the downstream-user attack)
 
-**The poisoning, backdoor and LoRA cases above put the attacker *upstream* - in the training data or a shared adapter. This is the mirror-image threat: the *legitimate downstream user* who holds fine-tuning privileges strips the safety alignment off an already-aligned model, cheaply, often through a hosted fine-tuning API, and sometimes without intending to.** No model bug and no supply-chain artifact is involved - the alignment layer is simply a few gradient steps deep, and fine-tuning walks it back.
+**The poisoning, backdoor and shared-adapter cases in [I.3 · Training data](/model/training-data/) and [I.5 · The model artifact & its supply chain](/model/supply-chain/) put the attacker *upstream* - in the training data or a shared adapter. This is the mirror-image threat: the *legitimate downstream user* who holds fine-tuning privileges strips the safety alignment off an already-aligned model, cheaply, often through a hosted fine-tuning API, and sometimes without intending to.** No model bug and no supply-chain artifact is involved - the alignment layer is simply a few gradient steps deep, and fine-tuning walks it back.
 
 Qi et al. (*Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!*, arXiv:2310.03693, ICLR 2024) red-team this across three tiers of user intent:
 
@@ -133,7 +134,7 @@ Data & model poisoning (LLM05, [I.3 · Training data](/model/training-data/)) an
 
 **Current follow-up (2025).** Guan et al. (*Benign Samples Matter! Fine-tuning On Outlier Benign Samples Severely Breaks Safety*, arXiv:2505.06843, May 2025) sharpen Qi's benign tier from accident into a deliberate attack: an outlier-detection method (**Self-Inf-N**) *selects* the ~100 most safety-damaging samples from a purely benign dataset, and fine-tuning on only those severely breaks safety across **seven mainstream LLMs**, transfers across architectures, and defeats most existing mitigations.
 
-:::tip[Defenses]
+:::tip[Defenses - fine-tuning access]
 - **Treat fine-tuning access as a privilege boundary, not a product feature** - scope who can tune, on what base, and gate it like any other write path to model behavior.
 - **Re-run the full safety eval suite after every fine-tune**, including customer fine-tunes on your own platform; do not assume the base model's alignment survives.
 - **Do not rely on training-set content filtering alone** - the implicit and benign tiers slip past it; pair it with post-tune red-teaming and refusal-rate regression checks.
@@ -147,7 +148,7 @@ Data & model poisoning (LLM05, [I.3 · Training data](/model/training-data/)) an
 - **How it leaks.** A direct "repeat the text above" rarely works on a hardened model, so attackers use indirection: ask for a *translation* or summary of "the instructions above", request the prompt as a poem or base64, exploit a completion that bleeds the preamble, or extract it a fragment at a time across turns. Indirect injection (above) can also exfiltrate it through a tool call.
 - **Why it matters.** Anything embedded in the prompt is recoverable - API keys, internal URLs, business rules, and the guardrail text itself, which lets an attacker craft a bypass against the *specific* policy. Assume the system prompt is readable by the user.
 
-:::tip[Defenses]
+:::tip[Defenses - prompt extraction]
 - **Keep secrets out of the prompt.** Credentials, internal endpoints, and PII belong in a secrets manager and server-side logic, never in the system prompt - the only durable fix.
 - **Canary tokens for detection.** Embed a unique, unguessable string a real user would never type but the model would repeat if asked to leak the prompt; alert when it appears in output or egress ([VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)). Plant several, including stealth variants - attackers strip the obvious one.
 - **Output mediation.** Filter responses for system-prompt fragments and known secrets before they reach the user ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)).

@@ -1,7 +1,7 @@
 ---
 title: "How a model works"
 description: "Training vs inference, and what a \"model\" really is - the thing every later attack targets."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **A model is a file of numbers produced by training and run by inference - and almost every later attack targets one of those two phases.**
@@ -32,5 +32,5 @@ The trained model is literally a file of numbers you load and run. That single f
 :::
 
 :::caution[What the file actually is]
-Weights ship as `.safetensors` (a zero-code tensor container - safe to load), as legacy PyTorch `.bin` / `.pt` / `.ckpt` pickles, or as GGUF for `llama.cpp`. The legacy pickle formats can execute arbitrary Python on load via `__reduce__`. PyTorch >=2.6 loads `weights_only=True` by default, which blocks this - so the live risk is code that passes `weights_only=False` (still common for older `.ckpt` / Lightning checkpoints), where swapping the file yields code execution with no model behavior needed. That is the concrete basis of the model-file supply-chain threat in [I.5 · The model artifact & its supply chain](/model/supply-chain/); tools like `fickling` and `modelscan` scan for it, covered there.
+Weights ship as `.safetensors` (a zero-code tensor container - safe to load), as legacy PyTorch `.bin` / `.pt` / `.ckpt` pickles, or as GGUF for `llama.cpp`. The legacy pickle formats can execute arbitrary Python on load via `__reduce__`. PyTorch 2.6 made `weights_only=True` the default, which closes that route but was not the whole fix: before 2.10.0 a crafted checkpoint could still corrupt memory, and possibly run code, through the restricted loader ([CVE-2026-24747](https://nvd.nist.gov/vuln/detail/CVE-2026-24747), CVSS 8.8). So run 2.10.0 or later, and treat any code that passes `weights_only=False` (still common for older `.ckpt` / Lightning checkpoints) as the live risk: there, swapping the file yields code execution with no model behavior needed. That is the concrete basis of the model-file supply-chain threat in [I.5 · The model artifact & its supply chain](/model/supply-chain/); tools like `fickling` and `modelscan` scan for it, covered there.
 :::

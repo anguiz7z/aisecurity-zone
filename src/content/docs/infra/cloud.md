@@ -1,12 +1,12 @@
 ---
 title: Where AI runs - the cloud, from scratch
 description: "A working cloud course for the AI security tester - rent capability, gated by identity."
-lastReviewed: 2026-12-06
+lastReviewed: 2026-12-23
 ---
 
 **In the cloud you rent capability instead of owning machines, and every action is an API call gated by an identity - which is exactly why cloud security and AI security are one conversation.**
 
-This is the cloud course for someone who is not a cloud person but has to discuss it confidently, and it ends at section 8 with the map of what an AI system actually connects to. Read it once and you can hold your own in any AI-system assessment conversation. The throughline: in the cloud you rent capability instead of owning machines, and *everything is an API call gated by an identity* - which is exactly why cloud and AI security are the same conversation.
+This is the cloud course for someone who is not a cloud person but has to discuss it confidently, and it ends at section 9 with the map of what an AI system actually connects to. Read it once and you can hold your own in any AI-system assessment conversation. The throughline: in the cloud you rent capability instead of owning machines, and *everything is an API call gated by an identity* - which is exactly why cloud and AI security are the same conversation.
 
 :::note[At a glance]
 - **There is no perimeter to defend** - everything is reached over the internet through APIs and consoles, so misconfiguration *is* the breach.
@@ -61,11 +61,11 @@ Every item is "security in the cloud" - yours, not the provider's - which is why
 
 Providers package AI at three heights, and knowing which one a client uses tells you the attack surface immediately:
 
-- **Foundation-model APIs (top, easiest).** Call a hosted model, manage nothing. **Amazon Bedrock** (multi-model marketplace - Anthropic, Meta, Amazon Nova), **Azure OpenAI Service** (OpenAI models via Azure), **Google Vertex AI** (Gemini + others). The surface here is the *connections* (keys, prompts, data, tools), not the model.
-- **ML platforms (middle).** Build, train, deploy your own models: **SageMaker** (AWS), **Azure ML**, **Vertex AI**. Add MLOps pipelines, feature stores, and the supply-chain surface of [I.5 · The model artifact & its supply chain](/model/supply-chain/).
+- **Foundation-model APIs (top, easiest).** Call a hosted model, manage nothing. **Amazon Bedrock** (multi-model marketplace - Anthropic, Meta, Amazon Nova), **Azure OpenAI Service** (OpenAI models via Azure), **Gemini Enterprise Agent Platform** (Google; [called Vertex AI until April 2026](https://cloud.google.com/blog/products/ai-machine-learning/introducing-gemini-enterprise-agent-platform); Gemini + others). The surface here is the *connections* (keys, prompts, data, tools), not the model.
+- **ML platforms (middle).** Build, train, deploy your own models: **SageMaker** (AWS), **Azure ML**, and Google's same platform. Add MLOps pipelines, feature stores, and the supply-chain surface of [I.5 · The model artifact & its supply chain](/model/supply-chain/).
 - **Raw infrastructure (bottom).** Rent GPUs/TPUs and run your own serving stack (vLLM, Triton). Custom AI silicon now matters and moves fast - name the generation and recheck before quoting. As of December 2026: AWS **Trainium3** (GA Dec 2025; Trainium4 announced but not yet shipping), Google **TPU v7 Ironwood** with the eighth generation announced as two chips, [**TPU 8t** for training and **TPU 8i** for inference](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/) (Cloud Next, Apr 2026), and Azure **Maia 200** (Jan 2026). For a tester the relevance is supply chain and tenancy: custom accelerators run bespoke drivers/firmware and multi-tenant scheduling, so the isolation and driver surface differ from stock NVIDIA ([I.5 · The model artifact & its supply chain](/model/supply-chain/)).
 
-2026 additions you should name-drop: provider **guardrails** (Bedrock Guardrails, Azure AI Content Safety, Vertex AI safety controls) and production **agent runtimes** - **Amazon Bedrock AgentCore** (GA October 2025, incl. ap-southeast-1) with A2A agent-to-agent messaging, session isolation, and VPC/PrivateLink; also **Foundry Agent Service** (Microsoft Foundry, renamed from Azure AI Foundry in Nov 2025) and **Vertex AI Agent Engine**. These runtimes are themselves an attack surface: the A2A trust boundary, session-isolation escape, and the runtime's own IAM role - where the agentic-security conversation ([IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/)-[III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)) meets the cloud.
+2026 additions you should name-drop: provider **guardrails** (Bedrock Guardrails, Azure AI Content Safety, Google's Gemini safety controls) and production **agent runtimes** - **Amazon Bedrock AgentCore** (GA October 2025, incl. ap-southeast-1) with A2A agent-to-agent messaging, session isolation, and VPC/PrivateLink; also **Foundry Agent Service** (Microsoft Foundry, renamed from Azure AI Foundry in Nov 2025) and Google's agent runtime (formerly Vertex AI Agent Engine). These runtimes are themselves an attack surface: the A2A trust boundary, session-isolation escape, and the runtime's own IAM role - where the agentic-security conversation (Parts III and IV, starting at [III.1 · Anatomy of an agent](/loop/anatomy-of-an-agent/)) meets the cloud.
 
 ```mermaid
 flowchart TB
@@ -75,8 +75,8 @@ flowchart TB
     CFG["Your IAM config, keys, network rules"]
   end
   subgraph SVC["Service layer (responsibility shifts by model)"]
-    FM["Foundation-model API · Bedrock / Azure OpenAI / Vertex"]
-    ML["ML platform · SageMaker / Azure ML / Vertex"]
+    FM["Foundation-model API · Bedrock / Azure OpenAI / Gemini"]
+    ML["ML platform · SageMaker / Azure ML / Google"]
   end
   subgraph PROV["PROVIDER secures - security OF the cloud"]
     INFRA["Physical data center · hardware · core network · hypervisor"]
@@ -164,12 +164,12 @@ The cloud isn't a side topic - it's the substrate. [V.2 · Cloud security & red-
 
 Sections 1 to 7 covered the cloud as a general system. This one narrows to the shape an AI application actually takes, because that is what you assess.
 
-Start from where the **model API** sits in the three service models from section 2: a managed model API (OpenAI, Anthropic, Bedrock, Vertex) is effectively SaaS or PaaS - you send prompts, you do not run the model. That convenience is exactly why the *connections* - keys, data flows, tool access - become the surface rather than the model's internals ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/), [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)).
+Start from where the **model API** sits in the three service models from section 2: a managed model API (OpenAI, Anthropic, Bedrock, Google) is effectively SaaS or PaaS - you send prompts, you do not run the model. That convenience is exactly why the *connections* - keys, data flows, tool access - become the surface rather than the model's internals ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/), [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)).
 
 ```mermaid
 flowchart TB
   U["User / client"] --> APP["AI application<br/>(orchestration + agent logic)"]
-  APP --> API["Model API / serving<br/>OpenAI · Bedrock · Vertex · self-hosted"]
+  APP --> API["Model API / serving<br/>OpenAI · Bedrock · Google · self-hosted"]
   APP --> VDB[("Vector DB<br/>RAG store")]
   APP --> DATA[("Data lake / warehouse<br/>S3 · Snowflake · BigQuery")]
   APP --> TOOLS["Tools / MCP servers<br/>APIs · functions"]

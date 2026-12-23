@@ -2,13 +2,13 @@
 title: 'Part II · The context window'
 description: 'The working memory a model reasons over: how tokens and attention actually work, prompt injection, jailbreaks, multimodal channels a text filter cannot see, and what guardrails genuinely hold.'
 tableOfContents: false
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 import PartIndex from '../../../components/PartIndex.astro';
 
 **The context window is the security boundary that has no equivalent in ordinary software.** Everything the model reasons over arrives in one flat span of tokens: your instructions, the user's question, and whatever a retrieved document happens to say. Nothing in the format marks which is which.
 
-Each part of this book splits the same three ways: **how it works**, **how it breaks**, and **how you defend it**. The attack and the control for one layer sit together, because that is how you actually meet them.
+Parts I to V of this book, one for each layer of a system, all split the same three ways: **how it works**, **how it breaks**, and **how you defend it**. The attack and the control for one layer sit together, because that is how you actually meet them.
 
 <PartIndex part="II" />

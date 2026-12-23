@@ -1,7 +1,7 @@
 ---
 title: "Agent identity & access (NHI)"
 description: "The non-human-identity problem: treating each agent as a managed, least-privilege identity across the provision-to-deprovision lifecycle."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **An agent is a non-human identity that acts with real authority, so its permissions are its blast radius - this page treats each agent as a managed, least-privilege identity across the whole provision-to-deprovision lifecycle.**
@@ -27,11 +27,13 @@ curl -s -X POST https://<idp>/oauth2/revoke -d token=<access_token> \
 aws iam update-assume-role-policy --role-name agent-<id> --policy-document '{"Version":"2012-10-17","Statement":[{"Effect":"Deny","Principal":"*","Action":"sts:AssumeRole"}]}'
 aws iam delete-role-policy --role-name agent-<id> --policy-name standing-access
 ```
-```json title="What the decoded agent token should look like"
-{ "sub": "agent://crm-summarizer", "aud": "https://crm.internal/api",
-  "scope": "records:read", "act": { "sub": "user:alice" },
+```json title="A decoded on-behalf-of token"
+{ "sub": "user:alice", "aud": "https://crm.internal/api",
+  "scope": "records:read", "act": { "sub": "agent://crm-summarizer" },
   "exp": 1751371500, "iat": 1751371200 }
 ```
+
+The request above (`client_credentials`) gives a token for the agent alone: `sub` is the agent and there is no `act`. The token shown here comes from the exchange at the end of this page, when the agent acts for a person. In RFC 8693, `sub` is whose authority is used and `act` is who is using it. Swap them and your audit log blames the wrong one.
 
 :::note[Case: the token IS the identity]
 In the 2025 Salesloft Drift compromise, attackers stole OAuth tokens from a single AI chatbot integration and reached 700+ downstream organizations (Cloudflare, Zscaler, Palo Alto Networks) in about ten days - no passwords stolen, no MFA bypassed, no CVE exploited. The tokens carried the trust. This is ASI03 in the wild and the argument for per-agent, audience-bound (RFC 8707), short-TTL tokens with instant revocation. See [IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/) for non-transitive delegation.
@@ -98,14 +100,14 @@ Preaching least-privilege NHIs is cheap; proving your estate has none of the ant
 
 ```bash title="Find the NHI failures this page names (AWS example)"
 # long-lived static keys (>90d) - the anti-pattern (cutoff computed, not hardcoded)
-CUTOFF=$(date -u -d '90 days ago' +%Y-%m-%d)
-aws iam list-users --query 'Users[].UserName' --output text | \
+CUTOFF=$(date -u -d '90 days ago' +%Y-%m-%d)      # macOS: date -u -v-90d +%Y-%m-%d
+aws iam list-users --query 'Users[].UserName' --output text | tr '\t' '\n' | \
   xargs -I{} aws iam list-access-keys --user-name {} \
   --query "AccessKeyMetadata[?CreateDate<=\`$CUTOFF\`].[UserName,AccessKeyId,CreateDate]"
 # orphaned / unused roles (no activity 90d) via Access Advisor or:
 aws iam generate-service-last-accessed-details --arn <role-arn>
 # wildcard / admin NHI policies - resolve each policy's DEFAULT version, don't assume v1
-aws iam list-policies --scope Local --query 'Policies[].Arn' --output text | \
+aws iam list-policies --scope Local --query 'Policies[].Arn' --output text | tr '\t' '\n' | \
   xargs -I{} sh -c 'V=$(aws iam get-policy --policy-arn {} --query Policy.DefaultVersionId --output text); \
     aws iam get-policy-version --policy-arn {} --version-id "$V" \
     --query "PolicyVersion.Document" | grep -q "\"\\*\"" && echo {}'
@@ -122,7 +124,8 @@ aws iam list-policies --scope Local --query 'Policies[].Arn' --output text | \
 
 **The on-behalf-of exchange, made concrete.** On-behalf-of is named as the control everything hinges on above, in the mermaid, and in the checklist - but the call that actually stamps the `act` chain is the one artifact left theoretical. This is it: RFC 8693 token exchange trades the user's token plus the agent's NHI for a single scoped, audience-bound token carrying `act`.
 
-```bash title="Mint the on-behalf-of token: RFC 8693 exchange that stamps the act chain (produces the decoded token above)"
+```bash title="On-behalf-of token exchange (RFC 8693)"
+# Stamps the act chain and produces the decoded token at the top of this page.
 # The agent presents the user's token (subject) + its own NHI (actor) to borrow the user's scoped authority.
 #   subject_token = on whose behalf (user:alice); actor_token = who acts (agent://crm-summarizer);
 #   resource = RFC 8707 aud binding, the same target as the client-creds token above.
@@ -137,7 +140,7 @@ curl -s -X POST https://<idp>/oauth2/token \
 # -> returns a NEW short-lived token stamped with the act (actor) claim (the decoded token above):
 #    the call to crm.internal is bound to user:alice, aud=https://crm.internal/api, scope=records:read, exp=+300s.
 # SCOPED:    the agent borrows only records:read for this user - not its own standing rights.
-# AUDITABLE: the act chain makes every crm.internal action attributable to user:alice, not to a faceless NHI.
+# AUDITABLE: the act chain shows every crm.internal action was done by crm-summarizer for user:alice.
 ```
 
 Re-scope this token at each hop - never blindly forward it - so authority does not accumulate across delegation boundaries ([IV.4 · Multi-agent systems, A2A & the seams](/protocol/multi-agent/)).
