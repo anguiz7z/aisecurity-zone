@@ -13,17 +13,16 @@ If you take one thing from this document, take that.
 
 A practitioner reference for securing AI systems - models, agents, MCP and other
 protocols, the infrastructure underneath, and the governance around all of it -
-organized by [I.x] through [VIII.x] chapter numbers that ~950 cross-references
-depend on, plus a living incident board of real, sourced security events.
+organized by [I.x] through [VIII.x] chapter numbers that more than 1,100
+cross-references depend on, plus a living incident board of real, sourced security events.
 
 It is built with [Astro](https://astro.build) and
-[Starlight](https://starlight.astro.build), and almost everything that could
-drift - the table of contents, the chapter numbering, the identifier index, cross
-reference labels - is *generated* from the content by scripts in `scripts/`,
-rather than hand-maintained. That matters for you as a contributor: you very
-rarely need to edit navigation, numbering, or an index by hand. Write the
-content; the build derives the rest, and will refuse to build if something you
-changed made the derived state inconsistent.
+[Starlight](https://starlight.astro.build). The identifier index and the
+cross-reference labels are *generated* from the content by scripts in
+`scripts/`, so you never edit those by hand. The chapter order and numbers are
+hand-written in one file, [`src/nav.mjs`](src/nav.mjs): only a new or moved
+chapter needs a change there. The build refuses to run if something you changed
+made the generated parts inconsistent.
 
 ## The quickest way in
 
@@ -185,7 +184,7 @@ reviewed in 90 days and external links that stopped resolving - picking one of
 those is a good first contribution.
 
 A second weekly workflow (`.github/workflows/weekly-sweep.yml`) opens an
-issue labelled `sweep` with the week's leads from public feeds: new CVEs and
+issue labeled `sweep` with the week's leads from public feeds: new CVEs and
 advisories touching the AI stack, CISA KEV additions, new papers, and releases
 of the specs and tools the book tracks. Nothing in it is checked yet. Open a
 lead at its source, and if the book needs it, send a PR (a new incident row, a

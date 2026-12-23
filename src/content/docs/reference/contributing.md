@@ -1,7 +1,7 @@
 ---
 title: "How to contribute"
 description: "How this book is verified, what a contribution needs to merge, and where the citation rule that governs everything else comes from."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **This book has one rule that overrides every other consideration: a claim needs a primary source someone personally opened, or it does not go in.** A CVE ID, a version number, a quote, a statistic - each one is only as good as the record behind it, and a security reference that gets a fact wrong is worse than one that says less. Every process described below exists to hold every contribution, the maintainer's own included, to that standard.
@@ -17,14 +17,14 @@ There is no third, lower-scrutiny tier. A contribution either meets the bar or i
 
 - **New incident-board rows** - a real, sourced security event with a practitioner lesson. The board's own [note on how to read it](/reference/incidents/) explains the format.
 - **Corrections** - a claim that's wrong, stale, or no longer matches its source. These are usually the fastest contributions to review: cite what's wrong, cite what's right. No GitHub account? Use **Report an error** on any page: it opens a [short form](/report/) that reaches the maintainer by email.
-- **New chapters** - the book is organized by system layer, then by what you do with each layer (see the sidebar), with a numbering scheme (`[I.x]` through `[VIII.x]`) that roughly 950 in-body cross-references depend on. A new chapter needs an agreed home before it's worth writing - propose it as an issue first.
+- **New chapters** - the book is organized by system layer, then by what you do with each layer (see the sidebar), with a numbering scheme (`[I.x]` through `[VIII.x]`) that more than 1,100 in-body cross-references depend on. A new chapter needs an agreed home before it's worth writing - propose it as an issue first.
 - **Reference library entries** - a primary source worth citing that isn't there yet.
 
 ## The mechanics
 
 The book's repository is [github.com/anguiz7z/aisecurity-zone](https://github.com/anguiz7z/aisecurity-zone). [`CONTRIBUTING.md`](https://github.com/anguiz7z/aisecurity-zone/blob/main/CONTRIBUTING.md) has the full process: house style, the exact citation standard, and how to run the build locally.
 
-Most of what could drift in a book this size - the table of contents, the chapter numbering, the risk-ID index, cross-reference labels - is **generated** from the content by scripts, not hand-maintained. A contributor almost never edits navigation directly; write the content, and the build derives the rest. It will refuse to build if something is inconsistent - a link to a page that doesn't exist, a page that links to itself, an unlabeled cross-reference.
+Much of what could drift in a book this size - the risk-ID index, the cross-reference labels - is **generated** by scripts. The chapter order and numbers are not: they live in one hand-written file, `src/nav.mjs`, and a new chapter needs an entry there. The build refuses to run if a cross-reference has no chapter behind it or no label, or if a page links to itself. Other dead links are caught by a separate check on the pull request.
 
 Three more rules for every pull request: **sign off each commit** (`git commit -s`, certifying the [Developer Certificate of Origin](https://developercertificate.org/)); **commit no secrets or personal data** - a secret scan runs on every pull request; and if you re-checked a page's facts against their sources, **update its `lastReviewed` date**. A weekly freshness report, kept as an open issue labeled `freshness`, lists pages overdue for review and external links that stopped resolving - a good place to find a first contribution. A weekly sweep issue, labeled `sweep`, lists the week's unchecked leads from public feeds (new CVEs and advisories touching the AI stack, CISA KEV additions, new papers, new releases of tracked specs and tools): open one at its source and, if the book needs it, send the PR.
 

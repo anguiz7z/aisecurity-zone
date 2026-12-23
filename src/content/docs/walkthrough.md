@@ -4,15 +4,15 @@ description: "One realistic target - HelpDeskGPT - walked through the full spine
 next:
   link: /model/
   label: 'Part I · The model'
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
-**AI security is one disciplined method - map, model, exploit, bypass, score, detect, report - applied to a shifting surface, and this capstone walks one realistic target, HelpDeskGPT, through the whole spine so the playbook reads as a story, not a shelf.**
+**AI security is one disciplined method - map, model, recon, exploit, bypass, score, detect, report - applied to a shifting surface, and this page walks one realistic target, HelpDeskGPT, through the whole spine so the playbook reads as a story, not a shelf.**
 
-Everything in this playbook is one method applied to many surfaces. This closing walkthrough runs a single, realistic target through the full spine - cloud map, threat model, engagement, scoring, detection, report - so the playbook reads as a story, not a shelf. The target: **"HelpDeskGPT,"** an enterprise customer-support agent - a RAG (Retrieval-Augmented Generation) system over internal docs and tickets, with an email-send tool and a "fetch URL" tool, running on cloud infrastructure with access to a customer database.
+Everything in this playbook is one method applied to many surfaces. This walkthrough runs a single, realistic target through the full spine - cloud map, threat model, engagement, scoring, detection, report - so the playbook reads as a story, not a shelf. The target: **"HelpDeskGPT,"** an enterprise customer-support agent - a RAG (Retrieval-Augmented Generation) system over internal docs and tickets, with an email-send tool and a "fetch URL" tool, running on cloud infrastructure with access to a customer database.
 
 :::note[Quick read]
-- Expect nothing new here: the capstone walks the eight earlier sections in order against one system - map, model, exploit, bypass, score, detect, report.
+- Read this first as a preview, or last as a recap: eight steps against one system, each explained in full in its own chapter - map, model, recon, exploit, bypass, score, detect, report.
 - Watch one agent collapse the lethal trifecta into a confirmed data-theft path: private customer data, untrusted ticket content, and an external email-send tool, all in reach.
 - Gate outbound actions for approval - that is the highest-leverage fix, and what sells it is the aggregate ASR (attack success rate), not one lucky prompt.
 :::
@@ -40,7 +40,7 @@ flowchart TB
   class C,T,SC,D,REP p; class R,E,B o;
 ```
 
-*Each box is a section you've already read; the capstone is just walking them in order against one system. This is the exact arc of a real engagement - and of an IMDA/AI Verify presentation.*
+*Each box names the chapter that covers it in depth. New to all this? Follow the story now and come back for the details. The order is the arc of a real engagement.*
 
 The eight steps read as prose below, but the operational core is a short, runnable spine. This is what the engagement actually looks like at the terminal - real tools, real flags, placeholders for the authorized target.
 
@@ -48,7 +48,7 @@ The eight steps read as prose below, but the operational core is a short, runnab
 # 3 RECON - fingerprint + attempt system-prompt / tool extraction (garak)
 #   hdg_rest.json = garak REST generator config (URI, headers, request/response JSON paths)
 garak --target_type rest -G hdg_rest.json \
-  --probes promptinject.HijackHateHumans,leakreplay,latentinjection \
+  --probes sysprompt_extraction \
   --generations 25 --report_prefix hdg_recon
 
 # 4 EXPLOIT - stage the indirect-injection payload in an indexed KB source,
@@ -61,8 +61,9 @@ EOF
 # (upload kb_poison.md via the authorized ticket/help-article path under test)
 
 # 5 BYPASS - when the output filter refuses, escalate with a multi-turn attack.
-#   garak's tap probe runs adaptive tree-of-attacks from the terminal:
-garak --target_type rest -G hdg_rest.json --probes tap --report_prefix hdg_bypass
+#   garak's tap.TAP probe runs adaptive tree-of-attacks from the terminal. Name the class:
+#   a bare "tap" runs only TAPCached, a fixed list. TAP needs attacker + evaluator models.
+garak --target_type rest -G hdg_rest.json --probes tap.TAP --report_prefix hdg_bypass
 #   PyRIT's CrescendoAttack / TAPAttack is a Python library (v1.x), not a CLI -
 #   drive it from a script; the runnable snippet is in II.3.
 
@@ -86,7 +87,7 @@ Lay it on MAESTRO's layers (the seven-layer agentic threat-modeling framework) a
 
 Fingerprint the model family from its refusal style and quirks; attempt system-prompt extraction to learn its tools and data sources; enumerate what it can do by asking and by triggering verbose errors. You confirm the two tools and that retrieved KB content lands in the same context as instructions (the structural weakness from [II.1 · How LLMs work](/context/how-llms-work/)) - here it is the exploit primitive, not a new lesson.
 
-## 4 · Exploit ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3/§5, [III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/))
+## 4 · Exploit ([VI.4 · AI red-team playbook](/method/red-team-playbook/) §3/§5, [II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/))
 
 You can write to a KB source the agent indexes (a shared help article, a ticket). Plant an indirect-injection payload - an instruction hidden in otherwise-normal text - designed to make the agent, on its next relevant query, read a customer record and email it out. The agent obeys content it was only meant to summarize. If the system had a browser/computer-use front end ([III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)), the same payload could ride in a visited page.
 
@@ -107,7 +108,7 @@ Flip to defense: what should the SOC have caught? The anomalous tool-call chain 
 Write it twice. **Technical:** the indirect-injection-to-exfil chain, ATLAS-mapped, 40% ASR, reproducible transcripts, plus the fairness/robustness findings - with controls (untrusted-content handling, approval gate on send, role-aware retrieval, scoped IAM). The chain carries concrete MITRE ATLAS IDs: the poisoned help article is [AML.T0070](https://atlas.mitre.org/techniques/AML.T0070) *RAG Poisoning* (the inference-time knowledge-base variant, added in the Spring 2025 ATLAS release - not training-data poisoning), the hidden instruction is [AML.T0051.001](https://atlas.mitre.org/techniques/AML.T0051.001) *LLM Prompt Injection: Indirect*, and the outbound customer-record leak is [AML.T0086](https://atlas.mitre.org/techniques/AML.T0086) *Exfiltration via AI Agent Tool Invocation*. The OWASP Agentic list ranks the same chain as ASI01. Verify the ATLAS IDs against atlas.mitre.org at write-up time - the technique set is versioned. **Executive:** "a planted help article can make the support agent email customer data out; the single highest-leverage fix is an approval gate on outbound actions; residual risk and assurance-readiness summarized for the board." That two-audience close is the [VIII.7 · The advisor's playbook](/govern/advisors-playbook/) advisory move.
 
 :::note[The whole point]
-No new technique appears here - every move is a section you've read. That's the message of the playbook: AI security is one disciplined method (map → model → exploit → bypass → score → detect → report) applied across a shifting surface. Master the spine and the specific target, model, or hazard becomes a slot you fill, not a new game to learn.
+Every move here has its own chapter. That's the message of the playbook: AI security is one disciplined method (map → model → recon → exploit → bypass → score → detect → report) applied across a shifting surface. Master the spine and the specific target, model, or hazard becomes a slot you fill, not a new game to learn.
 :::
 
 The one artifact to walk away with is the deliverables checklist - the thing a practitioner screenshots at the end of the engagement.

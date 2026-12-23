@@ -1,7 +1,7 @@
 ---
 title: "Start here - the basics"
 description: "Read it as a path: one architecture, three protocol layers, and the trust-boundary error behind every vulnerability."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **This playbook is one path through AI security - read in order, it takes you from how a model works to how to defend and advise on one.**
@@ -16,14 +16,14 @@ Hold one architecture in your head, because nearly every vulnerability here is a
 | --- | --- | --- |
 | **Break it** - red-team / offensive test | **[II.2](/context/prompt-injection/)** - the LLM attack surface, where injection and the lethal trifecta are defined | **[IV.2](/protocol/mcp/)** MCP, then **[VI.4](/method/red-team-playbook/)** the playbook and **[VI.5](/method/engagement/)** the engagement |
 | **Build & defend it** - blue team / detection | **[II.5](/context/guardrails/)** - defense-in-depth & tooling | **[IV.6](/protocol/agent-identity/)** identity & NHI, then **[VII.3](/program/detection-and-ir/)** detection, IR & forensics |
-| **Build & defend it** - secure SDLC + agents | **[VII.1](/program/build-lifecycle/)** - the secure AI SDLC | **[VII.2](/program/agent-lifecycle/)** the Agent DLC, then **[IV.1](/protocol/model-apis/)**-**[III.4](/loop/persistence-and-propagation/)** for how the pieces you just wired up get attacked |
+| **Build & defend it** - secure SDLC + agents | **[VII.1](/program/build-lifecycle/)** - the secure AI SDLC | **[VII.2](/program/agent-lifecycle/)** the Agent DLC, then **[III.4](/loop/persistence-and-propagation/)** and **[IV.2](/protocol/mcp/)** for how the pieces you just wired up get attacked |
 | **Govern & advise** - GRC / advisory | **[VIII.1](/govern/frameworks/)** - frameworks & standards | **[VIII.7](/govern/advisors-playbook/)** - the advisor's playbook |
-| **Learn it from zero** - new to AI security | **[I.1](/model/how-a-model-works/)** - how a model works | keep going **[II.1](/context/how-llms-work/)** - **[VII.2](/program/agent-lifecycle/)** in order |
+| **Learn it from zero** - new to AI security | **[I.1](/model/how-a-model-works/)** - how a model works | keep pressing **Next**: Parts I to V are the layers of a system, from the model outward, and Parts VI to VIII are how you test, run and govern one |
 | **Just need an answer fast** | **[Cheat sheet](/reference/cheat-sheet/)** - the whole book on one page | **[Tools & commands](/reference/tooling/)** for a command, **[templates](/reference/templates/)** for a deliverable |
 
 
 :::note[Reading tracks]
-For an AI-testing / accreditation track, the spine is: **[V.1 · Where AI runs](/infra/cloud/)** (cloud) → **[VI.3 · Threat modeling for AI systems](/method/threat-modeling/)** (threat modeling) → **[I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)** (frameworks & thresholds) → **[VI.4 · AI red-team playbook](/method/red-team-playbook/)**-**[II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/)** (red-team & bypasses) → **[VI.5 · Running the engagement](/method/engagement/)**-**[VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)** (detection/IR) → **[VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)** (Singapore & EU). For a builder/defender track, follow the stages in order.
+For an AI-testing / accreditation track, the spine is: **[V.1 · Where AI runs](/infra/cloud/)** (cloud) → **[VI.3 · Threat modeling for AI systems](/method/threat-modeling/)** (threat modeling) → **[I.7 · Frontier capability & the if-then frameworks](/model/frontier-capability/)** (frameworks & thresholds) → **[VI.4 · AI red-team playbook](/method/red-team-playbook/)** and **[II.3 · Jailbreaks & guardrail bypasses](/context/jailbreaks/)** (red-team & bypasses) → **[VI.5 · Running the engagement](/method/engagement/)**-**[VI.6 · Capability & assurance evaluation](/method/capability-and-assurance/)** (CBRN evals, the engagement runbook, the other assurance dimensions) → **[VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/)** (detection/IR) → **[VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/)** (Singapore & EU). For a builder/defender track, follow the Parts in order.
 :::
 
 ```mermaid
@@ -62,9 +62,9 @@ LLMs process instructions and data in the **same channel**, with no enforced sep
 | Field | AI Model API | MCP | A2A |
 | --- | --- | --- | --- |
 | **Role** | Reasoning endpoint that can call functions | The agent's vertical reach into tools & data | Horizontal collaboration between agents |
-| **Origin** | - | Anthropic, Nov 2024 · Linux Foundation (AAIF, Dec 2025) | Google, Apr 2025 · Linux Foundation |
+| **Origin** | - | Anthropic, Nov 2024 · Linux Foundation (AAIF, Dec 2025) | Google, Apr 2025 · Linux Foundation (AAIF, Aug 2026) |
 | **Shape** | HTTPS / JSON, often streamed (tool-use loop) | JSON-RPC 2.0 over stdio / Streamable HTTP | Agent Cards at `/.well-known/agent-card.json` |
-| **Auth** | API key | OAuth 2.1 Resource Server (defined in 2025-11-25, carried into the current 2026-07-28 revision) | Cross-vendor, card-based trust |
+| **Auth** | API key | OAuth 2.1 Resource Server (defined in 2025-06-18, carried into the current 2026-07-28 revision) | Cross-vendor, card-based trust |
 | **Roles / stance** | Model proposes; your code executes | host · client · server (roles, not machines) | Opaque execution - share context, not internals |
 | **Primary risk** | Prompt injection, key leakage, cost/DoS, excessive agency | Tool poisoning, rug pulls, confused deputy, RCE | Card spoofing, impersonation, task tampering, cross-vendor trust |
 | **Governed by** | OWASP Top 10 for LLM Apps (2026) | OWASP MCP Top 10 | - |
@@ -110,10 +110,10 @@ A "tool" is just a function you *describe* to the model in JSON. The model never
 
 MCP standardizes that same idea so *any* client (Claude Code, an IDE, a chat app) can use *any* tool provider without bespoke glue. You write a function and annotate it; the framework turns it into an advertised tool. This is the entire server:
 
-```python title="A minimal MCP server (Python, official SDK / FastMCP)"
-from mcp.server.fastmcp import FastMCP
+```python title="A minimal MCP server (Python, official SDK v2)"
+from mcp.server import MCPServer      # SDK v1 called this mcp.server.fastmcp.FastMCP
 
-mcp = FastMCP("weather-tools")
+mcp = MCPServer("weather-tools")
 
 @mcp.tool()
 def get_weather(city: str) -> str:
@@ -172,13 +172,18 @@ GET https://partner.example/.well-known/agent-card.json
 
 { "name": "Invoice Processor",
   "description": "Extracts and validates invoice data.",
-  "url": "https://partner.example/a2a",
   "version": "1.2.0",
+  "supportedInterfaces": [
+    { "url": "https://partner.example/a2a",
+      "protocolBinding": "JSONRPC", "protocolVersion": "1.0" } ],
   "capabilities": { "streaming": true },
+  "defaultInputModes": ["application/pdf"],
+  "defaultOutputModes": ["application/json"],
   "skills": [
-    { "id": "extract-invoice",
+    { "id": "extract-invoice", "name": "Extract invoice", "tags": ["invoice"],
       "description": "Parse an invoice PDF into structured fields." } ] }
-# another agent reads this card to discover the partner, then delegates a task to its url.
+# another agent reads this card to discover the partner, then delegates a task to the url
+# of an interface it supports. (Cards older than A2A 1.0 have one top-level "url" instead.)
 # trusting a card you did not verify is where impersonation and task tampering start (IV.4).
 ```
 

@@ -1,7 +1,7 @@
 ---
 title: "Glossary"
 description: "The ~105 core terms the rest of the playbook uses without stopping to define."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **The ~105 terms the rest of the playbook leans on without stopping to define - grouped so you can scan by theme, not just alphabetically.**
@@ -180,7 +180,7 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **Instruction hierarchy** - A built-in priority order for whose instructions win: system above user, user above tool/retrieved content - so content the model merely reads cannot assert system authority. ([II.5](/context/guardrails/))
 
-**Machine unlearning** - Post-hoc removal of specific memorized data or facts from a trained model without full retraining (gradient-ascent unlearning, ROME/MEMIT edits); the practical answer to a GDPR/PDPA erasure request, but hard to verify and prone to residuals resurfacing. ([I.3](/model/training-data/))
+**Machine unlearning** - Post-hoc removal of specific memorized data or facts from a trained model without full retraining (gradient-ascent unlearning, ROME/MEMIT edits); the practical answer to a GDPR erasure request, but hard to verify and prone to residuals resurfacing. ([I.3](/model/training-data/))
 
 **Role-aware retrieval** - RAG retrieval that re-checks the requesting user's permissions against document metadata, preventing permission stripping. ([V.3](/infra/data-layer/))
 
@@ -204,9 +204,9 @@ Each entry is **term - one-line definition**. A trailing code like ([V.3](/infra
 
 **AIMA** - OWASP's AI Maturity Assessment: the maturity lens that tells leadership where the organization sits overall and what the next level requires. ([VIII.4](/govern/iso-42001-and-maturity/))
 
-**AISVS** - OWASP AI Security Verification Standard (1.0, Jun 2026) - a catalog of testable AI-security requirements across the lifecycle, each at assurance Level 1/2/3; the ASVS-modeled "what good looks like" checklist. ([VIII.4](/govern/iso-42001-and-maturity/))
+**AISVS** - OWASP AI Security Verification Standard (1.0, Jun 2026; 1.01, Oct 2026) - a catalog of testable AI-security requirements across the lifecycle, each at assurance Level 1/2/3; the ASVS-modeled "what good looks like" checklist. ([VIII.4](/govern/iso-42001-and-maturity/))
 
-**AIVSS** - OWASP AI Vulnerability Scoring System - extends CVSS v4.0 with agentic amplifiers (autonomy, tool-use scope, multi-agent, non-determinism) to score an AI/agent finding 0-10. The CVSS-equivalent for agentic AI. ([VIII.4](/govern/iso-42001-and-maturity/))
+**AIVSS** - OWASP AI Vulnerability Scoring System - version 1.0 (Dec 2026) keeps the CVSS v4.0 score and adds a second 0-10 score, looked up from the CVSS band and an Agentic Effect Class. It covers agents, not text-only chatbots. ([VIII.4](/govern/iso-42001-and-maturity/))
 
 **ASR (attack-success rate)** - The fraction of trials on which an attack works; because models are probabilistic, AI findings are reported as a rate under adaptive attack, not a single pass/fail. ([VI.4](/method/red-team-playbook/))
 
