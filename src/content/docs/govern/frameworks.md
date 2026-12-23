@@ -1,7 +1,7 @@
 ---
 title: "Frameworks & standards - four altitudes"
 description: "Threat taxonomies, control frameworks, governance systems, and certifiable standards - and how to cross-walk one control across all of them."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **The AI-security frameworks are not interchangeable, and using the wrong type for the conversation is the fastest way to lose a room - this page sorts them by type and shows how to cross-walk one control across all of them.**
@@ -37,9 +37,9 @@ The single most common mistake is treating these as rival options to choose betw
 | **ISO/IEC 42001** | Management system | **Yes** | The **auditable wrapper** that institutionalizes the controls + process |
 | **EU AI Act** (+ Digital Omnibus) | Binding law | Conformity assessment | The **legal floor** the voluntary standards evidence |
 
-**The one-paragraph mental model:** SAIF tells you *which safeguards to build*; NIST RMF (US) and ISO 23894 (ISO, via ISO 31000) tell you *how to reason about and act on risk*; ISO 42001 is the *certifiable management system* that institutionalizes both with leadership, policy, audit, and continual improvement; the EU AI Act is the *law* - and the three voluntary standards are how you evidence compliance with it. They interlock by design: NIST publishes an official [RMF → ISO/IEC 42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf), and the EU routes a presumption of conformity through harmonized standards.
+**The one-paragraph mental model:** SAIF tells you *which safeguards to build*; NIST RMF (US) and ISO 23894 (ISO, via ISO 31000) tell you *how to reason about and act on risk*; ISO 42001 is the *certifiable management system* that institutionalizes both with leadership, policy, audit, and continual improvement; the EU AI Act is the *law* - and the three voluntary standards are how you evidence compliance with it. They interlock by design: NIST publishes an official [RMF → ISO/IEC 42001 crosswalk](https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf), and the EU routes a presumption of conformity through harmonized standards cited in its Official Journal. ISO 42001 is not one of them; the cited standard for provider quality management is EN 18286:2026.
 
-**Where CIS Controls fit, and why they are worth naming.** The other four instruments are AI-specific. CIS Controls are not - they are the general security baseline most mid-market and lean security teams already run, and an AI system inherits every one of them. That matters more than it sounds, because the [2026 incident board](/reference/incidents/) keeps landing on the same verdict: the breach usually arrives through an exposed endpoint, an unrotated credential or a poisoned dependency, not through the model. Those are Controls 1 through 8, not novel AI risks.
+**Where CIS Controls fit, and why they are worth naming.** The other five instruments are AI-specific. CIS Controls are not - they are the general security baseline most mid-market and lean security teams already run, and an AI system inherits every one of them. That matters more than it sounds, because the [2026 incident board](/reference/incidents/) keeps landing on the same verdict: the breach usually arrives through an exposed endpoint, an unrotated credential or a poisoned dependency, not through the model. Those are Controls 1 through 8, not novel AI risks.
 
 CIS has now published **companion guides** that reinterpret the existing Safeguards for three AI surfaces - AI/LLM, AI agents, and **MCP** ([IV.2 · Model Context Protocol (MCP)](/protocol/mcp/)) - without inventing new Controls. The MCP guide is the most useful of the three for a practitioner: it organizes MCP into four deployment patterns (local stdio, remote Streamable HTTP, gateway-mediated, third-party), names gateway-mediated as the default for high-impact workflows, and maps published MCP CVEs back to the Safeguards that would have caught them. It also states the same rule this book and Google's SAIF both arrive at independently - **authorization must be enforced deterministically at the gateway or server, never delegated to model output.** Three unrelated sources converging on one control principle is about as strong as guidance gets in this field.
 
@@ -103,7 +103,7 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 ```bash title="Control cross-walk (one finding -> many frameworks)"
 finding: "Agent acts on unverified tool output (no spotlighting)"
   -> OWASP LLM01 (prompt injection) / ASI01 (agent goal hijack)
-  -> NIST AI RMF: MEASURE 2.7, MANAGE 2.2
+  -> NIST AI RMF: MEASURE 2.7, MANAGE 1.3
   -> Google SAIF: validate inputs, constrain agent actions
   -> MITRE ATLAS: AML.T0051 (LLM Prompt Injection)
 # one gap mapped across the stack, so a single remediation closes many checklist items
@@ -120,7 +120,7 @@ Industry framings like EC-Council's **ADG (Adopt · Defend · Govern)** sit on t
 
 The payoff is the table below: pick any recurring real-world finding, and read across to see where each framework tells you to act, at its native altitude. SAIF gives the control, NIST RMF gives the process step (and the GenAI risk), ISO 42001 gives the auditable clause, and the EU AI Act gives the legal hook. IDs are exact where the source enumerates them.
 
-The table below is the book's own condensed version. For the full lookup, OWASP now publishes an **official [GenAI Security Industry Framework Crosswalk](https://genai.owasp.org/resource/genai-security-industry-framework-crosswalk/)** (1 Sep 2026) that maps the OWASP LLM Top 10, the Agentic (ASI) Top 10, and the Data-Security list across **25 frameworks** - MITRE ATLAS, NIST AI RMF, ISO/IEC 42001, the EU AI Act and more - in one interactive table. Start a finding there, then use the workflow in [Mapping & scoring a finding](/reference/mapping-and-severity/) to carry it through to a severity score.
+The table below is the book's own condensed version. For the full lookup, OWASP now publishes an **official [GenAI Security Industry Framework Crosswalk](https://genai.owasp.org/resource/genai-security-industry-framework-crosswalk/)** (1 Sep 2026) that maps four OWASP lists (the LLM Top 10, the Agentic (ASI) Top 10, Data Security and Agentic Skills) across **more than 25 frameworks** - MITRE ATLAS, NIST AI RMF, ISO/IEC 42001, the EU AI Act and more - in one interactive table. Start a finding there, then use the workflow in [Mapping & scoring a finding](/reference/mapping-and-severity/) to carry it through to a severity score.
 
 | Finding (real-world issue) | OWASP | SAIF risk → control | NIST AI RMF | ISO/IEC 42001 | EU AI Act hook |
 | --- | --- | --- | --- | --- | --- |

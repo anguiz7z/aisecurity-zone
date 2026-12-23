@@ -1,7 +1,7 @@
 ---
 title: The five boundaries
 description: "Two reusable maps: the four-region attack surface and the model lifecycle where attacks and controls attach."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Two reusable maps - a four-region attack surface and a six-stage lifecycle - tell you where every later attack and control attaches.**
@@ -10,7 +10,7 @@ Before the specific attacks, fix the two maps you'll reuse throughout. The **sur
 
 - **Data** - training, fine-tune, RAG (Retrieval-Augmented Generation) corpora ([I.3 · Training data](/model/training-data/), [V.3 · The data layer](/infra/data-layer/)).
 - **Model** - weights, the inference behavior ([I.4 · Adversarial machine learning](/model/adversarial-ml/)).
-- **Application** - prompts, tools, agent logic, the protocols ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/), [IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/)-[III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)).
+- **Application** - prompts, tools, agent logic, the protocols ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/), [IV.1 · Model APIs & the tool-use loop](/protocol/model-apis/), [III.3 · Browser & computer-use agents](/loop/browser-and-computer-use/)).
 - **Infrastructure** - serving, vector stores, pipelines, cloud ([V.2 · Cloud security & red-teaming](/infra/cloud-red-teaming/), [I.5 · The model artifact & its supply chain](/model/supply-chain/), [V.3 · The data layer](/infra/data-layer/)).
 
 Google's SAIF (Secure AI Framework) - whose risk-map data was donated to the OASIS Coalition for Secure AI (CoSAI) as the CoSAI Risk Map - maps cleanly onto these four regions, which is why it crosswalks well to everything else.

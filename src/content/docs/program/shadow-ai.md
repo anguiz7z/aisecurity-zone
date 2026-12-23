@@ -1,14 +1,14 @@
 ---
 title: "Shadow AI - finding the AI you do not know about"
 description: "The five independent discovery feeds for shadow AI - egress, cloud control plane, developer surface, identity, and money - and how to turn findings into an inventory with owners."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **You cannot threat-model, secure, or retire a system you have never heard of, so discovery is the control that precedes every other control in this part - and it takes five independent feeds, because none of them sees all of it.**
 
 :::note[The gist]
 - Shadow AI is not one thing. It is a chat tab, a SaaS feature you already pay for, an OAuth grant, a `pip install openai` in an existing service, a coding agent on a laptop, and a service principal nobody owns. Each hides from a different sensor.
-- **In this book's experience the highest-yield feed is the one people forget: your own cloud control plane.** Bedrock, Azure AI and Vertex usage inside your own accounts is ungoverned AI that never appears in a CASB report because it never leaves the tenant.
+- **In this book's experience the highest-yield feed is the one people forget: your own cloud control plane.** Bedrock, Azure AI and Google Cloud AI usage inside your own accounts is ungoverned AI that never appears in a CASB report because it never leaves the tenant.
 - Discovery only counts when it terminates in a **record with an owner**. A list nobody is accountable for is the same as no list ([VIII.4 · ISO/IEC 42001, verification & maturity](/govern/iso-42001-and-maturity/)).
 :::
 
@@ -17,7 +17,7 @@ lastReviewed: 2026-12-05
 ```mermaid
 flowchart TB
   F1["1 · Egress and SaaS<br/>proxy, SWG, CASB, DNS"] --> INV["AI inventory / AIBOM<br/>owner · data classes · identity<br/>· store · retire-by"]
-  F2["2 · Cloud control plane<br/>CloudTrail · Azure diagnostics<br/>· Vertex audit logs · GPU spend"] --> INV
+  F2["2 · Cloud control plane<br/>CloudTrail · Azure diagnostics<br/>· Google Cloud audit logs · GPU spend"] --> INV
   F3["3 · Developer surface<br/>extensions · IDE plugins<br/>· coding agents · MCP configs"] --> INV
   F4["4 · Identity<br/>OAuth grants · service principals<br/>· GitHub Apps · IAM roles"] --> INV
   F5["5 · Money and people<br/>expense · procurement<br/>· support tickets"] --> INV
@@ -34,7 +34,7 @@ flowchart TB
 
 What matters is not "someone visited chatgpt.com." It is **programmatic model-API traffic**, because that means an application, not a person, and applications persist.
 
-The signature is distinctive enough to hunt without decrypting anything: repeated `POST` to a small set of provider hostnames, an `Authorization: Bearer` header, a small request and a long-lived streamed response held open for tens of seconds, from a server or build agent rather than a laptop.
+Much of the signature is visible without decrypting anything: repeated connections to a small set of provider hostnames, a small request, and a streamed response held open for tens of seconds, from a server or build agent rather than a laptop. The rest - the `POST` method, the `Authorization: Bearer` header and the user agent - sits inside TLS, so you see it only where a proxy inspects the traffic.
 
 Build the hostname list from each provider's own API reference for your region. Only `api.anthropic.com` is filled in below; add the others, and include the aggregators and gateways (LiteLLM, OpenRouter, a cloud model gateway) that model traffic uses to escape a naive allowlist, then keep the list under change control.
 
@@ -61,13 +61,18 @@ If you run Microsoft Entra Global Secure Access, the vendor feed is built. Its s
 Managed model APIs never cross a proxy.
 
 ```bash title="Find managed-model usage nobody registered, in accounts you already own"
-# AWS - InvokeModel, InvokeModelWithResponseStream, Converse, ConverseStream and
-# ListAsyncInvokes are MANAGEMENT events, already in CloudTrail with no extra config.
+# AWS, bedrock-runtime endpoint - InvokeModel, InvokeModelWithResponseStream, Converse,
+# ConverseStream and ListAsyncInvokes are MANAGEMENT events, already in CloudTrail with
+# no extra config.
 aws cloudtrail lookup-events --lookup-attributes \
   AttributeKey=EventSource,AttributeValue=bedrock.amazonaws.com \
   --start-time "$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)" \
   --query 'Events[].{t:EventTime,name:EventName,who:Username}' --output table
-# AGENTIC invocation is a DATA event and is NOT captured by default. Add advanced event
+# AWS, bedrock-mantle endpoint (the OpenAI- and Anthropic-compatible API) - inference is a
+# DATA event, CreateInference, and is NOT captured by default. The lookup above will never
+# show it: the event source is bedrock-mantle.amazonaws.com. Add a data-event selector for
+#   CreateInference    -> AWS::BedrockMantle::Project
+# AGENTIC invocation is also a DATA event, off by default. Add advanced event
 # selectors for the resource type that matches the call you care about, or you stay blind
 # to exactly the workloads with the largest blast radius:
 #   InvokeAgent        -> AWS::Bedrock::AgentAlias
@@ -85,19 +90,27 @@ az monitor diagnostic-settings list --resource <ai-services-resource-id> -o tabl
 #   AzureDiagnostics | where ResourceProvider == "MICROSOFT.COGNITIVESERVICES"
 #   | summarize calls=count() by Resource, OperationName, bin(TimeGenerated, 1d)
 
-# GCP - Vertex AI admin activity is on by default; data access needs enabling.
+# GCP - Gemini Enterprise Agent Platform (formerly Vertex AI): admin activity is logged by
+# default; data access needs enabling.
 gcloud logging read 'protoPayload.serviceName="aiplatform.googleapis.com"' \
   --freshness=30d \
   --format='value(protoPayload.methodName,protoPayload.authenticationInfo.principalEmail)' \
   | sort | uniq -c | sort -rn
 
-# The blunt instrument that catches what the above misses: unexplained GPU spend.
+# The blunt instrument that catches what the above misses: unexplained spend.
+# Bedrock shows up by SERVICE (its usage types do not contain the word "Bedrock").
 aws ce get-cost-and-usage --time-period Start=<start>,End=<end> --granularity MONTHLY \
-  --metrics UnblendedCost --group-by Type=DIMENSION,Key=USAGE_TYPE \
-  | grep -Ei 'p4d|p5|g5|g6|inf|trn|Bedrock'
+  --metrics UnblendedCost --group-by Type=DIMENSION,Key=SERVICE --output json \
+  | jq -r '.ResultsByTime[].Groups[] | [.Keys[0], .Metrics.UnblendedCost.Amount] | @tsv' \
+  | grep -i bedrock
+# GPU and accelerator instances show up by USAGE_TYPE.
+aws ce get-cost-and-usage --time-period Start=<start>,End=<end> --granularity MONTHLY \
+  --metrics UnblendedCost --group-by Type=DIMENSION,Key=USAGE_TYPE --output json \
+  | jq -r '.ResultsByTime[].Groups[] | [.Keys[0], .Metrics.UnblendedCost.Amount] | @tsv' \
+  | grep -Ei ':(p[4-6]|g[5-7]|inf|trn|dl)'
 ```
 
-The AWS asymmetry is worth internalizing: plain model invocation shows up for free, agentic invocation does not ([VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/)).
+The AWS asymmetry is worth internalizing: model calls through `bedrock-runtime` are logged by default, while [model calls through `bedrock-mantle`](https://docs.aws.amazon.com/bedrock/latest/userguide/logging-cloudtrail-mantle.html) and agent invocations are not ([VII.2 · Agent Development Lifecycle (Agent DLC)](/program/agent-lifecycle/)).
 
 ## Feed 3 - the developer surface
 
@@ -112,14 +125,14 @@ code --list-extensions --show-versions
 #    ~/.claude.json. VS Code: .vscode/mcp.json plus a user-profile mcp.json
 #    ("MCP: Open User Configuration"). Other clients use their own per-tool paths.
 fd -H -t f '^(\.mcp\.json|mcp\.json)$' <repos>/ ~/
-rg -l '"mcpServers"' <repos>/ ~/.claude.json 2>/dev/null
+rg --hidden -l '"mcpServers"' <repos>/ ~/.claude.json 2>/dev/null
 claude mcp list          # what THIS machine will actually connect to
 
 # 3) Agent instruction files are a reliable tell that an agent is in the loop at all
 fd -H -t f '^(CLAUDE\.md|AGENTS\.md|SKILL\.md)$' <repos>/
 
 # 4) AI SDKs entering an existing application, plus the keys that come with them
-rg -i --pcre2 'import\s+(openai|anthropic|langchain|litellm|google\.generativeai)' <repos>/
+rg -i '(from|import|require\()\s*["'"'"']?@?(openai|anthropic|langchain|litellm|google[./]gen|google\s+import\s+genai)' <repos>/
 trufflehog filesystem <repos>/ --only-verified
 ```
 
@@ -178,7 +191,7 @@ Block a popular tool without providing an approved equivalent and usage moves to
 :::tip[For the organization]
 - Stand up all five feeds, not the one your incumbent vendor sells.
 - Hunt programmatic model-API traffic separately from chat usage, and rank by bytes sent.
-- Turn on the logging the defaults leave off: Bedrock agent invocations need advanced event selectors on `AWS::Bedrock::AgentAlias` and `AWS::Bedrock::InlineAgent`, and Azure AI logs nothing until a diagnostic setting exists.
+- Turn on the logging the defaults leave off: Bedrock needs advanced event selectors on `AWS::BedrockMantle::Project` for `bedrock-mantle` inference and on `AWS::Bedrock::AgentAlias` and `AWS::Bedrock::InlineAgent` for agents, and Azure AI logs nothing until a diagnostic setting exists.
 - Treat a committed `.mcp.json`, a `CLAUDE.md`, a `SKILL.md`, or an unowned service principal as an unregistered integration and open a record.
 - Every discovered thing gets an owner, a scope, and a retire-by date, or it is not discovered - it is just noticed.
 - Re-run on a cadence inside the existing audit cycle, and report movement on the maturity ladder rather than a raw count of findings.

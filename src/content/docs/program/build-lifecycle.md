@@ -1,7 +1,7 @@
 ---
 title: "The secure AI SDLC"
 description: "The software development lifecycle for AI systems, stage by stage - what to look for, how to do it, what to implement, and the threats at each - anchored in NIST SSDF SP 800-218A."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **[VI.2 · The five boundaries](/method/five-boundaries/) mapped the lifecycle of a *model*; this is the lifecycle of the *build* - the secure software development lifecycle (SDLC) for AI systems, with the control that attaches at each stage and the threat it answers.**
@@ -31,7 +31,7 @@ flowchart TB
   S4["4 · Model dev, train, build<br/>pickle RCE, backdoor → safetensors, weight lockdown · PS.1.3, PW.4-6"]
   S5["5 · Evaluation and red-team<br/>evasion, jailbreak → garak / PyRIT / promptfoo gate · PW.8"]
   S6["6 · Secure deploy and release<br/>tampering → signing, provenance, admission · PS.2-3, PW.9"]
-  S7["7 · Operate and monitor<br/>injection, extraction → I/O filter, full logging · RV.1, PW.6"]
+  S7["7 · Operate and monitor<br/>injection, extraction → I/O filter, full logging · RV.1, PW.5"]
   S8["8 · Vuln response and decommission<br/>drift, orphaned stores → regression, kill-switch · RV.1-3"]
   S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8
   S7 -.->|"drift or new vuln"| S5
@@ -52,36 +52,36 @@ Click through the eight stages below instead of scrolling - each shows the same 
 [
 {"n":1,"short":"Govern","title":"Govern and requirements","ssdf":"PO.1-PO.4","rmf":"GOVERN","cross":true,"one":"Drag AI under documented, owned, auditable governance - nothing ships without accountability, requirements, and a gate.","look":["No AIBOM; shadow AI hides in SSO/CASB/egress logs","Requirements docs predate LLMs - silent on injection, provenance","No named model-risk owner; data science sits outside AppSec","Notebook-to-prod with no pass/fail ship-gate (PO.4.1)"],"how":["Inventory every model/agent/dataset into an AIBOM","Author AI security requirements - cyber, privacy, provenance (PO.1)","Assign named roles + RACI + exec sign-off (PO.2)","Publish the pass/fail ship-gate criteria (PO.4.1)"],"impl":["AIBOM (CycloneDX ML-BOM / SPDX 3.0)","Policy-as-code allowlist - OPA / Cedar","pytm threat-model-as-code + MITRE ATLAS","SBOM + cosign + SLSA attestations"],"threats":[["Shadow / ungoverned AI","LLM04 · AML.T0010"],["Unvetted model backdoor","AML.T0018"],["Excessive-scope agents","LLM03 · ASI03"],["No audit trail","CWE-778"]]},
 {"n":2,"short":"Design","title":"Design and threat model","ssdf":"PW.1-PW.2","rmf":"MAP","cross":false,"one":"Secure the architecture before code exists - map the attack surface, force least-agency and human-in-the-loop, gate with an independent reviewer.","look":["No trust-boundary diagram for untrusted content","Model in the critical path with no fail-safe","Tools beyond task need (write / delete / shell)","Secrets or authorization logic in the system prompt"],"how":["Draw the DFD, mark every untrusted-content entry","MAESTRO 7-layer threat model, hunt cross-layer (PW.1.1)","Encode as pytm - diffable, regenerates in CI","Gate on an independent reviewer (PW.2.1)"],"impl":["pytm threat-model-as-code","OPA / Cedar policy layer between model and tools","HITL + output-schema allow-listing","Least-privilege identity per agent / tool"],"threats":[["Excessive agency","LLM03 · ASI02"],["System prompt leakage","LLM08:2026"],["Indirect injection to tools","LLM01 · AML.T0051"],["Model in critical path","ASI08"]]},
-{"n":3,"short":"Data","title":"Data sourcing and preparation","ssdf":"PS.1.2 · PW.3","rmf":"MAP","cross":false,"one":"Lock down every dataset before it reaches a model - prove provenance, that it is not poisoned or leaky, and control PII and access.","look":["Public-hub data with no provenance / hash / license","Pickle artifacts ingested unscanned (nullifAI)","No poison / bias analysis; broad IAM, no encryption","No version pinning - the corpus is not reproducible"],"how":["Provenance manifest + DVC hash-pin (PW.3.1)","PII discovery + classification first (PS.1.2)","Scan pickles, prefer safetensors","Poison / bias / tamper analysis before use (PW.3)"],"impl":["Amazon Macie + Microsoft Presidio (PII)","KMS / SSE-KMS + OPA / Cedar IAM","DVC content-addressed versioning","ART Activation / Spectral poison defenses","RAG store: per-tenant isolation + per-chunk ACL"],"threats":[["Poisoned training data","LLM05 · AML.T0020"],["Poisoned public dataset","AML.T0115.000"],["Malicious pickle RCE","CWE-502"],["PII absorbed into outputs","LLM02"],["Vector / embedding weakness (RAG)","LLM09"]]},
+{"n":3,"short":"Data","title":"Data sourcing and preparation","ssdf":"PS.1.2 · PW.3","rmf":"MAP","cross":false,"one":"Lock down every dataset before it reaches a model - prove provenance, that it is not poisoned or leaky, and control PII and access.","look":["Public-hub data with no provenance / hash / license","Pickle artifacts ingested unscanned (nullifAI)","No poison / bias analysis; broad IAM, no encryption","No version pinning - the corpus is not reproducible"],"how":["Provenance manifest + DVC hash-pin (PW.3.2)","PII discovery + classification first (PS.1.2)","Scan pickles, prefer safetensors","Poison / bias / tamper analysis before use (PW.3)"],"impl":["Amazon Macie + Microsoft Presidio (PII)","KMS / SSE-KMS + OPA / Cedar IAM","DVC content-addressed versioning","ART Activation / Spectral poison defenses","RAG store: per-tenant isolation + per-chunk ACL"],"threats":[["Poisoned training data","LLM05 · AML.T0020"],["Poisoned public dataset","AML.T0115.000"],["Malicious pickle RCE","CWE-502"],["PII absorbed into outputs","LLM02"],["Vector / embedding weakness (RAG)","LLM09"]]},
 {"n":4,"short":"Build","title":"Model development and build","ssdf":"PS.1.3 · PW.4-6 · PO.5","rmf":"MAP","cross":false,"one":"Secure the model artifact - inherited weights, the build environment, and the serialization format - so a poisoned checkpoint or code-executing pickle never ships.","look":["Base models unpinned / unsigned","Pickle-backed weights (.bin / .pt / .ckpt)","torch.load before any scan; trust_remote_code=True","Direct human access to production weights"],"how":["Pin base models to a revision hash + SBOM (PW.4)","Static-scan before deserialize, fail-closed","Transcode to safetensors (PW.6)","Harden + isolate the training env (PO.5)"],"impl":["safetensors mandatory past ingest","modelscan + fickling in CI","RBAC + OPA / Cedar on weight stores (PS.1.3)","SBOM + cosign + SLSA; pip-audit / Grype / Trivy","First-party SAST + peer review (PW.7)"],"threats":[["Backdoored OSS model","LLM04 · AML.T0010"],["Pickle RCE on load","CWE-502 · AML.T0148"],["Weight backdoor / trojan","LLM05 · AML.T0147"],["Unprotected weights","CWE-732"]]},
 {"n":5,"short":"Evaluate","title":"Evaluation and red-team","ssdf":"PW.8","rmf":"MEASURE","cross":false,"one":"Prove the model and the system around it hold up under adversarial pressure - gated, held-out, threat-mapped evidence, not just accuracy.","look":["Evals on the bare model, not the integrated system","Thresholds moved after results are seen","No held-out set or canary strings","Single-turn only; findings advisory, not a gate"],"how":["Eval matrix from pytm, thresholds frozen first","garak + promptfoo in CI on every change","Multi-turn PyRIT (Crescendo / TAP) on the app","Test denial-of-wallet; gate + sign the report"],"impl":["garak --target_type / --target_name","PyRIT pyrit.executor.attack + scorer","promptfoo redteam generate / run / report","Held-out harness + canary tokens"],"threats":[["Model evasion","AML.T0015 · T0043"],["Jailbreak / guardrail bypass","AML.T0054"],["Prompt injection","LLM01 · AML.T0051"],["Unbounded consumption","LLM06"]]},
 {"n":6,"short":"Deploy","title":"Secure deploy and release","ssdf":"PS.2-3 · PW.9","rmf":"MANAGE","cross":false,"one":"Ship only signed, provenance-bound, secure-by-default artifacts to approved environments - the exact bytes independently verifiable.","look":["Unsigned artifacts, no transparency log","Mutable :latest tag, not a sha256 digest","Pickle weights in the release","Verification advisory, not fail-closed admission"],"how":["Sign at build exit - OMS + cosign (PS.2)","Verify-on-pull, fail closed","Pin by immutable digest; block pickle","SLSA Build L3 provenance + WORM archive (PS.3)"],"impl":["cosign sign / verify / attest","OpenSSF Model Signing (OMS)","OPA/Gatekeeper or Kyverno admission (PW.9)","Grype / Trivy on the serving image"],"threats":[["Release / supply-chain tampering","LLM04 · AML.T0010"],["Backdoored checkpoint published","AML.T0115.001"],["Improper output handling default","LLM10 · CWE-116"],["Unverified signature accepted","CWE-347"]]},
-{"n":7,"short":"Operate","title":"Operate, inference and monitor","ssdf":"RV.1 · PW.6","rmf":"MANAGE","cross":false,"one":"Secure the live inference boundary - inline I/O filtering, per-identity rate and cost limits, full logging to the SOC, and runtime detection.","look":["One-sided logging - outputs / tool args not captured","Raw PII / secrets persisted in logs","No token or cost budget per identity","Guardrail fails open; filtering only on the final answer"],"how":["Log every request/response with a correlation ID (RV.1)","Inline I/O filter on inputs, tool args, retrieved docs (PW.6)","Enforce retrieval entitlements at query time (RAG / LLM09)","Fail closed; per-identity rate / token / cost limits","Canaries + honeytokens; wire alerts to the SOC"],"impl":["Runtime model detection-and-response (HiddenLayer's MLDR)","Llama Guard / Prompt Guard / NeMo / Prompt Shields","Presidio; Envoy / Kong rate limits","OTel GenAI logging + Langfuse / Phoenix"],"threats":[["Prompt injection at inference","LLM01 · AML.T0051"],["Data / training-data disclosure","LLM02 · AML.T0137.003"],["Model extraction","LLM06 · AML.T0005.001"],["Wallet DoS","AML.T0034"]]},
-{"n":8,"short":"Retire","title":"Vuln response and decommission","ssdf":"RV.1-RV.3","rmf":"MANAGE / GOVERN","cross":true,"one":"Keep a released model safe for its whole life - continuous vuln hunting, drift-as-attack detection, and a clean kill-switch-and-sanitize exit.","look":["AI assets outside vuln-management scope (GV-1.6)","Point-in-time testing only - never re-run","No drift baseline; no stop-use criteria (RV.3)","No kill switch (MG-2.4); orphaned stores / keys"],"how":["Fold AI into vuln management (GV-1.6)","Continuous red-team regression on a cron","Drift baselines + PSI / KL alerts (RV.2)","Publish a VDP / security.txt for external reports (RV.1.3)","Test a kill switch; crypto-shred on retire (GV-1.7)"],"impl":["garak / promptfoo / PyRIT scheduled","Evidently + NannyML drift","DefectDojo (CVSS + EPSS)","OPA / Cedar kill policy; NIST SP 800-88 erase"],"threats":[["Strayed model = slow-burn attack","AML.T0031"],["Orphaned stores leak","LLM02 · CWE-459"],["Retired model still callable","CWE-672"],["Abandoned artifacts harvested","AML.T0035"]]}
+{"n":7,"short":"Operate","title":"Operate, inference and monitor","ssdf":"RV.1 · PW.5","rmf":"MANAGE","cross":false,"one":"Secure the live inference boundary - inline I/O filtering, per-identity rate and cost limits, full logging to the SOC, and runtime detection.","look":["One-sided logging - outputs / tool args not captured","Raw PII / secrets persisted in logs","No token or cost budget per identity","Guardrail fails open; filtering only on the final answer"],"how":["Log every request/response with a correlation ID (RV.1)","Inline I/O filter on inputs, tool args, retrieved docs (PW.5)","Enforce retrieval entitlements at query time (RAG / LLM09)","Fail closed; per-identity rate / token / cost limits","Canaries + honeytokens; wire alerts to the SOC"],"impl":["Runtime model detection-and-response (for example HiddenLayer AIDR)","Llama Guard / Prompt Guard / NeMo / Prompt Shields","Presidio; Envoy / Kong rate limits","OTel GenAI logging + Langfuse / Phoenix"],"threats":[["Prompt injection at inference","LLM01 · AML.T0051"],["Data / training-data disclosure","LLM02 · AML.T0137.003"],["Model extraction","LLM06 · AML.T0005.001"],["Wallet DoS","AML.T0034"]]},
+{"n":8,"short":"Retire","title":"Vuln response and decommission","ssdf":"RV.1-RV.3","rmf":"MANAGE / GOVERN","cross":true,"one":"Keep a released model safe for its whole life - continuous vuln hunting, drift-as-attack detection, and a clean kill-switch-and-sanitize exit.","look":["AI assets outside vuln-management scope (GV-1.6)","Point-in-time testing only - never re-run","No drift baseline; no stop-use criteria (RV.2.2)","No kill switch (MG-2.4); orphaned stores / keys"],"how":["Fold AI into vuln management (GV-1.6)","Continuous red-team regression on a cron","Drift baselines + PSI / KL alerts (RV.2)","Publish a VDP / security.txt for external reports (RV.1.3)","Test a kill switch; crypto-shred on retire (GV-1.7)"],"impl":["garak / promptfoo / PyRIT scheduled","Evidently + NannyML drift","DefectDojo (CVSS + EPSS)","OPA / Cedar kill policy; NIST SP 800-88 erase"],"threats":[["Strayed model = slow-burn attack","AML.T0031"],["Orphaned stores leak","LLM02 · CWE-459"],["Retired model still callable","CWE-672"],["Abandoned artifacts harvested","AML.T0035"]]}
 ]
 </script>
 <div class="lifecycle-explorer" data-src="sdlc-explorer-data" data-label="SDLC stages" data-loops="↺ Operate → re-evaluate on drift · Retire → feeds the next requirements pass"></div>
 
 ## The eight stages at a glance
 
-SSDF task IDs are verbatim from **SP 800-218A**; **PS.1.2**, **PS.1.3**, and **PW.3** (with its subtasks) are its new "[Not part of SSDF 1.1]" tasks. The AI RMF function in parentheses is this book's mapping.
+SSDF task IDs are verbatim from **SP 800-218A**; **PO.5.3**, **PS.1.2**, **PS.1.3**, and **PW.3** (with its subtasks) are its new "[Not part of SSDF 1.1]" tasks. The AI RMF function in parentheses is this book's mapping.
 
 | # | Stage | SSDF | AI RMF | Primary threat | Primary control |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Govern and requirements | PO.1-PO.4 | GOVERN | Shadow / ungoverned AI | AIBOM, named owners, a documented ship-gate |
-| 2 | Design and threat model | PW.1-PW.2 | MAP | Excessive agency, prompt in critical path | AI threat model, least-agency, HITL, independent review |
+| 2 | Design and threat model | PW.1-PW.2 | MAP | Excessive agency, model in critical path | AI threat model, least-agency, HITL, independent review |
 | 3 | Data sourcing and preparation | PS.1.2, PW.3 | MAP | Data poisoning, PII exposure | Provenance, poison scanning, encryption, least-privilege IAM |
 | 4 | Model development and build | PS.1.3, PW.4-6, PO.5 | MAP | Supply-chain model, pickle RCE, backdoor | safetensors, artifact scanning, weight lockdown, hardened build |
 | 5 | Evaluation and red-team | PW.8 | MEASURE | Evasion, jailbreak, sandbagging | Adversarial evals as a gate, held-out sets, frozen thresholds |
 | 6 | Secure deploy and release | PS.2-3, PW.9 | MANAGE | Release tampering, unsigned artifact | Signing, provenance, admission control, secure-by-default |
-| 7 | Operate, inference and monitor | RV.1, PW.6 | MANAGE | Prompt injection, extraction, wallet DoS | Inline I/O filtering, full I/O logging, rate limits |
+| 7 | Operate, inference and monitor | RV.1, PW.5 | MANAGE | Prompt injection, extraction, wallet DoS | Inline I/O filtering, full I/O logging, rate limits |
 | 8 | Vuln response and decommission | RV.1-3 | MANAGE / GOVERN | Drift-as-attack, orphaned stores | Continuous regression, kill-switch, secure teardown |
 
 Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Agentic (ASI), MITRE ATLAS `AML.T` techniques, and CWE.
 
 ## The ship-gate template (PO.4.1)
 
-**PO.4.1** requires documented pass/fail criteria before a release ships. Here they are - one gate per stage, each wired to the tool and threshold already defined above. It fails closed: no line goes green on a scanner error or a missing artifact. Drop it into a PR body or release checklist.
+**PO.4.1** requires documented pass/fail criteria before a release ships. Here they are - one gate per stage, each wired to the tools in the stage sections below; set the thresholds to your own risk appetite. It fails closed: no line goes green on a scanner error or a missing artifact. Drop it into a PR body or release checklist.
 
 ```md
 # Ship-gate (SSDF PO.4.1) - every line PASS to ship; any FAIL or scanner error blocks the release
@@ -151,7 +151,7 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 
 **Threats and risks**
 - **Excessive agency** - a single injection becomes a privileged action. `OWASP LLM03` · `OWASP ASI02` · `CWE-250`
-- **System prompt leakage** exposes secrets/authz logic. `OWASP LLM08` · `CWE-200`
+- **Hidden context exposure** (system prompt leakage) reveals secrets/authz logic. `OWASP LLM08` · `CWE-200`
 - **Indirect prompt injection reaching privileged tools by design.** `OWASP LLM01` · `AML.T0051 LLM Prompt Injection` · `OWASP ASI01`
 - **Model in the critical path, no HITL** - one bad output cascades. `OWASP ASI08` · `CWE-841`
 - **No AI threat model** - the adversary enumerates the surface you didn't. `SSDF PW.1.1 non-conformance`
@@ -161,13 +161,13 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 *Lock down every training, testing, fine-tuning, and aligning dataset before it reaches a model - prove where it came from, that it is not poisoned or leaky, and that PII and access are controlled.*
 
 **What to look for**
-- Datasets from public hubs (Hugging Face, Kaggle, Common Crawl) with no provenance record, content-hash pin, or license/consent trail (**PW.3.1** gap).
+- Datasets from public hubs (Hugging Face, Kaggle, Common Crawl) with no provenance record, content-hash pin, or license/consent trail (**PW.3.2** gap).
 - Pickle-format data/artifacts (`.pkl`, `.npy`, `.pt`, joblib) ingested without scanning - broken-pickle "nullifAI" payloads slip past scanners and run on load.
 - No pre-ingest poisoning / bias / tampering analysis; broad IAM (public buckets, wildcard roles) and no encryption-at-rest - IBM's "blinking light" for exfiltration.
 - PII, secrets, and regulated data un-discovered in raw corpora; no dataset version pinning, so the exact training corpus can't be reproduced after a poisoning finding.
 
 **How to do it**
-- Build a provenance manifest for every set (source, license, consent basis, date, owner) - satisfies **PW.3.1**; pin each external dataset by content hash and version it in DVC.
+- Build a provenance manifest for every set (source, license, consent basis, date, owner) - satisfies **PW.3.2**; pin each external dataset by content hash and version it in DVC.
 - Run discovery + classification first: scan raw corpora for PII, secrets, and regulated data before ingestion (**PS.1.2**).
 - Gate ingestion on a scan stage: `picklescan` + `fickling` on any pickle artifact, prefer safetensors, reject broken/opaque archives.
 - Run poisoning/bias/tampering analysis (**PW.3**): activation-clustering and spectral-signature detectors, near-duplicate/outlier and label-distribution checks, adversarial-coverage review.
@@ -176,7 +176,7 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 **What to implement**
 - **PII discovery/scrub:** Amazon Macie and Microsoft Presidio before ingestion (**PS.1.2**).
 - **Encryption + access:** KMS/SSE-KMS envelope encryption, TLS, OPA/Cedar least-privilege IAM per store.
-- **Versioning/integrity:** DVC content-addressed versioning with hash-pin and diff (**PW.3.1**).
+- **Versioning/integrity:** DVC content-addressed versioning with hash-pin and diff (**PW.3.2**).
 - **Poison detection:** IBM Adversarial Robustness Toolbox (ART) `ActivationDefence` / `SpectralSignatureDefense`; **data-quality/skew:** Great Expectations and TensorFlow Data Validation.
 - **Provenance:** cosign signatures + a CycloneDX ML-BOM on curated datasets so downstream training verifies integrity → [V.3 · The data layer](/infra/data-layer/).
 - **RAG / retrieval store:** apply the same provenance and poison-scanning to the vector-store corpus; tag each chunk with its source ACL and isolate embeddings per tenant, so retrieval *inherits* document permissions rather than laundering them (`OWASP LLM09`).
@@ -195,7 +195,7 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 
 **What to look for**
 - Pretrained/base models pulled from public hubs with no pinned commit hash, signature, or provenance - IBM's primary model-phase technique is supply-chain compromise via OSS models.
-- Model artifacts shipped as pickle-backed formats (`.bin`, `.pt`, `.ckpt`, `.h5`, joblib) instead of safetensors - anything pickle-backed is arbitrary-code-execution on load (`CWE-502`).
+- Model artifacts shipped as pickle-backed formats (`.bin`, `.pt`, `.ckpt`, joblib) instead of safetensors - anything pickle-backed is arbitrary-code-execution on load (`CWE-502`). Keras `.h5` is not pickle, but its Lambda layers can run code on load too: Keras 3 before 3.11.3 ignored `safe_mode` for this format ([CVE-2025-9905](https://nvd.nist.gov/vuln/detail/CVE-2025-9905)).
 - Models loaded with `torch.load` / `pickle.load` before any static scan; `trust_remote_code=True` fetching remote modeling code as part of build.
 - Direct human read/copy access to production weight files (violates **PS.1.3**); shared, internet-exposed, long-lived training environments (**PO.5** gap); no integrity baseline (hash/signature) for the promoted checkpoint.
 
@@ -297,14 +297,14 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 **How to do it**
 - Log every request/response pair with a correlation ID, model+version, system-prompt hash, token counts, tool calls, retrieved-doc IDs, and the guardrail verdict; ship structured events to the SIEM (**RV.1**).
 - Scrub secrets/PII from prompts and outputs before persistence and neutralize log-injection from attacker text (`CWE-532`, `CWE-117`).
-- Place an I/O filter inline - classify inbound text for injection/jailbreak and outbound for PII, toxicity, and system-prompt echo - and run it on tool args and retrieved content, not just the user turn (**PW.6**); fail closed.
+- Place an I/O filter inline - classify inbound text for injection/jailbreak and outbound for PII, toxicity, and system-prompt echo - and run it on tool args and retrieved content, not just the user turn (**PW.5**); fail closed.
 - **Enforce retrieval entitlements at query time** - the retriever must honor the *end user's* document ACLs, not just the app's service account, so RAG cannot return documents the user is not cleared to see (`OWASP LLM09`).
 - Enforce per-identity rate and token limits (token-bucket, hard `max_tokens`, concurrency cap, daily cost budget with alerting); seed a canary token in the system prompt and honeytokens in the RAG corpus and alert the instant either appears in an output.
 - Wire every detection into the SOC with severity, owner, and runbook → [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/); close the loop by turning every confirmed bypass into a `garak`/`PyRIT`/`promptfoo` regression case.
 
 **What to implement**
-- **Runtime model detection-and-response** (the category HiddenLayer markets as MLDR) monitoring model inputs+outputs for evasion/extraction/injection, forwarding to the SIEM (**RV.1**).
-- **Inline guardrails:** Meta Llama Guard + Prompt Guard, NVIDIA NeMo Guardrails, Guardrails AI, or Azure AI Content Safety Prompt Shields (**PW.6**; covers LLM01/LLM02/LLM10).
+- **Runtime model detection-and-response** (HiddenLayer's product is now called AI Detection & Response, AIDR; it was MLDR) monitoring model inputs+outputs for evasion/extraction/injection, forwarding to the SIEM (**RV.1**).
+- **Inline guardrails:** Meta Llama Guard + Prompt Guard, NVIDIA NeMo Guardrails, Guardrails AI, or Azure AI Content Safety Prompt Shields (**PW.5**; covers LLM01/LLM02/LLM10).
 - **Presidio** for PII detection/redaction on live responses and logs; **API-gateway rate limiting** (Envoy / Kong / APISIX) plus provider token caps (`CWE-770`).
 - **Structured logging** to Splunk/Elastic using the OpenTelemetry GenAI semantic conventions; LLM-observability tracing via Langfuse or Arize Phoenix (**RV.1**).
 - **Canarytokens** in the system prompt and RAG corpus; **runtime OPA/Cedar** checks on agent tool calls to bound excessive agency (**LLM03**).
@@ -324,11 +324,11 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 - AI assets absent from vuln-management scope - models, adapters, prompt templates, vector stores, and the serving stack never enter the same CVE/tracking pipeline as app code (**GV-1.6** gap).
 - Point-in-time testing only - `garak`/`promptfoo` run once at release, never re-run against new jailbreaks or library CVEs.
 - No drift baseline captured at deploy, so a strayed model can't be told from a compromised one - IBM's point that a strayed model carries the same risk as compromised infrastructure.
-- No documented stop-use criteria (**RV.3** gap); no kill switch (**MG-2.4** gap); orphaned checkpoints, embeddings, API keys, and registry entries left live after retirement; patched models re-released without regenerating provenance.
+- No documented stop-use criteria (**RV.2.2** gap); no kill switch (**MG-2.4** gap); orphaned checkpoints, embeddings, API keys, and registry entries left live after retirement; patched models re-released without regenerating provenance.
 
 **How to do it**
 - Fold AI assets into vuln management - register every model, adapter, prompt, vector store, and serving dependency in the same inventory and tracker as app code (**GV-1.6**, **RV.1**).
-- Schedule continuous red-team regression (`garak`, `promptfoo redteam run`, `PyRIT`) on a cron/CI cadence against the live endpoint; subscribe to AI advisory feeds (AVID, Protect AI huntr, NVD/OSV) that auto-open tickets.
+- Schedule continuous red-team regression (`garak`, `promptfoo redteam run`, `PyRIT`) on a cron/CI cadence against the live endpoint; subscribe to AI advisory feeds (AVID, GitHub Security Advisories, NVD/OSV) that auto-open tickets.
 - **Run an inbound disclosure channel** - publish a VDP and `security.txt` so outside researchers can report AI vulnerabilities (jailbreaks, data leakage, unsafe outputs), not just consume feeds (**RV.1.3**).
 - Baseline and monitor drift - capture data/prediction/accuracy baselines at deploy, alert on PSI/KL divergence, and treat unexplained drift as a security event (**RV.2**).
 - Triage AI vulns in the same queue (CVSS + EPSS, SLAs) and remediate by patch, retrain, or guardrail; re-sign (cosign + SLSA) and re-scan (`modelscan`) on every remediation; run root-cause after each incident and route fixes back into PO/PW (**RV.3**).

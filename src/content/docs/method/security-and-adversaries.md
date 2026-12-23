@@ -2,7 +2,7 @@
 title: "Security, safety & who is actually attacking you"
 description: "Safety is unintended harm; security is an adversary - and three structural properties break traditional appsec."
 authorizedUse: true
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Safety is about a system failing on its own; security is about an adversary - and three structural properties of AI break the appsec playbook you already know.**
@@ -139,10 +139,10 @@ Public tools a red team uses to reproduce this capability - or a blue team uses 
 1. Inventory where an AI agent has **tool access plus network reach** in your estate - that is the blast radius; map those MCP/tool endpoints to [IV.2 · Model Context Protocol (MCP)](/protocol/mcp/).
 2. Run an **AI code-scanner over your own source** before an attacker does - uplift is strongest on source code.
 3. **Rate-limit and log agent tool-call tempo** - machine-speed request rates are the clearest tell of an autonomous operator.
-4. Rehearse against [VI.4 · AI red-team playbook](/method/red-team-playbook/), the defensive mirror of this chain.
+4. Rehearse the chain with [VI.4 · AI red-team playbook](/method/red-team-playbook/), and check that [VII.3 · Detection, IR & forensics for AI](/program/detection-and-ir/) would have caught each step.
 
 :::note[Maps to]
-MITRE ATLAS case study `AML.CS0069` (GTG-1002 Claude Code Espionage Campaign); techniques `AML.T0016.002` Obtain Capabilities: Generative AI, `AML.T0103` Deploy AI Agent and `AML.T0102` Generate Malicious Commands, wrapped around the ordinary ATT&CK kill chain (recon, exploitation, credential access, lateral movement, exfiltration); OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: the [2026 incident board](/reference/incidents/), [VI.4 · AI red-team playbook](/method/red-team-playbook/) the defensive mirror of this chain, [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
+MITRE ATLAS case study `AML.CS0069` (GTG-1002 Claude Code Espionage Campaign); techniques `AML.T0016.002` Obtain Capabilities: Generative AI, `AML.T0103` Deploy AI Agent and `AML.T0102` Generate Malicious Commands, wrapped around the ordinary ATT&CK kill chain (recon, exploitation, credential access, lateral movement, exfiltration); OWASP Agentic ASI where the orchestration runs over MCP/tools. Cross-refs: the [2026 incident board](/reference/incidents/), [VI.4 · AI red-team playbook](/method/red-team-playbook/) for running this chain as a test, [VIII.6 · Jurisdictions - Singapore, the EU, the US & UK](/govern/jurisdictions/) CSA mitigation mapping.
 :::
 
 :::note[Where this goes next]

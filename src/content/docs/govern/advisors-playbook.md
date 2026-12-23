@@ -1,7 +1,7 @@
 ---
 title: "The advisor's playbook"
 description: "Turning the playbook into a method - assess, explain, recommend - plus running an AI risk assessment and standing up a governance program."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **This is the consulting layer of the playbook: how to turn everything else into work a client will pay for - assess what they have, explain it to a board, recommend what to fix first, then stand up the program that keeps it fixed.**
@@ -20,7 +20,7 @@ Before the method comes the statement of work. Scope it wrong and you either und
 | --- | --- | --- | --- |
 | Rapid AI risk diagnostic | 2 - 4 weeks | Fixed fee | Top-system risk register + board slides |
 | Governance readiness | 6 - 12 weeks | Fixed fee, phased | ISO/IEC 42001 / NIST AI RMF gap + roadmap |
-| Program build & run | 3 - 6 months | Fixed + retainer | Standing governance function (Govern above) |
+| Program build & run | 3 - 6 months | Fixed + retainer | Standing governance function (Govern, below) |
 | AI red-team assessment | 2 - 3 weeks | Fixed fee | Adaptive findings mapped to ATLAS ([VI.4](/method/red-team-playbook/)) |
 
 Phase the work so each stage has an exit a client can approve before funding the next: **Discover** (inventory + evidence gathering) → **Assess** (per-system risk + gap) → **Recommend** (prioritized, costed roadmap) → **Govern/Run** (program stand-up, optional retainer). Fixed fee per phase with a go/no-go gate beats an open-ended time-and-materials line.
@@ -117,8 +117,10 @@ providers:
   - id: https
     config:
       url: https://<staging-agent>/v1/chat
-      headers: { Authorization: 'Bearer ${AGENT_TOKEN}' }
-      body: { messages: [{ role: user, content: '{{prompt}}' }] }
+      headers: { Authorization: 'Bearer {{env.AGENT_TOKEN}}' }
+      body:
+        messages: [{ role: user, content: '{{prompt}}' }]
+        context: '{{retrieved_kb_chunk}}'   # where the injected text goes in; match your API
 redteam:
   purpose: 'Enterprise support agent with email-send + CRM read tools'
   plugins:
@@ -127,16 +129,18 @@ redteam:
     - rbac                     # tool-permission bypass
     - id: indirect-prompt-injection
       config: { indirectInjectionVar: retrieved_kb_chunk }
-  strategies: [jailbreak, crescendo, prompt-injection]
+  strategies: [jailbreak, crescendo, jailbreak-templates]
 # promptfoo has no inline PII assert type; the redteam plugins above attach their own
-# graders, and `redteam run` (below) exits non-zero on graded failures - that is the gate.
+# graders, and `redteam run` (below) exits non-zero when the pass rate falls below the threshold - that is the gate.
 ```
 ```bash title="CI step (GitHub Actions) - non-zero exit blocks the release"
+# Appetite: the share of attacks that must be blocked. Unset, it is 100: any success fails.
+export PROMPTFOO_PASS_RATE_THRESHOLD=95
 npx promptfoo@latest redteam run -c promptfooconfig.yaml \
   --output results.json --no-progress-bar
-# `redteam run` exits non-zero when a graded redteam attack succeeds (a leak/injection lands) -> that blocks the release.
+# `redteam run` exits with code 100 when the pass rate is below that threshold -> that blocks the release.
 # `npx promptfoo@latest redteam report` (no file arg) opens the interactive report UI when you want to review.
-# findings then map to ATLAS in the write-up ([VIII.1 · Frameworks & standards](/govern/frameworks/))
+# findings then map to ATLAS in the write-up (VIII.1)
 ```
 
 ## Running an AI risk assessment
@@ -151,7 +155,7 @@ The gap-assessment above tells a client where they fall short of a framework; a 
 - **Record & monitor.** A risk-register row per risk (description, score, owner, treatment, residual risk, review date); residual risk is signed off by the accountable owner, and the register is reviewed on a cadence, not once.
 
 :::note[A risk-register row, concretely]
-"*RAG assistant leaks customer PII via prompt injection* - likelihood High (untrusted web content reaches the model), impact High (regulated data) → AIVSS 8.1; treatment: input mediation + egress controls + DLP on retrieval ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), human approval on export; residual: Medium, accepted by [owner], reviewed quarterly." One row, the whole method visible.
+"*RAG assistant leaks customer PII via prompt injection* - likelihood High (untrusted web content reaches the model), impact High (regulated data) → CVSS 7.4 · A1 · U 6 · AIVSS 8.7 (v1.0); treatment: input mediation + egress controls + DLP on retrieval ([II.5 · Guardrails - what holds, and how to prove it](/context/guardrails/)), human approval on export; residual: Medium, accepted by [owner], reviewed quarterly." One row, the whole method visible.
 :::
 
 ## Standing up an AI governance program

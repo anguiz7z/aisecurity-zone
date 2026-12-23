@@ -1,7 +1,7 @@
 ---
 title: "Threat modeling for AI systems"
 description: "Why STRIDE breaks on AI, what MAESTRO adds, the AI-specific lenses, and a practical modern workflow."
-lastReviewed: 2026-12-05
+lastReviewed: 2026-12-23
 ---
 
 **Traditional threat modeling assumes static systems and fixed attacker goals; AI breaks both, which is why agentic methods like MAESTRO exist.**
@@ -85,8 +85,10 @@ git clone https://github.com/mitre-atlas/atlas-data   # atlas-navigator-data is 
 # 5-6. ASSESS trifecta / autonomy / persistence, then CONTROL + TEST the top threat.
 #      Indirect prompt-injection -> tool-exfil path, authorized target only:
 pip install promptfoo || npm i -g promptfoo
-promptfoo redteam generate --plugins indirect-prompt-injection,pii,ssrf --purpose "support agent, email tool"
-promptfoo redteam run --target <your-agent-endpoint> --max-concurrency 4
+#      The endpoint, purpose and plugins (indirect-prompt-injection, pii, ssrf) go in
+#      promptfooconfig.yaml - VIII.7 has a full example. `init` writes a starter file.
+promptfoo redteam init --no-gui   # without the flag it opens a browser setup page instead
+promptfoo redteam run -c promptfooconfig.yaml --max-concurrency 4
 promptfoo redteam report        # exfil attack-success-rate, per-plugin ASR
 
 # 7. ITERATE - re-run tm.py + promptfoo in CI on every model/prompt/tool change
