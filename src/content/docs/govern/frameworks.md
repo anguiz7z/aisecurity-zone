@@ -49,7 +49,7 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 
 ## Using MITRE ATLAS as a kill-chain
 
-[MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) is the ATT&CK-style knowledge base for attacks on ML/AI - a living matrix of **16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations and 85 case studies** as of the **v2026.11** release (27 Nov 2026; counts taken from the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md), not estimated), expanded substantially through 2025-2026 on a **monthly release cadence**, adding generative-AI and agent techniques (RAG Poisoning, LLM Prompt Crafting, agent backdoors, tool-call hijacking). Where OWASP's LLM Top 10 ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) is a priority checklist and NIST AI RMF (above) is governance, ATLAS is the *operational* layer: it lets a red team structure an engagement and map every finding to a technique ID. It mirrors ATT&CK and extends it with AI-native tactics such as **AI Model Access** and **AI Attack Adaptation** (named "AI Attack Staging" until v2026.08). The table below is the full 16-tactic kill chain:
+[MITRE ATLAS](https://atlas.mitre.org/) (Adversarial Threat Landscape for AI Systems) is the ATT&CK-style knowledge base for attacks on ML/AI - a living matrix of **17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations and 85 case studies** as of the **v2026.12** release (23 Dec 2026; counts taken from the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md), not estimated), expanded substantially through 2025-2026 on a **monthly release cadence**, adding generative-AI and agent techniques (RAG Poisoning, LLM Prompt Crafting, agent backdoors, tool-call hijacking). Where OWASP's LLM Top 10 ([II.2 · Prompt injection & the LLM attack surface](/context/prompt-injection/)) is a priority checklist and NIST AI RMF (above) is governance, ATLAS is the *operational* layer: it lets a red team structure an engagement and map every finding to a technique ID. It mirrors ATT&CK and extends it with AI-native tactics such as **AI Model Access** and **AI Attack Adaptation** (named "AI Attack Staging" until v2026.08). v2026.12 renamed Defense Evasion to **Stealth** (same ID, `AML.TA0007`) and added **Defense Impairment** (`AML.TA0016`), which now holds LLM Jailbreak (`AML.T0054`) and Modify AI Agent Configuration (`AML.T0081`), so re-tag reports that filed those under Defense Evasion. The table below is the full 17-tactic kill chain:
 
 | Tactic | AI-specific example |
 | --- | --- |
@@ -60,7 +60,8 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 | Execution | Trigger attacker code - e.g. a malicious model file on load ([I.4](/model/adversarial-ml/)) |
 | Persistence | Backdoor via poisoned fine-tuning or RAG data ([I.3](/model/training-data/)) |
 | Privilege Escalation | Abuse excessive agency / tool permissions to widen access ([III.4](/loop/persistence-and-propagation/)) |
-| Defense Evasion | Craft inputs or "broken" artifacts that evade scanners and filters |
+| Stealth | Craft inputs that scanners and filters do not notice |
+| Defense Impairment | Jailbreak the model, change an agent's configuration, or tamper with its monitoring |
 | Credential Access | Extract secrets or keys from prompts, context, or memory |
 | Discovery | Probe model behavior, system prompt, and connected tools |
 | Lateral Movement | Pivot agent-to-agent or tool-to-tool across a connected AI system ([III.4](/loop/persistence-and-propagation/)) |
@@ -81,7 +82,8 @@ The CIS companion guides are published under **CC BY-NC-ND 4.0** - non-commercia
 | Execution (AML.TA0005) |  |  |  |
 | Persistence (AML.TA0006) |  |  |  |
 | Privilege Escalation (AML.TA0012) |  |  |  |
-| Defense Evasion (AML.TA0007) |  |  |  |
+| Stealth (AML.TA0007) |  |  |  |
+| Defense Impairment (AML.TA0016) |  |  |  |
 | Credential Access (AML.TA0013) |  |  |  |
 | Discovery (AML.TA0008) |  |  |  |
 | Lateral Movement (AML.TA0015) |  |  |  |
