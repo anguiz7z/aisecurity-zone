@@ -184,7 +184,7 @@ lastReviewed: 2026-12-06
 
 ## AI threat libraries & emerging threats
 
-- `atl` [MITRE ATLAS - matrix, Navigator & case studies (16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations, 85 case studies; v2026.11, 27 Nov 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
+- `atl` [MITRE ATLAS - matrix, Navigator & case studies (17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations, 85 case studies; v2026.12, 23 Dec 2026; monthly calendar-versioned cadence)](https://atlas.mitre.org/) - atlas.mitre.org, verified against the [release changelog](https://github.com/mitre-atlas/atlas-data/blob/main/CHANGELOG.md)
 - `bi` [BIML - Architectural Risk Analysis of ML / LLMs (BIML-78; 23 black-box risks)](https://berryvilleiml.com/results/) - berryvilleiml.com; IEEE Computer, Apr 2024
 - `mr` [MIT AI Risk Repository (1,700+ risks)](https://airisk.mit.edu/) - airisk.mit.edu
 - `aid` [AI Incident Database](https://incidentdatabase.ai/) - incidentdatabase.ai

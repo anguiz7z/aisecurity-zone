@@ -197,6 +197,7 @@ Each stage in full below. Threat mappings use OWASP LLM Top 10 (2026), OWASP Age
 - Pretrained/base models pulled from public hubs with no pinned commit hash, signature, or provenance - IBM's primary model-phase technique is supply-chain compromise via OSS models.
 - Model artifacts shipped as pickle-backed formats (`.bin`, `.pt`, `.ckpt`, `.h5`, joblib) instead of safetensors - anything pickle-backed is arbitrary-code-execution on load (`CWE-502`).
 - Models loaded with `torch.load` / `pickle.load` before any static scan; `trust_remote_code=True` fetching remote modeling code as part of build.
+- Rebuilding a Keras model from an untrusted config. In versions before the 3.12.3 and 3.15.0 fixes, `Model.from_config()` and `Sequential.from_config()` ran code hidden in a Lambda layer because safe mode was not enforced there; `load_model()` and `model_from_json()` were not affected ([CVE-2026-14284](https://nvd.nist.gov/vuln/detail/CVE-2026-14284), CVSS 3.0 9.8).
 - Direct human read/copy access to production weight files (violates **PS.1.3**); shared, internet-exposed, long-lived training environments (**PO.5** gap); no integrity baseline (hash/signature) for the promoted checkpoint.
 
 **How to do it**
